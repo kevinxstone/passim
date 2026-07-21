@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Generated artifacts (regenerable from source text via the tool)
+input/*.docx
+out/*.docx
+spikes/*.docx
+
+# Keep (NOT ignored, listed here for clarity):
+#   input/*.pdf       - sample public court filings (reproducibility)
+#   input/*.txt       - pdftotext extractions
+#   input/*-additional.txt - manual-add sidecar configs
+#   out/*.md          - audit + validation reports (evidence)
