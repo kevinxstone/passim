@@ -1,0 +1,88 @@
+# TOA POC — Learnings
+
+## L1. Word for Mac indexes TA marks ONLY as `w:fldSimple`, not complex fields (verified 2026-07-20)
+
+**The load-bearing discovery of the B1 spike.**
+
+A Table-of-Authorities entry (`TA`) mark can be encoded two ways in OOXML:
+
+- **Complex field:** `w:fldChar` begin → `w:instrText` → `w:fldChar` end (three runs).
+- **Simple field:** a single `w:fldSimple` element with the field code in its `w:instr` attribute.
+
+**Word for Mac does NOT pick up the complex-field form** for TA marks — the `TOA`
+field evaluates to *"No table of authorities entries found."* The **`w:fldSimple`
+form IS indexed correctly** (renders the category heading, entry, dot leader, and
+page number).
+
+Proven by `spikes/diagnostic.py`, which put three TA marks in one doc:
+`AAA` (complex, `\c 1`), `BBB` (fldSimple), `CCC` (complex, `\c "1"`). After
+updating the TOA in Word for Mac, **only `BBB Simple v. Test` appeared.**
+
+The `TOA` field itself works fine as a **complex** field — only the `TA` marks
+must be `fldSimple`.
+
+### Canonical TA encoding (use this)
+
+```xml
+<w:fldSimple w:instr=' TA \l "Long Cite, 200 U.S. 2 (2002)" \s "Short Cite" \c 1 '>
+  <w:r><w:rPr><w:vanish/></w:rPr><w:t></w:t></w:r>
+</w:fldSimple>
+```
+
+Builder: `spikes/minimal_field.py :: ta_field_simple()`.
+
+### Mac vs Windows flag (per operator request 2026-07-20)
+
+- **Mac path (implemented now):** `fldSimple` TA marks. Confirmed indexed.
+- **Windows path (deferred):** Windows Word is generally more permissive and likely
+  indexes both forms, but this is unverified. `fldSimple` is the safer cross-platform
+  default, so the Mac path should also work on Windows; keep a `--platform mac|windows`
+  flag in the real tool (B4) so the encoding can diverge if Windows testing ever shows
+  a difference. Default: `mac`/`fldSimple`.
+
+## L2. `w:updateFields` has a required schema position
+
+Inserting `<w:updateFields w:val="true"/>` at the top of `settings.xml` (before
+`zoom`) is schema-invalid and causes a Word repair prompt. It must sit just before
+`compat` (after `savePreviewPicture`). Handled by `set_update_fields()` via the
+`_AFTER_UPDATE_FIELDS` ordered-insert set.
+
+## L3. On-open field update may skip the TOA on Mac
+
+Word for Mac's "update fields on open" prompt does not reliably update `TOA`/index
+fields. The table must be updated explicitly: click the field → `fn+F9`, or
+right-click → Update Field. For the demo, keep a visible cached placeholder in the
+TOA field result so it can be found and clicked.
+
+## L5. End-to-end CONFIRMED on the real brief (2026-07-20)
+
+`mark_toa.py input/brief.docx` -> Word built a full, correct Table of Authorities:
+Cases alphabetized with page numbers + dot leaders, `passim` auto-applied to Escobar
+Molina + Ramirez Ovando, multi-page refs collapsed per authority. 93 marks, 50
+authorities (47 Cases / 2 Statutes / 1 Reg), 47 occurrences correctly skipped inside
+the printed-TOA region.
+
+### Refinement backlog (mostly reflow artifacts; improve on an authored .docx)
+
+1. **Name artifacts from PDF reflow** — "City  Los Angeles" (dropped "of"),
+   "Am. Beverage Ass'" (truncated "Ass'n"), "League  Wilderness Defs." These come from
+   `eyecite` plaintiff/defendant metadata on reflowed text; an authored .docx should be
+   cleaner. If not, add a long_cite cleanup pass. (P3, cosmetic — grouping is correct.)
+2. **Pincite parsed as a duplicate authority** — *Bennett v. Spear* 520 U.S. 154 vs 178
+   (178 is a pincite of the 154 case). Add same-case pincite merge in model.py
+   (merge FullCaseCitations sharing volume+reporter+party where the second page is a
+   pincite). (P2, genuine tool refinement — creates a duplicate TOA row.)
+3. **~16 `Id.` unresolved** — reflow loses body/footnote interleaving so some `Id.`
+   antecedents can't be found; they route to manual review in the audit. Better on an
+   authored .docx that preserves footnote structure + real ordering. (P2.)
+4. **Category coverage** — currently Cases/Statutes/Regulations emitted; add
+   Constitutional/Rules/Other only when present. "Other Authorities" (books,
+   settlements) aren't reporter citations so eyecite won't find them -> manual add step.
+
+## L4. Footnotes must be built by hand
+
+A blank `python-docx` document has no footnotes part. Adding a footnote requires
+creating `word/footnotes.xml` (with the mandatory `separator` id=-1 and
+`continuationSeparator` id=0 footnotes), registering its content-type override, and
+wiring the relationship + a `w:footnoteReference` in the body. See
+`add_footnote_with_ta()`. TA marks inside footnotes are indexed by the body TOA.
