@@ -1373,3 +1373,43 @@ def test_verify_marked_catches_a_complex_ta_mark(tmp_path, capsys):
     run_pipeline(src, tmp_path / "stripped.docx", tmp_path / "b.md",
                  strip_existing=True)
     assert verify_marked.main([str(tmp_path / "stripped.docx")]) == 0
+
+
+def test_heading_trim_keeps_comment_and_footnote_anchors(tmp_path):
+    """Trimming the heading paragraph must strip TEXT, not delete runs whole.
+
+    A run after the heading can carry a w:commentReference; deleting it orphans
+    the matching commentRangeStart/End, and Word HANGS opening the result --
+    which is exactly what happened to kent-sample, whose printed-TOA heading is
+    inside a comment range.
+    """
+    doc = Document()
+    p = doc.add_paragraph()
+    run = p.add_run()
+    run.add_text("TABLE OF AUTHORITIES")
+    run._r.append(OxmlElement("w:br"))
+    run.add_text("Cases")                        # printed label, same run
+    # a comment range spanning the heading, anchored by a run AFTER it
+    start = OxmlElement("w:commentRangeStart"); start.set(qn("w:id"), "1")
+    p._p.insert(0, start)
+    end = OxmlElement("w:commentRangeEnd"); end.set(qn("w:id"), "1")
+    p._p.append(end)
+    ref_run = OxmlElement("w:r")
+    ref = OxmlElement("w:commentReference"); ref.set(qn("w:id"), "1")
+    ref_run.append(ref)
+    p._p.append(ref_run)
+    doc.add_paragraph("Arizona v. United States, 567 U.S. 387 (2012) ..... 3")
+    doc.add_paragraph("INTRODUCTION")
+    doc.add_paragraph("See Arizona v. United States, 567 U.S. 387 (2012).")
+
+    full_text, run_index = extract_runs(doc)
+    region = find_toa_region(full_text)
+    result = build_authorities(full_text, toa_region=region)
+    audit = mark_document(doc, result.authorities, run_index, region, full_text)
+
+    assert audit["toa_heading_trimmed"] is True
+    body = doc.element.body
+    ids = lambda tag: {e.get(qn("w:id")) for e in body.iter(qn(tag))}
+    assert ids("w:commentRangeStart") == ids("w:commentReference") == {"1"}, (
+        "the commentReference must survive -- orphaning it hangs Word")
+    assert doc.paragraphs[0].text.strip() == "TABLE OF AUTHORITIES"

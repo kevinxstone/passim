@@ -30,5 +30,8 @@ spikes/*.docx
 #   input/README.md   - corpus provenance + what each document exercises
 #   out/*.md          - audit + validation reports (evidence)
 
+# Word lock files (left behind if Word is force-quit)
+~$*
+
 # scratch
 spikes/tmp.table

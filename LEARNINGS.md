@@ -260,3 +260,25 @@ categories (with `passim` on Escobar Molina and Ramirez Ovando, matching L5),
 
 `System Events` window inspection needs Accessibility permission, which is a
 separate grant — avoid depending on it.
+
+## L13. Deleting a run can orphan a comment range, and Word HANGS on the result
+
+The heading trim (L-see `_trim_heading_paragraph`) originally removed every run
+after the heading outright. On `kent-sample` that deleted the run carrying
+`<w:commentReference w:id="1"/>`, leaving its `commentRangeStart`/`End` pointing
+at nothing. The file stayed a valid zip with well-formed XML and balanced
+`fldChar` markers — every structural check passed — but **Word hung trying to
+open it**, which is worse than a repair prompt because there is no error to read.
+
+A `w:r` is not only text. It can anchor a `w:commentReference`,
+`w:footnoteReference`, `w:endnoteReference` or a bookmark. Strip its text
+children and remove the run only if nothing but `w:rPr` remains.
+
+Two things this cost, worth remembering:
+
+- **"zip OK + XML parses + fields balanced" is not "Word can open it."** The
+  cheap structural checks all passed. `verify_marked.py` would have passed it
+  too. Only opening it in Word surfaced the problem — which is the argument for
+  keeping a real-Word step at all.
+- Word leaves `~$*.docx` lock files behind when force-quit; they are now
+  gitignored, and worth clearing before blaming the next failure on the tool.

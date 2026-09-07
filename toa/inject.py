@@ -276,7 +276,13 @@ def _trim_heading_paragraph(head_entry, toa_region, audit) -> None:
         if r is run:
             after_head = True
         elif after_head:
-            p.remove(r)
+            # strip the TEXT, but keep the run if it anchors anything else. A
+            # run here can carry a w:commentReference, w:footnoteReference or a
+            # bookmark; deleting it outright orphans the matching
+            # commentRangeStart/End and Word HANGS on the resulting file.
+            _truncate_run_text(r, 0)
+            if not [c for c in r if c.tag != _W_RPR]:
+                p.remove(r)
             trimmed = True
     if trimmed:
         audit["toa_heading_trimmed"] = True
