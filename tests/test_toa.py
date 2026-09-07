@@ -893,9 +893,12 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
      {"authorities": 17, "by_category": {"Cases": 17},
       "marks": 35, "crossrun": 1, "skipped": 17,
       "categories": ["Cases"],
-      "gaps": "entries whose page reference has no leader at all cannot be "
-              "snapped to (snap_to_toa_entry needs dot leaders or a tab); OCR "
-              "corrupts some party names"}),
+      "gaps": "every printed entry wraps (party name on its own line, cite on "
+              "the next), which is the STANDARD Oregon appellate format -- the "
+              "line-break half of model._is_name_only blocks backward "
+              "snapping, so 14 of 17 rows come out as bare reporter cites with "
+              "no case name at all (7 cases printed). 'rev den' subsequent "
+              "history and the triple parallel cite each spawn extra rows"}),
 
     # Both sides of one D. Or. case (PCUN v. Noem, 6:25-cv-00699-AA). The
     # opposition is plaintiff-side; the motion to dismiss is written by the

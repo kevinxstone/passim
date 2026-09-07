@@ -64,9 +64,29 @@ That is the largest Oregon-specific gap in the tool today.
 |---|---|---|---|
 | `or-sample-civil` | Sample acceptable appellant's opening brief, civil (Aug. 2015) | `courts.oregon.gov/courts/appellate/samples/` | Official OJD sample, so it is what Oregon practitioners are told to imitate. Oregon reporter style, `ORS 19.010(1)`, `ORS 30.265(1)`, `ORCP 21 A(8)`. Its printed table nests under an `INDEX` heading rather than standing alone. |
 | `or-sample-criminal` | Sample acceptable appellant's opening brief, criminal (Aug. 2015) | same | The criminal counterpart: 4 ORS sections, and a Miscellaneous entry citing Criminal Law Revision Commission commentary — legislative history, which nothing detects. |
-| `or-coa-knox` | *Knox v. GenX Clothing*, No. A130874 — Oregon Court of Appeals opening brief | State of Oregon Digital Collection, `cdm17027.contentdm.oclc.org` collection `p17027coll8` | A real, **scanned-then-OCR'd** brief — the only one in the corpus. OCR noise between entries, `A/co` for `Alco`, a triple parallel cite (`188 Or 434, 214 P2d 993, 216 P2d 269`), `rev den` subsequent history, and three dot-leader styles inside one table (solid, spaced, none). |
+| `or-coa-knox` | *Knox v. GenX Clothing*, No. A130874 — Oregon Court of Appeals opening brief | State of Oregon Digital Collection, `cdm17027.contentdm.oclc.org` collection `p17027coll8` | A real, **scanned-then-OCR'd** brief — the only one in the corpus. OCR noise between entries, `A/co` for `Alco`, a triple parallel cite (`188 Or 434, 214 P2d 993, 216 P2d 269`), `rev den` subsequent history, and three dot-leader styles in one table (solid, spaced, none). Its real lesson is the **wrapped entry**: party name on its own line, cite on the next, which is the standard Oregon appellate format and defeats backward snapping — 14 of its 17 rows come out as bare reporter cites with no case name. See the note below. |
 | `dor-pcun-opp` | *PCUN v. Noem*, No. 6:25-cv-00699-AA (D. Or.) Dkt. 63 — plaintiffs' opposition to MTD | `innovationlawlab.org` | Same firm as the reference briefs but a different case and subject matter (First Amendment / RFRA rather than detention), so it tests the same house style against a different authority set. |
 | `dor-pcun-mtd` | *PCUN v. Noem* Dkt. 51 — defendants' motion to dismiss | same | Written by the **U.S. Attorney's office for the District of Oregon** — the only government-authored brief in the corpus, and the only place a defence-side citation habit is exercised. Pairs with `dor-pcun-opp` as both sides of one case. |
+
+#### Wrapped printed-TOA entries are the standard Oregon format
+
+`model.snap_to_toa_entry` recovers a party name eyecite cut mid-way, but
+`_is_name_only` refuses to snap backward across a line break, because on a
+multi-page table that would pull in page numbers and running headers. On the two
+OJD samples every entry fits one line, so this never bites. On a real Oregon
+appellate brief every entry wraps:
+
+```
+Bella v. Aurora Air, Inc.,
+      279 Or 13, 17-18, 566 P2d 489 (1977)          9, 14
+```
+
+eyecite anchors on the reporter cite, the name is on the previous line, and the
+guard blocks the recovery — so the row is tabled as `566 P2d 489 (1977)` with no
+name. That is 14 of 17 rows on `or-coa-knox`, against 7 cases in its printed table.
+This is the largest open name-fidelity gap in the tool, and it is Oregon-shaped:
+closing it means finding a line-break-tolerant boundary rule that still keeps page
+furniture out (see `LEARNINGS.md` L8 for why the guard exists).
 
 The two brief collections in the Oregon Digital Collection hold **4,450** Supreme Court
 and **41,824** Court of Appeals briefs, all public PDFs, if more Oregon material is
