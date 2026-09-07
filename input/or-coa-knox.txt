@@ -1,0 +1,1176 @@
+ ....
+ ....
+               L\ S oR\~.·?H~
+ .                            IN THE COURT OF APPEALS OF
+                                       STATE OF OREGON
+ ..        CHARITA KNOX,                              )   Trial Court Case No.: 0408-08651
+                                                      )
+ ...             v.
+                             Plaintiff-Respondent,    )
+                                                      )
+                                                          CA No. A 130874
+                                                                   A130874
+                                                      )
+
+.          GENX CLOTHING, INC.,
+
+                             Defendant-Appellant,
+                                                      )
+                                                      )
+                                                      )
+                                                      )
+                 and                                  )
+                                                      )
+           TIMOTHY L. SAENZ and TABITHA V.            )
+           SAENZ,                                     )
+                                                      )
+•                              Defendants below.      )
+•
+-                                     APPELLANT'S BRIEF
+
+
+
+11111111
+                           Appeal from the Judgment of the Circuit Court
+...
+......                                 for Multnomah County
+
+                           The Honorable Christopher J. Marshall, Judge
+
+
+
+           Paul R.J. Connolly, OSB #84409            Curtis D. Kinsley, OSB #80460
+           Connolly & Goldian, LLP                   Kinsley & Chaudoin, PC
+           2731 Twelfth St. SE                       Columbia Business Center, Ste 130
+           PO Box 3095                               9900 SW Greenburg Rd.
+           Salem, OR 97302                           Portland, OR 97223
+           Ph. (503) 585-2054                        Ph. (503) 684-4000
+            Of Attorneys for Defendant-Appellant      Of Attorneys for Plaintiff-Respondent
+
+
+
+                                                                                    June 2006
+
+
+-
+                                               TABLE OF CONTENTS
+
+
+
+      TABLE OF AUTHORITIES ............................................ ii
+
+      INDEX OF EXCERPT OF RECORD ................................... iii
+
+      STATEMENT OF THE CASE ......................................... 1
+
+               Nature of the Action and Relief Sought . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+
+               Nature of the Judgment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+                                               I.
+"""
+               Statutory Basis of Appellate Jurisdiction . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+
+               Effective Date of Appeal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+
+               Questions Presented on Appeal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+
+               Summary of the Argument . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+
+
+-              Summary of the Facts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+
+
+.     FIRST ASSIGNMENT OF ERROR . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+
+-              Whether the trial court erred in determining that defendant GenX Clothing,
+               Inc. had not established that its failure to appear was the product of
+
+
+-              "excusable neglect" within the meaning of ORCP 71B(1 )(a).
+
+               Standard of Review . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+
+-     ARGUMENT ...................................................... 8
+
+                        GenX Demonstrated Each Element Necessary to Set Aside
+               I.
+
+
+.•                      Plaintiff's Default Judgment on the Basis of Excusable Neglect
+
+                        A.       Excusable Neglect . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+
+
+--                      B.
+
+                        C.
+                                 No Unreasonable Delay . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+                                 Meritorious Defense . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+-     CONCLUSION . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+
+
+
+-
+          ----------~---·-···
+
+
+
+
+                                                                                                                                         ii
+
+                                                      TABLE OF AUTHORITIES
+
+
+                                                                      Cases
+
+               Bella v. Aurora Air, Inc.,
+                      279 Or 13, 17-18, 566 P2d 489 (1977)                                                                         9, 14
+
+               Hackett v. A/co Standard Corp.,
+                    71 Or App 24, 33 n. 7, 691 P2d 142 (1984),
+                    rev den 298 Or 822 (1985) ............................. 9, 10, 11, 12
+,,..,
+               Hiatt v. Congoleum Industries,
+,...                   279 Or 569, 579, 569 P2d 567 (1977)                        . . . . . . . . . . . . . . . . . . . . . . . . . 8, 11
+
+               King v. Mitchell,
+                      188 Or 434, 214 P2d 993, 216 P2d 269 (1950). . . . . . . . . . . . . . . . . . . . . . 8
+
+               Reitz v. Coca-Cola,
+                      36 Or App 487, 584 P2d 791 (1978) .......................... 10, 11
+
+               Walker v. Allied Fidelity Ins. Co.,
+                     97 Or App 568 , 572-73, 777 P2d 990,
+                     rev den 308 Or 466 (1989) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+
+..             Wood v. James W Fowler Co.,
+                    168 Or App 308, 312, 7 P3d 577 (2000) ................ 7, 9, 10, 12, 13
+
+
+IIIII
+...                                 Constitutional. Statutory and Administrative Provisions
+•
+IIIII          ORCP 71        ........................................................ 2
+
+111!1!1        ORCP 718 .................................................. 2, 8, 13
+IIIII
+               ORCP 71 8(1 )(a)          . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1, 7, 8
+•
+IIIII          ORS 19.270(1) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+
+
+
+
+•
+•
+.
+                                                                                                   1
+
+                                       STATEMENT OF THE CASE
+
+           Nature of the Action and Relief Sought
+
+                 This is an action in which plaintiff Charita Knox obtained a default judgment in
+
+           the amount of $3,188.19 in economic damages and $250,QOO. in noneconomic
+
+           damages against defendants GenX Clothing, Inc., Timothy Saenz and Tabitha Saenz
+
+           for assault and battery, intentional infliction of severe emotional distress, negligent
+
+           hiring, and negligent training. Defendant GenX Clothing, Inc. appeals from the trial
+
+           court's denial of its motion to set aside a judgment of default.
+,,   ...
+           Nature of the Judgment
+
+                  Plaintiff Charita Knox obtained a judgment of default.
+
+
+--         Statutory·sasis of Appellate Jurisdiction·
+
+                  ORS 19.270(1 ).
+
+
+..         Effective Date of Appeal
+
+
+--                An Order Denying Defendant's Renewed Motion to Set Aside Judgment was
+
+           signed on November 30, 2005 and entered in this case on December 8, 2005.
+
+
+ --
+IIIII
+           Appellants' Notice of Appeal was filed on December 29, 2005.
+
+
+
+-..
+           Questions Presented on Appeal
+
+                  1.     Whether the trial court erred in determining that defendant GenX Clothing,
+
+
+--         Inc. had not established that its failure to appear was the product of "excusable neglect"
+
+
+
+-          within the meaning of ORCP 71 8(1 )(a).
+
+                  Summary of the Argumer-t
+
+
+-                 Consistent with the underlying policy of ORCP 71 B that even defaulted parties
+
+
+..
+1111       are entitled to have their day in court, Oregon courts of appeal have extended
+
+
+IIIII
+
+...
+...
+                                                                                                   2
+
+           considerable discretion in allowing judgments to be set aside when the defaulted party
+
+           can establish a meritorious defense.
+
+                  In this case, the trial court should have found that there was excusable neglect
+
+           on the part of GenX because its subordinate employees failed to communicate with one
+
+           another about who would hire an attorney and failed to understand, due to language
+
+           and cultural differences, the urgency of responding to the Summons and Complaint,
+,   ....   thereby failing to take the necessary steps to appear within the required time.
+
+                  Secondly, ORCP 71 contains a one-year limit on motions to set aside based on
+'"""
+           excusable neglect. In this case, GenX moved to set the default judgment aside within
+,,,.,.
+           only three weeks of its first notice of the entry of the judgment and well within the one-
+
+           year limit of ORCP 71.
+
+                  Finally, GenX filed an Answer denying many of plaintiff's allegations and alleging
+
+           seven meritorious affirmative defenses. Therefore, GenX should have been allowed
+
+
+--         to have its day in court so its rights and duties could be determined after a trial upon
+
+           the merits.
+
+-          Summary of the Facts
+
+
+--         A.     Pre-Filing Events.
+
+
+
+-                 1.     The Incident.
+
+                  GenX Clothing, Inc. ("GenX") is an Oregon corporation, which owns and
+
+..•        operates several discount clothing stores, targeted toward the teen and pre-teen
+
+           market. Therefore, the "back to school" period is a sizable part of its business, for
+
+           which GenX hires a significant number of temporary employees. In the Portland area,
+
+           many of these temporary sales clerks are not fluent in English .
+
+
+....
+.
+                                                                                             3
+
+             GenX also retains independent security companies, such as West Coast
+
+       Security Specialist ("West Coast Security''), which is an assumed business name of
+
+       defendant Timothy L. Saenz. Kay Lee April 28 Declaration 1f12 (ER-2); Saenz
+
+       Declaration 1f2 (ER-4 ). Employees of West Coast Security are not employees of GenX,
+
+       nor are they trained or supervised by employees of GenX. Kay Lee April 28 Declaration
+
+       1f1f13-14 (ER-3). West Coast Security, and other security companies retained by GenX
+
+       in Oregon, are licensed and regulated by the Oregon Department of Public Safety
+
+       Standards and Training. Saenz Declaration 1f3 (ER-4 ) .
+....
+             On April19, 2003, an employee GenX informed West Coast Security employee
+
+       Tabitha Saenz that she had seen a woman shoplifting several decals from the store.
+
+
+-      Saenz Declaration 1f4 (ER-5). Tabitha Saenz approached the woman, plaintiff Charita
+
+       Knox ("Knox"), in the parking lot and asked her to return to the store and either return
+
+       the merchandise or pay for it. Saenz Declaration, Ex. A (ER-7-8).        Knox became
+-      verbally abusive toward Ms. Saenz, then went back to the store and threw the stolen
+
+
+-      decals inside. Saenz Declaration, Ex. A (ER-7-8). Knox then attacked Ms. Saenz
+
+       physically, while she continued her verbal barrage. Saenz Declaration, Ex. A(ER-7-8).
+
+
+--     Meanwhile, Ms. Saenz tried to call another West Coast Security person for assistance,
+
+       and a GenX employee ran into the store to get Timothy Saenz and to call the police.
+
+       Saenz Declaration, 1f5 (ER-5).
+
+              Mr. Saenz went out to the parking lot and witnessed Knox fighting with Ms.
+
+       Saenz. Saenz Declaration, 1f5 (ER-5). By that time, another man who had been at a
+ ...   neighboring grocery store had come to assist Ms. Saenz, who had been knocked to the
+•
+       ground by Knox. Saenz Declaration, 1f5, Exs. A, B & C (ER-5, ER-7-1 0). This shopper
+•...
+       then apparently used a pressure-point maneuver to get Knox off of Ms. Saenz and
+
+.
+•      restrained Knox until the police arrived. Saenz Declaration, 1f5 (ER-5) .
+
+
+-
+                                                                                                   4
+
+                      2.     Plaintiff's Demand Letters.
+
+                      On January 12 and January 28, 2004, counsel for Charita Knox mailed two
+
+             letters to "GenX Clothing Store" in Portland. Myung-Gyu Kim Declaration ,-r 3 (ER-14).
+
+             Myung-Gyu Kim, who at the time worked at the Portland GenX store, spoke to Mr.
+
+             Saenz about the demands and was told that, because West Coast Security had caused
+
+            the trouble with Knox, Saenz would contact Knox's attorney and take care of the matter.
+,...,        Myung-Gyu Kim Declaration, ,-r 4 (ER-14-15); September 13, 2005 hearing, p. 10, II.
+I    ni
+
+
+             1-5 (ER-27).
+I"
+
+
+,   ...      B.       Service of Process and Default.
+
+                      1.     Service of Process.
+
+
+-                     On August 23, 2004, Knox filed a Complaint alleging claims against GenX,
+
+             Timothy Saenz and Tabitha Saenz for assault and battery, intentional infliction of
+
+--           severe emotional distress, negligent hiring, and negligent training. Docket Sheet, p. 1
+
+
+--           (ER-17).
+
+                      According to Plaintiff's proof of service, office service was made on "
+...
+..           as the person in charge of the GenX store in Portland. 1 Docket Sheet, p. 1, Doc. No .
+
+
+-..          3 (ER-17). When received at the Portland store, the follow-up mailing was forwarded,
+
+             unopened, to Gary Oh (GenX's president) at GenX's corporate office in Los Angeles,
+
+-            where it was received by Myung-Gyu Kim, who by that time had become the Chief
+
+...          Financial Officer for GenX in Los Angeles on about August 31, 2004. Lee July 11
+
+
+
+                  1
+                              was not the manager of the Portland store and testified that he was not
+          served with the Summons and Complaint. GenX's store manager, Kay Lee, never saw the
+          Complaint and believes that it might have been received by a former Korean-American
+          employee, who would walk through the store on occasion to socialize with other Korean-
+          American employees. Lee July 11 Declaration ,-r 2 (ER-11 ). At any rate, no person at the
+          Portland GenX store recalled receiving or even seeing the documents. However, the trial
+          court ruled that service was effective when the follow-up mailing was completed.
+                                                                                                 5
+
+          Declaration, 1f 3 (ER-12); Myung-Gyu Kim Declaration, 1f1f 2 and 5 (ER-14, 15). Mr. Kim
+
+          then contacted a California attorney to advise him of what steps to take. Myung-Gyu
+
+          Kim Declaration, 1f 6 (ER-15). The California attorney advised Mr. Kim to obtain
+
+1 ...     Oregon counsel to respond to the Complaint. Myung-Gyu Kim Declaration, 1f 7 (ER-
+1 ...
+
+          15); September 13 hearing, p. 12, II. 14-16 (ER-27).
+
+                     Mr. Kim then phoned Kay Lee in Portland to hire Oregon counsel to respond to
+
+
+-         the Complaint. Myung-Gyu Kim Declaration, 1f 8 (ER-15). However, Mr. Kim and Kay
+
+          Lee miscommunicated in that Mr. Kim thought he instructed Mr. Lee to hire Oregon
+
+
+--        counsel; Mr. Lee thought that Mr. Kim would hire Oregon counsel and that Mr. Kim
+
+
+
+--        would handle the lawsuit from the corporate office in Los Angeles. Myung-Gyu Kim
+
+          Declaration, 1f 8 (ER-15); Lee July 11 Declaration, 1f 4 (ER-12). Neither understood that
+
+
+---
+          an answer was due by about September 30, 2004, in part because, in their native
+
+          country of Korea, a year or more delay in responding to the equivalent of a complaint
+
+
+--        is very common. Lee July 11 Declaration, 1f 5 (ER-12).
+
+
+
+..                   2.    Default Judgment.
+
+
+
+--                   On October 25, 2004, Knox obtained an Order of Default against GenX and on
+
+           December 10, 2004 appeared by telephone before the court for a prima facie hearing.
+
+           Docket Sheet pp. 1-2 (ER-17-18). On December 14,2004, Knox obtained a Limited
+
+           Judgment with Money Award against GenX2 in the amount of $250,000 in noneconomic
+
+           damages and $3,188.19 in economic damages. Docket Sheet p. 2, Doc. No. 12 (ER-
+
+           18). GenX was not informed of the default order or the default judgment. Myung-Gyu
+...        Kim Declaration, 1f 10 (ER-15); Lee July 11 Declaration, 1f 6 (ER-12).
+IIIII
+
+           Ill
+
+
+                 2
+..             A default judgment was also entered against the Saenzes. Docket Sheet, p. 2,
+•       Doc. No. 20 (ER-18).
+
+-
+                                                                                                6
+
+                  3.     Action After Judgment.
+
+                  On February 8, 2005, counsel for Knox served a garnishment on Key Bank.
+
+         September 13, 2005 hearing, p. 37-47 (ER-34-36). However, the trial court docket
+
+         sheet does not show that a certificate of service was ever filed for this writ of
+
+         garnishment. Docket Sheet, pp. 2-3 (ER-17-18). More importantly, Kay Lee did not
+
+I   ,
+         receive a copy of this writ of garnishment. Lee July 11 Declaration, ,-r 7 (ER-12).
+
+I'.,.
+                  The docket sheet does reflect that, on March 9, 2005, another writ of
+
+         garnishment was issued for Wells Fargo Bank, which was served on March 11, 2005.
+
+.....    Docket Sheet p. 3, Doc. No. 24 (ER-19). The Multnomah County Sheriff recorded its
+
+IIIII
+         certificate of service on March 16, 2005. Docket Sheet p. 3, Doc. No. 25 (ER-19).
+IIIII
+
+        ···Sometime thereafter, a copy of the notice of garnishment was mailed to the GenX store
+
+IIIII    in Hillsboro, where it was held until Mr. Lee picked it up on April 19 or April 20, 2005.
+
+--       Lee July 11 Declaration, ,-r 9 (ER-13); September 13 hearing, p. 32, II. 1-4 (ER-32).
+
+         Once he opened the letter and saw the garnishment, he immediately faxed it to GenX's
+
+
+--       Los Angeles headquarters. Lee July 11 Declaration, ,-r 10 (ER-13); September 13
+
+
+
+--       hearing, p. 30, II. 20-21 (ER-32).
+
+                  On or about April 20, 2005, Mr. Kim received the facsimile copy of the Wells
+
+ -       Fargo writ of garnishment and called Mr. Lee in Po1tland to discuss hiring an Oregon
+
+-        lawyer. Myung-Gyu Kim Declaration, ,-r 10 (ER-15); September 13 hearing, p. 15, II. 20-
+
+         24 (ER-28). Less than a week later, on April 25, 2005, GenX had retained counsel,
+
+         who wrote to Plaintiff's counsel requesting that he set aside the default judgment
+
+         obtained by his client. After Plaintiffs counsel declined, GenX filed a motion to set
+
+          aside the default. 3
+
+
+
+             3
+                 The motion also challenged the sufficiency of service of process.
+
+
+-
+                                                               ~-----------------------------------------------
+
+
+
+
+  ...                                                                                                 7
+
+-                 4.      Motions to Set Aside Default Judgment.
+
+                  GenX filed its first Motion to Set Aside Judgment and Rule 21 Motion to Dismiss
+
+            on May 6, 2005. Docket p. 3, Doc. No. 27 (ER-19). A hearing took place on June 24,
+
+Ill         2005 at which Judge Marshall denied GenX's motion but allowed GenX to supplement
+1111
+            its motion based on the grounds of excusable neglect, which it did on July 14, 2005.
+
+            Docket p. 4, Doc. No. 43 (ER-20). Contemporaneously with the filing of the Renewed
+
+1111111     Motion to Set Aside Default Judgment, GenX filed an Answer setting forth seven
+
+
+.
+1111111
+
+            affirmative defenses. Docket p. 4, Doc. No. 46 (ER-20). A hearing on the renewed
+
+IIIIi       motion was held on September 13,2005, at which Myung-Gyu Kim, Kay Lee and Mark
+
+11111111
+                       testified. September 13 Hearing Transcript p. 2, II. 17-19 (ER-25).
+
+
+
+  -...
+111111111
+
+
+
+                  At the conclusion of the evidenti-ary hearing; the trial court indicated that it would
+
+            consider any additional authorities from the parties. September 13 Hearing Transcript
+
+ --         p. 81 (ER-45). A second telephonic hearing was then held on November 30, 2005, at
+
+
+ --         which time the trial court denied GenX's motion to set aside the judgment of default.
+
+            November 30 Hearing Transcript p. 89-91 (ER-47-48).
+
+  --        ASSIGNMENT OF ERROR
+
+
+--                 Whether the trial court erred in determining that defendant GenX Clothing, Inc.
+
+            had not established that its failure to appear was the product of "excusable neglect"
+
+..-         within the meaning of ORCP 71 8(1 )(a) .
+
+...         Standard of Review
+
+•                  This court reviews denials of motions to set aside default judgments for abuse
+
+            of discretion. Wood v. James W. Fowler Co., 168 Or App 308, 311, 7 P3d 577 (2000).
+
+            Ill
+
+
+
+
+ ..
+                                                                                                     8
+
+                ARGUMENT
+
+
+
+-        I.     GenX Demonstrated Each Element Necessary to Set Aside Plaintiff's
+
+                Default Judgment on the Basis of Excusable Neglect.
+
+....            ORCP 71 B provides, in pertinent part, as follows:
+
+                 "On motion and upon such terms as are just, the court may relieve a
+                party or such party's legal representative from a judgment for the
+                following reasons: (a) mistake, inadvertence, surprise, or excusable
+                neglect[.]"
+
+                Oregon courts of appeal have uniformly held that the statute should be liberally
+
+
+-        construed. For example, in King v. Mitchell, 188 Or 434, 214 P2d 993, 216 P2d 269
+
+
+
+-...     ( 1950), the court discussed the policy considerations involved in setting aside a default
+
+         judgment:
+
+                 "The discretion of which the statute speaks is a legal discretion to be
+                 exercised in conformity with the spirit of the law and in a manner to
+                 subserve and not to defeat the ends of justice. * * *
+
+ --               "The statute is to be construed liberally to the end that every litigant shall
+                 have his day in court and his rights and duties determined only after a
+
+-..              trial upon the merits of the controversy."
+
+         188 Or at 441-442 (construing predecessor statute)( citations omitted). See also, Hiatt
+
+-..      v. Congoleum Industries, 279 Or 569, 579, 569 P2d 567 (1977) ("Ordinarily, if [a
+
+..        movant] presents reasonable grounds excusing his default, the courts are liberal in
+
+.....    granting relief, for the policy of the law is to afford a trial upon the merits when it can be
+
+         done without doing violence to the statute and established rules of practice that have
+
+..        grown up promotive of the regular disposition of litigation.") .
+
+                 When the ground of excusable neglect is asserted pursuant to ORCP 71 8(1 )(a),
+
+          the defaulted party must show, in addition to excusable neglect, that the motion to set
+•         aside the judgment was brought within a reasonable time, not to exceed one year, and
+•
+-.....
+ ..                                                                                                 9
+
+ ....       that the party has a meritorious defense. See, e.g., Bella v. Aurora Air, Inc., 279 Or 13,
+
+            17-18, 566 P2d 489 (1977). In this case, GenX established each of these elements.
+
+                   A.     Excusable Neglect.
+
+                   "Excusable neglect" is, as this Court has stated, "murkily defined." Hackett v.
+
+            A/co Standard Corp., 71 Or App 24, 33 n. 7, 691 P2d 142 (1984), rev den 298 Or 822
+
+            (1985). Therefore, "the case law is almost invariably reduces to fact-matching and
+
+
+ ..
+ 11!11111
+            analogy." Wood v. James W. Fowler Co., 168 Or App 308, 312, 7 P3d 577 (2000).
+
+            However, this Court also has held:
+
+                   "From our review of the case law, we discern one dispositive and
+                   constant principle that transcends mere fact-matching: When a
+                   corporation's registered agent has been personally served and has, in
+                   fact, given the summons and complaint to an ostensibly responsible
+                   subordinate with instructions to take necessary steps to respond to the
+                   complaint, the defendant's failure to appear because of the subordinate's
+
+
+--
+                   negligence is 'excusable neglect.' This case falls squarely within that
+                   principle.''
+
+            Wood, 168 Or App at 318.
+
+
+ --                Similarly in this case, the uncontroverted evidence, established through affidavits
+
+            and the testimony elicited at the evidentiary hearing, is that the reason for the failure
+
+--          of GenX to appear within thirty days of service was due to an unfortunate series of
+
+
+ -          miscommunications between GenX store employees in Portland and GenX
+
+            management in Los Angeles. Specifically, on August 24, 2004, GenX was apparently
+...         served by substituted service on a person that the process server thought was the
+
+.•          assistant manager of the Portland GenXstore. However, it is still unclear what became
+
+
+..          of those copies, which never reached GenX management in Los Angeles .
+
+
+.
+11111111
+                   Then, on August 30, 2004, plaintiff sent a follow-up mailing to the Portland GenX
+
+            store. This mailing apparently was forwarded to Los Angeles and reached Myung-Gyu
+
+            Kim, GenX's financial manager, about September 13, 2004. Because Mr. Kim had
+
+
+..
+IIIII
+IIIII                                                                                          10
+
+           never dealt with a Summons and Complaint before, he sought legal advice from a
+
+           California attorney, who advised Mr. Kim on September 15, 2004 to retain Oregon
+
+           counsel. Mr. Kim then phoned the Portland store manager, Kay Lee, and instructed
+
+111!!111   him to hire Oregon counsel to make the appearance. Mr. Lee, however, misunderstood
+•          and thought that Mr. Kim was taking care of the matter and believed that GenX
+
+           management in Los Angeles would hire defense counsel in Oregon. Because each
+
+Ill        believed that the other was taking care of the matter and hiring an attorney, neither
+•          realized the defaulted status of the case until April 20, 2005, when Kay Lee first saw
+
+
+
+..
+           a copy of a Writ of Garnishment that plaintiff had served on Wells Fargo Bank. After
+
+           this first notice of the default judgment, it took less than three weeks for Mr. Lee to
+
+
+..         employ Oregon counse~,-for"counsel to request that Plaintiff's counsel voluntarily set
+
+-          aside the judgment and, when he refused, to file a motion to set aside the default
+
+-
+-          judgment.
+
+
+-
+-
+                  These circumstances are materially indistinguishable from those presented in
+
+           Reitz v. Coca-Cola, 36 Or App 487, 584 P2d 791 (1978); Hackett v. A/co Standard
+
+
+-          Corp., 71 Or App 24,691 P2d 142 (1984), rev den 298 Or 822 (1985); and Wood v.
+
+
+--         James W Fowler Co., 168 Or App 308, 318, 7 P3d 577 (2000).
+
+                  In Reitz, the plaintiff served a product liability complaint on the defendant's
+...        president and registered agent, who then handed the papers to the defendant's
+
+
+--         comptroller, Bohn, saying, "Here is another Tinker case. Take care of it." Reitz, 36 Or
+
+           App at 490. The defendant's president assumed that Bohn would either forward the
+
+--         papers to an industry association that had undertaken the defense of such matters.
+
+
+..         However, Bohn understood his instruction to "take care of it," to mean that he should
+
+           put the papers in a file that the company maintained on product liability litigation.
+IIIII
+IIIII      Ultimately, the plaintiff obtained a default judgment and the trial court denied the
+                                                                                                     11
+
+            defendant's motion to set aside the default judgment. /d. at 491. This Court reversed,
+ '""
+, ...
+            concluding that the circumstances established excusable neglect as a matter of law. 4
+l"llll
+
+
+,..         /d. at 495.
+
+                      Thereafter, in Hackett, this Court explained the significance of its decision in
+
+            Reitz. There, the plaintiff filed a products liability action against the product's
+
+            manufacturer, its parent corporations, and the product's distributor. The complaint was
+
+IIIII       served on the defendant distributor's president, who was also its registered agent, but
+•
+.....       that defendant failed to appear. In moving to set aside the ensuing default judgment,
+
+            the defendant distributor submitted an affidavit from its president stating that, given his
+
+            only prior experience with similar product liability litigation, he had assumed that the
+
+
+--          manufacturer defendant and its parent corporattons would assume the defense of the
+
+            matter and that the defendant distributor had failed to appear based on his mistaken
+
+-
+ -          belief in that regard. The trial court refused to set aside the default judgment, and this
+
+
+--          Court reversed, holding that the defendant established "excusable neglect" as a matter
+
+            of law:
+
+--                    "We held in Reitz that the defendant's president and registered agent was
+                      excusably negligent when, after being personally served, he handed the
+                      papers to a subordinate without giving clear instructions about their
+
+-                     nature or what to do with them and without taking any follow-up measures
+                      to assure that appropriate action had been taken. The facts here are
+                      different, but not really distinguishable. In both cases, a high officer
+                      and registered agent of a corporation acted on a misapprehension
+                      that someone else would take care of matters; in both instances the
+                      responsible officer's belief was wrong and his failure to act was
+                      negligent, but no more inexcusably so in this case than in Reitz."
+
+....        Hackett, 71 Or App at 32-33 (emphasis added) .
+
+
+..
+•
+                4
+                   See, e.g., Hiatt v. Congoleum Industries, 279 Or 569, 576, 569 P2d 567 (1977)
+         ("If the appellate court reverses the trial court, it necessarily decides the issue as a matter
+
+..
+•        of law.") .
+
+
+
+-
+                                                                                             12
+
+              Similarly, in Wood v. James W. Fowler Co., 168 Or App 308, 318, 7 P3d 577
+'""'
+,...
+       (2000), plaintiffs filed an action alleging claims of trespass and timber trespass, which
+
+       was served on a receptionist at defendant's office. The receptionist gave the complaint
+
+       to defendant's president and registered agent. After reviewing the complaint, the
+
+-
+--     president gave it to defendant's comptroller and asked him to transmit the original
+
+       summons and complaint to defendant's insurance agent for defense. Several weeks
+
+
+.
+•      later, he telephoned the insurance agent to ask about the status of the action and was
+
+
+.      told that the agent had never received any notice of the action. He then located the
+
+       original summons and complaint and sent them to the insurance agent, who, in turn,
+
+..
+ill
+
+
+       forwarded the documents to defendant's insurer.
+•
+-             After the trial court denied defendant's motion to set aside the default judgment,
+
+
+
+
+--
+       this Court reversed, holding:
+
+              "From our review of the case law, we discern one dispositive and
+              constant principle that transcends mere fact-matching: When a
+              corporation's registered agent has been personally served and has,
+
+-             in fact, given the summons and complaint to an ostensibly
+
+
+
+.-.
+              responsible subordinate with instructions to take necessary steps
+              to respond to the complaint, the defendant's failure to appear
+              because ofthe subordinate's negligence is 'excusable neglect.' This
+
+
+--
+              case falls squarely within that principle. Here, as in Reitz, Fowler passed
+              the summons and complaint on to a subordinate on the reasonable, but
+              mistaken, belief that the subordinate 'would take care of matters.'
+
+
+ -
+...
+              Hackett, 71 Or App at 33.'' (Emphasis added.)
+
+       Wood, 168 Or App at 318 .
+
+•             Ultimately, what distinguishes the cases in which the defendant's delay is held
+...    to be "excusable neglect" is whether "[t]here was a failure to communicate, but not a
+
+       failure to act.'' Walker v. Allied Fidelity Ins. Co., 97 Or App 568, 572-73, 777 P2d 990,
+
+       rev den 308 Or 466 (1989) ("This case is not a story of a good faith attempt to appear
+
+       that went awry but of a disregard for the seriousness of the matter.")
+                                                                                                  13
+
+                    In this case, when Mr. Kim received the Summons and Complaint, he
+
+            determined that GenX needed to hire Oregon counsel in order to make an appearance
+...
+            and defend the action. Thereafter, he acted by instructing an "ostensibly responsible
+
+            subordinate" to obtain local counsel. Unfortunately, a failure to communicate resulted
+
+             in Mr. Lee failing to hire local counsel, and a default judgment was entered. Therefore,
+•           just as in Wood, this is a case in which the breakdown "was a failure to communicate,
+
+             but not a failure to act." As such, the Court should set aside the default on the basis
+
+            of excusable neglect.
+
+                    B.     No Unreasonable Delay.
+
+                    The second element that must be established is whether the defendant, once
+
+             it had- notice of the entry of the judgment, moved to set the judgment· aside within a
+
+             reasonable amount of time, not to exceed one year. ORCP 71 B.
+
+                    In this case, although the default judgment was entered on December 14, 2004,
+
+
+-
+IIIII
+             the Oregon manager for GenX did not learn of it until April20, 2005, 5 when he received
+
+
+
+
+-...
+             a copy of a Writ of Garnishment, mailed to the GenX satellite store in Hillsboro by the
+
+             Multnomah County Sheriff. See, Kay Lee July 11 Declaration, ER-13 .
+
+                    Thereafter, GenX acted promptly by seeking and obtaining Oregon counsel on
+
+
+
+-            Friday, April 22, 2005. Kay Lee July 11 Declaration, ER-13. Soon thereafter, on April
+
+             25, 2005, counsel for GenX sent a letter to plaintiff's counsel, requesting that the
+
+..•
+•               5
+111111             The record about plaintiffs garnishments is confusing at best. In its Response,
+          plaintiffs counsel states that a garnishment was issued in February on Key Bank and a
+-.        copy mailed to GenX on February 8, 2005, but no such garnishment was ever docketed.
+lllllil   However, plaintiffs counsel failed to mention that the garnishment that was docketed on
+          March 16, 2005, a copy of which was mailed to GenX's Hillsboro office, was actually
+IIIII     prepared by plaintiff Charita Knox. According to GenX, they received a copy of this Writ,
+1111      which was mailed by the Multnomah County Sheriff.
+         ------------------------------                                                       ----------
+
+
+
+                                                                                                           14
+
+t""          judgment be set aside. When plaintiff rejected the request on April 26, 2005, GenX
+...
+             served its first motion to set aside the default judgment on May 4, 2005.
+
+                      Under the circumstances, GenX did not unreasonably delay in filing its motion
+•••
+
+..           to set aside the default judgment. Moreover, plaintiff has not been prejudiced by the
+
+
+.            delay.
+
+                      c.     Meritorious Defense.
+
+111111                In Bella v. Aurora Air, Inc., supra, the court explained that "[t]he requirement of
+•
+.            presenting a meritorious defense does not turn on the form of the tendered motion or
+
+             pleading; its object is that the trial court satisfy itself that there are in fact substantial
+
+...
+IIIIi
+
+
+             issues to be decided before allowing a party to reopen a defaulted case." Bella, 279 Or
+
+
+
+--           at 17-18; King, 188 Or at 442-43.
+
+                      In this case, GenX has tendered an Answer alleging seven meritorious defenses:
+
+ -                    (1)    That co-defendants Timothy and Tabitha Saenz were not employees of
+
+
+-.                           GenX and, therefore, GenX cannot be held vicariously liable for their
+
+                             actions (Answer, First Affirmative Defense);
+
+
+--                    (2)    That even if co-defendants Timothy and Tabitha Saenz had been
+
+                             employees of GenX, plaintiff Knox has alleged that they committed
+
+-
+--                           intentional torts against her and GenX cannot be held vicariously liable
+
+                             for the intentional torts of another(Answer, Second Affirmative Defense);
+
+                      (3)    That plaintiff Knox was actually the aggressor in the altercation and any
+
+                             injuries she sustained were due to her actions and not those of GenX,
+
+                             Timothy Saenz or Tabitha Saenz (Answer, Third Affirmative Defense);
+
+                      (4)    That the fault of plaintiff Knox in shoplifting items from GenX's store and
+
+                             then initiating the altercation with Tabitha Saenz and Timothy Saenz was
+
+                             greater than any fault of GenX in engaging the Saenz's security firm to
+                                                                                             15
+
+                    provide security against shoplifting at GenX's store (Answer, Fourth
+
+                    Affirmative Defense);
+
+            (5)     That co-defendants Tabitha Saenz and Timothy Saenz acted in self-
+
+                    defense in the altercation with Knox (Answer, Fifth Affirmative Defense);
+
+             (6)    That GenX and co-defendants Tabitha Saenz and Timothy Saenz acted
+
+                    within their privilege to detain a shoplifter (Answer, Fourth Affirmative
+
+                    Defense); and,
+
+             (7)    That plaintiff Knox cannot recover damages for losses that she either did
+
+                    not sustain or that could have been avoided by reasonable conduct on
+
+
+
+-                   her part (Answer, mf5, 11 ).
+
+             Therefore, GenX has satisfied the final element, and should be allowed to have         -
+
+
+-     its day in court so its rights and duties can be determined after a trial upon the merits.
+
+
+
+--    CONCLUSION
+
+             ORCP 71 must be construed liberally to the end that the rights of the parties may
+
+ -    be determined on the merits of the controversy. Because defendant GenX has shown
+
+
+
+ -    that its delay was the result of excusable neglect, that it acted with reasonable diligence
+
+
+--    once it discovered the default judgment against it, and that it has meritorious defenses
+
+      to the plaintiff's allegations, the trial court erred when it denied GenX's motion to set
+
+--    aside the default judgment against it.
+
+
+-            DATED this 191h day of June, 2006.
+
+-
+-                                            CONNOLLY & GOLDIAN, LLP
+
+
+
+
+                                               Paul R.J. Connolly, OSB #84409
+                                               Of Attorneys for GenX Clothing, Inc.
+...
+--
+                                                                                     --------------·          ·--~-------·--
+
+
+
+
+                          IN THE COURT OF APPEALS OF THE STATE OF OREGON
+
+        CHARITA KNOX,                                             Trial Court Case No.: 0408-08651
+
+                               Plaintiff-Respondent,              CA No. A130874
+                v.
+
+        GENX CLOTHING, INC.,                                      CERTIFICATE OF SERVICE
+
+                               Defendant-Appellant,
+              and
+
+        TIMOTHY L. SAENZ and TABITHA V. SAENZ,
+                                               ,if
+                              Defendants below.
+
+                I certify that on the date noted below I served two true and correct copies of the original
+        APPELLANT'S BRIEF certified by me as such, at the last-known address(es) of the party(ies)
+        as set forth below upon the following:
+
+               Curtis D. Kinsley
+               Kinsley & Chaudoin, PC
+.....          Columbia Business Center, Ste 130
+
+
+ -             9900 SW Greenburg Rd
+               Portland, OR 97223
+               Phone (503) 684-4000
+               Fax (503) 684-6133
+
+--               Of Attorneys for Plaintiff-Respondent
+
+
+
+....    by mailing, in sealed, first-class, postage-prepaid envelopes, addressed to the party(ies), and
+        deposited with the United State Postal Service at Salem, Oregon .
+
+               DATED this 19th day of June, 2006 .
+...                                                                                  & GOLDIAN, LLP
+
+·-...
+..                                                               B
+                                                                     Paul R.J. C nolly, OSB #84409
+                                                                     of Attorne s for Defendant-Appellant
+•                                                      ******
+
+               I certify the foregoing is a certified true copy of
+•
+•                                                                B
+                                                                     Paul R.J. Coflly
+
+
+
+        Page 1-- CERTIFICATE OF SERVICE
+
+
+-                                          CONNOLLY 8c .GOLDIAN, LLP
+                                           2731 TWELFTH ST. SE / PO BOX 3095
+                                                  SALEM, OREGON 97302
+                                        PHONE: (503) 585-2054/ FAX: (503) 584-7037
+

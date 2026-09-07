@@ -863,6 +863,56 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # The only authored .docx in the corpus and so the only input that
     # exercises cross-run marking -- the pdftotext-rebuilt briefs are one run
     # per paragraph by construction and score 0 cross-run every time.
+    # --- Oregon ---------------------------------------------------------
+    # Oregon style drops the periods in reporter abbreviations ("316 Or 499,
+    # 853 P2d 798", "443 US 307, 99 S Ct 2781, 61 L Ed 2d 560") and cites
+    # statutes as bare ORS numbers. eyecite handles the reporters fine -- both
+    # samples hit 100% case recall, parallel cites kept in one row -- but ORS
+    # and ORCP have no detector at all, so Statutes and Rules come back empty.
+    ("or-sample-civil", "text",
+     {"authorities": 9, "by_category": {"Cases": 9},
+      "marks": 20, "crossrun": 0, "skipped": 18,
+      "categories": ["Cases"],
+      "gaps": "0/2 ORS statutes (ORS 19.010(1), ORS 30.265(1)) and 0/1 ORCP "
+              "rule (ORCP 21 A(8)); printed table nests under an INDEX heading"}),
+
+    ("or-sample-criminal", "text",
+     {"authorities": 8, "by_category": {"Cases": 8},
+      "marks": 18, "crossrun": 0, "skipped": 13,
+      "categories": ["Cases"],
+      "gaps": "0/4 ORS statutes; 0/1 Miscellaneous (Criminal Law Revision "
+              "Commission commentary)"}),
+
+    # A real, scanned-then-OCR'd Oregon Court of Appeals brief: OCR noise
+    # between entries, "A/co" for "Alco", a triple parallel cite (188 Or 434,
+    # 214 P2d 993, 216 P2d 269), "rev den" subsequent history, and three
+    # different dot-leader styles inside one table (solid, spaced, none).
+    ("or-coa-knox", "text",
+     {"authorities": 17, "by_category": {"Cases": 17},
+      "marks": 35, "crossrun": 1, "skipped": 17,
+      "categories": ["Cases"],
+      "gaps": "entries whose page reference has no leader at all cannot be "
+              "snapped to (snap_to_toa_entry needs dot leaders or a tab); OCR "
+              "corrupts some party names"}),
+
+    # Both sides of one D. Or. case (PCUN v. Noem, 6:25-cv-00699-AA). The
+    # opposition is plaintiff-side; the motion to dismiss is written by the
+    # U.S. Attorney's office -- the only government-authored brief in the
+    # corpus, and the only place a defence-side citation habit is exercised.
+    ("dor-pcun-opp", "text",
+     {"authorities": 94,
+      "by_category": {"Cases": 86, "Statutes": 7, "Regulations": 1},
+      "marks": 153, "crossrun": 3, "skipped": 82,
+      "categories": ["Cases", "Statutes", "Regulations"],
+      "gaps": "no Rules or Other Authorities emitted"}),
+
+    ("dor-pcun-mtd", "text",
+     {"authorities": 77,
+      "by_category": {"Cases": 61, "Statutes": 13, "Rules": 3},
+      "marks": 149, "crossrun": 1, "skipped": 67,
+      "categories": ["Cases", "Statutes", "Rules"],
+      "gaps": "no Constitutional Provisions or Other Authorities emitted"}),
+
     ("kent-sample", "docx",
      {"authorities": 14, "by_category": {"Cases": 13,
                                          "Constitutional Provisions": 1},

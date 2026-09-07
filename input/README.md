@@ -1,6 +1,6 @@
 # Test corpus
 
-Six documents. All are public filings or publicly published samples, fetched from
+Eleven documents. All are public filings or publicly published samples, fetched from
 the sources below. PDFs and their `pdftotext -layout` extractions are tracked; the
 `.docx` the tool actually marks is rebuilt from the `.txt` at run time via
 `toa/build_demo_docx.py` and is gitignored — except `kent-sample.docx`, which is an
@@ -34,7 +34,7 @@ The two reference briefs are near-duplicates as *test inputs*: same court, same 
 same practice area, same posture, both rebuilt from PDF, and between them an
 all-federal reporter set (`U.S.`, `F.2d/3d/4th`, `F. Supp.`–`F. Supp. 3d`, `WL`) with
 no state reporters, state codes, parallel cites, law reviews, legislative history,
-sentencing guidelines or appellate rules. These four widen that.
+sentencing guidelines or appellate rules. These nine widen that.
 
 Their pinned numbers are **characterization values — current behaviour, not correct
 behaviour**. Each documents real gaps against its own printed TOA.
@@ -45,6 +45,43 @@ behaviour**. Each documents real gaps against its own printed TOA.
 | `ca-kuciemba` | *Kuciemba v. Victory Woodworks*, No. S274191 — Cal. Supreme Court answer brief on the merits (Aug. 22, 2022) | `supreme.courts.ca.gov` | The whole state-court dimension. California Style Manual puts the year *first* (`Arena v. Owens-Corning (1998) 63 Cal.App.4th 1178`), which is not the Bluebook shape eyecite expects. State reporters (`Cal.2d`–`Cal.5th`, `Cal.App.3d`–`Cal.App.5th`, `So.2d`, `Ark.`), state codes (`Labor Code § 3600`, a section *range*), state regs (`8 CCR section 3205(c)(7)`), a third rule spelling (`Fed. Rules Civ. Proc. 12(b)(6)`), and brief-defined short names in parens (`(Bily)`, `(Brown)`). Also the only input that makes supra resolution print `Unknown overlap case` to stderr. |
 | `ca5-criminal` | Appellant's criminal brief — official Fifth Circuit sample | `ca5.uscourts.gov/docs/default-source/sample-briefs/appellant-39-s-criminal-brief.pdf` | Widest category coverage of any single document: CASES / STATUTES / RULES / SENTENCING GUIDELINES / MISCELLANEOUS. Confirms `Fed. R. App. P.` and `Fed. R. Crim. P.` do work; shows `USSG §1B1.8` and the law-review + treatise Miscellaneous entries have no detector. Also `__U.S. __, 136 S.Ct. 1338` (blank pending reporter), `317 Mass. 469, 58 N.E.2d 754` (parallel state cite), in-entry subsequent history (`rev'd en banc on other grounds`), space-separated dot leaders, and ~50 `United States v. X` cases sharing a first party. |
 | `kent-sample` | Sample appellate brief (*Kelly v. California*), Chicago-Kent College of Law | `guides.kentlaw.iit.edu/ld.php?content_id=65868850` | The only **authored** `.docx` — every other input is one run per paragraph by construction, so this is the only thing that exercises cross-run marking (60 of its 108 marks are cross-run; everything else scores 0). Its printed TOA is tab-delimited rather than dot-leadered, which is what drove the entry-boundary work in `model.snap_to_toa_entry`. Ships with tracked changes and comments, which the README says to clear first. |
+
+### Oregon
+
+The client files in Oregon, so the corpus carries Oregon weight deliberately — five
+documents beyond the two D. Or. reference briefs, covering both the federal district
+court and the state appellate courts.
+
+Oregon citation style **drops the periods** in reporter abbreviations: `316 Or 499,
+853 P2d 798 (1993)`, `113 Or App 216`, and even `443 US 307, 99 S Ct 2781, 61 L Ed 2d
+560 (1979)` for federal cites. eyecite handles all of that — both OJD samples hit 100%
+case recall with parallel cites kept in a single row. What it does **not** handle is
+`ORS 19.010(1)` or `ORCP 21 A(8)`: Oregon statutes and rules carry no section symbol
+and no title/section split, so no detector fires and Statutes/Rules come back empty.
+That is the largest Oregon-specific gap in the tool today.
+
+| Stem | Document | Source | Why it's here |
+|---|---|---|---|
+| `or-sample-civil` | Sample acceptable appellant's opening brief, civil (Aug. 2015) | `courts.oregon.gov/courts/appellate/samples/` | Official OJD sample, so it is what Oregon practitioners are told to imitate. Oregon reporter style, `ORS 19.010(1)`, `ORS 30.265(1)`, `ORCP 21 A(8)`. Its printed table nests under an `INDEX` heading rather than standing alone. |
+| `or-sample-criminal` | Sample acceptable appellant's opening brief, criminal (Aug. 2015) | same | The criminal counterpart: 4 ORS sections, and a Miscellaneous entry citing Criminal Law Revision Commission commentary — legislative history, which nothing detects. |
+| `or-coa-knox` | *Knox v. GenX Clothing*, No. A130874 — Oregon Court of Appeals opening brief | State of Oregon Digital Collection, `cdm17027.contentdm.oclc.org` collection `p17027coll8` | A real, **scanned-then-OCR'd** brief — the only one in the corpus. OCR noise between entries, `A/co` for `Alco`, a triple parallel cite (`188 Or 434, 214 P2d 993, 216 P2d 269`), `rev den` subsequent history, and three dot-leader styles inside one table (solid, spaced, none). |
+| `dor-pcun-opp` | *PCUN v. Noem*, No. 6:25-cv-00699-AA (D. Or.) Dkt. 63 — plaintiffs' opposition to MTD | `innovationlawlab.org` | Same firm as the reference briefs but a different case and subject matter (First Amendment / RFRA rather than detention), so it tests the same house style against a different authority set. |
+| `dor-pcun-mtd` | *PCUN v. Noem* Dkt. 51 — defendants' motion to dismiss | same | Written by the **U.S. Attorney's office for the District of Oregon** — the only government-authored brief in the corpus, and the only place a defence-side citation habit is exercised. Pairs with `dor-pcun-opp` as both sides of one case. |
+
+The two brief collections in the Oregon Digital Collection hold **4,450** Supreme Court
+and **41,824** Court of Appeals briefs, all public PDFs, if more Oregon material is
+wanted later. Query them through the ContentDM API:
+
+```bash
+# list collections
+curl 'https://cdm17027.contentdm.oclc.org/digital/bl/dmwebservices/index.php?q=dmGetCollectionList/json'
+# download one item (p17027coll7 = Supreme Court, p17027coll8 = Court of Appeals)
+curl -L -o brief.pdf 'https://cdm17027.contentdm.oclc.org/digital/api/collection/p17027coll8/id/<dmrecord>/download'
+```
+
+Beware: many entries are full combined records (brief + excerpt of record +
+appendices) running 400-900 pages, and pre-2000 items are scans without a usable text
+layer. Check `pdfinfo` page count and `pdftotext | wc -c` before adopting one.
 
 `kent-sample.docx` is tracked (see the `!input/kent-sample.docx` exception in
 `.gitignore`) because it is a source document, not a rebuild.
