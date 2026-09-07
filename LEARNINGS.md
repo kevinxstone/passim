@@ -199,3 +199,24 @@ every earlier corpus document is a `pdftotext` rebuild, which flattens footnotes
 body text. The client brief is the first authored input with real footnote citations —
 7 of its 148 marks live there — and it made the helper under-count. Fixed to walk the
 notes parts as well, which strengthens the assertion for every document.
+
+## L11. LibreOffice cannot stand in for the Word check (verified 26.8, 2026-09-07)
+
+Tempting, because it is scriptable and headless. It does not work.
+
+`soffice --headless --convert-to pdf out/brief-marked.docx` produces a PDF with
+`>>> click + fn+F9 to build <<<` where the table belongs. Converting to flat ODF
+instead shows why: LibreOffice preserves the field codes verbatim — 106 `TA \l` and
+4 `TOA \h` survive the round trip — but emits **no index element of any kind**
+(`text:alphabetical-index` 0, `bibliography` 0). It is carrying them as opaque
+unknown fields. There is no Table of Authorities index type in LibreOffice, so there
+is nothing to update; explicitly updating fields would not help.
+
+So the verification splits, and only one half automates:
+
+- **structural** — encoding, category coverage, `\l` uniqueness, `updateFields`:
+  fully checkable, now in `verify_marked.py` and covered by a test;
+- **"does Word build the table?"** — needs real Word, `Cmd+A` then `fn+F9`.
+
+Re-run the manual half only when `toa/fields.py` or the injection path changes;
+`verify_marked.py` covers the rest on every run.

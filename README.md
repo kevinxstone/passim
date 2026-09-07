@@ -92,6 +92,24 @@ citation signature, so no automated finder will ever produce them, and this is
 the one step that needs your eyes. Add a line per source to a sidecar (below)
 and re-run with `--additional`.
 
+### 3b. Check the file before you open it (optional)
+
+```bash
+.venv/bin/python verify_marked.py "out/whatever-marked.docx"
+```
+
+Checks everything about the marked file that can be checked without Word: the
+TA encoding (L1), that every mark's category has a TOA field to be tabled in,
+that no long cite ended up under two categories (Word groups rows by exact
+`\l` match), and that `updateFields` is set.
+
+**LibreOffice is not a substitute for the Word step.** Tested on 26.8: it opens
+the file and round-trips all the `TA`/`TOA` field codes intact, but it has no
+Table of Authorities index type, so it renders the placeholder and never builds
+a table. The `--convert-to pdf` output shows `>>> click + fn+F9 to build <<<`
+where the table should be. Updating fields does not help — no index object was
+ever created to update.
+
 ### 4. Build the table in Word
 
 ```bash
@@ -160,6 +178,7 @@ way you'd proofread a hand-built table. Validated on two real federal briefs at
 ```
 mark_toa.py            CLI entry point (run_pipeline is reusable from tests)
 check_docx.py          pre-flight a .docx: which flags does it need?
+verify_marked.py       check a marked .docx for everything Word needs
 make_clean_copy.py     strip marks + printed table, for re-testing a brief
 input/                 test corpus + provenance (input/README.md)
 toa/                   library

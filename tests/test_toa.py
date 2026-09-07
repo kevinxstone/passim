@@ -1353,3 +1353,23 @@ def test_check_docx_recommends_strip_when_marks_are_present(tmp_path, capsys):
     clean.save(str(g))
     assert check_docx.main(str(g)) == 0
     assert "--strip-existing-marks" not in capsys.readouterr().out
+
+
+def test_verify_marked_catches_a_complex_ta_mark(tmp_path, capsys):
+    """verify_marked is the automatable half of the Word check. The invariant
+    that matters most is L1: a TA mark encoded as a complex field is silently
+    ignored by Word for Mac, so a file carrying one must FAIL."""
+    import verify_marked
+    from mark_toa import run_pipeline
+
+    doc = _doc_with_existing_marks()          # carries one hand-placed complex TA
+    src = tmp_path / "pre-marked.docx"
+    doc.save(str(src))
+
+    run_pipeline(src, tmp_path / "kept.docx", tmp_path / "a.md")
+    assert verify_marked.main([str(tmp_path / "kept.docx")]) == 1
+    assert "no TA mark encoded as a complex field" in capsys.readouterr().out
+
+    run_pipeline(src, tmp_path / "stripped.docx", tmp_path / "b.md",
+                 strip_existing=True)
+    assert verify_marked.main([str(tmp_path / "stripped.docx")]) == 0
