@@ -164,6 +164,60 @@ def _delete_between(body, first, last, audit) -> None:
             audit["toa_deleted_blocks"] += 1
 
 
+# the run children that contribute text, in python-docx's own CT_R.text terms
+_RUN_TEXT_TAGS = ("w:br", "w:cr", "w:noBreakHyphen", "w:ptab", "w:t", "w:tab")
+
+
+def _truncate_run_text(run, keep: int) -> None:
+    """Keep the first `keep` characters of `run`'s text, drop the rest.
+
+    Lengths are measured with str(child), the same mapping python-docx's
+    CT_R.text uses (and therefore the same one extract.py indexed offsets
+    against), so the cut lands exactly where the caller means it to. A w:br or
+    w:tab cannot be half-kept, so it is dropped whole.
+    """
+    seen = 0
+    for child in run.xpath(" | ".join(_RUN_TEXT_TAGS)):
+        s = str(child)
+        if seen >= keep:
+            run.remove(child)
+        elif seen + len(s) > keep:
+            if child.tag == qn("w:t"):
+                child.text = s[:keep - seen]
+            else:
+                run.remove(child)
+        seen += len(s)
+
+
+def _trim_heading_paragraph(head_entry, toa_region, audit) -> None:
+    """Drop printed-TOA content that shares the heading's paragraph.
+
+    _delete_between works at block level, so it cannot reach text sitting in
+    the SAME paragraph as the "TABLE OF AUTHORITIES" heading -- and a heading
+    followed by a line break rather than a paragraph break is common in
+    pdftotext-rebuilt input. Left alone, the printed table's first category
+    label survives and Word's own `\\h` heading lands under it, so the built
+    table shows "Cases" twice; dot leaders and a stray "Page(s)" leak the same
+    way. Authored .docx normally puts the heading in its own paragraph, where
+    this is a no-op.
+    """
+    run, text = head_entry["run"], head_entry["text"]
+    nl = text.find("\n", toa_region.start - head_entry["start"])
+    trimmed = False
+    if nl >= 0:                                  # heading line ends inside this run
+        _truncate_run_text(run, nl)
+        trimmed = True
+    p, after_head = head_entry["p"], False
+    for r in p.findall(qn("w:r")):               # later runs are printed-TOA body
+        if r is run:
+            after_head = True
+        elif after_head:
+            p.remove(r)
+            trimmed = True
+    if trimmed:
+        audit["toa_heading_trimmed"] = True
+
+
 def _insert_toa_fields(after_elem, authorities, audit) -> None:
     """One TOA-field paragraph per present category, in canonical order,
     inserted immediately after `after_elem`."""
@@ -205,6 +259,10 @@ def _replace_printed_toa(doc, authorities, locator, toa_region, audit):
 
     if end_block is not None and end_block is not head_block:
         _delete_between(body, head_block, end_block, audit)
+        # only safe once the body is known to start in a LATER block -- when
+        # the heading and the body's first heading share a paragraph, the tail
+        # of that paragraph is body text, not printed table
+        _trim_heading_paragraph(head_entry, toa_region, audit)
     _insert_toa_fields(head_entry["p"], authorities, audit)
     audit["toa_heading_found"] = True
 
@@ -234,6 +292,8 @@ def mark_document(doc, authorities, run_index, toa_region, full_text=None):
         "toa_categories": [],
         "toa_deleted_blocks": 0,
         "toa_section_breaks_kept": 0,
+        "toa_heading_trimmed": False,  # printed-table text shared the heading's
+                                       # paragraph and was cut off it
     }
     locator = RunLocator(run_index)
     _mark_runs(locator, authorities, toa_region, audit)

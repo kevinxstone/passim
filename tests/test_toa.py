@@ -1123,3 +1123,47 @@ def test_docket_detector_accepts_a_precomputed_region():
     assert [a.long_cite for a in with_region] == [a.long_cite for a in without]
     # the printed-TOA line is the canonical form (no "Dkt. 19")
     assert with_region[0].long_cite == "A-B-D- v. Wamsley, 6:25-cv-02014-AA (D. Or. 2025)"
+
+
+def test_heading_paragraph_is_trimmed_of_printed_table_text():
+    """A heading followed by a LINE break rather than a paragraph break keeps
+    the printed table's first category label in the heading's own paragraph.
+    _delete_between works block by block and cannot reach it, so Word's \\h
+    heading used to land under a leftover "Cases" and the built table showed
+    the category twice."""
+    doc = Document()
+    p = doc.add_paragraph()
+    run = p.add_run()
+    run.add_text("TABLE OF AUTHORITIES")
+    run._r.append(OxmlElement("w:br"))
+    run.add_text("Cases")                     # printed table's label, same run
+    stray = p.add_run(" ......... 3")         # and a later run in the same para
+    doc.add_paragraph("Arizona v. United States, 567 U.S. 387 (2012) ..... 3")
+    doc.add_paragraph("INTRODUCTION")
+    doc.add_paragraph("See Arizona v. United States, 567 U.S. 387 (2012). Id. at 400.")
+
+    full_text, run_index = extract_runs(doc)
+    region = find_toa_region(full_text)
+    result = build_authorities(full_text, toa_region=region)
+    audit = mark_document(doc, result.authorities, run_index, region, full_text)
+
+    assert audit["toa_heading_trimmed"] is True
+    heading = doc.paragraphs[0].text
+    assert heading.strip() == "TABLE OF AUTHORITIES", heading
+    assert "Cases" not in heading and "....." not in heading
+    assert stray._r.getparent() is None, "later runs in the heading para must go"
+    # the live TOA field still lands directly after the heading
+    assert _body_texts(doc)[1] == PLACEHOLDER
+
+
+def test_heading_paragraph_untouched_when_it_holds_only_the_heading():
+    """The common authored-.docx shape: heading alone in its paragraph. The
+    trim must be a no-op there, not eat the heading itself."""
+    doc, _toc = _front_matter_doc()
+    full_text, run_index = extract_runs(doc)
+    region = find_toa_region(full_text)
+    result = build_authorities(full_text, toa_region=region)
+    audit = mark_document(doc, result.authorities, run_index, region, full_text)
+
+    assert audit["toa_heading_trimmed"] is False
+    assert any(p.text.strip() == "TABLE OF AUTHORITIES" for p in doc.paragraphs)
