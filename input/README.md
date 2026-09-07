@@ -1,10 +1,14 @@
 # Test corpus
 
-Eleven documents. All are public filings or publicly published samples, fetched from
+Thirteen documents. Most are public filings or publicly published samples, fetched from
 the sources below. PDFs and their `pdftotext -layout` extractions are tracked; the
 `.docx` the tool actually marks is rebuilt from the `.txt` at run time via
-`toa/build_demo_docx.py` and is gitignored — except `kent-sample.docx`, which is an
-authored Word file with no text source.
+`toa/build_demo_docx.py` and is gitignored — except the three authored Word files
+(`kent-sample.docx`, `mjma-response.docx`, `mjma-response-notoa.docx`), which are
+source documents with no text to rebuild from.
+
+`mjma-response*.docx` is a real client brief, tracked here with the client's
+agreement. The tool is fully local — nothing in this pipeline uploads a document.
 
 Regenerate a text extraction with:
 
@@ -14,6 +18,47 @@ pdftotext -layout input/<stem>.pdf input/<stem>.txt
 
 `-layout` matters: plain `pdftotext` reflows differently and changes the numbers
 pinned in `tests/test_toa.py`.
+
+## Ground truth (`mjma-response`)
+
+The strongest validation the tool has. *M-J-M-A- v. Wamsley*, petitioners' response
+in opposition to dismissal — a **filed brief, authored in Word**, hand-marked with
+Alt+Shift+I, whose TOA fields still carry the table **Word itself built** from that
+marking. Every other document here is scored against a printed table scraped out of a
+PDF; this one is scored against Word's own output.
+
+| | Tool vs Word's table |
+|---|---:|
+| Cases | 62/63 |
+| Statutes | 5/5 |
+| Rules | 4/4 |
+| Regulations | 1/1 |
+| Treatises | 1/1 (via `--additional`) |
+| **Total** | **73/74 = 98.6%** |
+
+The single miss is `Wilkinson v. Dotson, 544 U.S.74 (2005)` — the brief itself
+misspells the citation with no space after `U.S.`, so eyecite cannot parse it. The
+tool also surfaced ~10 body cites the human never tabled.
+
+Two variants are tracked:
+
+- **`mjma-response.docx`** — as filed, printed table intact.
+- **`mjma-response-notoa.docx`** — the same brief with the table deleted by hand and
+  the marks left in place. The only case exercising the **no-heading fallback**: the
+  region comes back None, the fields land at the start of the document and the run
+  warns. Rules drops 4 -> 3, because the deleted table carried a rule cite the body
+  only ever gives in short form (`Rule 12(b)`).
+
+Both carry 132 pre-existing complex-field TA marks, so both are run with
+`--strip-existing-marks` (see `LEARNINGS.md` L9 — without it, Word for Windows tables
+every authority twice). They are also the only inputs with citations in **footnotes**;
+7 of 148 marks land there, which is what exposed the round-trip gap in L10.
+
+`input/mjma-response-additional.txt` supplies the one treatise:
+
+```
+Other Authorities|Paul D. Halliday, Habeas Corpus: From England to Empire (2010)|Halliday
+```
 
 ## Reference briefs (`test_end_to_end_sample_brief`)
 

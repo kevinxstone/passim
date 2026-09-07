@@ -23,7 +23,7 @@ from docx import Document
 from toa.additional import load_additional_authorities
 from toa.audit import write_audit
 from toa.extract import commit_parts, extract_runs, find_toa_region
-from toa.inject import mark_document
+from toa.inject import mark_document, strip_existing_ta_marks
 from toa.model import AuthorityResult, build_authorities
 
 
@@ -38,7 +38,7 @@ class RunSummary:
 
 
 def run_pipeline(src, out_docx, out_audit, *, exclude_declaration_dockets=False,
-                 additional=None) -> RunSummary:
+                 additional=None, strip_existing=False) -> RunSummary:
     """Mark `src` and write the marked .docx + audit report. Returns a
     RunSummary so callers (CLI, tests) can inspect the counts."""
     src, out_docx, out_audit = Path(src), Path(out_docx), Path(out_audit)
@@ -46,6 +46,8 @@ def run_pipeline(src, out_docx, out_audit, *, exclude_declaration_dockets=False,
     out_audit.parent.mkdir(parents=True, exist_ok=True)
 
     doc = Document(str(src))
+    # before extraction: removing elements moves every offset run_index needs
+    stripped = strip_existing_ta_marks(doc) if strip_existing else 0
     full_text, run_index = extract_runs(doc)
     # the region is found FIRST so build_authorities can refuse to take an
     # authority's long cite from the printed table (see model._pick_anchor)
@@ -64,6 +66,7 @@ def run_pipeline(src, out_docx, out_audit, *, exclude_declaration_dockets=False,
                                full_text)
     commit_parts(doc)
     doc.save(str(out_docx))
+    mark_audit["stripped_existing_ta"] = stripped
     write_audit(out_audit, result, mark_audit, additional_not_found)
     return RunSummary(result, mark_audit, toa_region, additional_not_found,
                       out_docx, out_audit)
@@ -83,6 +86,11 @@ def parse_args(argv=None):
                     help="drop docket cases whose every occurrence is a "
                          "declaration / 'filed at' reference (e.g. Clear Clinic "
                          "v. Noem) rather than a cited authority")
+    ap.add_argument("--strip-existing-marks", action="store_true",
+                    help="remove TA marks the document already carries (from "
+                         "hand-marking with Alt+Shift+I) before stamping. "
+                         "Without this the two sets stack and Word for Windows "
+                         "tables every authority twice")
     ap.add_argument("--additional", default=None,
                     help="sidecar file of manually-added authorities, one per "
                          "line: 'CATEGORY | LONG_CITE | LOCATE_STRING'")
@@ -110,12 +118,15 @@ def main(argv=None) -> int:
     summary = run_pipeline(
         src, out_docx, out_audit,
         exclude_declaration_dockets=args.exclude_declaration_dockets,
-        additional=args.additional)
+        additional=args.additional, strip_existing=args.strip_existing_marks)
     result, mark_audit = summary.result, summary.mark_audit
 
     # ---- console summary -------------------------------------------------
     cat_counts = Counter(a.category_label for a in result.authorities)
     total_marks = mark_audit["marked"] + mark_audit["marked_crossrun"]
+    if mark_audit.get("stripped_existing_ta"):
+        print(f"Pre-existing TA marks removed: "
+              f"{mark_audit['stripped_existing_ta']}")
     print(f"Authorities: {len(result.authorities)}  {dict(cat_counts)}")
     print(f"TA marks stamped: {total_marks} "
           f"({mark_audit['marked']} single-run + "

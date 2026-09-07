@@ -164,6 +164,70 @@ def _delete_between(body, first, last, audit) -> None:
             audit["toa_deleted_blocks"] += 1
 
 
+_W_R = qn("w:r")
+_W_FLDCHAR = qn("w:fldChar")
+_W_INSTRTEXT = qn("w:instrText")
+_W_FLDSIMPLE = qn("w:fldSimple")
+
+
+def strip_existing_ta_marks(doc) -> int:
+    """Remove TA marks the document already carries, in both encodings.
+
+    A brief that has been hand-marked with Word's Mark Citation (Alt+Shift+I)
+    arrives full of COMPLEX-field TA marks. Marking it again stacks our
+    fldSimple marks on top: on Mac only ours index (LEARNINGS L1) so the table
+    looks right, but on Windows both forms index and every authority is tabled
+    twice. Stripping first makes the result correct on either platform.
+
+    Must run BEFORE extract_runs -- it removes elements, which moves every
+    offset the run_index is built from.
+
+    Only TA fields go. TOC, PAGEREF, HYPERLINK and the rest are left alone,
+    and the nesting counter keeps a PAGEREF inside a TOC from being mistaken
+    for the end of an enclosing field.
+    """
+    removed = 0
+    for _kind, root in _iter_roots(doc):
+        for parent in root.iter():
+            runs = [r for r in parent if r.tag == _W_R]
+            if not runs:
+                continue
+            depth, buf, instr = 0, [], []
+            for r in runs:
+                fld = r.find(_W_FLDCHAR)
+                kind = fld.get(qn("w:fldCharType")) if fld is not None else None
+                if kind == "begin":
+                    depth += 1
+                    if depth == 1:
+                        buf, instr = [], []
+                if depth:
+                    buf.append(r)
+                    it = r.find(_W_INSTRTEXT)
+                    if it is not None and it.text:
+                        instr.append(it.text)
+                if kind == "end":
+                    depth -= 1
+                    if depth == 0:
+                        if " TA " in "".join(instr):
+                            for el in buf:
+                                parent.remove(el)
+                            removed += 1
+                        buf, instr = [], []
+        for fs in list(root.iter(_W_FLDSIMPLE)):
+            if " TA " in (fs.get(qn("w:instr")) or ""):
+                fs.getparent().remove(fs)
+                removed += 1
+    return removed
+
+
+def _iter_roots(doc):
+    """body + the footnotes/endnotes trees, like extract._roots."""
+    from toa.extract import note_parts
+    yield "body", doc.element.body
+    for kind, _part, tree in note_parts(doc):
+        yield kind, tree
+
+
 # the run children that contribute text, in python-docx's own CT_R.text terms
 _RUN_TEXT_TAGS = ("w:br", "w:cr", "w:noBreakHyphen", "w:ptab", "w:t", "w:tab")
 

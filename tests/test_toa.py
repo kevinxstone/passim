@@ -28,7 +28,12 @@ from toa.extract import (
     find_toa_region,
 )
 from toa.fields import set_update_fields, ta_field_simple
-from toa.inject import FALLBACK_HEADING, PLACEHOLDER, mark_document
+from toa.inject import (
+    FALLBACK_HEADING,
+    PLACEHOLDER,
+    mark_document,
+    strip_existing_ta_marks,
+)
 from toa.model import (
     build_authorities,
     extend_party_name,
@@ -46,9 +51,17 @@ W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 # helpers
 # --------------------------------------------------------------------------
 def _ta_instrs(doc) -> list[str]:
-    """Every TA field code in the body (document order)."""
-    return [fs.get(qn("w:instr")) for fs in doc.element.body.iter(qn("w:fldSimple"))
-            if " TA " in fs.get(qn("w:instr"), "")]
+    """Every TA field code in the document (body + footnotes + endnotes).
+
+    Notes are included because marks stamped into a footnote are indexed by
+    the body's TOA (LEARNINGS L4) and so must survive the round trip too --
+    the client brief carries 7 of its 148 marks there.
+    """
+    from toa.extract import note_parts
+    roots = [doc.element.body] + [tree for _kind, _part, tree in note_parts(doc)]
+    return [fs.get(qn("w:instr"))
+            for root in roots for fs in root.iter(qn("w:fldSimple"))
+            if " TA " in (fs.get(qn("w:instr")) or "")]
 
 
 def _body_texts(doc) -> list[str]:
@@ -797,7 +810,7 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     assert ma["marked"] + ma["marked_crossrun"] == expected["marks"]
     assert ma["skipped_toa"] == expected["skipped"]
     assert ma["skipped_unmappable"] == 0
-    assert ma["toa_heading_found"] is True
+    assert ma["toa_heading_found"] is expected.get("heading_found", True)
     assert ma["toa_categories"] == expected["categories"]
 
     reopened = Document(str(tmp_path / "m.docx"))
@@ -918,6 +931,44 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
       "categories": ["Cases", "Statutes", "Rules"],
       "gaps": "no Constitutional Provisions or Other Authorities emitted"}),
 
+    # --- the real thing -------------------------------------------------
+    # A filed brief, authored in Word, hand-marked with Alt+Shift+I and with a
+    # Word-built table still cached in its TOA fields. That cached table is
+    # ground truth from a human, so this is the only case in the corpus scored
+    # against Word's own output rather than a printed table scraped from a PDF:
+    # 73/74 = 98.6% (62/63 Cases, 5/5 Statutes, 4/4 Rules, 1/1 Regulations,
+    # 1/1 Treatises via the sidecar).
+    ("mjma-response", "docx",
+     {"authorities": 85,
+      "by_category": {"Cases": 73, "Statutes": 6, "Rules": 4,
+                      "Regulations": 1, "Other Authorities": 1},
+      "marks": 148, "crossrun": 49, "skipped": 74,
+      "categories": ["Cases", "Statutes", "Regulations", "Rules",
+                     "Other Authorities"],
+      "flags": {"strip_existing": True,
+                "additional": ROOT / "input" / "mjma-response-additional.txt"},
+      "gaps": "Wilkinson v. Dotson is unparseable because the BRIEF misspells "
+              "it '544 U.S.74' with no space -- the only authority in Word's "
+              "own table the tool does not reach"}),
+
+    # The same brief with the printed table deleted by hand, marks left in
+    # place. The only corpus case that exercises the no-heading fallback:
+    # region is None, fields land at the start of the document and the run
+    # warns. Rules drops 4 -> 3 because the deleted table carried a rule cite
+    # the body only ever gives in short form ("Rule 12(b)").
+    ("mjma-response-notoa", "docx",
+     {"authorities": 84,
+      "by_category": {"Cases": 73, "Statutes": 6, "Rules": 3,
+                      "Regulations": 1, "Other Authorities": 1},
+      "marks": 149, "crossrun": 50, "skipped": 0,
+      "categories": ["Cases", "Statutes", "Regulations", "Rules",
+                     "Other Authorities"],
+      "heading_found": False,
+      "flags": {"strip_existing": True,
+                "additional": ROOT / "input" / "mjma-response-additional.txt"},
+      "gaps": "no printed heading to anchor to, so the operator must move the "
+              "fields; short-form-only rule references are not resolved"}),
+
     ("kent-sample", "docx",
      {"authorities": 14, "by_category": {"Cases": 13,
                                          "Constitutional Provisions": 1},
@@ -936,7 +987,8 @@ def test_end_to_end_generalization_baseline(tmp_path, stem, kind, expected):
     from mark_toa import run_pipeline
 
     src = _corpus_source(stem, kind, tmp_path)
-    summary = run_pipeline(src, tmp_path / "m.docx", tmp_path / "a.md")
+    summary = run_pipeline(src, tmp_path / "m.docx", tmp_path / "a.md",
+                           **expected.get("flags", {}))
 
     from collections import Counter
     by_category = dict(Counter(a.category_label
@@ -950,7 +1002,7 @@ def test_end_to_end_generalization_baseline(tmp_path, stem, kind, expected):
     assert ma["marked_crossrun"] == expected["crossrun"]
     assert ma["skipped_toa"] == expected["skipped"]
     assert ma["skipped_unmappable"] == 0
-    assert ma["toa_heading_found"] is True
+    assert ma["toa_heading_found"] is expected.get("heading_found", True)
     assert ma["toa_categories"] == expected["categories"]
 
     # the marked docx round-trips: every mark survives the save/reopen, and
@@ -1167,3 +1219,83 @@ def test_heading_paragraph_untouched_when_it_holds_only_the_heading():
 
     assert audit["toa_heading_trimmed"] is False
     assert any(p.text.strip() == "TABLE OF AUTHORITIES" for p in doc.paragraphs)
+
+
+# --------------------------------------------------------------------------
+# stripping TA marks the document already carries
+# --------------------------------------------------------------------------
+def _complex_ta_runs(long_cite, short_cite, category=1):
+    """A TA mark in the hand-marked (Alt+Shift+I) encoding: begin / instrText
+    / end. No 'separate' -- a TA field has no result."""
+    out = []
+    begin, end = OxmlElement("w:fldChar"), OxmlElement("w:fldChar")
+    begin.set(qn("w:fldCharType"), "begin")
+    end.set(qn("w:fldCharType"), "end")
+    instr = OxmlElement("w:instrText")
+    instr.text = f' TA \\l "{long_cite}" \\s "{short_cite}" \\c {category} '
+    for child in (begin, instr, end):
+        r = OxmlElement("w:r")
+        r.append(child)
+        out.append(r)
+    return out
+
+
+def _doc_with_existing_marks():
+    doc = Document()
+    p = doc.add_paragraph("As held in Arizona v. United States, 567 U.S. 387 (2012).")
+    for r in _complex_ta_runs("Arizona v. United States, 567 U.S. 387 (2012)", "Arizona"):
+        p._p.append(r)                       # hand-placed complex TA
+    p._p.append(ta_field_simple("Bennett v. Spear, 520 U.S. 154 (1997)", "Bennett", 1))
+    # a TOC field, which must survive untouched
+    toc = doc.add_paragraph()
+    begin, end = OxmlElement("w:fldChar"), OxmlElement("w:fldChar")
+    begin.set(qn("w:fldCharType"), "begin"); end.set(qn("w:fldCharType"), "end")
+    instr = OxmlElement("w:instrText"); instr.text = ' TOC \\o "1-3" \\h '
+    for child in (begin, instr, end):
+        r = OxmlElement("w:r"); r.append(child); toc._p.append(r)
+    return doc
+
+
+def _count_ta(doc):
+    xml = doc.element.body
+    cx = len([t for t in xml.iter(qn("w:instrText")) if " TA " in (t.text or "")])
+    sp = len([f for f in xml.iter(qn("w:fldSimple"))
+              if " TA " in (f.get(qn("w:instr")) or "")])
+    return cx, sp
+
+
+def test_strip_removes_both_ta_encodings_and_spares_other_fields():
+    """A hand-marked brief arrives full of COMPLEX TA fields. Marking it again
+    stacks our fldSimple marks on top; on Windows both encodings index and
+    every authority is tabled twice."""
+    doc = _doc_with_existing_marks()
+    assert _count_ta(doc) == (1, 1)
+
+    removed = strip_existing_ta_marks(doc)
+
+    assert removed == 2
+    assert _count_ta(doc) == (0, 0)
+    # the TOC field is not ours to touch
+    assert any(" TOC " in (t.text or "") for t in doc.element.body.iter(qn("w:instrText")))
+    # and the visible sentence is untouched
+    assert "Arizona v. United States" in doc.paragraphs[0].text
+
+
+def test_strip_is_off_by_default_and_marks_stack_without_it(tmp_path):
+    """Guard the default: stripping is opt-in, so an unflagged run must leave
+    the pre-existing marks exactly where they were."""
+    from mark_toa import run_pipeline
+    doc = _doc_with_existing_marks()
+    src = tmp_path / "pre-marked.docx"
+    doc.save(str(src))
+
+    s = run_pipeline(src, tmp_path / "a.docx", tmp_path / "a.md")
+    assert s.mark_audit["stripped_existing_ta"] == 0
+    kept, _ = _count_ta(Document(str(tmp_path / "a.docx")))
+    assert kept == 1, "the hand-placed complex mark must survive an unflagged run"
+
+    s2 = run_pipeline(src, tmp_path / "b.docx", tmp_path / "b.md",
+                      strip_existing=True)
+    assert s2.mark_audit["stripped_existing_ta"] == 2
+    gone, ours = _count_ta(Document(str(tmp_path / "b.docx")))
+    assert gone == 0 and ours > 0, "only our fldSimple marks should remain"

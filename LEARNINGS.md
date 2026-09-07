@@ -163,3 +163,39 @@ backward. Both are strictly better than the alternative.
 **Test the boundary logic against the region, not a brief:** the `_toa_doc` helper in
 `tests/test_toa.py` builds a two-entry table so each leader style is a parametrized
 case, which is how the California year-first regression was caught.
+
+## L9. Complex-field TA marks DO build a table — L1 is Mac-specific (2026-09-06)
+
+A filed client brief (`input/mjma-response.docx`) arrived hand-marked with
+Alt+Shift+I: **132 complex-field TA marks, zero fldSimple**. Its TOA fields still
+carry a fully-built cached result — 75 entries across Cases / Statutes / Rules /
+Treatises / Regulations, with dot leaders and page numbers.
+
+So the complex form **is** indexed by whatever Word built that brief. L1 anticipated
+this ("Windows Word is generally more permissive and likely indexes both forms, but
+this is unverified") — it is no longer unverified. L1's Mac finding stands, proven by
+`spikes/diagnostic.py`; what does not generalise is the unqualified claim that complex
+TA marks never work. Keep emitting `fldSimple`: it is the form that works on both.
+
+### The consequence: double-marking is a real hazard, not a theoretical one
+
+Marking an already-hand-marked brief stacks our marks on top of the author's. On Mac
+only ours index and the table looks right; **on Windows both index and every authority
+is tabled twice.** This is not an edge case — a brief arrives part-marked whenever a
+paralegal started the job by hand, which is exactly the customer we are selling to.
+
+`--strip-existing-marks` removes both encodings before stamping. It must run BEFORE
+`extract_runs`, since removing elements moves every offset `run_index` is built from.
+Only TA fields go; TOC, PAGEREF and HYPERLINK are left alone, and a nesting counter
+stops a PAGEREF inside a TOC being mistaken for the end of an enclosing field.
+Verified on the client brief: 129 removed, 148 of ours stamped, TOC/PAGEREF/HYPERLINK
+counts unchanged.
+
+## L10. Marks in footnotes were never round-trip tested
+
+`_ta_instrs` in the test suite walked only `doc.element.body`, so the "every mark
+survives save/reopen" assertion silently skipped footnotes. Nothing caught it because
+every earlier corpus document is a `pdftotext` rebuild, which flattens footnotes into
+body text. The client brief is the first authored input with real footnote citations —
+7 of its 148 marks live there — and it made the helper under-count. Fixed to walk the
+notes parts as well, which strengthens the assertion for every document.

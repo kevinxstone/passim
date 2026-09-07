@@ -60,6 +60,10 @@ Requires real Microsoft Word (Mac or Windows) for the final F9 table build.
 
 # Add freeform authorities the parser can't detect (books, dictionaries, etc.)
 .venv/bin/python mark_toa.py path/to/brief.docx --additional extra.txt
+
+# Brief already part-marked by hand (Alt+Shift+I)? Clear those marks first,
+# or Word for Windows indexes both sets and tables every authority twice.
+.venv/bin/python mark_toa.py path/to/brief.docx --strip-existing-marks
 ```
 
 Outputs `out/<brief>-marked.docx` (open in Word, then F9) and
