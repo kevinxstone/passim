@@ -29,7 +29,12 @@ from toa.extract import (
 )
 from toa.fields import set_update_fields, ta_field_simple
 from toa.inject import FALLBACK_HEADING, PLACEHOLDER, mark_document
-from toa.model import build_authorities, extend_party_name, format_long_cite
+from toa.model import (
+    build_authorities,
+    extend_party_name,
+    format_long_cite,
+    snap_to_toa_entry,
+)
 from toa.rules import find_rule_citations
 from toa.statute import find_statute_supplements
 
@@ -859,13 +864,14 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # exercises cross-run marking -- the pdftotext-rebuilt briefs are one run
     # per paragraph by construction and score 0 cross-run every time.
     ("kent-sample", "docx",
-     {"authorities": 13, "by_category": {"Cases": 12,
+     {"authorities": 14, "by_category": {"Cases": 13,
                                          "Constitutional Provisions": 1},
       "marks": 108, "crossrun": 60, "skipped": 14,
       "categories": ["Cases", "Constitutional Provisions"],
-      "gaps": "printed-TOA entries abut each other, so eyecite's full_span() "
-              "bleeds the previous row into a cite name ('Md., 486 U.S. 367 "
-              "(1988) 5 Payne v. Tennessee. ...') -- 5 rows affected"}),
+      "gaps": "the FIRST printed-TOA entry has no preceding entry to snap to, "
+              "so Booth still carries the heading ('TABLE OF AUTHORITIES U.S. "
+              "Supreme Court Cases Booth v. Md., ...'); one body cite keeps a "
+              "leading 'of'"}),
 ])
 def test_end_to_end_generalization_baseline(tmp_path, stem, kind, expected):
     """Pin current behaviour on the wider corpus so changes are visible.
@@ -902,3 +908,74 @@ def test_end_to_end_generalization_baseline(tmp_path, stem, kind, expected):
     audit_md = (tmp_path / "a.md").read_text(encoding="utf-8")
     assert f"Distinct authorities: **{expected['authorities']}**" in audit_md
 
+
+# --------------------------------------------------------------------------
+# printed-TOA entry boundaries (model.snap_to_toa_entry)
+# --------------------------------------------------------------------------
+def _toa_doc(entries, leader="\t", pages="5"):
+    """A minimal brief: printed TOA whose entries use `leader` + page refs,
+    then a body heading so find_toa_region has an end."""
+    body = "".join(f"{e}{leader}{pages}\n" for e in entries)
+    return f"TABLE OF AUTHORITIES\nCases\n{body}INTRODUCTION\nBody text.\n"
+
+
+@pytest.mark.parametrize("leader, pages", [
+    ("\t", "5"),                       # tab + single page (Kent sample)
+    ("....................", "20, 32"),  # solid dot leaders (CLEAR)
+    (".. . . . . . . . .", "27, 28"),   # spaced dot leaders (CA5)
+    ("\t", "passim"),                   # passim instead of a number
+])
+def test_toa_entry_boundary_stops_the_previous_entry_bleeding_in(leader, pages):
+    """An entry must not absorb the row above it. Every printed-TOA style in
+    input/ ends an entry the same way: leader + page reference + line break."""
+    text = _toa_doc(["Mills v. Md., 486 U.S. 367 (1988)",
+                     "Payne v. Tennessee, 501 U.S. 808 (1991)"],
+                    leader=leader, pages=pages)
+    region = find_toa_region(text)
+    payne = [a for a in build_authorities(text, toa_region=region).authorities
+             if "501 U.S. 808" in a.long_cite]
+    assert len(payne) == 1
+    assert payne[0].long_cite == "Payne v. Tennessee, 501 U.S. 808 (1991)"
+    assert "486 U.S. 367" not in payne[0].long_cite
+
+
+def test_toa_entry_boundary_recovers_a_party_name_across_v():
+    """extend_party_name stops at " v. ", so eyecite starting the span at the
+    second party used to truncate the row ("Alliance for Hippocratic Medicine"
+    for FDA v. Alliance). Snapping back to the entry start recovers it."""
+    text = _toa_doc(["Armstrong v. Manzo, 380 U.S. 545 (1965)",
+                     "FDA v. Alliance for Hippocratic Medicine, "
+                     "602 U.S. 367 (2024)"])
+    region = find_toa_region(text)
+    row = [a for a in build_authorities(text, toa_region=region).authorities
+           if "602 U.S. 367" in a.long_cite]
+    assert len(row) == 1
+    assert row[0].long_cite.startswith("FDA v. Alliance")
+
+
+def test_toa_entry_snap_does_not_cross_a_neighbouring_citation():
+    """pdftotext joins two entries onto one line often enough that the backward
+    snap needs a guard: crossing digits would swallow the whole entry ahead and
+    merge two authorities into one (CLEAR's Escobar Molina / Exodus pair)."""
+    text = ("TABLE OF AUTHORITIES\nCases\n"
+            "Escobar Molina v. DHS, 2025 WL 3465518 (D.D.C. 2025) 5, 9, 32, 36 "
+            "Exodus Refugee Immigration, Inc., 164 F. Supp. 3d 718 "
+            "(S.D. Ind. 2016)\t7\n"
+            "INTRODUCTION\nBody text.\n")
+    region = find_toa_region(text)
+    cites = {a.long_cite for a
+             in build_authorities(text, toa_region=region).authorities}
+    assert any("164 F. Supp. 3d 718" in c for c in cites)
+    assert any("2025 WL 3465518" in c for c in cites)
+    # the two must stay separate rows, not collapse into one
+    assert not any("3465518" in c and "164 F. Supp. 3d 718" in c for c in cites)
+
+
+def test_toa_entry_snap_is_a_noop_outside_the_printed_table():
+    """Body prose is full of digits before a cite; the snap must not fire
+    there. Same text, no region -> identical long cite."""
+    text = ("INTRODUCTION\nAs 5 courts held by 2019, see Payne v. Tennessee, "
+            "501 U.S. 808 (1991), the rule stands.\n")
+    rows = [a.long_cite for a in build_authorities(text).authorities]
+    assert "Payne v. Tennessee, 501 U.S. 808 (1991)" in rows
+    assert snap_to_toa_entry(text, text.index("501 U.S."), None) is None

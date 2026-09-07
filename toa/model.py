@@ -145,7 +145,81 @@ def extend_party_name(full_text: str, full_span_start: int) -> int:
     return kept_cap_start
 
 
-def verbatim_long_cite(anchor, full_text: str):
+# How a printed-TOA entry ends, in every brief in input/: dot leaders (solid
+# "......" or spaced ".. . . . .") or a tab, then the page reference ("5",
+# "26-29", "5, 9, 32, 36", "passim"), then the line break. Found before a
+# citation, it marks where the PREVIOUS entry stopped.
+#
+# All three parts are REQUIRED, because a bare digit run is not a page
+# reference: California style puts the year first ("Arena v. Owens-Corning
+# Fiberglas Corp. (1998) 63 Cal.App.4th 1178"), reporters carry series numbers
+# ("-- F. Supp. 3d --, 2025 WL 3465518"), and CA5 entries carry in-entry
+# subsequent history ("rev'd en banc on other grounds, 123 F.3d 831 (5th Cir.
+# 1997)"). Matching any of those would cut the entry in half.
+_TOA_ENTRY_TAIL = re.compile(
+    r"(?:\.[.\s]*\.|\t)[ \t]*"
+    r"(?:passim|\d+(?:\s*[-–]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-–]\s*\d+)?)*)"
+    r"[ \t]*\n")
+
+# how far back to look for that marker (a wrapped entry plus its neighbour)
+_TOA_LOOKBACK = 400
+
+# A category heading sitting between two entries ("Cases", "State Court Cases",
+# "Secondary Sources"): a short digit-free line naming an authority class.
+_TOA_CATEGORY_LINE = re.compile(
+    r"[^\n\d]{0,60}?(?:cases|authorities|provisions|statutes|regulations|"
+    r"rules|sources)\s*:?\n", re.IGNORECASE)
+
+
+def _is_name_only(full_text: str, start: int, end: int) -> bool:
+    """Is `full_text[start:end]` nothing but party-name text?
+
+    Guards the backward half of the entry snap. A digit there means the span
+    would swallow something that is not this authority's name -- a neighbouring
+    citation, a year, or a page reference. pdftotext routinely joins two
+    printed-TOA entries onto one line, and without this the Exodus row absorbed
+    the whole Escobar Molina entry ahead of it and the two authorities merged
+    into one. A line break means page furniture (numbers, running headers,
+    repeated category headings) could be in the way.
+    """
+    between = full_text[start:end]
+    return "\n" not in between and not any(c.isdigit() for c in between)
+
+
+def snap_to_toa_entry(full_text: str, cite_start: int, toa_region):
+    """Where the printed-TOA entry holding the citation at `cite_start` begins,
+    or None outside the printed table.
+
+    Inside the table, entries abut one another with nothing between them but
+    dot leaders and a page reference, so eyecite's full_span() lands in the
+    wrong row in both directions. Too far LEFT gives the bleed -- Payne came
+    out as "Md., 486 U.S. 367 (1988) 5 Payne v. Tennessee. 501 U.S. 808
+    (1991)", and CLEAR's Exodus row swallowed its neighbour's court and date.
+    Too far RIGHT gives the truncation the validation report lists as its worst
+    name defects -- "Alliance for Hippocratic Medicine" for FDA v. Alliance,
+    "Servs. (TOC), Inc." for Friends of the Earth -- because eyecite starts the
+    span mid-name and extend_party_name then stops on the neighbouring entry's
+    page digits. So snap to the boundary rather than clamping either way.
+
+    A page reference is an unambiguous end-of-entry marker; any category
+    heading following it belongs to the table, not to the entry. Deliberately
+    NOT a newline rule: entries wrap ("Air Wis. Airlines Corp. v. Hoeper,\\n
+    571 U.S. 237 (2014)") and cutting at the wrap would drop the party name.
+    """
+    if toa_region is None or not toa_region.covers(cite_start):
+        return None
+    window = max(cite_start - _TOA_LOOKBACK, 0)
+    boundary = None
+    for m in _TOA_ENTRY_TAIL.finditer(full_text, window, cite_start):
+        boundary = m.end()
+    if boundary is None:
+        return None
+    while (h := _TOA_CATEGORY_LINE.match(full_text, boundary, cite_start)):
+        boundary = h.end()
+    return boundary
+
+
+def verbatim_long_cite(anchor, full_text: str, toa_region=None):
     """Verbatim anchor text via full_span(), whitespace-normalized.
 
     Preferred over the reconstructed form because eyecite's metadata drops the
@@ -169,6 +243,15 @@ def verbatim_long_cite(anchor, full_text: str):
     except Exception:
         return None
     start = extend_party_name(full_text, start)
+    entry_start = snap_to_toa_entry(full_text, anchor.span()[0], toa_region)
+    if entry_start is not None and (entry_start > start
+                                    or _is_name_only(full_text, entry_start,
+                                                     start)):
+        # forward: drop the previous entry full_span() bled into.
+        # backward: recover a party name eyecite cut mid-way, which
+        # extend_party_name cannot because it stops at " v. " -- "Alliance for
+        # Hippocratic Medicine" <- "FDA v. Alliance ...".
+        start = entry_start
     normalized = " ".join(full_text[start:end].split())
     reporter_cite = " ".join(anchor.matched_text().split())
     if not reporter_cite or reporter_cite not in normalized:
@@ -180,10 +263,11 @@ def verbatim_long_cite(anchor, full_text: str):
     return normalized
 
 
-def case_long_cite(anchor, full_text: str) -> str:
+def case_long_cite(anchor, full_text: str, toa_region=None) -> str:
     """The long_cite stamped for a case cluster: verbatim source text when the
     sanity checks pass, else the reconstructed form."""
-    return verbatim_long_cite(anchor, full_text) or format_long_cite(anchor)
+    return (verbatim_long_cite(anchor, full_text, toa_region)
+            or format_long_cite(anchor))
 
 
 def format_short_cite(full_citation, long_cite: str) -> str:
@@ -439,13 +523,18 @@ def _merge_docket_rows(authorities, docket_auths, merges):
 
 
 def build_authorities(full_text: str,
-                      exclude_declaration_dockets: bool = False) -> AuthorityResult:
+                      exclude_declaration_dockets: bool = False,
+                      toa_region=None) -> AuthorityResult:
     """Run the whole extraction and return an AuthorityResult.
 
     One Authority per resolved eyecite cluster (anchored on the cluster's full
     citation), AFTER same-case merging, PLUS the detector rows. occurrences
     collect EVERY member's .span() (full + id + supra + short). Clusters whose
     anchor can't be categorized are skipped.
+
+    `toa_region` (extract.find_toa_region) is optional but strongly preferred:
+    without it the printed table can supply an authority's long cite. It never
+    changes which occurrences are collected, only which one is read for text.
     """
     cites = get_citations(full_text)
     resolved = resolve_citations(cites)
@@ -466,7 +555,7 @@ def build_authorities(full_text: str,
         # 1357"). Compute long_cite ONCE from the anchor and stamp it on every
         # occurrence (short/id/supra) -- the identical-\l grouping rule.
         if isinstance(anchor, FullCaseCitation):
-            long_cite = case_long_cite(anchor, full_text)
+            long_cite = case_long_cite(anchor, full_text, toa_region)
             trunc = (_truncated_by_context(anchor, full_text)
                      or prefix_looks_truncated(long_cite))
         else:

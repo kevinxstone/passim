@@ -296,3 +296,59 @@ Authority breakdown emitted: CLEAR 109 (90 Cases / 1 Const / 9 Statutes / 6 Reg
   dot-leader / page fragments from the pdftotext source (input-quality).
 - State-constitution and non-"Civ." federal-rule forms are handled by the
   regexes but were not exercised by either brief (untested on real input).
+
+---
+
+## UPDATE — printed-TOA entry boundaries (name fidelity)
+
+The "Name fidelity (sample)" table above and the "TOA-region adjacent-line leakage"
+item were closed by a single root-cause fix, after the corpus widened to six briefs
+(see `input/README.md`). No per-brief special-casing; verified on all six.
+
+**Root cause.** eyecite anchors a resolved cluster on its FIRST full citation, which
+in a brief carrying a printed TOA is the *table row*. Inside the table, entries abut
+one another with nothing between them but dot leaders and a page reference, so
+`full_span()` lands in the wrong row in both directions:
+
+- too far LEFT -> the bleed (Exodus absorbing Escobar Molina's court and date; the
+  Kent brief's Payne row coming out as "Md., 486 U.S. 367 (1988) 5 Payne v.
+  Tennessee. 501 U.S. 808 (1991)");
+- too far RIGHT -> the truncations, because eyecite starts the span at the *second*
+  party and `extend_party_name` cannot walk back across " v. ".
+
+**Fix.** `model.snap_to_toa_entry` finds where the entry actually begins: an entry
+ends with (dot leaders | tab) + page reference + line break, in every brief in
+`input/`. All three parts are required — a bare digit run is not a page reference
+(California style puts the year first, "(1998) 63 Cal.App.4th 1178"; reporters carry
+series numbers; CA5 entries carry in-entry subsequent history). Forward snapping is
+unconditional; backward snapping is guarded by `_is_name_only` (no digits, no line
+break), because pdftotext joins entries onto one line often enough that crossing
+digits would swallow the entry ahead — which is exactly how Escobar Molina and Exodus
+merged into a single row on the first attempt.
+
+### Name fidelity, re-run
+
+| # | Printed TOA name | Was | Now |
+|---|---|---|---|
+| 4 | FDA v. Alliance for Hippocratic Medicine | `Alliance for Hippocratic Medicine` | **Faithful** |
+| 5 | Al Otro Lado v. Exec. Office for Immigr. Review | `Exec. Office for Immigr. Review` | **Faithful** |
+| 6 | Int'l Union ... v. Brock | `Aerospace & Agr. Implement Workers of Am. v. Brock` | **Faithful** |
+| 7 | Friends of the Earth ... Servs. (TOC), Inc. | `Servs. (TOC), Inc.` | **Faithful** |
+| 9 | D.N.N. et al. v. Bacon et al., 2025 WL 352042 | `2025 WL 352042` (name dropped) | **Faithful** |
+| 10 | Exodus Refugee Immigration, Inc. | `(D.D.C. Dec. 2, 2025) 5, 9, 32, 36 Exodus ...` | **Faithful** |
+| 11 | In re Primus | `Primus` | **Faithful** |
+
+CLEAR still emits **107 authorities** (unchanged); MJMA is **byte-identical** to
+before the fix. Gains elsewhere in the corpus: `sg-urias` recovers `U.S. Bank N.A. v.
+Village at Lakeridge, LLC` and `Z-Z-O-, In re`; `ca-kuciemba` recovers `Charles J.
+Vacanti, M.D., Inc. v. State Comp. Ins. Fund`; `kent-sample` drops from 5 mangled
+rows to 1.
+
+### Still open
+- `U.S. v. $100,348.00 in U.S. Currency` stays truncated — the dollar-amount party
+  trips the no-digits guard. Correct trade: the guard is what keeps Exodus separate.
+- The **first** entry of a printed table has no preceding entry to snap to, so it can
+  still absorb the heading (`kent-sample`'s Booth row).
+- Entries whose party name wraps onto a previous line are not recovered backward
+  (the line-break half of the guard); `ca-kuciemba` and `ca5-criminal` still show
+  some of these.

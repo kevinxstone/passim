@@ -190,6 +190,13 @@ class ToaRegion(NamedTuple):
     def skip_span(self):
         return (self.front_start, self.body_start)
 
+    def covers(self, span) -> bool:
+        """Does this occurrence start inside the front matter (TOC + printed
+        TOA)? Used both to skip marking there and to keep the printed table
+        from being used as the source of an authority's long cite."""
+        start = span[0] if isinstance(span, tuple) else span
+        return self.front_start <= start < self.body_start
+
 
 _TOA_HEADING_RE = re.compile(r"table\s+of\s+authorities\s*:?", re.IGNORECASE)
 _TOC_HEADING_RE = re.compile(r"table\s+of\s+contents\s*:?", re.IGNORECASE)

@@ -115,3 +115,51 @@ now walks every `w:r` under each paragraph (attributing text-box runs to their o
 inner paragraph, skipping `w:del` and `mc:Fallback`), and also walks the footnotes
 and endnotes parts, which python-docx exposes only as opaque blobs
 (`extract.note_parts` / `commit_parts`).
+
+## L8. eyecite anchors a cluster on the printed-TOA row, not the body cite (2026-09-06)
+
+`resolve_citations` anchors a resolved cluster on its FIRST full citation. In a brief
+that carries a printed Table of Authorities the first occurrence is the *table row*,
+so `case_long_cite` reads the table, not the body — and inside a table, entries abut
+one another with nothing between them but dot leaders and a page number. `full_span()`
+therefore lands in the wrong row **in both directions**:
+
+- **too far left** — the bleed. Payne came out as `Md., 486 U.S. 367 (1988) 5 Payne v.
+  Tennessee. 501 U.S. 808 (1991)`; CLEAR's Exodus row absorbed Escobar Molina's court
+  and date plus a dot-leader page list.
+- **too far right** — the truncations. eyecite starts the span at the *second* party
+  and `extend_party_name` stops at `" v. "`, so `FDA v. Alliance for Hippocratic
+  Medicine` tabled as `Alliance for Hippocratic Medicine`.
+
+Both are one root cause, fixed by `model.snap_to_toa_entry`.
+
+### What actually delimits a printed-TOA entry
+
+`(dot leaders | tab) + page reference + line break` — the same shape in all six briefs
+in `input/` (solid `......`, spaced `.. . . . .`, or a tab; `5`, `26-29`, `5, 9, 32, 36`,
+or `passim`). **All three parts are required.** Matching a bare digit run instead cut
+every California entry in half (California style puts the year first: `Arena v.
+Owens-Corning Fiberglas Corp. (1998) 63 Cal.App.4th 1178`), and also broke
+`-- F. Supp. 3d --, 2025 WL 3465518` and CA5's in-entry subsequent history.
+
+### Snapping forward is safe; snapping backward needs a guard
+
+Forward (dropping a bled-in previous entry) is unconditional. Backward (recovering a
+party name) is guarded by `_is_name_only`: **no digits and no line break** between the
+entry start and the span start.
+
+- Digits — pdftotext joins two entries onto one line often enough that crossing them
+  swallows the entry ahead. Without the guard, Exodus absorbed the whole Escobar
+  Molina entry and the `_merge_case_pincites` substring rule then collapsed the two
+  authorities into one row: a silent **recall** loss, much worse than a cosmetic one.
+- Line breaks — a multi-page printed table interleaves page numbers, running headers
+  and repeated category headings between entries, and those went straight into the
+  long cite (`iii TABLE OF AUTHORITIES CASES PAGE Burns v. United States, ...`).
+
+Accepted cost: `U.S. v. $100,348.00 in U.S. Currency` stays truncated (the
+dollar-amount party trips the digit guard), and wrapped party names are not recovered
+backward. Both are strictly better than the alternative.
+
+**Test the boundary logic against the region, not a brief:** the `_toa_doc` helper in
+`tests/test_toa.py` builds a two-entry table so each leader style is a parametrized
+case, which is how the California year-first regression was caught.

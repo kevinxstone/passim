@@ -47,8 +47,12 @@ def run_pipeline(src, out_docx, out_audit, *, exclude_declaration_dockets=False,
 
     doc = Document(str(src))
     full_text, run_index = extract_runs(doc)
+    # the region is found FIRST so build_authorities can refuse to take an
+    # authority's long cite from the printed table (see model._pick_anchor)
+    toa_region = find_toa_region(full_text)
     result = build_authorities(
-        full_text, exclude_declaration_dockets=exclude_declaration_dockets)
+        full_text, exclude_declaration_dockets=exclude_declaration_dockets,
+        toa_region=toa_region)
 
     additional_not_found: list = []
     if additional:
@@ -56,7 +60,6 @@ def run_pipeline(src, out_docx, out_audit, *, exclude_declaration_dockets=False,
             additional, full_text)
         result.authorities.extend(added)
 
-    toa_region = find_toa_region(full_text)
     mark_audit = mark_document(doc, result.authorities, run_index, toa_region,
                                full_text)
     commit_parts(doc)

@@ -22,18 +22,14 @@
 
 - **(D.D.C. Dec. 2, 2025) 5, 9, 32, 36 Exodus Refugee Immigration, Inc., 164 F. Supp. 3d 718 (S.D. Ind. 2016)**  
   short: `(D.D.C. Dec. 2` -- 2 occurrence(s)
-- **2025 WL 352042 (D. Md. Dec. 9, 2025)**  
-  short: `2025 WL 352042 (D. Md. Dec. 9` -- 2 occurrence(s)
 - **310 F. Supp. 3d 1150, 1160 (D. Or. 2018)**  
   short: `310 F. Supp. 3d 1150` -- 3 occurrence(s)
 - **A-B-D- et. al v. Hermosillo et. al., 6:25-cv-02014-AA, (D.Or.,Dec. 5, 2025)**  
   short: `A-B-D- et. al` -- 3 occurrence(s)
-- **Aerospace & Agr. Implement Workers of Am. v. Brock, 477 U.S. 274 (1986)**  
-  short: `Agr. Implement Workers  Am.` -- 2 occurrence(s)
+- **Al Otro Lado v. Exec. Office for Immigr. Review, 138 F.4th 1102**  
+  short: `Al Otro Lado v. Exec. Office for Immigr. Review` -- 2 occurrence(s)
 - **Aleman Gonzalez, 596 U.S. 543, 553 n.4 (2022)**  
   short: `Aleman Gonzalez` -- 1 occurrence(s)
-- **Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)**  
-  short: `Alliance for Hippocratic Medicine` -- 6 occurrence(s)
 - **Armstrong v. Manzo, 380 U.S. 545 (1965)**  
   short: `Armstrong` -- 2 occurrence(s)
 - **Arrey v. Barr, 916 F.3d 1149 (9th Cir. 2019)**  
@@ -52,18 +48,22 @@
   short: `Clapper` -- 1 occurrence(s)
 - **D.N.N. et al. v Bacon et al., 1:25-cv-01613-JRR (D. Md. Dec. 9, 2025)**  
   short: `D.N.N.` -- 1 occurrence(s)
+- **D.N.N. et al. v. Bacon et al., 2025 WL 352042 (D. Md. Dec. 9, 2025)**  
+  short: `D.N.N. et al. v. Bacon et al.` -- 2 occurrence(s)
 - **E. Bay Sanctuary Covenant v. Biden, 993 F.3d 640 (9th Cir. 2021)**  
   short: `E. Bay Sanctuary Covenant` -- 2 occurrence(s)
 - **E.A. T.-B., v. Wamsley, 795 F. Supp. 3d 1316 (W.D. Wash. 2025)**  
   short: `E.A. T.-B.` -- 2 occurrence(s)
 - **Escobar Molina v. U.S. Dep't of Homeland Sec., 2025 WL 3465518 (D.D.C. Dec. 2, 2025)**  
   short: `Escobar Molina` -- 6 occurrence(s)
-- **Exec. Office for Immigr. Review, 138 F.4th 1102**  
-  short: `Exec. Office for Immigr. Review` -- 2 occurrence(s)
+- **FDA v. Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)**  
+  short: `FDA v. Alliance for Hippocratic Medicine` -- 6 occurrence(s)
 - **First Defense Legal Aid v. City of Chicago, 209 F.Supp.2d 935 (N.D. Ill. 2002)**  
   short: `First Defense Legal Aid` -- 2 occurrence(s)
 - **Foucha v. Louisiana, 504 U.S. 71 (1992)**  
   short: `Foucha` -- 2 occurrence(s)
+- **Friends of the Earth, Inc. v. Laidlaw Env’t Servs. (TOC), Inc., 528 U.S. 167 (2000)**  
+  short: `Friends of the Earth` -- 1 occurrence(s)
 - **Galvin v. Hay, 374 F.3d 739 (9th Cir. 2004)**  
   short: `Galvin` -- 2 occurrence(s)
 - **Garcia v. Thomas, 683 F.3d 952, 958 (9th Cir. 2012) (Thomas, J., concurring)**  
@@ -82,6 +82,10 @@
   short: `Immigrant Defenders Law Center` -- 2 occurrence(s)
 - **Immigrant Defs. L. Ctr. v. Noem, 145 F.4th 972 (9th Cir. 2025)**  
   short: `L. Ctr.` -- 4 occurrence(s)
+- **In re Primus, 436 U.S. 412 (1978)**  
+  short: `In re Primus` -- 1 occurrence(s)
+- **Int’l Union, United Auto., Aerospace & Agr. Implement Workers of Am. v. Brock, 477 U.S. 274 (1986)**  
+  short: `Agr. Implement Workers  Am.` -- 2 occurrence(s)
 - **J-E-F-M- v. Lynch, 837 F.3d 1026 (9th Cir. 2016)**  
   short: `J-E-F-M-` -- 1 occurrence(s)
 - **J.Y.L.C. v. Bostock, No. 3:25-cv-02083-AB (D.Or. Nov. 12, 2025)**  
@@ -146,8 +150,6 @@
   short: `Perez Perez` -- 2 occurrence(s)
 - **Powers v. Ohio, 499 U.S. 400 (1991)**  
   short: `Powers` -- 3 occurrence(s)
-- **Primus, 436 U.S. 412 (1978)**  
-  short: `Primus` -- 1 occurrence(s)
 - **Ramirez Ovando v. Noem, 2025 WL 3293467, (D. Colo. Nov. 25, 2025)**  
   short: `Ramirez Ovando` -- 2 occurrence(s)
 - **Reno v. Flores, 507 U.S. 292 (1993)**  
@@ -156,8 +158,6 @@
   short: `Rodriguez` -- 1 occurrence(s)
 - **S.Z.D. v. Wamsley et al., 3:25-cv-01931-AB, (D. Or., Nov. 12, 2025)**  
   short: `S.Z.D.` -- 3 occurrence(s)
-- **Servs. (TOC), Inc., 528 U.S. 167 (2000)**  
-  short: `Servs. (TOC)` -- 1 occurrence(s)
 - **Shapero v. Kentucky Bar Ass’n, 486 U.S. 466 (1988)**  
   short: `Shapero` -- 1 occurrence(s)
 - **Singh v. Holder, 638 F.3d 1196 (9th Cir. 2011)**  
@@ -263,8 +263,8 @@ Same case collapsed into one TOA row -- pincites (different pages), parallel rep
 
 The party detection dropped a leading phrase on these (or picked up a lead-in); the long cite may start mid-name. Verify against the source and fix by hand if needed.
 
-- **Aerospace & Agr. Implement Workers of Am. v. Brock, 477 U.S. 274 (1986)**  (short: `Agr. Implement Workers  Am.`)
-- **Servs. (TOC), Inc., 528 U.S. 167 (2000)**  (short: `Servs. (TOC)`)
+- **Friends of the Earth, Inc. v. Laidlaw Env’t Servs. (TOC), Inc., 528 U.S. 167 (2000)**  (short: `Friends of the Earth`)
+- **Int’l Union, United Auto., Aerospace & Agr. Implement Workers of Am. v. Brock, 477 U.S. 274 (1986)**  (short: `Agr. Implement Workers  Am.`)
 
 ## Short-form resolutions (verify)
 
@@ -298,12 +298,12 @@ Every Id./supra/short-case citation, in document order, with the parent authorit
 - `ShortCaseCitation` '499 U.S. at 410' -> Powers v. Ohio, 499 U.S. 400 (1991)
 - `ShortCaseCitation` '148 F.4th at 677' -> (unresolved)
 - `ShortCaseCitation` '310 F.Supp.3d at 1162' -> 310 F. Supp. 3d 1150, 1160 (D. Or. 2018)
-- `ShortCaseCitation` '602 U.S. at 394' -> Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)
-- `ShortCaseCitation` '602 U.S. at 395' -> Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)
-- `IdCitation` 'Id.' -> Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)
+- `ShortCaseCitation` '602 U.S. at 394' -> FDA v. Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)
+- `ShortCaseCitation` '602 U.S. at 395' -> FDA v. Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)
+- `IdCitation` 'Id.' -> FDA v. Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)
 - `ShortCaseCitation` '790 F. Supp. at 875' -> (unresolved)
 - `IdCitation` 'Id.' -> (unresolved)
-- `ShortCaseCitation` '602 U.S. at 381' -> Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)
+- `ShortCaseCitation` '602 U.S. at 381' -> FDA v. Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)
 - `ShortCaseCitation` '790 F. Supp. at 877' -> (unresolved)
 - `SupraCitation` 'supra' -> (unresolved)
 - `IdCitation` 'Id.' -> 8 U.S.C. § 1362
