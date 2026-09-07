@@ -745,6 +745,27 @@ def test_update_fields_sits_before_compat_in_settings():
 # --------------------------------------------------------------------------
 # end-to-end regression on the sample briefs
 # --------------------------------------------------------------------------
+def _corpus_source(stem, kind, tmp_path):
+    """Materialize an input/ corpus document as a .docx to mark.
+
+    `kind` is "text" for the pdftotext-derived briefs (rebuilt from the tracked
+    `input/<stem>.txt` so the .docx stays regenerable and out of git) or "docx"
+    for an authored Word file that IS the tracked source. Authored files are
+    copied because run_pipeline writes its output elsewhere but python-docx
+    still opens the source read-write.
+    """
+    if kind == "docx":
+        src = tmp_path / f"{stem}.docx"
+        src.write_bytes((ROOT / "input" / f"{stem}.docx").read_bytes())
+        return src
+
+    from toa.build_demo_docx import build_docx_from_text
+
+    src = tmp_path / f"{stem}.docx"
+    build_docx_from_text(ROOT / "input" / f"{stem}.txt", src)
+    return src
+
+
 @pytest.mark.parametrize("stem, flags, expected", [
     ("brief",
      {"exclude_declaration_dockets": True,
@@ -762,11 +783,8 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     Builds the demo .docx from the tracked pdftotext text, runs the whole
     pipeline, and checks the marked docx round-trips with every mark."""
     from mark_toa import run_pipeline
-    from toa.build_demo_docx import build_docx_from_text
 
-    txt = ROOT / "input" / f"{stem}.txt"
-    src = tmp_path / f"{stem}.docx"
-    build_docx_from_text(txt, src)
+    src = _corpus_source(stem, "text", tmp_path)
     summary = run_pipeline(src, tmp_path / "m.docx", tmp_path / "a.md", **flags)
 
     assert len(summary.result.authorities) == expected["authorities"]
@@ -784,3 +802,103 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     audit_md = (tmp_path / "a.md").read_text(encoding="utf-8")
     assert f"Distinct authorities: **{expected['authorities']}**" in audit_md
     assert "WARNING" not in audit_md
+
+
+# --------------------------------------------------------------------------
+# generalization baseline on the wider corpus
+# --------------------------------------------------------------------------
+# The two briefs above are near-duplicates as test inputs: same court (D. Or.),
+# same firm, same practice area, same posture, both rebuilt from PDF, and an
+# all-federal reporter set between them. The four documents below widen that --
+# a Solicitor General merits brief, a California Supreme Court answer brief, a
+# Fifth Circuit sample criminal brief, and an authored (not pdftotext-rebuilt)
+# Word brief. See input/README.md for provenance and per-document rationale.
+#
+# IMPORTANT -- these are CHARACTERIZATION numbers: what the tool does today,
+# not what it should do. Each case carries `gaps`: authorities its own printed
+# TOA lists that the tool does not emit. Closing a gap will fail the matching
+# assertion. That is the test working -- raise the number and drop the gap
+# note; do not relax the assertion to make it pass.
+@pytest.mark.parametrize("stem, kind, expected", [
+    # SG house style omits the section symbol ("8 U.S.C. 1252(b)(4)(B)"), which
+    # every statute detector keys on, so none of the ~34 printed statute /
+    # regulation entries are found. The 6 Statutes it does emit are misparses:
+    # truncated session laws ("Pub. L. No. 104-208,") plus a Federal Register
+    # cite misfiled as a statute.
+    ("sg-urias", "text",
+     {"authorities": 63, "by_category": {"Cases": 57, "Statutes": 6},
+      "marks": 194, "crossrun": 0, "skipped": 63,
+      "categories": ["Cases", "Statutes"],
+      "gaps": "0/34 section-symbol-less statutes; no Regulations, Treaty or "
+              "Miscellaneous category; I. & N. Dec. and 'Acosta, In re' names"}),
+
+    # California Style Manual puts the year first -- "Arena v. Owens-Corning
+    # (1998) 63 Cal.App.4th 1178" -- which is not the Bluebook shape eyecite
+    # expects. State codes ("Labor Code § 3600") and state regs ("8 CCR
+    # section 3205(c)(7)") have no detector, so Statutes comes back empty.
+    ("ca-kuciemba", "text",
+     {"authorities": 54, "by_category": {"Cases": 54},
+      "marks": 95, "crossrun": 0, "skipped": 51,
+      "categories": ["Cases"],
+      "gaps": "0/8 state-code statutes; 0/2 Other Authorities incl. the third "
+              "rule spelling 'Fed. Rules Civ. Proc. 12(b)(6)'; supra "
+              "resolution prints 'Unknown overlap case' to stderr"}),
+
+    # Widest category coverage of any single document. Rules and § statutes do
+    # work here; the sentencing-guidelines class ("USSG §1B1.8") and the
+    # law-review / treatise Miscellaneous entries have no detector at all.
+    ("ca5-criminal", "text",
+     {"authorities": 57, "by_category": {"Cases": 50, "Statutes": 4, "Rules": 3},
+      "marks": 67, "crossrun": 0, "skipped": 60,
+      "categories": ["Cases", "Statutes", "Rules"],
+      "gaps": "0/3 USSG guidelines; 0/3 Miscellaneous (law reviews, treatise); "
+              "blank-reporter '__U.S. __, 136 S.Ct. 1338' and in-entry "
+              "subsequent history not modelled"}),
+
+    # The only authored .docx in the corpus and so the only input that
+    # exercises cross-run marking -- the pdftotext-rebuilt briefs are one run
+    # per paragraph by construction and score 0 cross-run every time.
+    ("kent-sample", "docx",
+     {"authorities": 13, "by_category": {"Cases": 12,
+                                         "Constitutional Provisions": 1},
+      "marks": 108, "crossrun": 60, "skipped": 14,
+      "categories": ["Cases", "Constitutional Provisions"],
+      "gaps": "printed-TOA entries abut each other, so eyecite's full_span() "
+              "bleeds the previous row into a cite name ('Md., 486 U.S. 367 "
+              "(1988) 5 Payne v. Tennessee. ...') -- 5 rows affected"}),
+])
+def test_end_to_end_generalization_baseline(tmp_path, stem, kind, expected):
+    """Pin current behaviour on the wider corpus so changes are visible.
+
+    Asserts the same invariants as the sample-brief regression (every mark
+    round-trips, nothing unmappable, one placeholder per category) plus the
+    per-category authority split, which is where the known gaps show up.
+    """
+    from mark_toa import run_pipeline
+
+    src = _corpus_source(stem, kind, tmp_path)
+    summary = run_pipeline(src, tmp_path / "m.docx", tmp_path / "a.md")
+
+    from collections import Counter
+    by_category = dict(Counter(a.category_label
+                               for a in summary.result.authorities))
+    assert by_category == expected["by_category"], (
+        f"{stem}: category split moved. Known gaps were: {expected['gaps']}")
+    assert len(summary.result.authorities) == expected["authorities"]
+
+    ma = summary.mark_audit
+    assert ma["marked"] + ma["marked_crossrun"] == expected["marks"]
+    assert ma["marked_crossrun"] == expected["crossrun"]
+    assert ma["skipped_toa"] == expected["skipped"]
+    assert ma["skipped_unmappable"] == 0
+    assert ma["toa_heading_found"] is True
+    assert ma["toa_categories"] == expected["categories"]
+
+    # the marked docx round-trips: every mark survives the save/reopen, and
+    # each emitted category gets exactly one live TOA field placeholder
+    reopened = Document(str(tmp_path / "m.docx"))
+    assert len(_ta_instrs(reopened)) == expected["marks"]
+    assert _body_texts(reopened).count(PLACEHOLDER) == len(expected["categories"])
+    audit_md = (tmp_path / "a.md").read_text(encoding="utf-8")
+    assert f"Distinct authorities: **{expected['authorities']}**" in audit_md
+

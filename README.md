@@ -100,6 +100,7 @@ way you'd proofread a hand-built table. Validated on two real federal briefs at
 
 ```
 mark_toa.py            CLI entry point (run_pipeline is reusable from tests)
+input/                 test corpus + provenance (input/README.md)
 toa/                   library
   authority.py         the Authority row model shared by every detector
   classify.py          category labels + Word category numbers
@@ -114,7 +115,8 @@ toa/                   library
   additional.py        manual-add sidecar loader
   inject.py            TA/TOA insertion + printed-TOA replacement
   audit.py             human-review report
-tests/                 pytest suite (unit + end-to-end on the two sample briefs)
+tests/                 pytest suite (unit, end-to-end on the two sample briefs,
+                       and a characterization baseline on four wider-corpus docs)
 spikes/                de-risk experiments (eyecite recall, minimal Word field)
 ```
 

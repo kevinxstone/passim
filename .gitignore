@@ -13,10 +13,17 @@ input/*.docx
 out/*.docx
 spikes/*.docx
 
+# ...except this one: an authored Word brief, not a pdftotext rebuild, so there
+# is no .txt to regenerate it from. It is the only input that exercises the
+# cross-run marking path. See input/README.md.
+!input/kent-sample.docx
+
 # Keep (NOT ignored, listed here for clarity):
 #   input/*.pdf       - sample public court filings (reproducibility)
-#   input/*.txt       - pdftotext extractions
+#   input/*.txt       - pdftotext -layout extractions
 #   input/*-additional.txt - manual-add sidecar configs
+#   input/kent-sample.docx - authored Word brief (no .txt source)
+#   input/README.md   - corpus provenance + what each document exercises
 #   out/*.md          - audit + validation reports (evidence)
 
 # scratch
