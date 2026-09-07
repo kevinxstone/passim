@@ -9,14 +9,15 @@ from __future__ import annotations
 
 import re
 
-from toa.model import Authority
+from toa.authority import Authority
 
 # U.S. Const. amend. V  /  U.S. Const. amend V.  /  Or. Const. art. I, § 9
-# - jurisdiction: "U.S." or a 2-4 letter state abbrev ("Or.", "Cal.", ...)
+# - jurisdiction: "U.S.", a 2-5 letter state abbrev ("Or.", "Cal.", "Wash."),
+#   or a two-initial one ("N.Y.", "N.J.")
 # - "amend"/"art" with an OPTIONAL period (CLEAR prints "amend V" no dot)
 # - a roman numeral, optional ", § N" subsection
 _CONST_RE = re.compile(
-    r"(?P<juris>U\.S\.|[A-Z][a-z]{1,3}\.)\s+Const\.\s+"
+    r"(?P<juris>U\.S\.|[A-Z]\.[A-Z]\.|[A-Z][a-z]{1,4}\.)\s+Const\.\s+"
     r"(?P<kind>amend|art)\.?\s+"
     r"(?P<num>[IVXLCDM]+)"
     r"(?P<sec>,?\s*§\s*\d+)?"
@@ -55,7 +56,6 @@ def find_constitutional_citations(full_text: str) -> list:
             long_cite=g["long"],
             short_cite=g["short"],
             category_label="Constitutional Provisions",
-            category_num=7,
             occurrences=g["occ"],
         ))
     return authorities

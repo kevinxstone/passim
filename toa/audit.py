@@ -4,51 +4,22 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from eyecite.models import (
-    FullCaseCitation,
-    IdCitation,
-    ShortCaseCitation,
-    SupraCitation,
-)
+from eyecite.models import IdCitation, ShortCaseCitation, SupraCitation
 
 from toa.classify import CATEGORY_ORDER
-from toa.model import format_long_cite, verbatim_long_cite
 
 
-def _likely_truncated(long_cite: str) -> bool:
-    """Heuristic: does this case long_cite look like eyecite dropped a leading
-    party phrase? Flags cites that start with a lowercase word, or with a
-    connector phrase that implies a missing prefix ("the " <- "Alliance for the",
-    "for " <- "Ctr. for", "del " <- "Valle del", "rel. " <- "United States ex
-    rel."). Surfaced for manual review, not auto-fixed."""
-    if not long_cite:
-        return False
-    tokens = long_cite.split()
-    if not tokens:
-        return False
-    if tokens[0][:1].islower():
-        return True
-    low = long_cite.lower()
-    return low.startswith(("the ", "for ", "del ", "rel. "))
+def write_audit(path, result, mark_audit, additional_not_found=None):
+    """Write a markdown audit report and return its text.
 
-
-def write_audit(path, authorities, cites, resolved, mark_audit, full_text="",
-                merges=None, excluded_dockets=None, additional_not_found=None):
-    """Write a markdown audit report.
-
-    authorities : list[Authority]
-    cites       : raw eyecite citation list (document order)
-    resolved    : {Resource: [occurrences]}
+    result      : model.AuthorityResult (authorities incl. any --additional rows)
     mark_audit  : dict returned by inject.mark_document
-    full_text   : the extracted document text (so the short-form "resolved to"
-                  parent matches the actual stamped verbatim long_cite)
-    merges      : list of (kept_long_cite, [dropped_pages]) from pincite merge
-    excluded_dockets : docket long_cites dropped by --exclude-declaration-dockets
     additional_not_found : manually-added long_cites whose LOCATE_STRING was not
                   found in the body (added with 0 marks)
     """
-    merges = merges or []
-    excluded_dockets = excluded_dockets or []
+    authorities = result.authorities
+    merges = result.merges
+    excluded_dockets = result.excluded_dockets
     additional_not_found = additional_not_found or []
     lines: list[str] = []
     lines.append("# Table of Authorities -- Auto-Mark Audit\n")
@@ -91,6 +62,20 @@ def write_audit(path, authorities, cites, resolved, mark_audit, full_text="",
             f"- Declaration-context dockets excluded by flag: "
             f"**{len(excluded_dockets)}**"
         )
+    if mark_audit.get("toa_heading_found") is False:
+        lines.append(
+            "- **WARNING: no printed TABLE OF AUTHORITIES heading was found.** "
+            "The live TOA fields were inserted at the very start of the "
+            "document under a new heading -- move them where the table belongs. "
+            "Every citation occurrence was marked (no printed-TOA region to skip)."
+        )
+    else:
+        lines.append(
+            f"- Printed TOA replaced: {mark_audit.get('toa_deleted_blocks', 0)} "
+            f"paragraph(s)/table(s) removed, "
+            f"{mark_audit.get('toa_section_breaks_kept', 0)} section-break "
+            f"paragraph(s) preserved"
+        )
     if mark_audit.get("toa_categories"):
         cats = ", ".join(mark_audit["toa_categories"])
         lines.append(f"- TOA field categories emitted: {cats}")
@@ -115,8 +100,9 @@ def write_audit(path, authorities, cites, resolved, mark_audit, full_text="",
     if merges:
         lines.append(
             "Same case collapsed into one TOA row -- pincites (different pages), "
-            "parallel reporters, or exact-WL duplicates. Dropped rows' "
-            "occurrences fold into the kept row.\n"
+            "parallel reporters, exact-WL duplicates, or a docket-number cite of "
+            "a case that also has a reporter cite. Dropped rows' occurrences "
+            "fold into the kept row.\n"
         )
         for kept, dropped in merges:
             labels = ", ".join(str(p) for p in dropped)
@@ -126,17 +112,14 @@ def write_audit(path, authorities, cites, resolved, mark_audit, full_text="",
     lines.append("")
 
     # ---- likely-truncated case names ------------------------------------
-    truncated = [
-        a for a in authorities
-        if a.category_label == "Cases"
-        and (getattr(a, "truncated", False) or _likely_truncated(a.long_cite))
-    ]
+    truncated = [a for a in authorities
+                 if a.category_label == "Cases" and a.truncated]
     lines.append("## Likely-truncated names (verify/fix manually)\n")
     if truncated:
         lines.append(
-            "eyecite's party detection dropped a leading phrase on these; the "
-            "long cite starts mid-name. Verify against the source and fix by "
-            "hand if needed.\n"
+            "The party detection dropped a leading phrase on these (or picked "
+            "up a lead-in); the long cite may start mid-name. Verify against the "
+            "source and fix by hand if needed.\n"
         )
         for a in sorted(truncated, key=lambda x: x.long_cite.lower()):
             lines.append(f"- **{a.long_cite}**  (short: `{a.short_cite}`)")
@@ -148,29 +131,17 @@ def write_audit(path, authorities, cites, resolved, mark_audit, full_text="",
     lines.append("## Short-form resolutions (verify)\n")
     lines.append(
         "Every Id./supra/short-case citation, in document order, with the "
-        "parent authority it resolved to.\n"
+        "parent authority it resolved to (the long cite actually stamped on "
+        "it, after merging).\n"
     )
-
-    # map each occurrence citation object -> its cluster's long_cite, computed
-    # the SAME way build_authorities stamps it (verbatim for cases) so the audit
-    # is internally consistent with the marks in the docx
-    occ_to_long: dict[int, str] = {}
-    for resource, occurrences in resolved.items():
-        anchor = getattr(resource, "citation", None) or occurrences[0]
-        if isinstance(anchor, FullCaseCitation):
-            long_cite = verbatim_long_cite(anchor, full_text) \
-                or format_long_cite(anchor)
-        else:
-            long_cite = format_long_cite(anchor)
-        for occ in occurrences:
-            occ_to_long[id(occ)] = long_cite
-
+    occ_to_auth = result.occurrence_map()
     short_rows = 0
-    for c in cites:
+    for c in result.cites:
         if isinstance(c, (IdCitation, SupraCitation, ShortCaseCitation)):
-            parent = occ_to_long.get(id(c), "(unresolved)")
+            parent = occ_to_auth.get(id(c))
+            label = parent.long_cite if parent else "(unresolved)"
             lines.append(
-                f"- `{type(c).__name__}` {c.matched_text()!r} -> {parent}"
+                f"- `{type(c).__name__}` {c.matched_text()!r} -> {label}"
             )
             short_rows += 1
     if short_rows == 0:

@@ -2,8 +2,8 @@
 
 ## Summary
 
-- Distinct authorities: **109**
-    - Cases: 90 authorities, 190 occurrences
+- Distinct authorities: **108**
+    - Cases: 89 authorities, 190 occurrences
     - Constitutional Provisions: 1 authorities, 2 occurrences
     - Statutes: 9 authorities, 37 occurrences
     - Regulations: 6 authorities, 10 occurrences
@@ -13,6 +13,7 @@
 - Occurrences skipped inside printed-TOA region: **99**
 - Cross-run spans recovered (now marked): **3**
 - Occurrences truly unmappable (skipped): **0**
+- Printed TOA replaced: 110 paragraph(s)/table(s) removed, 0 section-break paragraph(s) preserved
 - TOA field categories emitted: Cases, Constitutional Provisions, Statutes, Regulations, Rules, Other Authorities
 
 ## Authorities by category
@@ -131,10 +132,8 @@
   short: `Nw. Immigrants Rts. Project` -- 1 occurrence(s)
 - **Orantes-Hernandez v. Thornburgh, 919 F.2d 549 (9th Cir. 1990)**  
   short: `Orantes-Hernandez` -- 1 occurrence(s)
-- **Oregon v. Trump, No. 3:25-cv-01756-IM, (D.Or. Nov. 7, 2025)**  
-  short: `Oregon` -- 2 occurrence(s)
 - **Oregon v. Trump, No. 3:25-cv-1756-IM, 2025 WL 3126773**  
-  short: `Oregon` -- 1 occurrence(s)
+  short: `Oregon` -- 3 occurrence(s)
 - **Ortega v. Bonnar, 415 F. Supp. 3d 963 (N.D. Cal. 2019)**  
   short: `Ortega` -- 2 occurrence(s)
 - **Pennsylvania Psychiatric Soc. v. Green Spring Health Servs., 280 F.3d 278 (3d Cir. 2002)**  
@@ -255,20 +254,21 @@
 
 ## Merged duplicate authorities
 
-Same case collapsed into one TOA row -- pincites (different pages), parallel reporters, or exact-WL duplicates. Dropped rows' occurrences fold into the kept row.
+Same case collapsed into one TOA row -- pincites (different pages), parallel reporters, exact-WL duplicates, or a docket-number cite of a case that also has a reporter cite. Dropped rows' occurrences fold into the kept row.
 
 - kept **Morrissey v. Brewer, 408 U.S. 471, 481, 92 S. Ct. 2593, 2600, 33 L. Ed. 2d 484 (1972)** — dropped duplicate(s): Morrissey v. Brewer, 408 U.S. 471 (1972), Morrissey v. Brewer, 408 U.S. 471, 481, 92 S. Ct. 2593, 2600, 33 L. Ed. 2d 484 (1972)
+- kept **Oregon v. Trump, No. 3:25-cv-1756-IM, 2025 WL 3126773** — dropped duplicate(s): Oregon v. Trump, No. 3:25-cv-01756-IM, (D.Or. Nov. 7, 2025)
 
 ## Likely-truncated names (verify/fix manually)
 
-eyecite's party detection dropped a leading phrase on these; the long cite starts mid-name. Verify against the source and fix by hand if needed.
+The party detection dropped a leading phrase on these (or picked up a lead-in); the long cite may start mid-name. Verify against the source and fix by hand if needed.
 
 - **Aerospace & Agr. Implement Workers of Am. v. Brock, 477 U.S. 274 (1986)**  (short: `Agr. Implement Workers  Am.`)
 - **Servs. (TOC), Inc., 528 U.S. 167 (2000)**  (short: `Servs. (TOC)`)
 
 ## Short-form resolutions (verify)
 
-Every Id./supra/short-case citation, in document order, with the parent authority it resolved to.
+Every Id./supra/short-case citation, in document order, with the parent authority it resolved to (the long cite actually stamped on it, after merging).
 
 - `IdCitation` 'Id.' -> (unresolved)
 - `IdCitation` 'Id.' -> (unresolved)

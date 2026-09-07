@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 
-from toa.model import Authority
+from toa.authority import Authority
 
 # Fed. R. Civ. P. 25(d)  /  Fed. R. Civ. Proc. 65(c)  /  Fed. R. Evid. 702
 # - set: Civ / Crim / App / Evid / Bankr
@@ -43,7 +43,6 @@ def find_rule_citations(full_text: str) -> list:
             long_cite=g["long"],
             short_cite=g["long"],
             category_label="Rules",
-            category_num=4,
             occurrences=g["occ"],
         ))
     return authorities

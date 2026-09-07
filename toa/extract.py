@@ -1,66 +1,246 @@
-"""Flatten a .docx body into one offset-addressable string.
+"""Flatten a .docx into one offset-addressable string, and locate the printed
+Table of Authorities inside it.
 
-For the demo docx (one run per paragraph, produced by build_demo_docx) this is
-trivial: walk doc.paragraphs, concatenate each paragraph's text, and put a
-single "\\n" separator between paragraphs. The returned `full_text` is the
-EXACT string that must be handed to eyecite -- `full_text[start:end]` for any
-run_index entry equals that run's text, so citation spans found by eyecite map
-straight back onto runs.
+`extract_runs` walks every paragraph in reading order -- the body (including
+paragraphs inside tables and text boxes), then the footnotes part, then the
+endnotes part -- and every text run inside each paragraph, INCLUDING runs
+nested in hyperlinks, tracked insertions, content controls and smart tags
+(python-docx's `Paragraph.runs` only yields direct children, which makes
+hyperlinked citations invisible). Paragraphs are joined with a single PARA_SEP.
 
-TODO: a real authored brief also carries citations in footnotes; a production
-version would additionally walk word/footnotes.xml and append those runs with
-their own offset spans. The demo brief is reflowed inline (pdftotext output) so
-it has no footnote parts -- body-only extraction is complete here.
+The returned `full_text` is the EXACT string that must be handed to eyecite:
+`full_text[start:end]` for any run_index entry equals that run's text, so
+citation spans map straight back onto run elements.
+
+Footnotes/endnotes: python-docx exposes them only as opaque blob parts, so we
+parse the XML ourselves, cache the tree on the part, and `commit_parts` must be
+called before `doc.save` to write the (possibly marked) tree back.
 """
 
 from __future__ import annotations
 
+import re
+from bisect import bisect_right
+from typing import NamedTuple
+
+from docx.opc.oxml import serialize_part_xml
+from docx.oxml import parse_xml
+from docx.oxml.ns import qn
+
 PARA_SEP = "\n"
+
+_W_P = qn("w:p")
+_W_R = qn("w:r")
+# runs under these ancestors are not visible document text: deleted tracked
+# changes, and the legacy fallback half of an mc:AlternateContent (which
+# duplicates the mc:Choice content)
+_SKIP_ANCESTORS = {
+    qn("w:del"),
+    "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback",
+}
+_NOTE_RELTYPES = {
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes":
+        "footnotes",
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships/endnotes":
+        "endnotes",
+}
+_TREE_ATTR = "_toa_xml_tree"
+
+
+# --------------------------------------------------------------------------
+# run extraction
+# --------------------------------------------------------------------------
+def _nearest_paragraph(elem):
+    parent = elem.getparent()
+    while parent is not None and parent.tag != _W_P:
+        parent = parent.getparent()
+    return parent
+
+
+def _is_skipped(run) -> bool:
+    parent = run.getparent()
+    while parent is not None:
+        if parent.tag in _SKIP_ANCESTORS:
+            return True
+        parent = parent.getparent()
+    return False
+
+
+def _paragraph_runs(p):
+    """Text runs belonging to paragraph element `p` (not to a paragraph nested
+    inside it, e.g. a text box), in document order."""
+    return [r for r in p.iter(_W_R)
+            if _nearest_paragraph(r) is p and not _is_skipped(r)]
+
+
+def note_parts(doc):
+    """[(kind, part, tree)] for the footnotes / endnotes parts present in
+    `doc`. The parsed tree is cached on the part so repeated calls (and
+    commit_parts) see the same, possibly mutated, element tree."""
+    found = []
+    for rel in doc.part.rels.values():
+        kind = _NOTE_RELTYPES.get(rel.reltype)
+        if kind is None or rel.is_external:
+            continue
+        part = rel.target_part
+        tree = getattr(part, _TREE_ATTR, None)
+        if tree is None:
+            tree = parse_xml(part.blob)
+            setattr(part, _TREE_ATTR, tree)
+        found.append((kind, part, tree))
+    return found
+
+
+def commit_parts(doc) -> None:
+    """Write any parsed footnotes/endnotes trees back into their parts. Must
+    run before doc.save() or marks stamped inside notes are lost."""
+    for _kind, part, tree in note_parts(doc):
+        part._blob = serialize_part_xml(tree)
+
+
+def _roots(doc):
+    yield "body", doc.element.body
+    for kind, _part, tree in note_parts(doc):
+        yield kind, tree
 
 
 def extract_runs(doc):
     """Return (full_text, run_index).
 
-    run_index is a list of dicts {"start", "end", "para", "run"} in document
-    reading order, one entry per text run, such that
-        full_text[entry["start"]:entry["end"]] == entry-run's text.
-    Paragraphs are joined by a single PARA_SEP; the separator length is
-    accounted for in the running offset so full_text stays consistent.
+    run_index is a list of dicts in document reading order, one per text run:
+        start, end   span of the run's text in full_text
+        run          the <w:r> element
+        p            the <w:p> element that owns the run
+        part         "body" | "footnotes" | "endnotes"
+        text         exact run text (w:br -> "\\n", w:tab -> "\\t"); the
+                     run-splitter in inject.py must rebuild from THIS
     """
     parts: list[str] = []
     run_index: list[dict] = []
     offset = 0
-    paragraphs = doc.paragraphs
-    for p_i, para in enumerate(paragraphs):
-        for run in para.runs:
-            text = run.text
-            start = offset
-            end = offset + len(text)
-            run_index.append({
-                "start": start,
-                "end": end,
-                "para": para,
-                "run": run._r,
-                # exact python-docx Run.text (w:br -> "\n", w:tab -> "\t"); the
-                # run-splitter in inject.py must rebuild from THIS, not itertext.
-                "text": text,
-            })
-            parts.append(text)
-            offset = end
-        # separator between paragraphs (not after the last one)
-        if p_i != len(paragraphs) - 1:
-            parts.append(PARA_SEP)
-            offset += len(PARA_SEP)
+    first = True
+    for part_kind, root in _roots(doc):
+        for p in root.iter(_W_P):
+            if not first:
+                parts.append(PARA_SEP)
+                offset += len(PARA_SEP)
+            first = False
+            for run in _paragraph_runs(p):
+                text = run.text
+                run_index.append({
+                    "start": offset,
+                    "end": offset + len(text),
+                    "run": run,
+                    "p": p,
+                    "part": part_kind,
+                    "text": text,
+                })
+                parts.append(text)
+                offset += len(text)
     return "".join(parts), run_index
 
 
-def find_run_at(run_index, offset):
-    """Return the run_index entry whose [start, end) contains `offset`, or None.
+class RunLocator:
+    """O(log n) offset -> run_index entry lookup (entries are in ascending,
+    non-overlapping offset order)."""
 
-    A paragraph-separator position (between two runs) belongs to no run and
-    returns None -- callers treat that as a cross-run / unmappable span.
-    """
-    for entry in run_index:
+    def __init__(self, run_index):
+        self._entries = run_index
+        self._starts = [e["start"] for e in run_index]
+
+    def find(self, offset):
+        """The entry whose [start, end) contains `offset`, or None. A
+        paragraph-separator position belongs to no run and returns None."""
+        i = bisect_right(self._starts, offset) - 1
+        if i < 0:
+            return None
+        entry = self._entries[i]
         if entry["start"] <= offset < entry["end"]:
             return entry
+        return None
+
+
+def find_run_at(run_index, offset):
+    """Convenience wrapper over RunLocator for one-off lookups."""
+    return RunLocator(run_index).find(offset)
+
+
+# --------------------------------------------------------------------------
+# printed-TOA region
+# --------------------------------------------------------------------------
+class ToaRegion(NamedTuple):
+    """Where the printed Table of Authorities sits in full_text.
+
+    start        offset of the "TABLE OF AUTHORITIES" heading text
+    end          offset of the heading that ends the printed TOA (the body's
+                 first heading, or a TABLE OF CONTENTS that follows the TOA).
+                 [start, end) is what gets REPLACED by live TOA fields.
+    front_start  start of the front matter to SKIP when marking: the TABLE OF
+                 CONTENTS heading when one precedes the TOA, else `start`.
+                 A TOC line such as "Defendants are wrong about 8 U.S.C.
+                 § 1252(f)" must not earn § 1252 a TA mark on page ii.
+    body_start   first body heading after the TOA; marking resumes here.
+    """
+    start: int
+    end: int
+    front_start: int
+    body_start: int
+
+    @property
+    def skip_span(self):
+        return (self.front_start, self.body_start)
+
+
+_TOA_HEADING_RE = re.compile(r"table\s+of\s+authorities\s*:?", re.IGNORECASE)
+_TOC_HEADING_RE = re.compile(r"table\s+of\s+contents\s*:?", re.IGNORECASE)
+# a heading line that starts the body. Optional "I." / "1." / "A." prefix.
+_BODY_HEADING_RE = re.compile(
+    r"(?:[IVXLC]+\.|\d+\.|[A-Z]\.)?\s*"
+    r"(?:introduction|preliminary\s+statement|statement\s+of\s+the\s+case|"
+    r"statement\s+of\s+facts|summary\s+of\s+(?:the\s+)?argument|argument|"
+    r"background|statement)\s*\.?",
+    re.IGNORECASE,
+)
+
+
+def _lines(full_text: str):
+    """(offset_of_first_nonspace, stripped_text) for every line."""
+    pos = 0
+    for raw in full_text.split("\n"):
+        stripped = raw.strip()
+        lead = len(raw) - len(raw.lstrip())
+        yield pos + lead, stripped
+        pos += len(raw) + 1
+
+
+def find_toa_region(full_text: str):
+    """Locate the printed TOA, or None.
+
+    Headings are matched as WHOLE LINES, so a table-of-contents entry such as
+    "TABLE OF AUTHORITIES ..... iii" (dot leaders + page number) is never taken
+    for the heading. When several candidate headings precede a valid end
+    heading, the LAST one wins -- the real heading sits after any TOC entry.
+    """
+    headings: list[int] = []
+    tocs: list[int] = []
+    bodies: list[int] = []
+    for off, line in _lines(full_text):
+        if not line:
+            continue
+        if _TOA_HEADING_RE.fullmatch(line):
+            headings.append(off)
+        elif _TOC_HEADING_RE.fullmatch(line):
+            tocs.append(off)
+        elif _BODY_HEADING_RE.fullmatch(line):
+            bodies.append(off)
+    for h in reversed(headings):
+        body_after = [b for b in bodies if b > h]
+        if not body_after:
+            continue
+        body_start = body_after[0]
+        toc_after = [t for t in tocs if h < t < body_start]
+        end = toc_after[0] if toc_after else body_start
+        toc_before = [t for t in tocs if t < h]
+        front_start = toc_before[-1] if toc_before else h
+        return ToaRegion(h, end, front_start, body_start)
     return None

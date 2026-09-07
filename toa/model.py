@@ -1,9 +1,11 @@
-"""Authority model + eyecite-driven authority extraction.
+"""eyecite-driven authority extraction.
 
-An Authority is one row of the Table of Authorities: a canonical `long_cite`
-(the exact string Word groups TOA rows by -- MUST be byte-identical across every
-occurrence), a `short_cite`, a category, and the list of run-offset spans where
-a TA mark should be stamped.
+Runs eyecite over full_text, resolves short forms back to their parents, builds
+one Authority row per resolved cluster (with a canonical `long_cite` that is
+byte-identical across every occurrence -- Word groups TOA rows by exact \\l
+match), merges same-case duplicates (pincites, parallel reporters, exact-WL),
+then appends the regex-detector rows eyecite cannot see (docket-number cases,
+letter-suffixed statutes, constitutional provisions, federal rules).
 """
 
 from __future__ import annotations
@@ -18,20 +20,38 @@ from eyecite.models import (
     FullLawCitation,
 )
 
+from toa.authority import Authority, prefix_looks_truncated
 from toa.classify import classify
+from toa.constitution import find_constitutional_citations
+from toa.docket import find_docket_citations, normalize_docket
+from toa.rules import find_rule_citations
+from toa.statute import find_statute_supplements
 
 
 @dataclass
-class Authority:
-    long_cite: str
-    short_cite: str
-    category_label: str
-    category_num: int
-    # each occurrence is a (start, end) span into full_text
-    occurrences: list = field(default_factory=list)
-    # set when the party name was likely truncated by eyecite / capture (a
-    # dropped leading phrase) -- surfaced in the audit, not auto-fixed
-    truncated: bool = False
+class AuthorityResult:
+    """Everything build_authorities knows, for marking and the audit.
+
+    authorities  one Authority per TOA row (after merging), detectors included
+    cites        the raw eyecite citation list (document order)
+    resolved     {Resource: [occurrence citations]} from resolve_citations
+    merges       list of (kept_long_cite, [dropped_labels]) -- pincite, parallel
+                 reporter, exact-WL, and docket-vs-reporter merges
+    excluded_dockets  docket long_cites dropped by exclude_declaration_dockets
+    """
+
+    authorities: list = field(default_factory=list)
+    cites: list = field(default_factory=list)
+    resolved: dict = field(default_factory=dict)
+    merges: list = field(default_factory=list)
+    excluded_dockets: list = field(default_factory=list)
+
+    def occurrence_map(self) -> dict:
+        """{id(eyecite citation object): Authority} for every occurrence that
+        was actually stamped, AFTER merging -- so the audit names the same
+        parent long_cite that the docx carries."""
+        return {id(src): auth
+                for auth in self.authorities for src in auth.sources}
 
 
 def format_long_cite(full_citation) -> str:
@@ -160,6 +180,12 @@ def verbatim_long_cite(anchor, full_text: str):
     return normalized
 
 
+def case_long_cite(anchor, full_text: str) -> str:
+    """The long_cite stamped for a case cluster: verbatim source text when the
+    sanity checks pass, else the reconstructed form."""
+    return verbatim_long_cite(anchor, full_text) or format_long_cite(anchor)
+
+
 def format_short_cite(full_citation, long_cite: str) -> str:
     """Short form for the TA \\s switch: plaintiff name for cases, matched text
     for laws. Falls back to the first comma-delimited chunk of the long cite."""
@@ -241,6 +267,22 @@ def _reporter_cite(anchor) -> str:
 
 
 _WL_RE = re.compile(r"\b\d{4}\s+WL\s+\d+\b")
+# chars between two mark anchors that count as "the same citation"
+_SAME_CITE_REACH = 80
+
+
+def _merge_cluster(cluster, merges, label=lambda a: a.long_cite):
+    """Fold a cluster of same-case Authority rows into the most complete one
+    (longest long_cite); record the merge. Returns the survivor."""
+    canonical = max(cluster, key=lambda a: len(a.long_cite))
+    dropped = []
+    for member in cluster:
+        if member is canonical:
+            continue
+        canonical.absorb(member)
+        dropped.append(label(member))
+    merges.append((canonical.long_cite, dropped))
+    return canonical
 
 
 def _merge_case_pincites(built):
@@ -287,8 +329,7 @@ def _merge_case_pincites(built):
         if len(items) > 1:
             dropped = []
             for auth, _anchor, pg in items[1:]:
-                kept.occurrences = kept.occurrences + auth.occurrences
-                kept.truncated = kept.truncated or auth.truncated
+                kept.absorb(auth)
                 dropped.append(str(pg))
             merges.append((kept.long_cite, dropped))
         cases.append({"auth": kept,
@@ -320,17 +361,8 @@ def _merge_case_pincites(built):
                     cluster.append(group[j])
                     used[j] = True
             if len(cluster) > 1:
-                # keep the most complete (longest) long_cite as canonical
-                canonical = max(cluster, key=lambda c: len(c["auth"].long_cite))
-                dropped = []
-                for member in cluster:
-                    if member is canonical:
-                        continue
-                    canonical["auth"].occurrences = (
-                        canonical["auth"].occurrences + member["auth"].occurrences)
-                    dropped.append(member["auth"].long_cite)
-                merges.append((canonical["auth"].long_cite, dropped))
-                survivors.append(canonical)
+                canonical_auth = _merge_cluster([c["auth"] for c in cluster], merges)
+                survivors.append(next(c for c in cluster if c["auth"] is canonical_auth))
             else:
                 survivors.append(ci)
 
@@ -359,34 +391,61 @@ def _merge_case_pincites(built):
                     cluster.append(cj)
                     wl_used[j] = True
         if len(cluster) > 1:
-            canonical = max(cluster, key=lambda c: len(c["auth"].long_cite))
-            dropped = []
-            for member in cluster:
-                if member is canonical:
-                    continue
-                canonical["auth"].occurrences = (
-                    canonical["auth"].occurrences + member["auth"].occurrences)
-                dropped.append(member["auth"].long_cite)
-            merges.append((canonical["auth"].long_cite, dropped))
-            final.append(canonical["auth"])
+            final.append(_merge_cluster([c["auth"] for c in cluster], merges))
         else:
             final.append(ci["auth"])
 
     return passthrough + final, merges
 
 
-def build_authorities(full_text: str, exclude_declaration_dockets: bool = False):
-    """Return (authorities, cites, resolved, merges, excluded_dockets).
+def _merge_docket_rows(authorities, docket_auths, merges):
+    """A case cited by BOTH a reporter/WL cite and a docket number (e.g.
+    "Oregon v. Trump, No. 3:25-cv-01756-IM, 2025 WL 3126773") reaches us twice:
+    once from eyecite and once from the docket detector. Fold the docket row
+    into the existing case row when the existing long_cite carries the same
+    docket number (leading zeros ignored), or when the party keys are identical
+    AND the existing row names no docket at all (two suits with the same
+    caption but different docket numbers stay distinct). Returns the docket
+    rows that remain."""
+    remaining = []
+    cases = [a for a in authorities if a.category_label == "Cases"]
+    for d in docket_auths:
+        dn = normalize_docket(d.long_cite)
+        party = _party_key(d.long_cite)
+        match = None
+        for a in cases:
+            a_dn = normalize_docket(a.long_cite)
+            if dn and a_dn == dn:
+                match = a
+                break
+            if a_dn is None and _party_key(a.long_cite) == party:
+                match = a
+                break
+        if match is None:
+            remaining.append(d)
+            continue
+        # a docket number printed inside the SAME citation as the reporter cite
+        # ("No. 3:25-cv-1756-IM, 2025 WL 3126773") would otherwise earn a second
+        # mark a few characters from the first; keep only docket occurrences
+        # that are not within one citation's reach of an existing mark
+        d.occurrences = [
+            span for span in d.occurrences
+            if not any(abs(span[1] - o[1]) <= _SAME_CITE_REACH
+                       for o in match.occurrences)
+        ]
+        match.absorb(d)
+        merges.append((match.long_cite, [d.long_cite]))
+    return remaining
 
-    - cites    : the raw eyecite citation list (document order)
-    - resolved : {Resource: [occurrence citations]} from resolve_citations
-    - authorities: one Authority per resolved cluster (anchored on the cluster's
-      full citation), PLUS docket-number companion cases, AFTER same-case
-      pincite merging. occurrences collect EVERY member's .span() (full + id +
-      supra + short). Clusters whose anchor can't be categorized are skipped.
-    - merges   : list of (kept_long_cite, [dropped_pages]) from the pincite merge
-    - excluded_dockets: docket long_cites dropped when exclude_declaration_dockets
-      is set (all-declaration-context dockets, e.g. Clear Clinic v. Noem)
+
+def build_authorities(full_text: str,
+                      exclude_declaration_dockets: bool = False) -> AuthorityResult:
+    """Run the whole extraction and return an AuthorityResult.
+
+    One Authority per resolved eyecite cluster (anchored on the cluster's full
+    citation), AFTER same-case merging, PLUS the detector rows. occurrences
+    collect EVERY member's .span() (full + id + supra + short). Clusters whose
+    anchor can't be categorized are skipped.
     """
     cites = get_citations(full_text)
     resolved = resolve_citations(cites)
@@ -401,52 +460,47 @@ def build_authorities(full_text: str, exclude_declaration_dockets: bool = False)
             anchor, (FullCaseCitation, FullLawCitation, FullJournalCitation)
         ):
             continue
-        label, num = classify(anchor)
+        label = classify(anchor)
         # Cases: prefer the verbatim source text (full_span). Laws/journals:
         # matched_text via format_long_cite is already correct ("8 U.S.C. §
         # 1357"). Compute long_cite ONCE from the anchor and stamp it on every
         # occurrence (short/id/supra) -- the identical-\l grouping rule.
         if isinstance(anchor, FullCaseCitation):
-            long_cite = verbatim_long_cite(anchor, full_text) \
-                or format_long_cite(anchor)
-            trunc = _truncated_by_context(anchor, full_text)
+            long_cite = case_long_cite(anchor, full_text)
+            trunc = (_truncated_by_context(anchor, full_text)
+                     or prefix_looks_truncated(long_cite))
         else:
             long_cite = format_long_cite(anchor)
             trunc = False
-        short_cite = format_short_cite(anchor, long_cite)
-        spans = [occ.span() for occ in occurrences]
         built.append((
             Authority(
                 long_cite=long_cite,
-                short_cite=short_cite,
+                short_cite=format_short_cite(anchor, long_cite),
                 category_label=label,
-                category_num=num,
-                occurrences=spans,
+                occurrences=[occ.span() for occ in occurrences],
                 truncated=trunc,
+                sources=list(occurrences),
             ),
             anchor,
         ))
 
     authorities, merges = _merge_case_pincites(built)
 
-    # append docket-number companion cases (invisible to eyecite) before marking
-    from toa.docket import find_docket_citations
+    # docket-number companion cases (invisible to eyecite), folded into an
+    # existing reporter/WL row for the same case where one exists
     docket_auths, excluded_dockets = find_docket_citations(
         full_text, exclude_declaration=exclude_declaration_dockets)
-    authorities.extend(docket_auths)
+    authorities.extend(_merge_docket_rows(authorities, docket_auths, merges))
 
-    # append letter-suffixed U.S.C. sections eyecite drops (e.g. § 1229a), only
-    # if not already present as an eyecite-derived statute authority
-    from toa.statute import find_statute_supplements
+    # letter-suffixed U.S.C. sections eyecite drops (e.g. § 1229a), only if not
+    # already present as an eyecite-derived statute authority
     existing = {a.long_cite for a in authorities}
     for supp in find_statute_supplements(full_text):
         if supp.long_cite not in existing:
             authorities.append(supp)
 
-    # append constitutional-provision + federal-rule citations (eyecite parses
+    # constitutional-provision + federal-rule citations (eyecite parses
     # neither). Dedup by mark-anchor span in case eyecite ever overlaps.
-    from toa.constitution import find_constitutional_citations
-    from toa.rules import find_rule_citations
     marked_spans = {s for a in authorities for s in a.occurrences}
     for extra in (find_constitutional_citations(full_text)
                   + find_rule_citations(full_text)):
@@ -455,4 +509,4 @@ def build_authorities(full_text: str, exclude_declaration_dockets: bool = False)
         authorities.append(extra)
         marked_spans.update(extra.occurrences)
 
-    return authorities, cites, resolved, merges, excluded_dockets
+    return AuthorityResult(authorities, cites, resolved, merges, excluded_dockets)

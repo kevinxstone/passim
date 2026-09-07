@@ -6,12 +6,14 @@ TOA field itself is a complex field (begin/instrText/separate/end). Do not
 change the encoding -- see spikes/README.md and spikes/diagnostic.py.
 
 Only additions vs the spike: `make_text_run` (a run-splitting helper used by
-inject.py) and the module docstring. The field builders are untouched.
+inject.py), field-code escaping of backslashes, and the module docstring. The
+field encoding itself is untouched.
 """
 
 from __future__ import annotations
 
 import re
+from copy import deepcopy
 
 from docx import Document
 from docx.oxml import OxmlElement
@@ -55,6 +57,12 @@ def _text(value: str):
     return t
 
 
+def _escape_field_arg(value: str) -> str:
+    """Escape a quoted field-code argument: backslash first (it is the field
+    escape character), then the embedded double quotes."""
+    return value.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def ta_field_simple(long_cite: str, short_cite: str, category: int = 1):
     """A TA mark as a SINGLE w:fldSimple element (hidden).
 
@@ -64,8 +72,8 @@ def ta_field_simple(long_cite: str, short_cite: str, category: int = 1):
     authorities entries found". The TOA field itself still works as a complex
     field; only the TA marks must be fldSimple. See spikes/diagnostic.py.
     """
-    ell = long_cite.replace('"', r"\"")
-    ess = short_cite.replace('"', r"\"")
+    ell = _escape_field_arg(long_cite)
+    ess = _escape_field_arg(short_cite)
     instr = f' TA \\l "{ell}" \\s "{ess}" \\c {category} '
     fs = OxmlElement("w:fldSimple")
     fs.set(qn("w:instr"), instr)
@@ -148,14 +156,18 @@ def set_update_fields(doc: Document):
 # Run-splitting helper (NEW -- used by inject.py to split a run around a
 # citation and re-emit the text on either side)
 # --------------------------------------------------------------------------
-def make_text_run(text: str):
+def make_text_run(text: str, rpr=None):
     """Build a <w:r> element carrying `text`, mirroring python-docx's own
     Run.text setter: literal "\\n" -> <w:br/>, "\\t" -> <w:tab/>, everything
-    else into an xml:space="preserve" <w:t>. Returns None for empty text so
-    callers can skip inserting an empty run."""
+    else into an xml:space="preserve" <w:t>. `rpr` (the original run's
+    <w:rPr>) is deep-copied in first so italics / fonts / sizes survive the
+    split. Returns None for empty text so callers can skip inserting an empty
+    run."""
     if text == "":
         return None
     r = OxmlElement("w:r")
+    if rpr is not None:
+        r.append(deepcopy(rpr))
     for part in re.split(r"([\n\t])", text):
         if part == "\n":
             r.append(OxmlElement("w:br"))

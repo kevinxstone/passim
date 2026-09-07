@@ -1,144 +1,274 @@
-"""Unit tests for the TOA auto-marking package."""
+"""Unit + integration tests for the TOA auto-marking package.
+
+Run with `python -m pytest` from the repo root (pyproject.toml puts the root on
+sys.path).
+"""
 
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import pytest
-from eyecite import get_citations, resolve_citations
+from docx import Document
+from docx.opc.packuri import PackURI
+from docx.opc.part import Part
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from eyecite import get_citations
 
-# make the repo root importable when pytest is run from anywhere
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from toa.classify import CATEGORY_NUMBERS, classify  # noqa: E402
-from toa.docket import find_docket_citations  # noqa: E402
-from toa.extract import find_run_at  # noqa: E402
-from toa.inject import find_toa_region  # noqa: E402
-from toa.model import (  # noqa: E402
-    build_authorities,
-    extend_party_name,
-    format_long_cite,
+from toa.additional import load_additional_authorities
+from toa.authority import Authority, prefix_looks_truncated
+from toa.classify import CATEGORY_NUMBERS, classify
+from toa.constitution import find_constitutional_citations
+from toa.docket import find_docket_citations, normalize_docket
+from toa.extract import (
+    commit_parts,
+    extract_runs,
+    find_run_at,
+    find_toa_region,
 )
+from toa.fields import set_update_fields, ta_field_simple
+from toa.inject import FALLBACK_HEADING, PLACEHOLDER, mark_document
+from toa.model import build_authorities, extend_party_name, format_long_cite
+from toa.rules import find_rule_citations
+from toa.statute import find_statute_supplements
+
+ROOT = Path(__file__).resolve().parent.parent
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 
 
+# --------------------------------------------------------------------------
+# helpers
+# --------------------------------------------------------------------------
+def _ta_instrs(doc) -> list[str]:
+    """Every TA field code in the body (document order)."""
+    return [fs.get(qn("w:instr")) for fs in doc.element.body.iter(qn("w:fldSimple"))
+            if " TA " in fs.get(qn("w:instr"), "")]
+
+
+def _body_texts(doc) -> list[str]:
+    return [p.text for p in doc.paragraphs]
+
+
+def _front_matter_doc():
+    """A docx whose TOC lists the TOA (dot leaders + page), followed by the
+    real TOA heading, its body lines, a section-break paragraph, and the
+    body. Returns (doc, toc_lines)."""
+    doc = Document()
+    doc.add_paragraph("TABLE OF CONTENTS")
+    toc = [
+        "TABLE OF AUTHORITIES ........................ iii",
+        "I. DEFENDANTS ARE WRONG ABOUT 8 U.S.C. § 1252(f) ........ 4",
+        "INTRODUCTION ........................ 1",
+    ]
+    for line in toc:
+        doc.add_paragraph(line)
+    doc.add_paragraph("TABLE OF AUTHORITIES")
+    doc.add_paragraph("Cases")
+    doc.add_paragraph("Arizona v. United States, 567 U.S. 387 (2012) ....... 3")
+    sect_p = doc.add_paragraph("Bennett v. Spear, 520 U.S. 154 (1997) ....... 5")
+    sect_p._p.get_or_add_pPr().append(OxmlElement("w:sectPr"))
+    doc.add_paragraph("INTRODUCTION")
+    doc.add_paragraph("As held in Arizona v. United States, 567 U.S. 387 (2012), "
+                      "and under 8 U.S.C. § 1252(f), the point stands. Id. at 400.")
+    return doc, toc
+
+
+def _add_footnotes_part(doc, footnote_text: str, ref_para):
+    """Attach a footnotes.xml part (separator, continuation, one real footnote
+    with `footnote_text`) and a reference to it at the end of `ref_para`."""
+    xml = f"""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:footnotes xmlns:w="{W_NS}">
+  <w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>
+  <w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>
+  <w:footnote w:id="1">
+    <w:p>
+      <w:r><w:rPr><w:rStyle w:val="FootnoteReference"/></w:rPr><w:footnoteRef/></w:r>
+      <w:r><w:t xml:space="preserve"> {footnote_text}</w:t></w:r>
+    </w:p>
+  </w:footnote>
+</w:footnotes>"""
+    part = Part(PackURI("/word/footnotes.xml"),
+                "application/vnd.openxmlformats-officedocument."
+                "wordprocessingml.footnotes+xml",
+                xml.encode("utf-8"), doc.part.package)
+    doc.part.relate_to(
+        part,
+        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footnotes")
+    r = OxmlElement("w:r")
+    ref = OxmlElement("w:footnoteReference")
+    ref.set(qn("w:id"), "1")
+    r.append(ref)
+    ref_para._p.append(r)
+    return part
+
+
+# --------------------------------------------------------------------------
+# model / eyecite
+# --------------------------------------------------------------------------
 def test_identical_long_cite_across_full_id_short_cluster():
     """The #1 correctness rule: every occurrence of an authority (full + id +
-    short) must carry the SAME \\l long-cite string so Word groups one TOA row.
-
-    An Authority stores exactly one `long_cite` and a list of occurrence spans,
-    so all its occurrences share that string by construction; here we assert the
-    cluster collapsed a full + id + short into one row with one long_cite.
-    """
+    short) must carry the SAME \\l long-cite string so Word groups one TOA row."""
     text = (
         "The Court addressed this in Arizona v. United States, 567 U.S. 387, "
         "408 (2012). Id. at 410. Later, 567 U.S. at 415 clarified the point."
     )
-    authorities, cites, resolved, merges, _excl = build_authorities(text)
-
-    # find the Arizona cluster
-    arizona = [a for a in authorities if "Arizona v. United States" in a.long_cite]
+    result = build_authorities(text)
+    arizona = [a for a in result.authorities
+               if "Arizona v. United States" in a.long_cite]
     assert len(arizona) == 1, "expected exactly one Arizona authority row"
     auth = arizona[0]
-
-    # full + id + short => at least 3 occurrences resolved into this ONE row,
-    # all sharing the single long_cite stored on the Authority
     assert len(auth.occurrences) >= 3
+    assert len(auth.sources) == len(auth.occurrences)
     assert isinstance(auth.long_cite, str) and auth.long_cite
 
 
 def test_case_long_cite_is_verbatim_full_span():
     """Case long_cite is the whitespace-normalized verbatim full_span text
-    (carries court + year), NOT the reconstructed-from-metadata form; and every
-    occurrence of the authority shares that identical \\l string."""
+    (carries court + year), NOT the reconstructed-from-metadata form."""
     text = (
         "As held in Alliance for the Wild Rockies v. Cottrell, 632 F.3d 1127 "
         "(9th Cir. 2011), the standard is clear. See id. at 1131."
     )
-    authorities, cites, resolved, merges, _excl = build_authorities(text)
-
-    rows = [a for a in authorities if "Cottrell" in a.long_cite]
+    result = build_authorities(text)
+    rows = [a for a in result.authorities if "Cottrell" in a.long_cite]
     assert len(rows) == 1
     auth = rows[0]
-
-    # the verbatim source text includes the court + full year parenthetical
     assert "632 F.3d 1127 (9th Cir. 2011)" in auth.long_cite
-    # eyecite's own reconstruction drops the court -> the two differ
     anchor = next(
         (getattr(r, "citation", None) or occ[0])
-        for r, occ in resolved.items()
+        for r, occ in result.resolved.items()
         if "1127" in (getattr(r, "citation", None) or occ[0]).matched_text()
     )
     assert auth.long_cite != format_long_cite(anchor)
     assert "(9th Cir. 2011)" not in format_long_cite(anchor)
-
-    # full + id resolved into one row => one shared long_cite
     assert len(auth.occurrences) >= 2
 
 
 def test_classify_category_mapping():
     def kind(text):
-        c = get_citations(text)[0]
-        return classify(c)
+        return classify(get_citations(text)[0])
 
-    # case
-    assert kind("Arizona v. United States, 567 U.S. 387 (2012)") == \
-        ("Cases", CATEGORY_NUMBERS["Cases"])
-    # statute
-    assert kind("8 U.S.C. § 1357(a)(2)") == \
-        ("Statutes", CATEGORY_NUMBERS["Statutes"])
-    # regulation
-    assert kind("8 C.F.R. § 287.8(c)(2)(i)") == \
-        ("Regulations", CATEGORY_NUMBERS["Regulations"])
-
+    assert kind("Arizona v. United States, 567 U.S. 387 (2012)") == "Cases"
+    assert kind("8 U.S.C. § 1357(a)(2)") == "Statutes"
+    assert kind("8 C.F.R. § 287.8(c)(2)(i)") == "Regulations"
     # category numbers follow Word's standard slots
     assert CATEGORY_NUMBERS["Cases"] == 1
     assert CATEGORY_NUMBERS["Regulations"] == 6
     assert CATEGORY_NUMBERS["Constitutional Provisions"] == 7
 
 
-def test_find_toa_region_returns_span():
+def test_category_num_is_derived_from_label():
+    a = Authority("Fed. R. Civ. P. 65(c)", "Fed. R. Civ. P. 65(c)", "Rules")
+    assert a.category_num == 4
+    a.category_label = "Cases"
+    assert a.category_num == 1
+
+
+def test_pincite_merge_collapses_bennett_to_lowest_page():
+    """Bennett v. Spear cited at 520 U.S. 154 and again at 520 U.S. 178 (a
+    pincite) collapses into ONE authority keyed on the lowest page (154)."""
     text = (
-        "CAPTION STUFF\n"
-        "TABLE OF CONTENTS\n"
-        "INTRODUCTION .... 1\n"          # first INTRODUCTION = TOC line
-        "TABLE OF AUTHORITIES\n"
-        "Arizona v. United States, 567 U.S. 387 ... 3\n"
-        "INTRODUCTION\n"                 # second INTRODUCTION = body heading
-        "In the District of Oregon ..."
+        "The zone-of-interests test governs. Bennett v. Spear, 520 U.S. 154, "
+        "162 (1997). The Court elaborated in Bennett v. Spear, 520 U.S. 178 "
+        "(1997), on the standard."
     )
-    region = find_toa_region(text)
-    assert region is not None
-    start, end = region
-    # region starts at the TOA heading, ends at the body INTRODUCTION
-    assert text[start:].lower().startswith("table of authorities")
-    assert text.lower().find("introduction", start) == end
-    # the TOC INTRODUCTION (before the heading) is NOT the end anchor
-    assert end > start
+    result = build_authorities(text)
+    bennett = [a for a in result.authorities if "Bennett v. Spear" in a.long_cite]
+    assert len(bennett) == 1, "the pincite pair must collapse to one row"
+    assert "520 U.S. 154" in bennett[0].long_cite
+    assert len(bennett[0].occurrences) >= 2
+    assert any("178" in dropped for _kept, dropped in result.merges)
 
-    assert find_toa_region("no headings at all here") is None
-
-
-def test_find_run_at_boundary():
-    # three runs laid end-to-end: [0,5) [5,10) [10,15)
-    run_index = [
-        {"start": 0, "end": 5, "para": None, "run": "A", "text": "aaaaa"},
-        {"start": 5, "end": 10, "para": None, "run": "B", "text": "bbbbb"},
-        {"start": 10, "end": 15, "para": None, "run": "C", "text": "ccccc"},
-    ]
-    # start is inclusive
-    assert find_run_at(run_index, 0)["run"] == "A"
-    assert find_run_at(run_index, 4)["run"] == "A"
-    # end is exclusive -> offset 5 belongs to the NEXT run, not "A"
-    assert find_run_at(run_index, 5)["run"] == "B"
-    assert find_run_at(run_index, 9)["run"] == "B"
-    assert find_run_at(run_index, 10)["run"] == "C"
-    assert find_run_at(run_index, 14)["run"] == "C"
-    # past the end -> None
-    assert find_run_at(run_index, 15) is None
-    assert find_run_at(run_index, -1) is None
+    # conservative: same volume+reporter, DIFFERENT party must NOT merge
+    text2 = ("See Alpha v. Beta, 500 U.S. 100 (1990). But see Gamma v. Delta, "
+             "500 U.S. 200 (1990).")
+    us_cases = [a for a in build_authorities(text2).authorities
+                if "500 U.S." in a.long_cite]
+    assert len(us_cases) == 2, "different parties same reporter must not merge"
 
 
+def test_audit_map_names_the_kept_row_after_merge():
+    """An Id. that eyecite resolved to the DROPPED pincite row must map to the
+    kept row, so the audit names the long cite actually stamped."""
+    text = (
+        "The test governs. Bennett v. Spear, 520 U.S. 154, 162 (1997). The "
+        "Court elaborated in Bennett v. Spear, 520 U.S. 178 (1997), on the "
+        "standard. Id. at 180."
+    )
+    result = build_authorities(text)
+    occ_map = result.occurrence_map()
+    ids = [c for c in result.cites if type(c).__name__ == "IdCitation"]
+    assert ids, "eyecite should see the Id."
+    parent = occ_map[id(ids[0])]
+    assert "520 U.S. 154" in parent.long_cite
+    assert parent in result.authorities
+
+
+def test_dropped_prefixes_are_recovered_not_flagged():
+    text = (
+        "The standard appears in Ctr. for Food Safety v. Vilsack, 636 F.3d "
+        "1166 (9th Cir. 2011), and in Valle del Sol Inc. v. Whiting, 732 F.3d "
+        "1006 (9th Cir. 2013), and in United States ex rel. Accardi v. "
+        "Shaughnessy, 347 U.S. 260 (1954). By contrast, Arizona v. United "
+        "States, 567 U.S. 387 (2012), is captured cleanly."
+    )
+    result = build_authorities(text)
+
+    def row(needle):
+        return next(x for x in result.authorities if needle in x.long_cite)
+
+    assert row("Food Safety").long_cite.startswith("Ctr. for Food Safety")
+    assert row("Sol Inc.").long_cite.startswith("Valle del Sol Inc.")
+    assert row("Accardi").long_cite.startswith("United States ex rel. Accardi")
+    assert row("Arizona v. United States").long_cite.startswith(
+        "Arizona v. United States")
+    for needle in ("Food Safety", "Sol Inc.", "Accardi", "Arizona v. United"):
+        assert not row(needle).truncated
+
+
+def test_prefix_looks_truncated_heuristic():
+    assert prefix_looks_truncated("the Wild Rockies v. Cottrell, 632 F.3d 1127")
+    assert prefix_looks_truncated("for Food Safety v. Vilsack, 636 F.3d 1166")
+    assert prefix_looks_truncated("Declaration of Emily Ryo, Clear Clinic v. Noem")
+    assert not prefix_looks_truncated("Arizona v. United States, 567 U.S. 387")
+
+
+def test_extend_party_name_recovers_and_does_not_overextend():
+    text = "as noted in Alliance for the Wild Rockies v. Cottrell, 632 F.3d 1127"
+    span_start = text.index("the Wild Rockies")
+    assert text[extend_party_name(text, span_start):].startswith(
+        "Alliance for the Wild Rockies")
+
+    text2 = "See Arizona v. United States, 567 U.S. 387 (2012)."
+    span2 = text2.index("Arizona")
+    assert extend_party_name(text2, span2) == span2
+
+    text3 = "discussed in Bennett v. Spear, 520 U.S. 154 (1997)"
+    span3 = text3.index("Bennett")
+    assert extend_party_name(text3, span3) == span3
+
+
+def test_parallel_reporter_case_merges_to_one_row():
+    text = (
+        "The Court held in Morrissey v. Brewer, 408 U.S. 471, 481, 92 S. Ct. "
+        "2593, 2600, 33 L. Ed. 2d 484 (1972), that due process applies. Later "
+        "cited as Morrissey v. Brewer, 408 U.S. 471 (1972) again."
+    )
+    result = build_authorities(text)
+    morrissey = [a for a in result.authorities if "Morrissey" in a.long_cite]
+    assert len(morrissey) == 1, "parallel-reporter rows must collapse to one"
+    assert "92 S. Ct. 2593" in morrissey[0].long_cite
+    assert result.merges, "the parallel merge must be recorded"
+
+    text2 = "See Alpha v. Beta, 408 U.S. 1 (1972). And Gamma v. Delta, 408 U.S. 9 (1972)."
+    assert len([a for a in build_authorities(text2).authorities
+                if "408 U.S." in a.long_cite]) == 2
+
+
+# --------------------------------------------------------------------------
+# detectors
+# --------------------------------------------------------------------------
 DOCKET_STRING_CITE = (
     "Courts in this district have found probable cause lacking. See Pichardo "
     "Medina v. Hermosillo, 3:25-cv-02233-MC, Dkt. 15 at 3 (D. Or. 2025); "
@@ -151,159 +281,34 @@ DOCKET_STRING_CITE = (
 
 
 def test_docket_detector_captures_all_six():
-    """The six companion cases cited only by docket number (invisible to
-    eyecite) are detected, grouped by docket, and categorized as Cases."""
     auths, _excluded = find_docket_citations(DOCKET_STRING_CITE)
-    dockets = {a.long_cite.split("(")[0] for a in auths}
-    # each expected docket number appears in some long_cite
     expected = [
         "3:25-cv-02233-MC", "3:25-cv-2160-AB", "6:25-cv-02012-AA",
         "6:25-cv-02014-AA", "3:25-cv-01994-AB", "3:25-cv-01975-AN",
     ]
     for docket in expected:
-        assert any(docket in lc for lc in dockets), f"missing {docket}"
-    # all are Cases, category 1, and carry a mark anchor span
+        assert any(docket in a.long_cite for a in auths), f"missing {docket}"
     for a in auths:
         assert a.category_label == "Cases" and a.category_num == 1
         assert a.occurrences and all(len(s) == 2 for s in a.occurrences)
-    # short cite is the first party, no "et al."
     abd = next(a for a in auths if "6:25-cv-02014-AA" in a.long_cite)
     assert abd.short_cite == "A-B-D-"
-    # grouped by docket: exactly six distinct dockets here
     assert len({a.long_cite for a in auths}) == 6
 
 
-def test_pincite_merge_collapses_bennett_to_lowest_page():
-    """Bennett v. Spear cited at 520 U.S. 154 and again at 520 U.S. 178 (a
-    pincite) collapses into ONE authority keyed on the lowest page (154)."""
-    text = (
-        "The zone-of-interests test governs. Bennett v. Spear, 520 U.S. 154, "
-        "162 (1997). The Court elaborated in Bennett v. Spear, 520 U.S. 178 "
-        "(1997), on the standard."
-    )
-    authorities, cites, resolved, merges, _excl = build_authorities(text)
-    bennett = [a for a in authorities if "Bennett v. Spear" in a.long_cite]
-    assert len(bennett) == 1, "the pincite pair must collapse to one row"
-    assert "520 U.S. 154" in bennett[0].long_cite
-    assert "520 U.S. 178" not in bennett[0].long_cite.split("154")[0]
-    # occurrences from both cites folded in
-    assert len(bennett[0].occurrences) >= 2
-    # merge recorded, dropping page 178 (labels are strings)
-    assert any("178" in dropped for _kept, dropped in merges)
-
-    # conservative: same volume+reporter, DIFFERENT party must NOT merge
-    text2 = (
-        "See Alpha v. Beta, 500 U.S. 100 (1990). But see Gamma v. Delta, "
-        "500 U.S. 200 (1990)."
-    )
-    a2, _c, _r, _m, _e = build_authorities(text2)
-    us_cases = [a for a in a2 if "500 U.S." in a.long_cite]
-    assert len(us_cases) == 2, "different parties same reporter must not merge"
-
-
-def test_dropped_prefixes_are_recovered_not_flagged():
-    """Party prefixes eyecite drops at lowercase connectors are recovered by
-    backward-extension, so the long_cite is complete and NOT flagged. A
-    correctly-captured cite (Arizona v. United States) is likewise unflagged."""
-    text = (
-        "The standard appears in Ctr. for Food Safety v. Vilsack, 636 F.3d "
-        "1166 (9th Cir. 2011), and in Valle del Sol Inc. v. Whiting, 732 F.3d "
-        "1006 (9th Cir. 2013), and in United States ex rel. Accardi v. "
-        "Shaughnessy, 347 U.S. 260 (1954). By contrast, Arizona v. United "
-        "States, 567 U.S. 387 (2012), is captured cleanly."
-    )
-    authorities, cites, resolved, merges, _excl = build_authorities(text)
-
-    def row(needle):
-        return next(x for x in authorities if needle in x.long_cite)
-
-    # full names recovered
-    assert row("Food Safety").long_cite.startswith("Ctr. for Food Safety")
-    assert row("Sol Inc.").long_cite.startswith("Valle del Sol Inc.")
-    assert row("Accardi").long_cite.startswith("United States ex rel. Accardi")
-    assert row("Arizona v. United States").long_cite.startswith(
-        "Arizona v. United States")
-
-    # none of them flagged as truncated any more
-    for needle in ("Food Safety", "Sol Inc.", "Accardi", "Arizona v. United"):
-        assert not row(needle).truncated
-
-
-def test_extend_party_name_recovers_and_does_not_overextend():
-    """extend_party_name walks left over dropped connectors to recover the full
-    party name, but stops at citation signals like 'See '."""
-    # eyecite would start full_span at "the Wild Rockies"; recover the prefix
-    text = "as noted in Alliance for the Wild Rockies v. Cottrell, 632 F.3d 1127"
-    span_start = text.index("the Wild Rockies")
-    new_start = extend_party_name(text, span_start)
-    assert text[new_start:].startswith("Alliance for the Wild Rockies")
-
-    # a name introduced by "See " must NOT pull "See" into the party
-    text2 = "See Arizona v. United States, 567 U.S. 387 (2012)."
-    span2 = text2.index("Arizona")
-    new2 = extend_party_name(text2, span2)
-    assert new2 == span2  # unchanged -> not over-extended
-    assert not text2[new2:].startswith("See")
-
-    # already-complete name preceded by a lowercase non-connector: no change
-    text3 = "discussed in Bennett v. Spear, 520 U.S. 154 (1997)"
-    span3 = text3.index("Bennett")
-    assert extend_party_name(text3, span3) == span3
-
-
-def test_crossrun_span_is_marked_at_end_run():
-    """A citation whose span straddles two runs/paragraphs (reflow blank-line
-    split) is marked at the END run rather than skipped."""
-    from types import SimpleNamespace
-
-    from docx import Document
-    from toa.extract import extract_runs
-    from toa.inject import mark_document
-
-    doc = Document()
-    doc.add_paragraph("The court relied on United Farm Workers v. Noem, 785 F. Supp.")
-    doc.add_paragraph("3d 672 (E.D. Cal. 2025), for this proposition.")
-    full_text, run_index = extract_runs(doc)
-
-    # a synthetic authority whose span starts in para 1 and ends in para 2
-    start = full_text.index("785 F. Supp.")
-    end = full_text.index("3d 672") + len("3d 672")
-    assert "\n" in full_text[start:end]  # genuinely cross-run
-    auth = SimpleNamespace(
-        long_cite="United Farm Workers v. Noem, 785 F. Supp. 3d 672 (E.D. Cal. 2025)",
-        short_cite="United Farm Workers",
-        category_num=1,
-        category_label="Cases",
-        occurrences=[(start, end)],
-    )
-
-    audit = mark_document(doc, [auth], run_index, None, full_text)
-    assert audit["marked_crossrun"] == 1
-    assert audit["skipped_unmappable"] == 0
-
-    import re
-    xml = doc.part.element.xml
-    marks = re.findall(r'w:instr="([^"]*TA[^"]*)"', xml)
-    assert any("United Farm Workers" in m for m in marks)
-
-
 def test_declaration_docket_excluded_only_under_flag():
-    """A docket cited only via 'Declaration/filed at' is dropped under the flag
-    but retained without it; a companion (string-cite) docket is always kept."""
     text = (
         "Her declaration is filed at Clear Clinic, Inc, et al v. Noem, "
         "6:25-cv-01906-AA, Dkt. 78 (D. Or. 2025) and describes the pattern. "
         "See also A-B-D- et al. v. Wamsley, 6:25-cv-02014-AA, Dkt. 19 at 2-3 "
         "(D. Or. 2025)."
     )
-    # without the flag: both dockets present
     kept, excluded = find_docket_citations(text, exclude_declaration=False)
     kept_cites = " ".join(a.long_cite for a in kept)
-    assert "6:25-cv-01906-AA" in kept_cites   # Clear Clinic retained
-    assert "6:25-cv-02014-AA" in kept_cites   # companion retained
+    assert "6:25-cv-01906-AA" in kept_cites
+    assert "6:25-cv-02014-AA" in kept_cites
     assert excluded == []
 
-    # with the flag: Clear Clinic dropped, companion retained
     kept2, excluded2 = find_docket_citations(text, exclude_declaration=True)
     kept2_cites = " ".join(a.long_cite for a in kept2)
     assert "6:25-cv-01906-AA" not in kept2_cites
@@ -312,8 +317,6 @@ def test_declaration_docket_excluded_only_under_flag():
 
 
 def test_docket_capture_handles_no_prefix_and_et_al_periods():
-    """Fix 1: docket capture must handle a 'No.' prefix, 'et. al'/'et. al.'
-    (period after 'et'), and 1-3 letter judge suffixes (e.g. -IM)."""
     text = (
         "Courts agree. See J.Y.L.C. v. Bostock, No. 3:25-cv-02083-AB (D.Or. "
         "Nov. 12, 2025); Oregon v. Trump, No. 3:25-cv-01756-IM (D.Or. Nov. 7, "
@@ -322,113 +325,80 @@ def test_docket_capture_handles_no_prefix_and_et_al_periods():
     )
     auths, _excl = find_docket_citations(text)
     cites = " ".join(a.long_cite for a in auths)
-    assert "3:25-cv-02083-AB" in cites   # No. prefix
-    assert "3:25-cv-01756-IM" in cites   # No. prefix + -IM suffix
-    assert "6:25-cv-02014-AA" in cites   # et. al periods + ECF middle
+    assert "3:25-cv-02083-AB" in cites
+    assert "3:25-cv-01756-IM" in cites
+    assert "6:25-cv-02014-AA" in cites
     abd = next(a for a in auths if "6:25-cv-02014-AA" in a.long_cite)
     assert "Hermosillo" in abd.long_cite
 
 
-def test_parallel_reporter_case_merges_to_one_row():
-    """Fix 2: a case with parallel reporters (U.S. / S. Ct. / L. Ed. 2d) merges
-    into ONE authority; a different-party same-volume case does NOT merge."""
-    text = (
-        "The Court held in Morrissey v. Brewer, 408 U.S. 471, 481, 92 S. Ct. "
-        "2593, 2600, 33 L. Ed. 2d 484 (1972), that due process applies. Later "
-        "cited as Morrissey v. Brewer, 408 U.S. 471 (1972) again."
-    )
-    authorities, _c, _r, merges, _e = build_authorities(text)
-    morrissey = [a for a in authorities if "Morrissey" in a.long_cite]
-    assert len(morrissey) == 1, "parallel-reporter rows must collapse to one"
-    assert "92 S. Ct. 2593" in morrissey[0].long_cite  # kept the fullest form
-    assert merges, "the parallel merge must be recorded"
+def test_docket_leading_zero_variants_group_and_criminal_dockets_match():
+    assert normalize_docket("No. 3:25-cv-01756-IM") == normalize_docket("3:25-cv-1756-IM")
+    text = ("See Oregon v. Trump, No. 3:25-cv-01756-IM (D. Or. 2025). Later, "
+            "Oregon v. Trump, No. 3:25-cv-1756-IM (D. Or. 2025). And United "
+            "States v. Doe, 2:24-cr-00123-XYZ (D. Or. 2024).")
+    auths, _ = find_docket_citations(text)
+    oregon = [a for a in auths if "Oregon" in a.long_cite]
+    assert len(oregon) == 1 and len(oregon[0].occurrences) == 2
+    assert any("2:24-cr-00123-XYZ" in a.long_cite for a in auths)
 
-    # different party sharing a volume must stay separate
-    text2 = "See Alpha v. Beta, 408 U.S. 1 (1972). And Gamma v. Delta, 408 U.S. 9 (1972)."
-    a2, _c2, _r2, _m2, _e2 = build_authorities(text2)
-    assert len([a for a in a2 if "408 U.S." in a.long_cite]) == 2
+
+def test_docket_row_merges_into_reporter_row_for_same_case():
+    """A case cited by docket number in one place and by WL cite (with the
+    docket, leading zero dropped) elsewhere is ONE authority; a same-caption
+    case with a DIFFERENT docket stays separate."""
+    text = (
+        "See Oregon v. Trump, No. 3:25-cv-01756-IM, ECF 146 at 52 (D. Or. "
+        "Nov. 7, 2025). Later: See Oregon v. Trump, No. 3:25-cv-1756-IM, "
+        "2025 WL 3126773, at *4 (D. Or. Nov. 7, 2025). Distinct suit: "
+        "Oregon v. Trump, No. 3:25-cv-09999-AB (D. Or. 2025)."
+    )
+    result = build_authorities(text)
+    oregon = [a for a in result.authorities if "Oregon v. Trump" in a.long_cite]
+    assert len(oregon) == 2
+    merged = next(a for a in oregon if "WL 3126773" in a.long_cite)
+    assert any(kept == merged.long_cite for kept, _d in result.merges)
+    assert len(merged.occurrences) >= 2
+    assert any("09999" in a.long_cite for a in oregon)
 
 
 def test_letter_suffix_statute_is_distinct_from_base_section():
-    """Fix 4: 8 U.S.C. § 1229a (eyecite returns UnknownCitation) is recovered as
-    its OWN authority, distinct from § 1229."""
-    from toa.statute import find_statute_supplements
-
     text = "Removal proceedings under 8 U.S.C. § 1229a(b)(4)(A) differ from 8 U.S.C. § 1229(b)(1)."
     supps = find_statute_supplements(text)
-    supp_cites = {a.long_cite for a in supps}
-    assert "8 U.S.C. § 1229a" in supp_cites
+    assert "8 U.S.C. § 1229a" in {a.long_cite for a in supps}
     assert all(a.category_label == "Statutes" for a in supps)
-
-    # end-to-end: both sections present as distinct authorities
-    authorities, _c, _r, _m, _e = build_authorities(text)
-    lc = {a.long_cite for a in authorities}
+    lc = {a.long_cite for a in build_authorities(text).authorities}
     assert "8 U.S.C. § 1229a" in lc
     assert "8 U.S.C. § 1229" in lc
 
 
-def test_no_empty_category_headings_and_rules_emitted_when_present():
-    """Fix 3: inject emits a category section only when authorities exist for it
-    (no empty Constitutional/Rules headings when none parse), but DOES emit a
-    Rules section when a Rules authority is present."""
-    from docx import Document
-    from toa.extract import extract_runs
-    from toa.inject import mark_document
-    from toa.model import Authority
-
-    doc = Document()
-    doc.add_paragraph("Table of Authorities")
-    doc.add_paragraph("Old TOA body line")
-    doc.add_paragraph("INTRODUCTION")
-    doc.add_paragraph("Body cites Fed. R. Civ. P. 65(c) here.")
-    full_text, run_index = extract_runs(doc)
-    rule_auth = Authority("Fed. R. Civ. P. 65(c)", "Fed. R. Civ. P. 65(c)",
-                          "Rules", 4, occurrences=[])
-    audit = mark_document(doc, [rule_auth], run_index, None, full_text)
-    assert "Rules" in audit["toa_categories"]
-    assert "Constitutional Provisions" not in audit["toa_categories"]
-
-
 def test_constitution_detector():
-    """Fix A: constitutional citations eyecite misses are recovered (\\c 7),
-    tolerating 'amend V' (no dot after amend) and grouping by provision."""
-    from toa.constitution import find_constitutional_citations
-
     text = ("Due process. U.S. Const. amend V. And again U.S. Const. amend V. "
-            "Also Or. Const. art. I, § 9 protects searches.")
+            "Also Or. Const. art. I, § 9 protects searches, as does "
+            "N.Y. Const. art. I, § 12.")
     auths = find_constitutional_citations(text)
     cites = {a.short_cite for a in auths}
     assert any("amend. V" in c for c in cites)
-    assert any("art. I" in c for c in cites)
+    assert any("Or. Const. art. I" in c for c in cites)
+    assert any("N.Y. Const. art. I" in c for c in cites)
     assert all(a.category_num == 7 for a in auths)
-    # the two 'amend V' occurrences group into ONE authority
     amendV = [a for a in auths if "amend. V" in a.short_cite]
     assert len(amendV) == 1 and len(amendV[0].occurrences) == 2
 
 
 def test_rules_detector_variants_and_distinct_grouping():
-    """Fix B: both 'P.' and 'Proc.' abbreviations parse; distinct rule numbers
-    are distinct authorities (\\c 4)."""
-    from toa.rules import find_rule_citations
-
     text = ("Pursuant to Fed. R. Civ. P. 25(d), and posting bond under "
             "Fed. R. Civ. Proc. 65(c), and cite Fed. R. Civ. P. 25(d) again.")
     auths = find_rule_citations(text)
-    cites = sorted(a.long_cite for a in auths)
     assert len(auths) == 2, "25(d) and 65(c) are distinct authorities"
-    assert any("25(d)" in c for c in cites)
-    assert any("65(c)" in c for c in cites)
+    assert any("25(d)" in a.long_cite for a in auths)
+    assert any("65(c)" in a.long_cite for a in auths)
     assert all(a.category_num == 4 for a in auths)
-    # the two 25(d) references (P. variant) group into one authority
     r25 = [a for a in auths if "25(d)" in a.long_cite]
     assert len(r25) == 1 and len(r25[0].occurrences) == 2
 
 
 def test_additional_authorities_loader_found_and_not_found(tmp_path):
-    """Fix C: sidecar authorities are added; LOCATE_STRING found -> marks, not
-    found -> 0 marks but still added and reported."""
-    from toa.additional import load_additional_authorities
-
     body = "The court cited Ernst Fränkel, The Dual State, at length here."
     sidecar = tmp_path / "add.txt"
     sidecar.write_text(
@@ -445,5 +415,372 @@ def test_additional_authorities_loader_found_and_not_found(tmp_path):
     assert not_found == ["Some Missing Treatise (2020)"]
 
 
-if __name__ == "__main__":
-    sys.exit(pytest.main([__file__, "-v"]))
+# --------------------------------------------------------------------------
+# extraction
+# --------------------------------------------------------------------------
+def test_find_run_at_boundary():
+    run_index = [
+        {"start": 0, "end": 5, "run": "A", "text": "aaaaa"},
+        {"start": 5, "end": 10, "run": "B", "text": "bbbbb"},
+        {"start": 10, "end": 15, "run": "C", "text": "ccccc"},
+    ]
+    assert find_run_at(run_index, 0)["run"] == "A"
+    assert find_run_at(run_index, 4)["run"] == "A"
+    assert find_run_at(run_index, 5)["run"] == "B"
+    assert find_run_at(run_index, 9)["run"] == "B"
+    assert find_run_at(run_index, 10)["run"] == "C"
+    assert find_run_at(run_index, 14)["run"] == "C"
+    assert find_run_at(run_index, 15) is None
+    assert find_run_at(run_index, -1) is None
+    # a gap (paragraph separator) belongs to no run
+    gapped = [{"start": 0, "end": 3, "run": "A", "text": "aaa"},
+              {"start": 4, "end": 6, "run": "B", "text": "bb"}]
+    assert find_run_at(gapped, 3) is None
+
+
+def test_extract_runs_offsets_are_exact():
+    doc = Document()
+    p = doc.add_paragraph("alpha ")
+    p.add_run("beta")
+    doc.add_paragraph("gamma")
+    full_text, run_index = extract_runs(doc)
+    assert full_text == "alpha beta\ngamma"
+    for e in run_index:
+        assert full_text[e["start"]:e["end"]] == e["text"] == e["run"].text
+
+
+def test_hyperlinked_citation_is_extracted_and_marked():
+    """Runs nested in w:hyperlink (Westlaw/Lexis links) must reach eyecite and
+    receive a TA mark like any other run."""
+    doc = Document()
+    p = doc.add_paragraph("See ")
+    link = OxmlElement("w:hyperlink")
+    r = OxmlElement("w:r")
+    t = OxmlElement("w:t")
+    t.text = "Arizona v. United States, 567 U.S. 387 (2012)"
+    r.append(t)
+    link.append(r)
+    p._p.append(link)
+    p.add_run(", which controls.")
+
+    full_text, run_index = extract_runs(doc)
+    assert "567 U.S. 387" in full_text
+    result = build_authorities(full_text)
+    audit = mark_document(doc, result.authorities, run_index, None, full_text)
+    assert audit["marked"] + audit["marked_crossrun"] >= 1
+    instrs = _ta_instrs(doc)
+    assert any("Arizona" in i for i in instrs)
+    # the mark landed inside the hyperlink, right after the cite
+    assert link.find(qn("w:fldSimple")) is not None
+    assert p.text.startswith("See Arizona v. United States, 567 U.S. 387 (2012)")
+
+
+def test_deleted_tracked_changes_are_not_extracted():
+    doc = Document()
+    p = doc.add_paragraph("kept ")
+    d = OxmlElement("w:del")
+    r = OxmlElement("w:r")
+    t = OxmlElement("w:delText")
+    t.text = "gone"
+    r.append(t)
+    d.append(r)
+    p._p.append(d)
+    full_text, _ = extract_runs(doc)
+    assert "gone" not in full_text
+
+
+def test_table_cell_paragraphs_are_extracted_and_marked():
+    doc = Document()
+    doc.add_paragraph("Body paragraph.")
+    table = doc.add_table(rows=1, cols=2)
+    table.cell(0, 1).text = "See Bennett v. Spear, 520 U.S. 154 (1997)."
+    full_text, run_index = extract_runs(doc)
+    assert "520 U.S. 154" in full_text
+    result = build_authorities(full_text)
+    audit = mark_document(doc, result.authorities, run_index, None, full_text)
+    assert audit["marked"] == 1
+    assert table.cell(0, 1)._tc.find(".//" + qn("w:fldSimple")) is not None
+
+
+def test_footnote_citations_are_extracted_marked_and_saved(tmp_path):
+    doc = Document()
+    p = doc.add_paragraph("The body cites nothing here.")
+    _add_footnotes_part(
+        doc, "See Melendres v. Arpaio, 695 F.3d 990 (9th Cir. 2012).", p)
+
+    full_text, run_index = extract_runs(doc)
+    assert "695 F.3d 990" in full_text
+    assert any(e["part"] == "footnotes" for e in run_index)
+
+    result = build_authorities(full_text)
+    audit = mark_document(doc, result.authorities, run_index, None, full_text)
+    assert audit["marked"] == 1
+    commit_parts(doc)
+    out = tmp_path / "fn.docx"
+    doc.save(str(out))
+
+    # the mark survived the round trip through the opaque footnotes part
+    reopened = Document(str(out))
+    fn_part = next(rel.target_part for rel in reopened.part.rels.values()
+                   if rel.reltype.endswith("/footnotes"))
+    assert b"Melendres" in fn_part.blob and b"fldSimple" in fn_part.blob
+
+
+# --------------------------------------------------------------------------
+# printed-TOA region
+# --------------------------------------------------------------------------
+def test_find_toa_region_returns_span():
+    text = (
+        "CAPTION STUFF\n"
+        "TABLE OF CONTENTS\n"
+        "INTRODUCTION .... 1\n"          # TOC line: has leaders -> not a heading
+        "TABLE OF AUTHORITIES\n"
+        "Arizona v. United States, 567 U.S. 387 ... 3\n"
+        "INTRODUCTION\n"                 # body heading
+        "In the District of Oregon ..."
+    )
+    region = find_toa_region(text)
+    assert region is not None
+    assert text[region.start:].lower().startswith("table of authorities")
+    assert text[region.end:].startswith("INTRODUCTION\nIn the")
+    assert region.body_start == region.end
+    # the front matter to skip starts at the TOC heading
+    assert text[region.front_start:].startswith("TABLE OF CONTENTS")
+    assert find_toa_region("no headings at all here") is None
+
+
+def test_toc_entry_is_not_taken_for_the_toa_heading():
+    """A TOC line 'TABLE OF AUTHORITIES ..... iii' precedes the real heading;
+    the region must start at the REAL heading (the last candidate)."""
+    text = (
+        "TABLE OF CONTENTS\n"
+        "TABLE OF AUTHORITIES ............ iii\n"
+        "I. ARGUMENT ............ 4\n"
+        "                TABLE OF AUTHORITIES\n"
+        "Cases\n"
+        "Bennett v. Spear, 520 U.S. 154 (1997) ....... 5\n"
+        "                I. INTRODUCTION\n"
+        "Body text."
+    )
+    region = find_toa_region(text)
+    assert text[region.start:].startswith("TABLE OF AUTHORITIES\nCases")
+    assert text[region.end:].startswith("I. INTRODUCTION")
+    assert region.front_start == 0
+
+
+def test_toa_followed_by_toc_replaces_only_the_toa():
+    text = (
+        "TABLE OF AUTHORITIES\n"
+        "Bennett v. Spear, 520 U.S. 154 (1997) ....... 5\n"
+        "TABLE OF CONTENTS\n"
+        "ARGUMENT ....... 4\n"
+        "ARGUMENT\n"
+        "Body."
+    )
+    region = find_toa_region(text)
+    assert text[region.end:].startswith("TABLE OF CONTENTS")
+    assert text[region.body_start:].startswith("ARGUMENT\nBody")
+
+
+def test_front_matter_replacement_keeps_toc_and_section_break():
+    """End-to-end on a docx: the TOC survives intact, the printed-TOA lines are
+    removed, the section-break paragraph is emptied but kept, TOA fields sit
+    right after the real heading, and no TA mark lands in the front matter."""
+    doc, toc = _front_matter_doc()
+    n_sect_before = len(doc.element.body.findall(".//" + qn("w:sectPr")))
+    full_text, run_index = extract_runs(doc)
+    result = build_authorities(full_text)
+    region = find_toa_region(full_text)
+    assert region is not None
+    audit = mark_document(doc, result.authorities, run_index, region, full_text)
+
+    texts = _body_texts(doc)
+    for line in toc:
+        assert line in texts, f"TOC line lost: {line!r}"
+    assert "Cases" not in texts
+    assert not any("....... 3" in t for t in texts)
+    assert audit["toa_heading_found"] is True
+    assert audit["toa_deleted_blocks"] == 2           # "Cases" + Arizona line
+    assert audit["toa_section_breaks_kept"] == 1
+    assert len(doc.element.body.findall(".//" + qn("w:sectPr"))) == n_sect_before
+
+    # fields immediately after the REAL heading, one per present category
+    i = texts.index("TABLE OF AUTHORITIES")
+    assert texts[i + 1] == PLACEHOLDER and texts[i + 2] == PLACEHOLDER
+    assert audit["toa_categories"] == ["Cases", "Statutes"]
+
+    # § 1252 in the TOC line earned no mark; body cites did
+    assert audit["skipped_toa"] >= 3
+    marks = _ta_instrs(doc)
+    assert len(marks) == audit["marked"] + audit["marked_crossrun"] == 3
+    body_i = texts.index("INTRODUCTION")
+    body_p = doc.paragraphs[body_i + 1]._p
+    assert len(body_p.findall(qn("w:fldSimple"))) == 3
+
+
+def test_missing_heading_inserts_fields_at_start_and_flags():
+    doc = Document()
+    doc.add_paragraph("Body cites Bennett v. Spear, 520 U.S. 154 (1997).")
+    full_text, run_index = extract_runs(doc)
+    result = build_authorities(full_text)
+    assert find_toa_region(full_text) is None
+    audit = mark_document(doc, result.authorities, run_index, None, full_text)
+    assert audit["toa_heading_found"] is False
+    texts = _body_texts(doc)
+    assert texts[0] == FALLBACK_HEADING
+    assert texts[1] == PLACEHOLDER
+    assert audit["toa_categories"] == ["Cases"]
+    assert audit["marked"] == 1
+
+
+def test_no_empty_category_headings_and_rules_emitted_when_present():
+    doc = Document()
+    doc.add_paragraph("TABLE OF AUTHORITIES")
+    doc.add_paragraph("Old TOA body line")
+    doc.add_paragraph("INTRODUCTION")
+    doc.add_paragraph("Body cites Fed. R. Civ. P. 65(c) here.")
+    full_text, run_index = extract_runs(doc)
+    rule_auth = Authority("Fed. R. Civ. P. 65(c)", "Fed. R. Civ. P. 65(c)",
+                          "Rules", occurrences=[])
+    region = find_toa_region(full_text)
+    audit = mark_document(doc, [rule_auth], run_index, region, full_text)
+    assert audit["toa_categories"] == ["Rules"]
+    assert "Old TOA body line" not in _body_texts(doc)
+
+
+# --------------------------------------------------------------------------
+# marking
+# --------------------------------------------------------------------------
+def test_marking_leaves_visible_text_unchanged():
+    """TA marks are hidden fields: every paragraph's visible text must be
+    byte-identical before and after marking."""
+    doc = Document()
+    doc.add_paragraph("See Arizona v. United States, 567 U.S. 387 (2012); "
+                      "Bennett v. Spear, 520 U.S. 154 (1997). Id. at 160. "
+                      "Arizona, 567 U.S. at 400.")
+    doc.add_paragraph("Tab\there and 8 U.S.C. § 1252(f) too.")
+    originals = [(p._p, p.text) for p in doc.paragraphs]
+    full_text, run_index = extract_runs(doc)
+    result = build_authorities(full_text)
+    audit = mark_document(doc, result.authorities, run_index, None, full_text)
+    assert audit["marked"] + audit["marked_crossrun"] >= 5
+    for p_elem, text_before in originals:
+        assert "".join(r.text for r in p_elem.iter(qn("w:r"))) == text_before
+
+
+def test_split_runs_keep_formatting():
+    doc = Document()
+    p = doc.add_paragraph()
+    run = p.add_run("Arizona v. United States, 567 U.S. 387 (2012), controls.")
+    run.italic = True
+    run.font.name = "Times New Roman"
+    full_text, run_index = extract_runs(doc)
+    s = full_text.index("567 U.S. 387")
+    auth = Authority("Arizona v. United States, 567 U.S. 387 (2012)", "Arizona",
+                     "Cases", occurrences=[(s, s + len("567 U.S. 387"))])
+    mark_document(doc, [auth], run_index, None, full_text)
+    text_runs = [r for r in p._p.findall(qn("w:r")) if r.text]
+    assert len(text_runs) == 2, "run split around the citation"
+    for r in text_runs:
+        rpr = r.find(qn("w:rPr"))
+        assert rpr is not None and rpr.find(qn("w:i")) is not None
+        assert rpr.find(qn("w:rFonts")).get(qn("w:ascii")) == "Times New Roman"
+    # the hidden TA run itself carries only <w:vanish/>
+    fs = p._p.find(qn("w:fldSimple"))
+    assert fs.find(qn("w:r")).find(qn("w:rPr")).find(qn("w:vanish")) is not None
+
+
+def test_crossrun_span_is_marked_at_end_run():
+    doc = Document()
+    doc.add_paragraph("The court relied on United Farm Workers v. Noem, 785 F. Supp.")
+    doc.add_paragraph("3d 672 (E.D. Cal. 2025), for this proposition.")
+    full_text, run_index = extract_runs(doc)
+    start = full_text.index("785 F. Supp.")
+    end = full_text.index("3d 672") + len("3d 672")
+    assert "\n" in full_text[start:end]
+    auth = Authority(
+        "United Farm Workers v. Noem, 785 F. Supp. 3d 672 (E.D. Cal. 2025)",
+        "United Farm Workers", "Cases", occurrences=[(start, end)])
+    audit = mark_document(doc, [auth], run_index, None, full_text)
+    assert audit["marked_crossrun"] == 1
+    assert audit["skipped_unmappable"] == 0
+    assert any("United Farm Workers" in m for m in _ta_instrs(doc))
+
+
+# --------------------------------------------------------------------------
+# field encoding (guards LEARNINGS L1 / L2 -- do not change lightly)
+# --------------------------------------------------------------------------
+def test_ta_field_simple_matches_canonical_encoding():
+    fs = ta_field_simple("Long Cite, 200 U.S. 2 (2002)", "Short Cite", 1)
+    assert fs.tag == qn("w:fldSimple")
+    assert fs.get(qn("w:instr")) == \
+        ' TA \\l "Long Cite, 200 U.S. 2 (2002)" \\s "Short Cite" \\c 1 '
+    runs = fs.findall(qn("w:r"))
+    assert len(runs) == 1
+    assert runs[0].find(qn("w:rPr")).find(qn("w:vanish")) is not None
+    assert runs[0].find(qn("w:t")).text in (None, "")
+    # never the complex-field form for TA marks
+    assert fs.find(".//" + qn("w:fldChar")) is None
+
+
+def test_field_argument_escaping():
+    fs = ta_field_simple('Say "Hi" \\ Co. v. X, 1 U.S. 1', 'Say "Hi"', 1)
+    instr = fs.get(qn("w:instr"))
+    assert '\\l "Say \\"Hi\\" \\\\ Co. v. X, 1 U.S. 1"' in instr
+    assert '\\s "Say \\"Hi\\""' in instr
+
+
+def test_update_fields_sits_before_compat_in_settings():
+    doc = Document()
+    set_update_fields(doc)
+    set_update_fields(doc)  # idempotent: exactly one element
+    settings = doc.settings.element
+    tags = [c.tag.split("}")[-1] for c in settings]
+    assert tags.count("updateFields") == 1
+    assert "compat" in tags
+    assert tags.index("updateFields") < tags.index("compat")
+    assert settings.find(qn("w:updateFields")).get(qn("w:val")) == "true"
+
+
+# --------------------------------------------------------------------------
+# end-to-end regression on the sample briefs
+# --------------------------------------------------------------------------
+@pytest.mark.parametrize("stem, flags, expected", [
+    ("brief",
+     {"exclude_declaration_dockets": True,
+      "additional": ROOT / "input" / "brief-additional.txt"},
+     {"authorities": 57, "marks": 106, "skipped": 55,
+      "categories": ["Cases", "Statutes", "Regulations", "Other Authorities"]}),
+    ("clear-reply",
+     {"additional": ROOT / "input" / "clear-reply-additional.txt"},
+     {"authorities": 108, "marks": 148, "skipped": 99,
+      "categories": ["Cases", "Constitutional Provisions", "Statutes",
+                     "Regulations", "Rules", "Other Authorities"]}),
+])
+def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
+    """The numbers in FEASIBILITY.md / out/*-validation.md, made executable.
+    Builds the demo .docx from the tracked pdftotext text, runs the whole
+    pipeline, and checks the marked docx round-trips with every mark."""
+    from mark_toa import run_pipeline
+    from toa.build_demo_docx import build_docx_from_text
+
+    txt = ROOT / "input" / f"{stem}.txt"
+    src = tmp_path / f"{stem}.docx"
+    build_docx_from_text(txt, src)
+    summary = run_pipeline(src, tmp_path / "m.docx", tmp_path / "a.md", **flags)
+
+    assert len(summary.result.authorities) == expected["authorities"]
+    ma = summary.mark_audit
+    assert ma["marked"] + ma["marked_crossrun"] == expected["marks"]
+    assert ma["skipped_toa"] == expected["skipped"]
+    assert ma["skipped_unmappable"] == 0
+    assert ma["toa_heading_found"] is True
+    assert ma["toa_categories"] == expected["categories"]
+
+    reopened = Document(str(tmp_path / "m.docx"))
+    assert len(_ta_instrs(reopened)) == expected["marks"]
+    texts = _body_texts(reopened)
+    assert texts.count(PLACEHOLDER) == len(expected["categories"])
+    audit_md = (tmp_path / "a.md").read_text(encoding="utf-8")
+    assert f"Distinct authorities: **{expected['authorities']}**" in audit_md
+    assert "WARNING" not in audit_md

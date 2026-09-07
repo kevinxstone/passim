@@ -12,6 +12,7 @@
 - Cross-run spans recovered (now marked): **3**
 - Occurrences truly unmappable (skipped): **0**
 - Declaration-context dockets excluded by flag: **1**
+- Printed TOA replaced: 21 paragraph(s)/table(s) removed, 0 section-break paragraph(s) preserved
 - TOA field categories emitted: Cases, Statutes, Regulations, Other Authorities
 
 ## Authorities by category
@@ -144,7 +145,7 @@
 
 ## Merged duplicate authorities
 
-Same case collapsed into one TOA row -- pincites (different pages), parallel reporters, or exact-WL duplicates. Dropped rows' occurrences fold into the kept row.
+Same case collapsed into one TOA row -- pincites (different pages), parallel reporters, exact-WL duplicates, or a docket-number cite of a case that also has a reporter cite. Dropped rows' occurrences fold into the kept row.
 
 - kept **Bennett v. Spear, 520 U.S. 154, 178 (1997)** — dropped duplicate(s): 178
 
@@ -154,7 +155,7 @@ Same case collapsed into one TOA row -- pincites (different pages), parallel rep
 
 ## Short-form resolutions (verify)
 
-Every Id./supra/short-case citation, in document order, with the parent authority it resolved to.
+Every Id./supra/short-case citation, in document order, with the parent authority it resolved to (the long cite actually stamped on it, after merging).
 
 - `ShortCaseCitation` '567 U.S. at 408' -> Arizona v. United States, 567 U.S. 387 (2012)
 - `IdCitation` 'Id.' -> Escobar Molina v. U.S. Dep’t Homeland Security, -- F. Supp. 3d --, 2025 WL 3465518

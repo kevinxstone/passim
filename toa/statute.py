@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 
-from toa.model import Authority
+from toa.authority import Authority
 
 # N U.S.C. § SECTION where SECTION ends in a letter (1229a, 1252a, ...),
 # tolerating a single line-wrap after the section sign.
@@ -27,12 +27,10 @@ def find_statute_supplements(full_text: str) -> list:
     and § 1229 are DISTINCT authorities. Mark anchors sit at the section end;
     printed-TOA-region hits are skipped later by mark_document, as usual."""
     spans: dict[str, list] = {}
-    long_cites: dict[str, str] = {}
     for m in _STATUTE_SUFFIX_RE.finditer(full_text):
         title, section = m.group(1), m.group(2)
         long_cite = f"{title} U.S.C. § {section}"
         spans.setdefault(long_cite, []).append((m.end() - 1, m.end()))
-        long_cites[long_cite] = long_cite
 
     authorities: list[Authority] = []
     for long_cite, occ in spans.items():
@@ -40,7 +38,6 @@ def find_statute_supplements(full_text: str) -> list:
             long_cite=long_cite,
             short_cite=long_cite,
             category_label="Statutes",
-            category_num=2,
             occurrences=occ,
         ))
     return authorities

@@ -16,8 +16,8 @@ Blank lines and lines starting with '#' are ignored.
 
 from __future__ import annotations
 
+from toa.authority import Authority
 from toa.classify import CATEGORY_NUMBERS
-from toa.model import Authority
 
 
 def _find_occurrences(full_text: str, locate: str) -> list:
@@ -69,7 +69,6 @@ def load_additional_authorities(path, full_text: str):
                 long_cite=long_cite,
                 short_cite=locate,
                 category_label=category,
-                category_num=CATEGORY_NUMBERS[category],
                 occurrences=occ,
             ))
     return authorities, not_found

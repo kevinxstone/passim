@@ -16,14 +16,16 @@ from __future__ import annotations
 
 import re
 
-from toa.inject import find_toa_region
-from toa.model import Authority
+from toa.authority import Authority, prefix_looks_truncated
+from toa.extract import find_toa_region
 
-# a docket number: 3:25-cv-2160-AB, 6:25-cv-02014-AA, 3:25-cv-01756-IM
-# (4-5 digit case seq; 1-3 letter judge suffix), tolerating a single line-wrap
-# inside (e.g. "3:25-cv-01994-\nAB").
-_DOCKET = r"\d:\d{2}-cv-\d{3,5}-\s*[A-Z]{1,3}"
+# a docket number: 3:25-cv-2160-AB, 6:25-cv-02014-AA, 3:25-cv-01756-IM,
+# 2:24-cr-00123-XYZ (civil, criminal, MDL, misc.; 3-5 digit case seq; 1-3
+# letter judge suffix), tolerating a single line-wrap inside (e.g.
+# "3:25-cv-01994-\nAB").
+_DOCKET = r"\d:\d{2}-(?:cv|cr|md|mc|civ)-\d{3,5}-\s*[A-Z]{1,3}"
 _DOCKET_RE = re.compile(_DOCKET)
+DOCKET_RE = _DOCKET_RE
 
 # a party name: a capitalized word (may contain . - ' &) then more capitalized
 # words, "et al." / "et. al" / "et. al." tolerated (with or without the period
@@ -48,8 +50,21 @@ _CITE_RE = re.compile(
 _LEADIN_RE = re.compile(r"(?:^|[.;(\n]|\bSee\b|\be\.g\.|\bat\b|filed\b)\s*$")
 
 
+_SEQ_ZEROS_RE = re.compile(r"-0+(\d)")
+
+
 def _norm_docket(text: str) -> str:
-    return re.sub(r"\s+", "", text)
+    """Comparison key for a docket number: whitespace removed and leading
+    zeros dropped from the case-sequence number, so "3:25-cv-01756-IM" and
+    "3:25-cv-1756-IM" (the same case, as briefs commonly print it both ways)
+    group together."""
+    return _SEQ_ZEROS_RE.sub(r"-\1", re.sub(r"\s+", "", text))
+
+
+def normalize_docket(text: str):
+    """Comparison key of the first docket number in `text`, or None."""
+    m = _DOCKET_RE.search(text)
+    return _norm_docket(m.group()) if m else None
 
 
 def _canonical_long_cite(full_text, docket_norm, toa_region):
@@ -60,7 +75,7 @@ def _canonical_long_cite(full_text, docket_norm, toa_region):
     printed-TOA region (caller falls back to a body occurrence)."""
     if toa_region is None:
         return None
-    r_start, r_end = toa_region
+    r_start, r_end = toa_region.start, toa_region.end
     for m in _DOCKET_RE.finditer(full_text):
         if not (r_start <= m.start() < r_end):
             continue
@@ -126,14 +141,6 @@ def _is_declaration_context(full_text: str, docket_start: int) -> bool:
     return bool(_DECL_RE.search(full_text[max(0, pstart - 80):pstart]))
 
 
-def _leading_junk_flag(long_cite: str) -> bool:
-    """Body-fallback long_cites can pick up a lead-in phrase ('Declaration of
-    Emily Ryo, Clear Clinic ...'). Flag if the cite starts with a lowercase word
-    or an obvious lead-in noun so the audit surfaces it for manual review."""
-    first = long_cite.split()[0] if long_cite.split() else ""
-    if first[:1].islower():
-        return True
-    return long_cite.lower().startswith(("declaration ", "see ", "e.g."))
 
 
 def find_docket_citations(full_text: str, exclude_declaration: bool = False):
@@ -142,7 +149,7 @@ def find_docket_citations(full_text: str, exclude_declaration: bool = False):
     Grouped by docket number. `occurrences` holds the mark anchors -- a 1-char
     span ending at each docket-number's end (in-body AND printed-TOA hits; the
     TOA ones are skipped later by mark_document's region guard, exactly like
-    eyecite authorities). Category is always Cases (\\c 1).
+    eyecite authorities). Category is always Cases.
 
     When `exclude_declaration` is set, a docket authority is dropped iff ALL of
     its occurrences are declaration-context (an evidentiary "Declaration ... /
@@ -216,8 +223,7 @@ def find_docket_citations(full_text: str, exclude_declaration: bool = False):
             long_cite=long_cite,
             short_cite=short_cite,
             category_label="Cases",
-            category_num=1,
             occurrences=occ,
-            truncated=_leading_junk_flag(long_cite),
+            truncated=prefix_looks_truncated(long_cite),
         ))
     return authorities, excluded

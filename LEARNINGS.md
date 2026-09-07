@@ -86,3 +86,32 @@ creating `word/footnotes.xml` (with the mandatory `separator` id=-1 and
 `continuationSeparator` id=0 footnotes), registering its content-type override, and
 wiring the relationship + a `w:footnoteReference` in the body. See
 `add_footnote_with_ta()`. TA marks inside footnotes are indexed by the body TOA.
+
+## L6. A table of contents that lists the TOA will fool a substring heading match (2026-09-06)
+
+The CLEAR reply brief's TOC carries the line `TABLE OF AUTHORITIES ..... iii` forty
+lines before the real heading. Matching the heading by `"table of authorities" in
+paragraph.text` picked the TOC entry, and the printed-TOA replacement then deleted
+every TOC line plus the real heading and dropped the live TOA fields under the TOC
+entry. The MJMA brief was unaffected only because its TOC has no TOA line.
+
+Rules now in `extract.find_toa_region`:
+
+- headings match as **whole lines** (no dot leaders / page numbers);
+- when several candidates precede a body heading, the **last** one is the heading;
+- the region carries a separate **front-matter skip span** (from a preceding TOC
+  heading to the first body heading) so statute cites inside TOC lines
+  (`Defendants are wrong about 8 U.S.C. § 1252(f) ..... 4`) never earn a TA mark on
+  page ii, while only the printed TOA itself is replaced;
+- a paragraph holding `w:sectPr` inside the replaced range is emptied, not removed,
+  so the front-matter section (roman-numeral pages) survives.
+
+## L7. `Paragraph.runs` hides hyperlinked citations
+
+python-docx's `Paragraph.runs` only returns direct `w:r` children. Runs inside
+`w:hyperlink` (what Westlaw / Lexis add-ins wrap every cite in), `w:ins`, `w:sdt`
+and `w:smartTag` are invisible, so those citations never reached eyecite. Extraction
+now walks every `w:r` under each paragraph (attributing text-box runs to their own
+inner paragraph, skipping `w:del` and `mc:Fallback`), and also walks the footnotes
+and endnotes parts, which python-docx exposes only as opaque blobs
+(`extract.note_parts` / `commit_parts`).
