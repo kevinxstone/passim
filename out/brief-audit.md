@@ -42,7 +42,7 @@
 - **Castañon Nava v. Dep't of Homeland Sec., 2025 WL 2842146 (N.D. Ill. Oct. 7, 2025)**  
   short: `Castañon Nava` -- 3 occurrence(s)
 - **City of Los Angeles v Lyons, 461 U.S. 95 (1983)**  
-  short: `City  Los Angeles` -- 2 occurrence(s)
+  short: `City of Los Angeles` -- 2 occurrence(s)
 - **Corner Post, Inc. v. Bd. of Governors of Fed. Rsrv. Sys., 603 U.S. 799 (2024)**  
   short: `Corner Post, Inc.` -- 2 occurrence(s)
 - **Crowe v. County of San Diego, 608 F.3d 406 (9th Cir. 2010)**  
@@ -66,7 +66,7 @@
 - **L.A.E. v. Wamsley, 3:25-cv-01975-AN (D. Or. 2025)**  
   short: `L.A.E.` -- 2 occurrence(s)
 - **League of Wilderness Defs./Blue Mountains Biodiversity Project v. Connaughton, 752 F.3d 755**  
-  short: `League  Wilderness Defs./Blue Mountains Biodiversity Project` -- 2 occurrence(s)
+  short: `League of Wilderness Defs./Blue Mountains Biodiversity Project` -- 2 occurrence(s)
 - **M-E-G-G- v. Hermosillo, 3:25-cv-2160-AB (D. Or. 2025)**  
   short: `M-E-G-G-` -- 2 occurrence(s)
 - **M-L-G-G-, et al. v. Wamsley, 6:25-cv-02012-AA (D. Or. 2025)**  
@@ -149,7 +149,7 @@ Same case collapsed into one TOA row -- pincites (different pages), parallel rep
 
 - kept **Bennett v. Spear, 520 U.S. 154, 178 (1997)** — dropped duplicate(s): 178
 
-## Likely-truncated names (verify/fix manually)
+## Suspicious case names (verify/fix manually)
 
 - (none flagged)
 

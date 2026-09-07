@@ -41,7 +41,7 @@ _W_SECTPR = qn("w:sectPr")
 
 def _in_region(span, region) -> bool:
     """Is this occurrence inside the front matter (TOC + printed TOA)?"""
-    return region is not None and region.covers(span)
+    return region is not None and region.covers(span[0])
 
 
 # --------------------------------------------------------------------------

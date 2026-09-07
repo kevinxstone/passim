@@ -7,6 +7,7 @@ a cycle.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from toa.classify import CATEGORY_NUMBERS
@@ -82,3 +83,31 @@ def prefix_looks_truncated(long_cite: str) -> bool:
     if tokens[0][:1].islower():
         return True
     return long_cite.lower().startswith(_TRUNCATED_PREFIXES)
+
+
+# What a complete case name contains somewhere before the reporter cite:
+# "A v. B" (or Oregon-style "A v B"), or one of the single-party forms.
+_PARTY_PATTERN_RE = re.compile(
+    r"\bv\.?\s|\bin\s+re\b|\bex\s+parte\b|\bmatter\s+of\b|\bestate\s+of\b|"
+    r"\bex\s+rel\.?|\bapplication\s+of\b|\bpetition\s+of\b",
+    re.IGNORECASE)
+
+
+def name_looks_suspicious(long_cite: str) -> bool:
+    """Should a case long_cite be surfaced for manual review?
+
+    True when the prefix looks truncated (prefix_looks_truncated), when the
+    cite does not START with a letter (a bled-in date or page reference: "(D.D.C.
+    Dec. 2, 2025) 5, 9, 32, 36 Exodus Refugee ..."; a bare reporter cite "310
+    F. Supp. 3d 1150"), or when nothing that looks like a party pattern ("v.",
+    "In re", "Ex parte", "Matter of", ...) appears at all ("Aleman Gonzalez,
+    596 U.S. 543" -- a name-only short form eyecite anchored a cluster on).
+    """
+    stripped = long_cite.strip()
+    if not stripped:
+        return False
+    if prefix_looks_truncated(stripped):
+        return True
+    if not stripped[0].isalpha():
+        return True
+    return _PARTY_PATTERN_RE.search(stripped) is None

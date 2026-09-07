@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import re
 
-from toa.authority import Authority, prefix_looks_truncated
+from toa.authority import Authority, name_looks_suspicious
 from toa.extract import find_toa_region
 
 # a docket number: 3:25-cv-2160-AB, 6:25-cv-02014-AA, 3:25-cv-01756-IM,
@@ -143,7 +143,8 @@ def _is_declaration_context(full_text: str, docket_start: int) -> bool:
 
 
 
-def find_docket_citations(full_text: str, exclude_declaration: bool = False):
+def find_docket_citations(full_text: str, exclude_declaration: bool = False,
+                          toa_region=None):
     """Return (authorities, excluded) for docket-number companion cases.
 
     Grouped by docket number. `occurrences` holds the mark anchors -- a 1-char
@@ -155,8 +156,13 @@ def find_docket_citations(full_text: str, exclude_declaration: bool = False):
     its occurrences are declaration-context (an evidentiary "Declaration ... /
     filed at ..." reference rather than a cited authority, e.g. Clear Clinic v.
     Noem). `excluded` is the list of dropped long_cites (for the audit).
+
+    `toa_region` is the caller's extract.find_toa_region result (computed here
+    when not supplied) -- the printed-TOA line for a docket is the preferred
+    source of its long cite.
     """
-    toa_region = find_toa_region(full_text)
+    if toa_region is None:
+        toa_region = find_toa_region(full_text)
 
     # --- pass A: canonical party/court per docket from clean (no 'at') cites,
     #     read off the whitespace-normalized text so line-wraps don't matter ---
@@ -224,6 +230,6 @@ def find_docket_citations(full_text: str, exclude_declaration: bool = False):
             short_cite=short_cite,
             category_label="Cases",
             occurrences=occ,
-            truncated=prefix_looks_truncated(long_cite),
+            truncated=name_looks_suspicious(long_cite),
         ))
     return authorities, excluded

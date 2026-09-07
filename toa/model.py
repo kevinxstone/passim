@@ -20,7 +20,7 @@ from eyecite.models import (
     FullLawCitation,
 )
 
-from toa.authority import Authority, prefix_looks_truncated
+from toa.authority import Authority, name_looks_suspicious
 from toa.classify import classify
 from toa.constitution import find_constitutional_citations
 from toa.docket import find_docket_citations, normalize_docket
@@ -156,8 +156,11 @@ def extend_party_name(full_text: str, full_span_start: int) -> int:
 # ("-- F. Supp. 3d --, 2025 WL 3465518"), and CA5 entries carry in-entry
 # subsequent history ("rev'd en banc on other grounds, 123 F.3d 831 (5th Cir.
 # 1997)"). Matching any of those would cut the entry in half.
+# The leader is a tab or at least THREE dots (solid "....", spaced ". . .",
+# or the CA5 mix ".. . ."); two dots is what an abbreviation period plus one
+# leader dot looks like, and is not a leader.
 _TOA_ENTRY_TAIL = re.compile(
-    r"(?:\.[.\s]*\.|\t)[ \t]*"
+    r"(?:\.(?:\s*\.){2,}|\t)[ \t]*"
     r"(?:passim|\d+(?:\s*[-–]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-–]\s*\d+)?)*)"
     r"[ \t]*\n")
 
@@ -165,10 +168,20 @@ _TOA_ENTRY_TAIL = re.compile(
 _TOA_LOOKBACK = 400
 
 # A category heading sitting between two entries ("Cases", "State Court Cases",
-# "Secondary Sources"): a short digit-free line naming an authority class.
+# "Secondary Sources", "Federal Decisions", "Legislative Materials"): a short
+# digit-free line naming an authority class, optionally followed by the
+# "Page(s)" column header a multi-page table repeats at each page top.
 _TOA_CATEGORY_LINE = re.compile(
     r"[^\n\d]{0,60}?(?:cases|authorities|provisions|statutes|regulations|"
-    r"rules|sources)\s*:?\n", re.IGNORECASE)
+    r"rules|sources|decisions|opinions|treatises|materials|miscellaneous|"
+    r"other|constitutions?|codes?|legislation|history|periodicals|articles|"
+    r"books|orders)"
+    r"(?:\s+page\(?s?\)?)?\s*:?\n", re.IGNORECASE)
+
+# Table furniture that may sit between an entry boundary and the next entry:
+# blank lines, or a category heading line.
+_TOA_FURNITURE_LINE = re.compile(
+    r"[ \t]*\n|" + _TOA_CATEGORY_LINE.pattern, re.IGNORECASE)
 
 
 def _is_name_only(full_text: str, start: int, end: int) -> bool:
@@ -212,9 +225,16 @@ def snap_to_toa_entry(full_text: str, cite_start: int, toa_region):
     boundary = None
     for m in _TOA_ENTRY_TAIL.finditer(full_text, window, cite_start):
         boundary = m.end()
+    if boundary is None and toa_region.start < cite_start:
+        # the FIRST entry has no preceding entry to snap to: the heading line
+        # itself is the boundary (Booth came out as "TABLE OF AUTHORITIES U.S.
+        # Supreme Court Cases Booth v. Md., ..." without this)
+        boundary = full_text.find("\n", toa_region.start) + 1
+        if boundary == 0 or boundary > cite_start:
+            return None
     if boundary is None:
         return None
-    while (h := _TOA_CATEGORY_LINE.match(full_text, boundary, cite_start)):
+    while (h := _TOA_FURNITURE_LINE.match(full_text, boundary, cite_start)):
         boundary = h.end()
     return boundary
 
@@ -270,11 +290,26 @@ def case_long_cite(anchor, full_text: str, toa_region=None) -> str:
             or format_long_cite(anchor))
 
 
+_V_SPLIT_RE = re.compile(r"\s+v\.?\s+")
+
+
 def format_short_cite(full_citation, long_cite: str) -> str:
     """Short form for the TA \\s switch: plaintiff name for cases, matched text
-    for laws. Falls back to the first comma-delimited chunk of the long cite."""
+    for laws.
+
+    eyecite's plaintiff metadata is preferred when it is a genuine substring of
+    the (verbatim, possibly snapped) long cite -- it is the shortest sensible
+    handle ("Arizona"). When it is not (eyecite mangles multi-part names:
+    "Agr. Implement Workers  Am." for Int'l Union ... v. Brock), the first
+    party is cut from the long cite instead. Last resort: the first
+    comma-delimited chunk of the long cite."""
     if isinstance(full_citation, FullCaseCitation):
         plaintiff = (getattr(full_citation.metadata, "plaintiff", None) or "").strip()
+        if plaintiff and plaintiff in long_cite:
+            return plaintiff
+        parts = _V_SPLIT_RE.split(long_cite, maxsplit=1)
+        if len(parts) == 2 and parts[0].strip():
+            return parts[0].strip()
         if plaintiff:
             return plaintiff
         return long_cite.split(",")[0].strip()
@@ -557,7 +592,7 @@ def build_authorities(full_text: str,
         if isinstance(anchor, FullCaseCitation):
             long_cite = case_long_cite(anchor, full_text, toa_region)
             trunc = (_truncated_by_context(anchor, full_text)
-                     or prefix_looks_truncated(long_cite))
+                     or name_looks_suspicious(long_cite))
         else:
             long_cite = format_long_cite(anchor)
             trunc = False
@@ -578,7 +613,8 @@ def build_authorities(full_text: str,
     # docket-number companion cases (invisible to eyecite), folded into an
     # existing reporter/WL row for the same case where one exists
     docket_auths, excluded_dockets = find_docket_citations(
-        full_text, exclude_declaration=exclude_declaration_dockets)
+        full_text, exclude_declaration=exclude_declaration_dockets,
+        toa_region=toa_region)
     authorities.extend(_merge_docket_rows(authorities, docket_auths, merges))
 
     # letter-suffixed U.S.C. sections eyecite drops (e.g. § 1229a), only if not

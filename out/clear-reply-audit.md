@@ -27,7 +27,7 @@
 - **A-B-D- et. al v. Hermosillo et. al., 6:25-cv-02014-AA, (D.Or.,Dec. 5, 2025)**  
   short: `A-B-D- et. al` -- 3 occurrence(s)
 - **Al Otro Lado v. Exec. Office for Immigr. Review, 138 F.4th 1102**  
-  short: `Al Otro Lado v. Exec. Office for Immigr. Review` -- 2 occurrence(s)
+  short: `Al Otro Lado` -- 2 occurrence(s)
 - **Aleman Gonzalez, 596 U.S. 543, 553 n.4 (2022)**  
   short: `Aleman Gonzalez` -- 1 occurrence(s)
 - **Armstrong v. Manzo, 380 U.S. 545 (1965)**  
@@ -43,13 +43,13 @@
 - **Catholic Social Services, Inc. v. INS, 232 F.3d 1139**  
   short: `Catholic Social Services, Inc.` -- 2 occurrence(s)
 - **City of Ladue v. Gilleo, 512 U.S. 43 (1994)**  
-  short: `City  Ladue` -- 2 occurrence(s)
+  short: `City of Ladue` -- 2 occurrence(s)
 - **Clapper v. Amnesty Int’l USA, 568 U.S. 398 (2013)**  
   short: `Clapper` -- 1 occurrence(s)
 - **D.N.N. et al. v Bacon et al., 1:25-cv-01613-JRR (D. Md. Dec. 9, 2025)**  
   short: `D.N.N.` -- 1 occurrence(s)
 - **D.N.N. et al. v. Bacon et al., 2025 WL 352042 (D. Md. Dec. 9, 2025)**  
-  short: `D.N.N. et al. v. Bacon et al.` -- 2 occurrence(s)
+  short: `D.N.N. et al.` -- 2 occurrence(s)
 - **E. Bay Sanctuary Covenant v. Biden, 993 F.3d 640 (9th Cir. 2021)**  
   short: `E. Bay Sanctuary Covenant` -- 2 occurrence(s)
 - **E.A. T.-B., v. Wamsley, 795 F. Supp. 3d 1316 (W.D. Wash. 2025)**  
@@ -57,13 +57,13 @@
 - **Escobar Molina v. U.S. Dep't of Homeland Sec., 2025 WL 3465518 (D.D.C. Dec. 2, 2025)**  
   short: `Escobar Molina` -- 6 occurrence(s)
 - **FDA v. Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)**  
-  short: `FDA v. Alliance for Hippocratic Medicine` -- 6 occurrence(s)
+  short: `FDA` -- 6 occurrence(s)
 - **First Defense Legal Aid v. City of Chicago, 209 F.Supp.2d 935 (N.D. Ill. 2002)**  
   short: `First Defense Legal Aid` -- 2 occurrence(s)
 - **Foucha v. Louisiana, 504 U.S. 71 (1992)**  
   short: `Foucha` -- 2 occurrence(s)
 - **Friends of the Earth, Inc. v. Laidlaw Env’t Servs. (TOC), Inc., 528 U.S. 167 (2000)**  
-  short: `Friends of the Earth` -- 1 occurrence(s)
+  short: `Friends of the Earth, Inc.` -- 1 occurrence(s)
 - **Galvin v. Hay, 374 F.3d 739 (9th Cir. 2004)**  
   short: `Galvin` -- 2 occurrence(s)
 - **Garcia v. Thomas, 683 F.3d 952, 958 (9th Cir. 2012) (Thomas, J., concurring)**  
@@ -85,7 +85,7 @@
 - **In re Primus, 436 U.S. 412 (1978)**  
   short: `In re Primus` -- 1 occurrence(s)
 - **Int’l Union, United Auto., Aerospace & Agr. Implement Workers of Am. v. Brock, 477 U.S. 274 (1986)**  
-  short: `Agr. Implement Workers  Am.` -- 2 occurrence(s)
+  short: `Int’l Union, United Auto., Aerospace & Agr. Implement Workers of Am.` -- 2 occurrence(s)
 - **J-E-F-M- v. Lynch, 837 F.3d 1026 (9th Cir. 2016)**  
   short: `J-E-F-M-` -- 1 occurrence(s)
 - **J.Y.L.C. v. Bostock, No. 3:25-cv-02083-AB (D.Or. Nov. 12, 2025)**  
@@ -105,7 +105,7 @@
 - **L-J-P-L- v. Wamsley, 3:25-cv-01390-IM, Dkt. 63 (D.Or. Oct. 28, 2025)**  
   short: `L-J-P-L-` -- 1 occurrence(s)
 - **League of United Latin Am. Citizens v. Exec. Off. of the President, 780 F. Supp. 3d 135 (D.D.C. 2025)**  
-  short: `League  United Latin Am. Citizens` -- 2 occurrence(s)
+  short: `League of United Latin Am. Citizens` -- 2 occurrence(s)
 - **Lujan v. Defs. of Wildlife, 504 U.S. 555 (1992)**  
   short: `Lujan` -- 2 occurrence(s)
 - **Mathews v. Eldridge, 424 U.S. 319 (1976)**  
@@ -129,7 +129,7 @@
 - **Nadarajah v. Gonzales, 443 F.3d 1069, 1075 (9th Cir. 2006)**  
   short: `Nadarajah` -- 2 occurrence(s)
 - **Nat’l Council of La Raza v. Cegavske, 800 F.3d 1032 (9th Cir. 2015)**  
-  short: `Nat’ Council  La Raza` -- 2 occurrence(s)
+  short: `Nat’l Council of La Raza` -- 2 occurrence(s)
 - **Noem v. Vasquez Perdomo, 2025 WL 2585637 (S. Ct. 2025)**  
   short: `Noem` -- 2 occurrence(s)
 - **Nw. Immigrants Rts. Project v. Sessions, 2017 WL 3189032, (W.D. Wash. July 27, 2017)**  
@@ -259,12 +259,18 @@ Same case collapsed into one TOA row -- pincites (different pages), parallel rep
 - kept **Morrissey v. Brewer, 408 U.S. 471, 481, 92 S. Ct. 2593, 2600, 33 L. Ed. 2d 484 (1972)** — dropped duplicate(s): Morrissey v. Brewer, 408 U.S. 471 (1972), Morrissey v. Brewer, 408 U.S. 471, 481, 92 S. Ct. 2593, 2600, 33 L. Ed. 2d 484 (1972)
 - kept **Oregon v. Trump, No. 3:25-cv-1756-IM, 2025 WL 3126773** — dropped duplicate(s): Oregon v. Trump, No. 3:25-cv-01756-IM, (D.Or. Nov. 7, 2025)
 
-## Likely-truncated names (verify/fix manually)
+## Suspicious case names (verify/fix manually)
 
-The party detection dropped a leading phrase on these (or picked up a lead-in); the long cite may start mid-name. Verify against the source and fix by hand if needed.
+These long cites look wrong: a leading phrase was dropped or a lead-in picked up (starts mid-name), the cite starts with a date / page fragment or a bare reporter, or no party pattern ("v.", "In re", ...) appears at all. Verify against the source and fix by hand if needed.
 
-- **Friends of the Earth, Inc. v. Laidlaw Env’t Servs. (TOC), Inc., 528 U.S. 167 (2000)**  (short: `Friends of the Earth`)
-- **Int’l Union, United Auto., Aerospace & Agr. Implement Workers of Am. v. Brock, 477 U.S. 274 (1986)**  (short: `Agr. Implement Workers  Am.`)
+- **(D.D.C. Dec. 2, 2025) 5, 9, 32, 36 Exodus Refugee Immigration, Inc., 164 F. Supp. 3d 718 (S.D. Ind. 2016)**  (short: `(D.D.C. Dec. 2`)
+- **310 F. Supp. 3d 1150, 1160 (D. Or. 2018)**  (short: `310 F. Supp. 3d 1150`)
+- **Aleman Gonzalez, 596 U.S. 543, 553 n.4 (2022)**  (short: `Aleman Gonzalez`)
+- **Friends of the Earth, Inc. v. Laidlaw Env’t Servs. (TOC), Inc., 528 U.S. 167 (2000)**  (short: `Friends of the Earth, Inc.`)
+- **Int’l Union, United Auto., Aerospace & Agr. Implement Workers of Am. v. Brock, 477 U.S. 274 (1986)**  (short: `Int’l Union, United Auto., Aerospace & Agr. Implement Workers of Am.`)
+- **Jimenez, 2025 WL 243038 *6-7**  (short: `Jimenez`)
+- **Mercado, 2025 WL 268779, at *36**  (short: `Mercado`)
+- **U.S. Currency, 354 F.3d 1110 (9th Cir. 2004)**  (short: `U.S. Currency`)
 
 ## Short-form resolutions (verify)
 

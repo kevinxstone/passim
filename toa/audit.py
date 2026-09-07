@@ -111,15 +111,17 @@ def write_audit(path, result, mark_audit, additional_not_found=None):
         lines.append("- (none)")
     lines.append("")
 
-    # ---- likely-truncated case names ------------------------------------
+    # ---- suspicious case names -------------------------------------------
     truncated = [a for a in authorities
                  if a.category_label == "Cases" and a.truncated]
-    lines.append("## Likely-truncated names (verify/fix manually)\n")
+    lines.append("## Suspicious case names (verify/fix manually)\n")
     if truncated:
         lines.append(
-            "The party detection dropped a leading phrase on these (or picked "
-            "up a lead-in); the long cite may start mid-name. Verify against the "
-            "source and fix by hand if needed.\n"
+            "These long cites look wrong: a leading phrase was dropped or a "
+            "lead-in picked up (starts mid-name), the cite starts with a date / "
+            "page fragment or a bare reporter, or no party pattern (\"v.\", "
+            "\"In re\", ...) appears at all. Verify against the source and fix "
+            "by hand if needed.\n"
         )
         for a in sorted(truncated, key=lambda x: x.long_cite.lower()):
             lines.append(f"- **{a.long_cite}**  (short: `{a.short_cite}`)")

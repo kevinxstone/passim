@@ -756,8 +756,8 @@ def _corpus_source(stem, kind, tmp_path):
     `kind` is "text" for the pdftotext-derived briefs (rebuilt from the tracked
     `input/<stem>.txt` so the .docx stays regenerable and out of git) or "docx"
     for an authored Word file that IS the tracked source. Authored files are
-    copied because run_pipeline writes its output elsewhere but python-docx
-    still opens the source read-write.
+    copied so the test never touches the tracked file, whatever a future
+    pipeline step might do to its input.
     """
     if kind == "docx":
         src = tmp_path / f"{stem}.docx"
@@ -814,10 +814,12 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
 # --------------------------------------------------------------------------
 # The two briefs above are near-duplicates as test inputs: same court (D. Or.),
 # same firm, same practice area, same posture, both rebuilt from PDF, and an
-# all-federal reporter set between them. The four documents below widen that --
-# a Solicitor General merits brief, a California Supreme Court answer brief, a
-# Fifth Circuit sample criminal brief, and an authored (not pdftotext-rebuilt)
-# Word brief. See input/README.md for provenance and per-document rationale.
+# all-federal reporter set between them. The documents below widen that -- a
+# Solicitor General merits brief, a California Supreme Court answer brief, a
+# Fifth Circuit sample criminal brief, five Oregon filings (state appellate
+# samples, an OCR'd Court of Appeals brief, both sides of a D. Or. case), and
+# an authored (not pdftotext-rebuilt) Word brief. See input/README.md for
+# provenance and per-document rationale.
 #
 # IMPORTANT -- these are CHARACTERIZATION numbers: what the tool does today,
 # not what it should do. Each case carries `gaps`: authorities its own printed
@@ -918,10 +920,8 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
                                          "Constitutional Provisions": 1},
       "marks": 108, "crossrun": 60, "skipped": 14,
       "categories": ["Cases", "Constitutional Provisions"],
-      "gaps": "the FIRST printed-TOA entry has no preceding entry to snap to, "
-              "so Booth still carries the heading ('TABLE OF AUTHORITIES U.S. "
-              "Supreme Court Cases Booth v. Md., ...'); one body cite keeps a "
-              "leading 'of'"}),
+      "gaps": "one body cite keeps a leading 'of' ('of United States v. "
+              "Sampson'); Whittlesey is anchored on a name-only short form"}),
 ])
 def test_end_to_end_generalization_baseline(tmp_path, stem, kind, expected):
     """Pin current behaviour on the wider corpus so changes are visible.
@@ -1029,3 +1029,94 @@ def test_toa_entry_snap_is_a_noop_outside_the_printed_table():
     rows = [a.long_cite for a in build_authorities(text).authorities]
     assert "Payne v. Tennessee, 501 U.S. 808 (1991)" in rows
     assert snap_to_toa_entry(text, text.index("501 U.S."), None) is None
+
+
+def test_first_toa_entry_snaps_to_the_heading_line():
+    """The first entry has no preceding page reference to snap to; the heading
+    line (plus any category line) is the boundary instead of nothing."""
+    text = ("TABLE OF AUTHORITIES\nU.S. Supreme Court Cases\n"
+            "Booth v. Md., 482 U.S. 496 (1987)\t5\n"
+            "Payne v. Tennessee, 501 U.S. 808 (1991)\t7\n"
+            "INTRODUCTION\nBody text.\n")
+    region = find_toa_region(text)
+    rows = [a.long_cite for a in build_authorities(text, toa_region=region).authorities]
+    assert "Booth v. Md., 482 U.S. 496 (1987)" in rows
+    assert not any("TABLE OF AUTHORITIES" in r for r in rows)
+
+
+@pytest.mark.parametrize("heading", [
+    "State Decisions", "Federal Court Opinions", "Legislative Materials",
+    "Miscellaneous", "Cases                    Page(s)", "Other Authorities:",
+])
+def test_toa_category_headings_between_entries_are_not_part_of_a_name(heading):
+    text = ("TABLE OF AUTHORITIES\nCases\n"
+            "Mills v. Md., 486 U.S. 367 (1988)\t5\n"
+            f"{heading}\n"
+            "Payne v. Tennessee, 501 U.S. 808 (1991)\t7\n"
+            "INTRODUCTION\nBody text.\n")
+    region = find_toa_region(text)
+    rows = [a.long_cite for a in build_authorities(text, toa_region=region).authorities]
+    assert "Payne v. Tennessee, 501 U.S. 808 (1991)" in rows, rows
+
+
+def test_toa_entry_tail_needs_a_real_leader():
+    """An abbreviation period plus one leader dot is not a leader; three dots
+    (solid or spaced) or a tab is."""
+    from toa.model import _TOA_ENTRY_TAIL
+    assert not _TOA_ENTRY_TAIL.search("Inc. . 12\n")
+    assert _TOA_ENTRY_TAIL.search("Inc. . . 12\n")
+    assert _TOA_ENTRY_TAIL.search("(1991) ... 12\n")
+    assert _TOA_ENTRY_TAIL.search("(1991)\tpassim\n")
+    assert not _TOA_ENTRY_TAIL.search("U.S. 5\n")
+
+
+def test_name_looks_suspicious_heuristic():
+    from toa.authority import name_looks_suspicious
+    # bled-in date / page fragment, bare reporter, name-only short form
+    assert name_looks_suspicious(
+        "(D.D.C. Dec. 2, 2025) 5, 9, 32, 36 Exodus Refugee Immigration, Inc., "
+        "164 F. Supp. 3d 718 (S.D. Ind. 2016)")
+    assert name_looks_suspicious("310 F. Supp. 3d 1150, 1160 (D. Or. 2018)")
+    assert name_looks_suspicious("Aleman Gonzalez, 596 U.S. 543, 553 n.4 (2022)")
+    assert name_looks_suspicious("the Wild Rockies v. Cottrell, 632 F.3d 1127")
+    # complete names in every accepted form are not flagged
+    for ok in ("Arizona v. United States, 567 U.S. 387 (2012)",
+               "State v Smith, 316 Or 499, 853 P2d 798 (1993)",
+               "In re Primus, 436 U.S. 412 (1978)",
+               "Z-Z-O-, In re, 26 I. & N. Dec. 586 (BIA 2015)",
+               "Ex parte Young, 209 U.S. 123 (1908)",
+               "Matter of Acosta, 19 I. & N. Dec. 211 (BIA 1985)",
+               "Estate of Cowart v. Nicklos Drilling Co., 505 U.S. 469 (1992)"):
+        assert not name_looks_suspicious(ok), ok
+
+
+def test_short_cite_prefers_eyecite_plaintiff_else_first_party_of_long_cite():
+    """eyecite's plaintiff is used when it is a substring of the long cite;
+    a mangled one is replaced by the first party cut from the long cite."""
+    text = ("See Int'l Union, United Auto., Aerospace & Agr. Implement Workers "
+            "of Am. v. Brock, 477 U.S. 274 (1986).")
+    brock = build_authorities(text).authorities[0]
+    # in body prose eyecite (and extend_party_name, which stops at the
+    # comma-bearing "Auto.,") start the name mid-way; that is flagged for
+    # review, and the short cite is cut from whatever the long cite carries
+    assert brock.truncated
+    first_party = brock.long_cite.split(" v. ")[0]
+    assert brock.short_cite == first_party
+    assert "  " not in brock.short_cite  # no doubled spaces from eyecite metadata
+
+    arizona = build_authorities(
+        "See Arizona v. United States, 567 U.S. 387 (2012).").authorities[0]
+    assert arizona.short_cite == "Arizona"
+
+
+def test_docket_detector_accepts_a_precomputed_region():
+    text = ("TABLE OF AUTHORITIES\nCases\n"
+            "A-B-D- v. Wamsley, 6:25-cv-02014-AA (D. Or. 2025)\t5\n"
+            "INTRODUCTION\nSee A-B-D- v. Wamsley, 6:25-cv-02014-AA, Dkt. 19 at 2 "
+            "(D. Or. 2025).\n")
+    region = find_toa_region(text)
+    with_region, _ = find_docket_citations(text, toa_region=region)
+    without, _ = find_docket_citations(text)
+    assert [a.long_cite for a in with_region] == [a.long_cite for a in without]
+    # the printed-TOA line is the canonical form (no "Dkt. 19")
+    assert with_region[0].long_cite == "A-B-D- v. Wamsley, 6:25-cv-02014-AA (D. Or. 2025)"

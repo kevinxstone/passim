@@ -352,3 +352,23 @@ rows to 1.
 - Entries whose party name wraps onto a previous line are not recovered backward
   (the line-break half of the guard); `ca-kuciemba` and `ca5-criminal` still show
   some of these.
+
+### Follow-up (2026-09-06)
+
+- **First entry of a table.** Previously left open: with no preceding page
+  reference to snap to, the first row carried the heading ("TABLE OF AUTHORITIES
+  U.S. Supreme Court Cases Booth v. Md., ..." on the Kent sample). The heading line
+  is now the boundary when no entry tail precedes the cite, and the boundary walk
+  steps over blank lines and category headings (word list widened to Decisions /
+  Opinions / Materials / Miscellaneous / ... and the repeated "Page(s)" column
+  header). Booth now reads "Booth v. Md., 482 U.S. 496, 517 (1987)".
+- **Suspicious names are now flagged.** The audit's review list also catches long
+  cites that start with a date / page fragment or a bare reporter ("(D.D.C. Dec. 2,
+  2025) 5, 9, 32, 36 Exodus ...", "310 F. Supp. 3d 1150") and name-only short forms
+  eyecite anchored a cluster on ("Aleman Gonzalez, 596 U.S. 543", "Jimenez, 2025 WL
+  243038"). The Exodus row itself is still mangled -- pdftotext joined it to the
+  previous entry on one line, so no tail precedes it -- but it is no longer silent.
+- **Short cites.** eyecite's plaintiff metadata is used only when it is a genuine
+  substring of the long cite; otherwise the first party is cut from the long cite,
+  which removes the doubled-space mangles ("Agr. Implement Workers  Am.", "City
+  Ladue", "Nat' Council  La Raza").
