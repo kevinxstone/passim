@@ -49,6 +49,61 @@ Requires real Microsoft Word (Mac or Windows) for the final F9 table build.
 > Note: Word for Mac only indexes `TA` marks written as `w:fldSimple` (not complex
 > `w:fldChar` fields) — see `LEARNINGS.md`.
 
+## Running it on a brief you haven't seen before
+
+Four steps. Steps 1, 2 and 4 are mechanical; step 3 is the one that matters.
+
+### 1. Inspect the file
+
+```bash
+.venv/bin/python check_docx.py "~/Downloads/whatever.docx"
+```
+
+It prints the exact command to run, including any flags the document needs, so
+you don't have to remember the rules. Three things change how you invoke the
+tool and it finds all of them:
+
+| It reports | What you do |
+|---|---|
+| existing TA marks > 0 | it adds `--strip-existing-marks` for you (see `LEARNINGS.md` L9) |
+| tracked changes / comments | **stop** — accept and clear them in Word first; they break extraction |
+| no `TABLE OF AUTHORITIES` | fine, but the fields land at the top of the document and you move them |
+
+### 2. Run the command it gave you
+
+```bash
+.venv/bin/python mark_toa.py "/Users/you/Downloads/whatever.docx"
+```
+
+You get `out/<name>-marked.docx` and `out/<name>-audit.md`.
+
+### 3. Read the audit, and look for what no parser can find
+
+Proofread it the way you'd check a hand-built table:
+
+- **the authority list** — anything obviously wrong or missing?
+- **"Suspicious case names"** — names the tool thinks it mangled;
+- **"Short-form resolutions"** — every *Id.* and *supra* with the parent the
+  tool chose. An *Id.* after a string cite is the classic way to get this wrong.
+
+Then scan the brief for **books, treatises, dictionaries, settlement
+agreements, legislative history and law-review articles**. These carry no
+citation signature, so no automated finder will ever produce them, and this is
+the one step that needs your eyes. Add a line per source to a sidecar (below)
+and re-run with `--additional`.
+
+### 4. Build the table in Word
+
+```bash
+open "out/whatever-marked.docx"
+```
+
+`Cmd+A`, then `fn+F9`. If nothing appears, click into the table and press
+`fn+F9` again — Word for Mac's update-on-open skips TOA fields (L3), so there
+is a visible `>>> click + fn+F9 to build <<<` placeholder to aim at. If step 1
+warned about a missing heading, drag the fields to where the table belongs
+first.
+
 ## Usage
 
 ```bash
@@ -104,6 +159,8 @@ way you'd proofread a hand-built table. Validated on two real federal briefs at
 
 ```
 mark_toa.py            CLI entry point (run_pipeline is reusable from tests)
+check_docx.py          pre-flight a .docx: which flags does it need?
+make_clean_copy.py     strip marks + printed table, for re-testing a brief
 input/                 test corpus + provenance (input/README.md)
 toa/                   library
   authority.py         the Authority row model shared by every detector

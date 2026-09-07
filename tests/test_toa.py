@@ -1299,3 +1299,57 @@ def test_strip_is_off_by_default_and_marks_stack_without_it(tmp_path):
     assert s2.mark_audit["stripped_existing_ta"] == 2
     gone, ours = _count_ta(Document(str(tmp_path / "b.docx")))
     assert gone == 0 and ours > 0, "only our fldSimple marks should remain"
+
+
+# --------------------------------------------------------------------------
+# operator utilities
+# --------------------------------------------------------------------------
+def test_make_clean_copy_strips_marks_and_table_but_keeps_the_heading(tmp_path):
+    """The re-testing helper must leave a brief in the shape a firm would send
+    one: no marks, no printed table, heading still there so the tool can find
+    the region rather than falling back to the top of the document."""
+    from make_clean_copy import make_clean_copy
+
+    doc, _toc = _front_matter_doc()
+    p = doc.paragraphs[-1]
+    p._p.append(ta_field_simple("Arizona v. United States, 567 U.S. 387 (2012)",
+                                "Arizona", 1))
+    src = tmp_path / "marked.docx"
+    doc.save(str(src))
+
+    stats = make_clean_copy(src, tmp_path / "clean.docx")
+    assert stats["ta_removed"] == 1
+    assert stats["toa_found"] is True
+    assert stats["toa_deleted_blocks"] > 0
+
+    clean = Document(str(tmp_path / "clean.docx"))
+    assert _ta_instrs(clean) == [], "no marks may survive"
+    texts = [t.strip() for t in _body_texts(clean)]
+    assert "TABLE OF AUTHORITIES" in texts, "the heading must stay"
+    assert not any("Arizona v. United States, 567 U.S. 387 (2012) ....." in t
+                   for t in texts), "the printed table must go"
+    # and the cleaned copy still runs end to end, finding the heading
+    from mark_toa import run_pipeline
+    s = run_pipeline(tmp_path / "clean.docx", tmp_path / "m.docx",
+                     tmp_path / "a.md")
+    assert s.mark_audit["toa_heading_found"] is True
+
+
+def test_check_docx_recommends_strip_when_marks_are_present(tmp_path, capsys):
+    """check_docx exists so the operator never has to remember the flags."""
+    import check_docx
+
+    doc = _doc_with_existing_marks()
+    f = tmp_path / "pre-marked.docx"
+    doc.save(str(f))
+    assert check_docx.main(str(f)) == 0
+    out = capsys.readouterr().out
+    assert "--strip-existing-marks" in out
+
+    clean = Document()
+    clean.add_paragraph("TABLE OF AUTHORITIES")
+    clean.add_paragraph("INTRODUCTION")
+    g = tmp_path / "clean.docx"
+    clean.save(str(g))
+    assert check_docx.main(str(g)) == 0
+    assert "--strip-existing-marks" not in capsys.readouterr().out
