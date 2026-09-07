@@ -220,3 +220,43 @@ So the verification splits, and only one half automates:
 
 Re-run the manual half only when `toa/fields.py` or the injection path changes;
 `verify_marked.py` covers the rest on every run.
+
+## L12. Word for Mac IS scriptable — the F9 step can be automated (2026-09-07)
+
+Word 16.112 exposes a `table of authorities` class and an `update` command over
+AppleScript, so the build step does not need a human keystroke:
+
+```applescript
+tell application "Microsoft Word"
+    set display alerts to alerts none
+    set d to open file name inPath
+    repeat with t in (get tables of authorities of d)
+        update t
+    end repeat
+    return content of (text object of (item 1 of (get tables of authorities of d)))
+end tell
+```
+
+The built table can be read straight back, so the check is fully automatic.
+`verify_in_word.py` wraps this. Verified: `brief` builds 57 entries across 4
+categories (with `passim` on Escobar Molina and Ramirez Ovando, matching L5),
+`clear-reply` builds 90 across all 6 in the right order.
+
+### Three sharp edges, all found the hard way
+
+1. **Word sandboxes script-initiated opens.** The first time a script asks for a
+   file Word has not seen, Word puts up a modal *Grant File Access* sheet and
+   blocks **indefinitely**. It looks exactly like a slow field update. Do not
+   respond by raising the timeout — an 1800s timeout turned a permission prompt
+   into a thirty-minute hang that had to be force-quit. `verify_in_word.py`
+   times out at 75s and says what to click.
+2. **`osascript` applies its own AppleEvent limit** (~2 minutes) regardless of
+   the subprocess timeout, surfacing as error -1712. The AppleScript needs its
+   own `with timeout`.
+3. **No `close` for documents, and `quit` is refused while one is dirty.** So
+   the script leaves documents open and sets `saved` to true, which stops Word
+   prompting later; a repeat run reuses the open document. Nothing is written
+   back to disk.
+
+`System Events` window inspection needs Accessibility permission, which is a
+separate grant — avoid depending on it.

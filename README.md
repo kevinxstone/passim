@@ -110,6 +110,20 @@ a table. The `--convert-to pdf` output shows `>>> click + fn+F9 to build <<<`
 where the table should be. Updating fields does not help — no index object was
 ever created to update.
 
+### 3c. Or let Word build it for you
+
+```bash
+.venv/bin/python verify_in_word.py "out/whatever-marked.docx"
+```
+
+Drives real Word over AppleScript: opens the document, updates every TOA field,
+reads the built table back, and reports the entry count per category. Nothing is
+written back to disk.
+
+First run per file, Word may show a modal **Grant File Access** sheet — approve
+it and re-run (the script times out at 75s rather than waiting on it; see
+`LEARNINGS.md` L12). Word is left running with the documents open.
+
 ### 4. Build the table in Word
 
 ```bash
@@ -179,6 +193,7 @@ way you'd proofread a hand-built table. Validated on two real federal briefs at
 mark_toa.py            CLI entry point (run_pipeline is reusable from tests)
 check_docx.py          pre-flight a .docx: which flags does it need?
 verify_marked.py       check a marked .docx for everything Word needs
+verify_in_word.py      drive real Word over AppleScript and build the table
 make_clean_copy.py     strip marks + printed table, for re-testing a brief
 input/                 test corpus + provenance (input/README.md)
 toa/                   library

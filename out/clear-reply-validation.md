@@ -335,7 +335,6 @@ merged into a single row on the first attempt.
 | 6 | Int'l Union ... v. Brock | `Aerospace & Agr. Implement Workers of Am. v. Brock` | **Faithful** |
 | 7 | Friends of the Earth ... Servs. (TOC), Inc. | `Servs. (TOC), Inc.` | **Faithful** |
 | 9 | D.N.N. et al. v. Bacon et al., 2025 WL 352042 | `2025 WL 352042` (name dropped) | **Faithful** |
-| 10 | Exodus Refugee Immigration, Inc. | `(D.D.C. Dec. 2, 2025) 5, 9, 32, 36 Exodus ...` | **Faithful** |
 | 11 | In re Primus | `Primus` | **Faithful** |
 
 CLEAR still emits **107 authorities** (unchanged); MJMA is **byte-identical** to
@@ -345,8 +344,18 @@ Vacanti, M.D., Inc. v. State Comp. Ins. Fund`; `kent-sample` drops from 5 mangle
 rows to 1.
 
 ### Still open
+
+- **Exodus is NOT fixed** (correcting an earlier claim in this file that it was).
+  Its row is still `(D.D.C. Dec. 2, 2025) 5, 9, 32, 36 Exodus Refugee Immigration,
+  Inc., 164 F. Supp. 3d 718 (S.D. Ind. 2016)`. pdftotext put the end of the Escobar
+  Molina entry and the start of Exodus on one line, and `_is_name_only` refuses to
+  snap backward across the digits between them. That guard is deliberate: without it
+  the Exodus row swallows the whole Escobar entry and the two authorities merge into
+  a single row — a silent recall loss, which is worse than a mangled name. So the
+  bleed on this one entry is the accepted cost of not losing an authority.
+  6 of the 7 name defects above are fixed; this is the seventh.
 - `U.S. v. $100,348.00 in U.S. Currency` stays truncated — the dollar-amount party
-  trips the no-digits guard. Correct trade: the guard is what keeps Exodus separate.
+  trips the same no-digits guard.
 - The **first** entry of a printed table has no preceding entry to snap to, so it can
   still absorb the heading (`kent-sample`'s Booth row).
 - Entries whose party name wraps onto a previous line are not recovered backward
