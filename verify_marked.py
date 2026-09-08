@@ -6,7 +6,10 @@ LEARNINGS L1/L3, and note LibreOffice is no substitute: it round-trips TA and
 TOA fields as opaque unknown fields and has no Table of Authorities index type,
 so it renders the placeholder and never builds anything.
 
-What IS checkable is whether the file carries the structure Word needs:
+What IS checkable is whether the file carries the structure Word needs -- in
+particular the two ways a TA mark can be silently wrong: written as
+w:fldSimple (hangs Word on Word-authored documents, L14) or with its field-code
+runs marked hidden (opens, but Word indexes nothing, L15).
 
     python verify_marked.py out/brief-marked.docx [...]
 
@@ -21,6 +24,8 @@ import re
 import sys
 import zipfile
 from collections import Counter
+
+from lxml import etree
 
 PARTS = ("document.xml", "footnotes.xml", "endnotes.xml")
 CATS = {"1": "Cases", "2": "Statutes", "3": "Other Authorities",
@@ -47,21 +52,41 @@ def verify(path):
     xml = _xml(z)
     marks = [html.unescape(m) for m in re.findall(r'<w:fldSimple[^>]*w:instr="([^"]*)"', xml)
              if " TA " in m]
-    complex_ta = len([t for t in re.findall(r"<w:instrText[^>]*>(.*?)</w:instrText>", xml, re.S)
-                      if " TA " in t])
     instr = [html.unescape(t) for t in
              re.findall(r"<w:instrText[^>]*>(.*?)</w:instrText>", xml, re.S)]
+    complex_codes = [t for t in instr if " TA " in t]
+    complex_ta = len(complex_codes)
+    codes = marks + complex_codes                    # every TA code, either encoding
     toa = sorted({m.group(1) for t in instr if " TOA " in t
                   for m in [re.search(r'\\c\s+"?(\d+)', t)] if m})
-    longs = [m.group(1) for i in marks for m in [re.search(r'\\l\s+"(.*?)"\s+\\s', i)] if m]
-    cats = [m.group(1) for i in marks for m in [re.search(r'\\c\s+"?(\d+)', i)] if m]
+    longs = [m.group(1) for i in codes for m in [re.search(r'\\l\s+"(.*?)"\s+\\s', i)] if m]
+    cats = [m.group(1) for i in codes for m in [re.search(r'\\c\s+"?(\d+)', i)] if m]
     settings = z.read("word/settings.xml").decode("utf8", "replace")
-
+    m = re.search(r'compatibilityMode[^>]*w:val="(\d+)"', settings)
+    compat = int(m.group(1)) if m else 0
+    got_simple, got_complex = len(marks), complex_ta
+    # a TA field-code run marked hidden is silently NOT indexed by Word (L15)
+    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    hidden_ta = 0
+    for n in z.namelist():
+        if not n.endswith(PARTS):
+            continue
+        root = etree.fromstring(z.read(n))
+        for it in root.iter(W + "instrText"):
+            if " TA " in (it.text or ""):
+                rpr = it.getparent().find(W + "rPr")
+                if rpr is not None and rpr.find(W + "vanish") is not None:
+                    hidden_ta += 1
     checks = [
         # LEARNINGS L1: Word for Mac indexes ONLY the fldSimple form
-        ("at least one TA mark", len(marks) > 0, f"{len(marks)}"),
-        ("no TA mark encoded as a complex field", complex_ta == 0,
-         f"{complex_ta} found -- Word for Mac will ignore these (L1)"),
+        ("at least one TA mark", (got_simple + got_complex) > 0, "0"),
+        # L14: this form hangs Word on any document authored in Word
+        ("no TA mark written as w:fldSimple", got_simple == 0,
+         f"{got_simple} found -- hangs Word-authored documents (L14)"),
+        # L15: Word does not index a TA field whose code runs are hidden text
+        ("no TA field-code run is hidden text", hidden_ta == 0,
+         f"{hidden_ta} run(s) carry <w:vanish/> -- Word will report 'No table "
+         f"of authorities entries found' (L15)"),
         # every mark needs a TOA field for its category or it is tabled nowhere
         ("every mark's category has a TOA field", not (set(cats) - set(toa)),
          f"orphans: {[CATS.get(c, c) for c in sorted(set(cats) - set(toa))]}"),
@@ -69,8 +94,8 @@ def verify(path):
         ("no long cite in two categories",
          not [l for l in set(longs) if len({c for l2, c in zip(longs, cats) if l2 == l}) > 1],
          "a long cite appears under two \\c values"),
-        ("every TA mark has a \\l long cite", len(longs) == len(marks),
-         f"{len(marks) - len(longs)} mark(s) missing \\l"),
+        ("every TA mark has a \\l long cite", len(longs) == len(codes),
+         f"{len(codes) - len(longs)} mark(s) missing \\l"),
         # LEARNINGS L2: schema position matters, but presence is what we can check
         ("updateFields is set", "updateFields" in settings, "absent"),
         # not a property of the file, but the thing most likely to make Word
@@ -81,7 +106,8 @@ def verify(path):
     ]
 
     print(f"\n{os.path.basename(path)}")
-    print(f"  {len(marks)} TA marks | {len(set(longs))} distinct authorities | "
+    print(f"  {got_complex} complex + {got_simple} fldSimple TA marks | "
+          f"{len(set(longs))} distinct authorities | compat {compat} | "
           f"TOA fields: {[CATS.get(c, c) for c in toa]}")
     ok = True
     for name, passed, detail in checks:

@@ -10,7 +10,7 @@
 - Cross-run spans recovered (now marked): **60**
 - Occurrences truly unmappable (skipped): **0**
 - Printed TOA replaced: 20 paragraph(s)/table(s) removed, 1 section-break paragraph(s) preserved
-- TOA field categories emitted: Cases, Constitutional Provisions
+- TOA field categories emitted: Cases
 
 ## Authorities by category
 

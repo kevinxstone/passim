@@ -165,6 +165,26 @@ def find_run_at(run_index, offset):
     return RunLocator(run_index).find(offset)
 
 
+def compatibility_mode(doc) -> int:
+    """The w:compatSetting compatibilityMode from settings.xml (0 if absent).
+
+    14 = Word 2010 mode -- what python-docx's default template carries.
+    15 = Word 2013+ mode -- what every document authored in modern Word carries.
+
+    Used only as a PROXY for "was this authored in Word rather than built by
+    python-docx", which decides the TA mark encoding (LEARNINGS L14). It is
+    not the cause: forcing the value does not change Word's behaviour.
+    """
+    settings = doc.settings.element
+    for cs in settings.iter(qn("w:compatSetting")):
+        if cs.get(qn("w:name")) == "compatibilityMode":
+            try:
+                return int(cs.get(qn("w:val")) or 0)
+            except ValueError:
+                return 0
+    return 0
+
+
 # --------------------------------------------------------------------------
 # printed-TOA region
 # --------------------------------------------------------------------------

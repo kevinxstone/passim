@@ -22,7 +22,12 @@ from docx import Document
 
 from toa.additional import load_additional_authorities
 from toa.audit import write_audit
-from toa.extract import commit_parts, extract_runs, find_toa_region
+from toa.extract import (
+    commit_parts,
+    compatibility_mode,
+    extract_runs,
+    find_toa_region,
+)
 from toa.inject import mark_document, strip_existing_ta_marks
 from toa.model import AuthorityResult, build_authorities
 
@@ -37,8 +42,20 @@ class RunSummary:
     out_audit: Path
 
 
+def choose_ta_encoding(doc, requested: str = "auto") -> str:
+    """The TA mark encoding. "auto" is always the complex field: it is the only
+    form that both opens and indexes on every document we have tested
+    (LEARNINGS L15). fldSimple hangs Word on documents authored in Word (L14)
+    and survives only as an explicit override for experiments. `doc` is kept
+    in the signature so a future rule can look at the document again."""
+    if requested != "auto":
+        return requested
+    return "complex"
+
+
 def run_pipeline(src, out_docx, out_audit, *, exclude_declaration_dockets=False,
-                 additional=None, strip_existing=False) -> RunSummary:
+                 additional=None, strip_existing=False,
+                 ta_encoding="auto") -> RunSummary:
     """Mark `src` and write the marked .docx + audit report. Returns a
     RunSummary so callers (CLI, tests) can inspect the counts."""
     src, out_docx, out_audit = Path(src), Path(out_docx), Path(out_audit)
@@ -63,7 +80,7 @@ def run_pipeline(src, out_docx, out_audit, *, exclude_declaration_dockets=False,
         result.authorities.extend(added)
 
     mark_audit = mark_document(doc, result.authorities, run_index, toa_region,
-                               full_text)
+                               full_text, encoding=choose_ta_encoding(doc, ta_encoding))
     commit_parts(doc)
     doc.save(str(out_docx))
     mark_audit["stripped_existing_ta"] = stripped
@@ -86,6 +103,13 @@ def parse_args(argv=None):
                     help="drop docket cases whose every occurrence is a "
                          "declaration / 'filed at' reference (e.g. Clear Clinic "
                          "v. Noem) rather than a cited authority")
+    ap.add_argument("--ta-encoding", choices=["auto", "simple", "complex"],
+                    default="auto",
+                    help="how TA marks are written. auto (default) = complex, "
+                         "the form Word itself writes; the only one that both "
+                         "opens and indexes everywhere (L15). simple (w:fldSimple) "
+                         "is an experiment-only override: it hangs Word on "
+                         "documents authored in Word (L14)")
     ap.add_argument("--strip-existing-marks", action="store_true",
                     help="remove TA marks the document already carries (from "
                          "hand-marking with Alt+Shift+I) before stamping. "
@@ -118,7 +142,8 @@ def main(argv=None) -> int:
     summary = run_pipeline(
         src, out_docx, out_audit,
         exclude_declaration_dockets=args.exclude_declaration_dockets,
-        additional=args.additional, strip_existing=args.strip_existing_marks)
+        additional=args.additional, strip_existing=args.strip_existing_marks,
+        ta_encoding=args.ta_encoding)
     result, mark_audit = summary.result, summary.mark_audit
 
     # ---- console summary -------------------------------------------------
@@ -127,6 +152,8 @@ def main(argv=None) -> int:
     if mark_audit.get("stripped_existing_ta"):
         print(f"Pre-existing TA marks removed: "
               f"{mark_audit['stripped_existing_ta']}")
+    print(f"TA encoding: {mark_audit.get('ta_encoding')} "
+          f"(compatibilityMode {compatibility_mode(Document(str(out_docx)))})")
     print(f"Authorities: {len(result.authorities)}  {dict(cat_counts)}")
     print(f"TA marks stamped: {total_marks} "
           f"({mark_audit['marked']} single-run + "
@@ -148,6 +175,10 @@ def main(argv=None) -> int:
               f"{mark_audit['toa_deleted_blocks']} block(s) replaced, "
               f"{mark_audit['toa_section_breaks_kept']} section break(s) kept")
     print(f"TOA field categories: {mark_audit['toa_categories']}")
+    if mark_audit.get("empty_categories"):
+        print(f"No TOA field for {mark_audit['empty_categories']}: authorities "
+              f"found but every occurrence was skipped (front matter / not "
+              f"located), so the section would have been empty (see audit)")
     print(f"-> {out_docx}")
     print(f"-> {out_audit}")
     return 0

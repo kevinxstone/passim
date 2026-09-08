@@ -46,8 +46,9 @@ python3.13 -m venv .venv
 Or as a package (adds a `mark-toa` console script): `.venv/bin/python -m pip install -e .`
 
 Requires real Microsoft Word (Mac or Windows) for the final F9 table build.
-> Note: Word for Mac only indexes `TA` marks written as `w:fldSimple` (not complex
-> `w:fldChar` fields) — see `LEARNINGS.md`.
+> Marks are written as complex fields shaped exactly like Word's own Mark
+> Citation output, with no formatting on the field-code runs. Both of the
+> obvious alternatives fail silently or worse — see `LEARNINGS.md` L14 and L15.
 
 ## Running it on a brief you haven't seen before
 

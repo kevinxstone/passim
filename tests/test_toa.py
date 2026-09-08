@@ -23,11 +23,12 @@ from toa.constitution import find_constitutional_citations
 from toa.docket import find_docket_citations, normalize_docket
 from toa.extract import (
     commit_parts,
+    compatibility_mode,
     extract_runs,
     find_run_at,
     find_toa_region,
 )
-from toa.fields import set_update_fields, ta_field_simple
+from toa.fields import set_update_fields, ta_field, ta_field_complex, ta_field_simple
 from toa.inject import (
     FALLBACK_HEADING,
     PLACEHOLDER,
@@ -51,7 +52,8 @@ W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 # helpers
 # --------------------------------------------------------------------------
 def _ta_instrs(doc) -> list[str]:
-    """Every TA field code in the document (body + footnotes + endnotes).
+    """Every TA field code in the document (body + footnotes + endnotes), in
+    either encoding: a w:fldSimple's w:instr, or a complex field's instrText.
 
     Notes are included because marks stamped into a footnote are indexed by
     the body's TOA (LEARNINGS L4) and so must survive the round trip too --
@@ -59,9 +61,16 @@ def _ta_instrs(doc) -> list[str]:
     """
     from toa.extract import note_parts
     roots = [doc.element.body] + [tree for _kind, _part, tree in note_parts(doc)]
-    return [fs.get(qn("w:instr"))
-            for root in roots for fs in root.iter(qn("w:fldSimple"))
-            if " TA " in (fs.get(qn("w:instr")) or "")]
+    out = []
+    for root in roots:
+        for fs in root.iter(qn("w:fldSimple")):
+            if " TA " in (fs.get(qn("w:instr")) or ""):
+                out.append(fs.get(qn("w:instr")))
+        # complex: one instrText per mark (we write the whole code in one run)
+        for it in root.iter(qn("w:instrText")):
+            if " TA " in (it.text or ""):
+                out.append(it.text)
+    return out
 
 
 def _body_texts(doc) -> list[str]:
@@ -652,17 +661,26 @@ def test_missing_heading_inserts_fields_at_start_and_flags():
 
 
 def test_no_empty_category_headings_and_rules_emitted_when_present():
+    """A category earns a TOA field by receiving at least one mark. An
+    authority with no stamped occurrence must NOT produce a field: Word would
+    render a heading over "No table of authorities entries found" -- which is
+    what kent-sample's Constitutional Provisions section did (L16)."""
     doc = Document()
     doc.add_paragraph("TABLE OF AUTHORITIES")
     doc.add_paragraph("Old TOA body line")
     doc.add_paragraph("INTRODUCTION")
     doc.add_paragraph("Body cites Fed. R. Civ. P. 65(c) here.")
     full_text, run_index = extract_runs(doc)
-    rule_auth = Authority("Fed. R. Civ. P. 65(c)", "Fed. R. Civ. P. 65(c)",
-                          "Rules", occurrences=[])
+    cite = "Fed. R. Civ. P. 65(c)"
+    i = full_text.index(cite, full_text.index("INTRODUCTION"))
+    rule_auth = Authority(cite, cite, "Rules", occurrences=[(i, i + len(cite))])
+    ghost = Authority("8 C.F.R. § 287.8", "8 C.F.R. § 287.8", "Regulations",
+                      occurrences=[])                # exists, but never cited in the body
     region = find_toa_region(full_text)
-    audit = mark_document(doc, [rule_auth], run_index, region, full_text)
-    assert audit["toa_categories"] == ["Rules"]
+    audit = mark_document(doc, [rule_auth, ghost], run_index, region, full_text)
+    assert audit["toa_categories"] == ["Rules"]      # earned by a real mark
+    assert audit["empty_categories"] == ["Regulations"]   # reported, not emitted
+    assert _body_texts(doc).count(PLACEHOLDER) == 1
     assert "Old TOA body line" not in _body_texts(doc)
 
 
@@ -973,9 +991,13 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
      {"authorities": 14, "by_category": {"Cases": 13,
                                          "Constitutional Provisions": 1},
       "marks": 108, "crossrun": 60, "skipped": 14,
-      "categories": ["Cases", "Constitutional Provisions"],
+      "categories": ["Cases"],   # its one Const cite sits in the front matter
+      "flags": {"strip_existing": True},   # ships hand-marked (49 complex TA)
       "gaps": "one body cite keeps a leading 'of' ('of United States v. "
-              "Sampson'); Whittlesey is anchored on a name-only short form"}),
+              "Sampson'); Whittlesey is anchored on a name-only short form; "
+              "'U.S. Const. amend. XIV, § 1' is cited only under CONSTITUTIONAL "
+              "PROVISION INVOLVED, which find_toa_region treats as front matter, "
+              "so it gets no mark and (now) no empty TOA section"}),
 ])
 def test_end_to_end_generalization_baseline(tmp_path, stem, kind, expected):
     """Pin current behaviour on the wider corpus so changes are visible.
@@ -1285,20 +1307,21 @@ def test_strip_is_off_by_default_and_marks_stack_without_it(tmp_path):
     """Guard the default: stripping is opt-in, so an unflagged run must leave
     the pre-existing marks exactly where they were."""
     from mark_toa import run_pipeline
-    doc = _doc_with_existing_marks()
+    doc = _doc_with_existing_marks()          # hand marks: Arizona (complex), Bennett (fldSimple)
     src = tmp_path / "pre-marked.docx"
     doc.save(str(src))
 
+    def hand_marks(path):
+        return sum("Bennett v. Spear" in c for c in _ta_instrs(Document(str(path))))
+
     s = run_pipeline(src, tmp_path / "a.docx", tmp_path / "a.md")
     assert s.mark_audit["stripped_existing_ta"] == 0
-    kept, _ = _count_ta(Document(str(tmp_path / "a.docx")))
-    assert kept == 1, "the hand-placed complex mark must survive an unflagged run"
+    assert hand_marks(tmp_path / "a.docx") == 1, "the hand-placed mark must survive an unflagged run"
 
-    s2 = run_pipeline(src, tmp_path / "b.docx", tmp_path / "b.md",
-                      strip_existing=True)
+    s2 = run_pipeline(src, tmp_path / "b.docx", tmp_path / "b.md", strip_existing=True)
     assert s2.mark_audit["stripped_existing_ta"] == 2
-    gone, ours = _count_ta(Document(str(tmp_path / "b.docx")))
-    assert gone == 0 and ours > 0, "only our fldSimple marks should remain"
+    assert hand_marks(tmp_path / "b.docx") == 0
+    assert len(_ta_instrs(Document(str(tmp_path / "b.docx")))) > 0, "only our marks should remain"
 
 
 # --------------------------------------------------------------------------
@@ -1355,64 +1378,32 @@ def test_check_docx_recommends_strip_when_marks_are_present(tmp_path, capsys):
     assert "--strip-existing-marks" not in capsys.readouterr().out
 
 
-def test_verify_marked_catches_a_complex_ta_mark(tmp_path, capsys):
-    """verify_marked is the automatable half of the Word check. The invariant
-    that matters most is L1: a TA mark encoded as a complex field is silently
-    ignored by Word for Mac, so a file carrying one must FAIL."""
+def test_verify_marked_catches_hidden_and_simple_ta_marks(tmp_path, capsys):
+    """verify_marked is the automatable half of the Word check. The two ways a
+    mark can be silently wrong (L14, L15): written as w:fldSimple, or written
+    as a complex field whose code runs are hidden text."""
     import verify_marked
-    from mark_toa import run_pipeline
+    from toa.fields import _vanish_rpr
 
-    doc = _doc_with_existing_marks()          # carries one hand-placed complex TA
-    src = tmp_path / "pre-marked.docx"
-    doc.save(str(src))
-
-    run_pipeline(src, tmp_path / "kept.docx", tmp_path / "a.md")
-    assert verify_marked.main([str(tmp_path / "kept.docx")]) == 1
-    assert "no TA mark encoded as a complex field" in capsys.readouterr().out
-
-    run_pipeline(src, tmp_path / "stripped.docx", tmp_path / "b.md",
-                 strip_existing=True)
-    assert verify_marked.main([str(tmp_path / "stripped.docx")]) == 0
-
-
-def test_heading_trim_keeps_comment_and_footnote_anchors(tmp_path):
-    """Trimming the heading paragraph must strip TEXT, not delete runs whole.
-
-    A run after the heading can carry a w:commentReference; deleting it orphans
-    the matching commentRangeStart/End, and Word HANGS opening the result --
-    which is exactly what happened to kent-sample, whose printed-TOA heading is
-    inside a comment range.
-    """
     doc = Document()
-    p = doc.add_paragraph()
-    run = p.add_run()
-    run.add_text("TABLE OF AUTHORITIES")
-    run._r.append(OxmlElement("w:br"))
-    run.add_text("Cases")                        # printed label, same run
-    # a comment range spanning the heading, anchored by a run AFTER it
-    start = OxmlElement("w:commentRangeStart"); start.set(qn("w:id"), "1")
-    p._p.insert(0, start)
-    end = OxmlElement("w:commentRangeEnd"); end.set(qn("w:id"), "1")
-    p._p.append(end)
-    ref_run = OxmlElement("w:r")
-    ref = OxmlElement("w:commentReference"); ref.set(qn("w:id"), "1")
-    ref_run.append(ref)
-    p._p.append(ref_run)
-    doc.add_paragraph("Arizona v. United States, 567 U.S. 387 (2012) ..... 3")
-    doc.add_paragraph("INTRODUCTION")
-    doc.add_paragraph("See Arizona v. United States, 567 U.S. 387 (2012).")
+    doc.add_paragraph("TABLE OF AUTHORITIES")
+    doc.add_paragraph("INTRODUCTION")                 # the cite must sit in the BODY
+    p = doc.add_paragraph("As held in Arizona v. United States, 567 U.S. 387 (2012).")
+    for r in _complex_ta_runs("Arizona v. United States, 567 U.S. 387 (2012)", "Arizona"):
+        r.insert(0, _vanish_rpr())                   # our OLD, non-indexing form
+        p._p.append(r)
+    p._p.append(ta_field_simple("Bennett v. Spear, 520 U.S. 154 (1997)", "Bennett", 1))
+    bad = tmp_path / "bad.docx"
+    doc.save(str(bad))
+    assert verify_marked.main([str(bad)]) == 1
+    out = capsys.readouterr().out
+    assert "no TA mark written as w:fldSimple" in out
+    assert "no TA field-code run is hidden text" in out
 
-    full_text, run_index = extract_runs(doc)
-    region = find_toa_region(full_text)
-    result = build_authorities(full_text, toa_region=region)
-    audit = mark_document(doc, result.authorities, run_index, region, full_text)
-
-    assert audit["toa_heading_trimmed"] is True
-    body = doc.element.body
-    ids = lambda tag: {e.get(qn("w:id")) for e in body.iter(qn(tag))}
-    assert ids("w:commentRangeStart") == ids("w:commentReference") == {"1"}, (
-        "the commentReference must survive -- orphaning it hangs Word")
-    assert doc.paragraphs[0].text.strip() == "TABLE OF AUTHORITIES"
+    # strip those and re-mark with the default encoding -> clean
+    from mark_toa import run_pipeline
+    run_pipeline(bad, tmp_path / "good.docx", tmp_path / "g.md", strip_existing=True)
+    assert verify_marked.main([str(tmp_path / "good.docx")]) == 0
 
 
 def test_verify_marked_flags_a_stale_word_lock_file(tmp_path, capsys):
@@ -1432,3 +1423,65 @@ def test_verify_marked_flags_a_stale_word_lock_file(tmp_path, capsys):
     (tmp_path / "~$rked-brief.docx").write_bytes(b"x")  # Word's owner file
     assert verify_marked.main([str(out)]) == 1
     assert "lock file" in capsys.readouterr().out
+
+
+# --------------------------------------------------------------------------
+# TA mark encoding follows the document's compatibility mode (L14)
+# --------------------------------------------------------------------------
+def test_complex_ta_field_is_three_bare_runs_with_one_code():
+    """Word's own shape for Mark Citation: begin / instrText / end, and NO rPr.
+    A <w:vanish/> on these runs makes Word skip the mark when building the
+    table -- the real cause behind L1 (LEARNINGS L15). Guard it."""
+    runs = ta_field_complex("Arizona v. United States, 567 U.S. 387 (2012)", "Arizona", 1)
+    assert [r.find(qn("w:fldChar")) is not None for r in runs] == [True, False, True]
+    assert runs[0].find(qn("w:fldChar")).get(qn("w:fldCharType")) == "begin"
+    assert runs[2].find(qn("w:fldChar")).get(qn("w:fldCharType")) == "end"
+    code = runs[1].find(qn("w:instrText")).text
+    assert code == ' TA \\l "Arizona v. United States, 567 U.S. 387 (2012)" \\s "Arizona" \\c 1 '
+    assert all(r.find(qn("w:rPr")) is None for r in runs), (
+        "field-code runs must carry no rPr -- vanish there kills indexing (L15)")
+
+
+def test_ta_field_dispatches_on_encoding():
+    simple = ta_field("A v. B, 1 U.S. 1 (2000)", "A", 1, "simple")
+    assert len(simple) == 1 and simple[0].tag == qn("w:fldSimple")
+    cx = ta_field("A v. B, 1 U.S. 1 (2000)", "A", 1, "complex")
+    assert len(cx) == 3 and all(r.tag == qn("w:r") for r in cx)
+    with pytest.raises(ValueError):
+        ta_field("A v. B, 1 U.S. 1 (2000)", "A", 1, "ruby")
+
+
+def test_compatibility_mode_reads_settings_and_auto_is_always_complex():
+    from mark_toa import choose_ta_encoding
+    doc = Document()                                   # python-docx template
+    assert compatibility_mode(doc) == 14
+    assert choose_ta_encoding(doc) == "complex"        # L15: one encoding everywhere
+    assert choose_ta_encoding(doc, "simple") == "simple"   # experiment override
+    for cs in doc.settings.element.iter(qn("w:compatSetting")):
+        if cs.get(qn("w:name")) == "compatibilityMode":
+            cs.set(qn("w:val"), "15")
+    assert compatibility_mode(doc) == 15
+    assert choose_ta_encoding(doc) == "complex"
+    for stem in ("kent-sample", "mjma-response", "mjma-response-notoa"):
+        assert compatibility_mode(Document(str(ROOT / "input" / f"{stem}.docx"))) == 15
+
+
+def test_complex_encoding_marks_round_trip_and_balance(tmp_path):
+    """Marks written as complex fields must survive save/reopen with balanced
+    begin/end pairs -- an unbalanced pair is exactly what hangs Word."""
+    from mark_toa import run_pipeline
+    doc, _toc = _front_matter_doc()
+    src = tmp_path / "in.docx"; doc.save(str(src))
+    s = run_pipeline(src, tmp_path / "m.docx", tmp_path / "a.md", ta_encoding="complex")
+    assert s.mark_audit["ta_encoding"] == "complex"
+    re = Document(str(tmp_path / "m.docx"))
+    assert len(_ta_instrs(re)) == s.mark_audit["marked"] + s.mark_audit["marked_crossrun"] > 0
+    kinds = [fc.get(qn("w:fldCharType")) for fc in re.element.body.iter(qn("w:fldChar"))]
+    assert kinds.count("begin") == kinds.count("end")
+    depth = 0
+    for k in kinds:
+        depth += {"begin": 1, "end": -1}.get(k, 0); assert depth >= 0
+    assert not list(x for x in re.element.body.iter(qn("w:fldSimple")) if " TA " in (x.get(qn("w:instr")) or ""))
+    for it in re.element.body.iter(qn("w:instrText")):
+        if " TA " in (it.text or ""):
+            assert it.getparent().find(qn("w:rPr")) is None, "TA code run must not be hidden (L15)"

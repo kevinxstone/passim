@@ -2,6 +2,13 @@
 
 ## L1. Word for Mac indexes TA marks ONLY as `w:fldSimple`, not complex fields (verified 2026-07-20)
 
+> **CORRECTED 2026-09-07 — see L15.** The conclusion below was wrong. The complex
+> form in this spike failed to index because its field-code runs carried
+> `<w:vanish/>`, not because it was complex. Word's own complex form (no rPr on
+> the code runs) indexes fine, and is now the tool's only encoding. `fldSimple`
+> also hangs Word on any document authored in Word (L14). Kept as written for
+> the history of how the wrong rule was reached.
+
 **The load-bearing discovery of the B1 spike.**
 
 A Table-of-Authorities entry (`TA`) mark can be encoded two ways in OOXML:
@@ -254,12 +261,21 @@ categories (with `passim` on Escobar Molina and Ramirez Ovando, matching L5),
    the subprocess timeout, surfacing as error -1712. The AppleScript needs its
    own `with timeout`.
 3. **No `close` for documents, and `quit` is refused while one is dirty.** So
-   the script leaves documents open and sets `saved` to true, which stops Word
-   prompting later; a repeat run reuses the open document. Nothing is written
-   back to disk.
+   the script leaves documents open and sets `saved` to true. Nothing is
+   written back to disk. A graceful quit DOES work once every open document
+   has been marked saved and alerts are off:
+   `repeat with od in (get every document) ... set saved of od to true ... quit saving no`
+   — which is how to get a regenerated file opened fresh without a force-quit.
 
 `System Events` window inspection needs Accessibility permission, which is a
 separate grant — avoid depending on it.
+
+4. **Never score an already-open document.** The first version reused an open
+   document by name to dodge the sandbox sheet. Word then updated the copy it
+   had read earlier, not the file on disk: a regenerated `kent-sample-marked.docx`
+   with one TOA field was reported as two, one of them empty. The script now
+   refuses an open document and says to close it. The sandbox grant is per
+   path and survives a close, so the fresh open shows no sheet.
 
 ## L13. Deleting a run can orphan a comment range, and Word HANGS on the result
 
@@ -282,3 +298,81 @@ Two things this cost, worth remembering:
   keeping a real-Word step at all.
 - Word leaves `~$*.docx` lock files behind when force-quit; they are now
   gitignored, and worth clearing before blaming the next failure on the tool.
+
+
+## L14. `w:fldSimple` TA marks hang Word on documents authored in Word (2026-09-07)
+
+A single `w:fldSimple` TA mark — byte-identical to one that works in a
+python-docx-built document — hangs Word for Mac 16.112 on open when the document
+was authored in Word (both `kent-sample` and the real client brief). Not a repair
+prompt: a hang, with the file a valid zip, well-formed XML, balanced fields.
+
+Established by bisection (14 control files opened by hand): strip-only,
+round-trip-only, footnotes-rewrite-only and TOA-fields-only all open; one
+`fldSimple` mark hangs; the same mark as a complex field opens.
+
+**Not compatibilityMode.** It correlated perfectly (14 = python-docx template, 15 =
+authored in Word 2013+, across the corpus and both L1 spike docs) and was tested
+directly: forcing 14 on the authored document still hangs; forcing 15 on the
+python-docx one still opens. Mode is a proxy for authorship only.
+
+Root cause is still unknown and now **moot**: the tool no longer writes
+`fldSimple` (L15). Three single-variable variants (rsids / paraIds / proofErr
+stripped) and a kitchen-sink variant are staged if anyone wants to finish the
+bisection. Lesson kept from the false lead: a correlation across every document
+you own is still not a cause — force the variable before building on it.
+
+## L15. Word does not index a TA field whose code runs are hidden — that was L1 all along (2026-09-07)
+
+The decisive test: Word rebuilt the client's original brief's table from its own
+132 hand-made complex TA marks — 74 entries — on this Mac. So complex marks DO
+index here. Ours did not. Byte comparison, one structural difference:
+
+```xml
+Word's own:  <w:r><w:fldChar w:fldCharType="begin"/></w:r>                 <- no rPr
+Ours:        <w:r><w:rPr><w:vanish/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>
+```
+
+We marked every field-code run as hidden text. Word never does — field codes are
+hidden by Word itself — and Word silently skips a TA field whose code runs carry
+`<w:vanish/>`. The L1 spike's complex form used the same `_run` helper and so
+carried `vanish`; its `fldSimple` form only "worked" because the vanish sat on the
+inner *result* run, not on the field. Two months of "only fldSimple indexes" came
+from one redundant `<w:vanish/>`.
+
+**Complex-without-vanish is the single encoding for everything.** F9 on the real
+brief (authored, mode 15): all 5 tables, 84 entries. F9 on `brief` (python-docx,
+mode 14): all 4 tables, 57 entries — identical to what `fldSimple` gave. TOA
+fields themselves keep their hidden runs; they build regardless.
+
+Consequences:
+- `ta_field_complex` writes bare runs; `--ta-encoding simple` is experiment-only.
+- `verify_marked.py` fails on any `fldSimple` TA (L14) or any hidden TA code run.
+- L9's "complex indexes somewhere, probably Windows" was too cautious: it indexes
+  on this Mac. The original's Regulations table alone did not rebuild from the
+  hand marks; that one hand mark is presumably malformed and is not our concern.
+- Word's sandbox grant survives a manual open: once a file has been opened by
+  hand, `verify_in_word.py` can F9 it unattended with no sheet.
+
+
+## L16. A category earns a TOA field only by receiving a mark (2026-09-07)
+
+`kent-sample` cites `U.S. Const. amend. XIV, § 1` twice — once in the printed
+table and once under CONSTITUTIONAL PROVISION INVOLVED, three characters before the
+first body heading. Both fall inside the front-matter skip span, so neither was
+marked; but the category had an authority, so a `\c 7` TOA field was emitted
+anyway, and Word rendered a heading over **"No table of authorities entries
+found."** In a filed brief that is the single worst thing the tool could produce,
+and every automated check passed it: the marks were valid, the field was valid,
+only their intersection was empty.
+
+`_insert_toa_fields` now emits a field only for categories that received at least
+one stamped mark, and reports the rest in `audit["empty_categories"]`; the CLI says
+so. A pre-existing test asserted the old behaviour by building an `Authority` with
+`occurrences=[]` and expecting a field — a shortcut that encoded the bug.
+
+Open follow-up: the cite itself is legitimate body text on page 1. `find_toa_region`'s
+body-heading regex is shaped by the D. Or. briefs and does not know appellate
+front-matter sections that are really body — CONSTITUTIONAL PROVISION(S) INVOLVED,
+QUESTION(S) PRESENTED, STATEMENT OF JURISDICTION, STANDARD OF REVIEW. Teaching it
+those would mark the cite and earn the section honestly.

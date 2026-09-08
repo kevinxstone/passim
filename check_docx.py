@@ -45,12 +45,19 @@ def main(path):
     ins, dele = xml.count("<w:ins "), xml.count("<w:del ")
     comments = xml.count("commentRangeStart")
     heading = bool(re.search(r"TABLE\s+OF\s+AUTHORITIES", xml, re.I))
+    settings = (z.read("word/settings.xml").decode("utf8", "replace")
+                if "word/settings.xml" in z.namelist() else "")
+    m = re.search(r'compatibilityMode[^>]*w:val="(\d+)"', settings)
+    compat = int(m.group(1)) if m else 0
+    authored = compat >= 15          # 15+ = saved by Word 2013 or later
 
     print(f"{path}\n")
     print(f"  existing TA marks : {ta}")
     print(f"  tracked changes   : {ins} insertions, {dele} deletions")
     print(f"  comments          : {comments}")
     print(f"  'TABLE OF AUTHORITIES' present : {heading}")
+    print(f"  compatibilityMode {compat or '?'} "
+          f"({'authored in Word' if authored else 'python-docx / older'})")
 
     flags, warn = [], []
     if ta:

@@ -1,13 +1,20 @@
-"""Word field builders -- copied VERBATIM from spikes/minimal_field.py.
+"""Word field builders.
 
-These are VERIFIED against Word for Mac (2026-07): TA marks are indexed by the
-TOA field ONLY in the w:fldSimple form; the complex-field form is ignored. The
-TOA field itself is a complex field (begin/instrText/separate/end). Do not
-change the encoding -- see spikes/README.md and spikes/diagnostic.py.
+Originally copied verbatim from spikes/minimal_field.py, whose conclusion --
+"TA marks index ONLY as w:fldSimple" -- turned out to be wrong and has been
+reversed (LEARNINGS L14, L15). What is verified now, on Word for Mac 16.112,
+by F9 on the real client brief and on the demo rebuilds:
 
-Only additions vs the spike: `make_text_run` (a run-splitting helper used by
-inject.py), field-code escaping of backslashes, and the module docstring. The
-field encoding itself is untouched.
+  TA marks   complex fields (begin / instrText / end) as BARE runs -- exactly
+             what Word writes for Mark Citation. No rPr on the code runs: a
+             <w:vanish/> there makes Word skip the mark silently (L15). The
+             w:fldSimple form hangs Word on any document authored in Word
+             (L14) and is kept only as an explicit experiment override.
+  TOA field  a complex field (begin / instrText / separate / cached / end);
+             its runs may stay hidden, it builds regardless.
+
+Also here: `make_text_run` (the run-splitting helper used by inject.py) and
+field-code escaping of backslashes and quotes.
 """
 
 from __future__ import annotations
@@ -64,13 +71,13 @@ def _escape_field_arg(value: str) -> str:
 
 
 def ta_field_simple(long_cite: str, short_cite: str, category: int = 1):
-    """A TA mark as a SINGLE w:fldSimple element (hidden).
+    """A TA mark as a SINGLE w:fldSimple element. NOT the default any more.
 
-    IMPORTANT (verified in Word for Mac, 2026-07): Word indexes TA marks ONLY
-    in the w:fldSimple form. The complex-field form (w:fldChar begin/instrText/
-    end) is NOT picked up by the TOA field -- it produces "No table of
-    authorities entries found". The TOA field itself still works as a complex
-    field; only the TA marks must be fldSimple. See spikes/diagnostic.py.
+    History: L1 (2026-07) concluded Word for Mac indexes only this form. That
+    was wrong -- the complex form in that spike carried <w:vanish/> on its
+    field-code runs, which is what Word refuses to index (L15). Worse, this
+    form HANGS Word when opening a document authored in Word (L14). Kept for
+    experiments via --ta-encoding simple; ta_field_complex is the encoding.
     """
     ell = _escape_field_arg(long_cite)
     ess = _escape_field_arg(short_cite)
@@ -80,6 +87,45 @@ def ta_field_simple(long_cite: str, short_cite: str, category: int = 1):
     # a hidden empty run so the field has content (TA has no visible result)
     fs.append(_run(lambda: _text("")))
     return fs
+
+
+def ta_field_complex(long_cite: str, short_cite: str, category: int = 1):
+    """A TA mark as a COMPLEX field: begin / instrText / end, as bare runs.
+
+    This is exactly the shape Word writes for Mark Citation (Alt+Shift+I), and
+    it is the one encoding that both opens and indexes everywhere we have
+    tested (LEARNINGS L15): Word-authored documents and python-docx-built
+    ones, Word for Mac 16.112, F9 on the real client brief -> every table.
+
+    The runs carry NO rPr. In particular no <w:vanish/>: Word does not index a
+    TA field whose field-code runs are marked hidden, which is the real cause
+    behind L1 -- the spike's complex form carried vanish, so it never indexed,
+    and the fldSimple form only worked because its vanish sat on the inner
+    result run instead. Field codes are hidden by Word itself; do not "help".
+    """
+    ell = _escape_field_arg(long_cite)
+    ess = _escape_field_arg(short_cite)
+    instr = f' TA \\l "{ell}" \\s "{ess}" \\c {category} '
+    runs = []
+    for child in (_fldchar("begin"), _instr(instr), _fldchar("end")):
+        r = OxmlElement("w:r")
+        r.append(child)
+        runs.append(r)
+    return runs
+
+
+TA_ENCODINGS = ("simple", "complex")
+
+
+def ta_field(long_cite: str, short_cite: str, category: int = 1,
+             encoding: str = "simple"):
+    """The elements for one TA mark, as a list, in the requested encoding.
+    Callers insert every element in order; "simple" is a one-element list."""
+    if encoding == "complex":
+        return ta_field_complex(long_cite, short_cite, category)
+    if encoding == "simple":
+        return [ta_field_simple(long_cite, short_cite, category)]
+    raise ValueError(f"unknown TA encoding {encoding!r}; use one of {TA_ENCODINGS}")
 
 
 def toa_field_runs(category: int = 1, passim: bool = True, heading: bool = True,

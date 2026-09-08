@@ -25,7 +25,7 @@ from toa.fields import (
     append_runs_to_paragraph,
     make_text_run,
     set_update_fields,
-    ta_field_simple,
+    ta_field,
     toa_field_runs,
 )
 
@@ -47,7 +47,8 @@ def _in_region(span, region) -> bool:
 # --------------------------------------------------------------------------
 # TA marks
 # --------------------------------------------------------------------------
-def _mark_runs(locator, authorities, toa_region, audit):
+def _mark_runs(locator, authorities, toa_region, audit, encoding="simple"):
+    audit.setdefault("_stamped_categories", set())   # callers may pass a bare dict
     """Insert TA marks. Returns nothing; mutates the document tree.
 
     Two passes:
@@ -79,6 +80,7 @@ def _mark_runs(locator, authorities, toa_region, audit):
                                       {"entry": entry, "marks": []})
                 g["marks"].append((pos, auth))
                 audit["marked"] += 1
+                audit["_stamped_categories"].add(auth.category_label)
             else:
                 crossrun.append((auth, span))
 
@@ -95,8 +97,9 @@ def _mark_runs(locator, authorities, toa_region, audit):
             seg_run = make_text_run(text[cursor:pos], rpr)
             if seg_run is not None:
                 new_elements.append(seg_run)
-            new_elements.append(
-                ta_field_simple(auth.long_cite, auth.short_cite, auth.category_num)
+            new_elements.extend(
+                ta_field(auth.long_cite, auth.short_cite, auth.category_num,
+                         encoding)
             )
             cursor = pos
         tail = make_text_run(text[cursor:], rpr)
@@ -115,13 +118,18 @@ def _mark_runs(locator, authorities, toa_region, audit):
             audit["skipped_unmappable"] += 1
             audit["crossrun_examples"].append((auth.long_cite, span))
             continue
-        ta = ta_field_simple(auth.long_cite, auth.short_cite, auth.category_num)
-        run_elem = entry["run"]
-        if run_elem.getparent() is not None:
-            run_elem.addnext(ta)          # live element: insert right after it
+        elements = ta_field(auth.long_cite, auth.short_cite, auth.category_num,
+                            encoding)
+        anchor = entry["run"]
+        if anchor.getparent() is not None:
+            for el in elements:           # live element: insert right after it
+                anchor.addnext(el)
+                anchor = el
         else:
-            entry["p"].append(ta)         # detached by splice: use the paragraph
+            for el in elements:           # detached by splice: use the paragraph
+                entry["p"].append(el)
         audit["marked_crossrun"] += 1
+        audit["_stamped_categories"].add(auth.category_label)
 
 
 # --------------------------------------------------------------------------
@@ -289,10 +297,21 @@ def _trim_heading_paragraph(head_entry, toa_region, audit) -> None:
 
 
 def _insert_toa_fields(after_elem, authorities, audit) -> None:
-    """One TOA-field paragraph per present category, in canonical order,
-    inserted immediately after `after_elem`."""
-    present = [c for c in CATEGORY_ORDER
-               if any(a.category_label == c for a in authorities)]
+    """One TOA-field paragraph per category that actually received a mark, in
+    canonical order, inserted immediately after `after_elem`.
+
+    A category whose authorities exist but whose every occurrence was skipped
+    (all inside the front matter, or a sidecar cite never located in the body)
+    gets NO field: Word would render it as a heading over "No table of
+    authorities entries found", which is the one thing a filed brief must not
+    contain. Those categories are reported in audit["empty_categories"].
+    """
+    with_authorities = [c for c in CATEGORY_ORDER
+                        if any(a.category_label == c for a in authorities)]
+    stamped = audit.get("_stamped_categories")
+    present = ([c for c in with_authorities if c in stamped]
+               if stamped is not None else with_authorities)
+    audit["empty_categories"] = [c for c in with_authorities if c not in present]
     anchor = after_elem
     for label in present:
         new_p = OxmlElement("w:p")
@@ -345,7 +364,8 @@ class _ParaShim:
         self._p = p_elem
 
 
-def mark_document(doc, authorities, run_index, toa_region, full_text=None):
+def mark_document(doc, authorities, run_index, toa_region, full_text=None,
+                  encoding="simple"):
     """Mark every out-of-region occurrence and swap in the live TOA field.
 
     Returns an audit dict with counts (marked, marked_crossrun, skipped_toa,
@@ -364,9 +384,13 @@ def mark_document(doc, authorities, run_index, toa_region, full_text=None):
         "toa_section_breaks_kept": 0,
         "toa_heading_trimmed": False,  # printed-table text shared the heading's
                                        # paragraph and was cut off it
+        "_stamped_categories": set(),  # categories that received >= 1 mark
+        "empty_categories": [],        # had authorities, got no mark, no field
     }
     locator = RunLocator(run_index)
-    _mark_runs(locator, authorities, toa_region, audit)
+    audit["ta_encoding"] = encoding
+    _mark_runs(locator, authorities, toa_region, audit, encoding)
     _replace_printed_toa(doc, authorities, locator, toa_region, audit)
+    audit["_stamped_categories"] = sorted(audit["_stamped_categories"])
     set_update_fields(doc)
     return audit

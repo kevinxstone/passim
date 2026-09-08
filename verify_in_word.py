@@ -20,7 +20,9 @@ Requires Microsoft Word (Mac). Two permission gates, both one-off:
     blocks indefinitely, so this script times out at 75s rather than waiting --
     approve the sheet, or open the file in Word by hand once, then re-run.
 
-Word is left running with the documents open (see the note on _SCRIPT).
+Word is left running with the documents open (see the note on _SCRIPT). A file
+that is already open in Word is refused rather than scored stale -- close it
+and re-run.
 """
 
 from __future__ import annotations
@@ -36,9 +38,14 @@ NOT_FOUND = "No table of authorities entries found"
 PLACEHOLDER = ">>> click + fn+F9 to build <<<"
 
 # Word (16.112) exposes no `close` for documents, and `quit` is refused while a
-# document is dirty, so the document is left open and merely marked saved -- that
-# stops Word prompting later, and a repeat run reuses it instead of opening a
-# second copy. Nothing is ever written back to disk.
+# document is dirty, so the document is left open and merely marked saved --
+# that stops Word prompting later. Nothing is ever written back to disk.
+#
+# A document that is ALREADY open is NOT reused: Word would update the copy it
+# read earlier, not the file now on disk, and report a stale result (it did --
+# a regenerated file with one TOA field was scored as two). Instead the script
+# reports it and the caller closes it (or quits Word) and re-runs; the sandbox
+# grant survives, so the fresh open shows no sheet.
 _SCRIPT = '''
 on run argv
     set inPath to item 1 of argv
@@ -46,11 +53,10 @@ on run argv
     with timeout of 75 seconds
     tell application "Microsoft Word"
         set display alerts to alerts none
-        set d to missing value
         repeat with od in (get every document)
-            if (name of od) is wanted then set d to od
+            if (name of od) is wanted then return "@@ALREADY-OPEN@@"
         end repeat
-        if d is missing value then set d to open file name inPath
+        set d to open file name inPath
         set out to ""
         repeat with t in (get tables of authorities of d)
             update t
@@ -84,6 +90,11 @@ def build_in_word(path):
                        timeout=100)
     if p.returncode != 0:
         raise RuntimeError(p.stderr.strip() or "osascript failed")
+    if "@@ALREADY-OPEN@@" in p.stdout:
+        raise RuntimeError(
+            f"{os.path.basename(path)} is already open in Word -- the result "
+            f"would reflect that in-memory copy, not the file on disk. Close "
+            f"it (or quit Word) and re-run.")
     return [b for b in p.stdout.split("@@@") if b.strip()]
 
 
