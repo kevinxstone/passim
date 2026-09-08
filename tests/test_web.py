@@ -520,3 +520,66 @@ def test_every_page_carries_the_beta_notice(authed, client):
         body = " ".join(r.get_data(as_text=True).split())
         assert 'class="beta"' in body and ">Beta<" in body
         assert "computer generated" in body
+
+
+# ---- sharing the results of an UPLOADED document ---------------------------
+
+def _snapshot_link(page: str) -> str:
+    import re
+    from markupsafe import Markup
+    m = re.search(r'value="(http[^"]*?/shared/[^"]*)"', page)
+    return str(Markup(m.group(1)).unescape()) if m else ""
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+@pytest.mark.parametrize("mode", ["review", "generate"])
+def test_an_uploaded_document_can_be_shared_as_a_read_only_result(authed, client, mode):
+    """An upload has no URL to re-fetch, so sharing means keeping the rendered
+    findings. A stranger with the link sees them without a password."""
+    page = _upload_mode(authed, BRIEF, "brief.docx", mode).get_data(as_text=True)
+    link = _snapshot_link(page)
+    assert link, "no share link offered for an uploaded document"
+
+    shared = client.get(link[link.index("/shared/"):])   # fresh client, no session
+    assert shared.status_code == 200
+    body = shared.get_data(as_text=True)
+    assert "Petitioner" in body or "authorities" in body
+    assert 'class="beta"' in body                        # still says what it is
+    assert "computer generated" in body
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_a_shared_result_cannot_reach_the_document_or_run_anything(authed, client):
+    """Read-only means read-only: no download of the marked file, no way to
+    start another check, and no share box of its own to re-share from."""
+    import re
+    page = _upload_mode(authed, BRIEF, "brief.docx", "generate").get_data(as_text=True)
+    assert "/download/" in page                          # the owner keeps it
+    link = _snapshot_link(page)
+    body = client.get(link[link.index("/shared/"):]).get_data(as_text=True)
+
+    # every place the page can send you, and every form it can submit
+    targets = set(re.findall(r'(?:href|action)="([^"]*)"', body))
+    for t in targets:
+        assert "/download/" not in t, f"shared copy links to a download: {t}"
+        assert "/discard/" not in t, f"shared copy links to discard: {t}"
+        assert not t.rstrip("/").endswith("/mark"), f"shared copy can run a check: {t}"
+    assert not re.search(r"<form\b", body), "shared copy carries a form"
+    assert "Share these results" not in body             # nothing to re-share from
+
+
+def test_an_expired_or_unknown_share_link_says_so(client):
+    r = client.get("/shared/does-not-exist")
+    assert r.status_code == 404
+    assert "expired" in r.get_data(as_text=True)
+
+
+def test_a_download_token_is_not_a_share_link(authed, client):
+    """The two stores are separate on purpose, so one kind of token can never
+    be redeemed as the other."""
+    import re
+    page = _upload_mode(authed, BRIEF, "brief.docx", "generate").get_data(as_text=True)
+    dl = re.search(r"/download/([\w-]+)", page).group(1)
+    assert client.get(f"/shared/{dl}").status_code == 404
+    snap = _snapshot_link(page).rsplit("/", 1)[-1]
+    assert authed.get(f"/download/{snap}").status_code == 404

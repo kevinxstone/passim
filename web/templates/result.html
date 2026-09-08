@@ -4,8 +4,10 @@
 <p class="verdict">{{ total }} authorities found and {{ marks }} citations marked.
 Your table is ready for Word to build.</p>
 
+{% if token %}
 <a class="dl" href="{{ url_for('download', token=token) }}">Download {{ out_name }}</a>
 <a class="dl ghost" href="{{ url_for('discard', token=token) }}">Discard</a>
+{% endif %}
 
 <div class="err" style="margin-top:1.25rem">
   <b>Check this table before you file it.</b> This table is computer
@@ -24,6 +26,8 @@ Your table is ready for Word to build.</p>
     <li>The Table of Authorities appears under its heading.</li>
   </ol>
 </div>
+
+{% include "_share.html" %}
 
 {% if not heading_found %}
 <div class="warn">No “Table of Authorities” heading was found, so the table has
@@ -101,7 +105,9 @@ listed in the audit below and will be absent from the table’s page numbers.</d
 
 <details><summary>Full audit report</summary><pre>{{ audit }}</pre></details>
 
+{% if token %}
 <footer>Held for {{ ttl_min }} minutes so you can download it, then deleted.
 Nothing is written to disk. <a href="{{ url_for('index') }}">Do another</a>.</footer>
+{% endif %}
 {% endblock %}
 {% block foot %}{% endblock %}

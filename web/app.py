@@ -1,16 +1,28 @@
 """Web front end for the TOA marker: upload a brief, get it back marked.
 
-Deliberately small. One process, no database, no object store. An upload lives
-in a temp directory for the length of one request and the marked result lives
-in memory for RESULT_TTL, so a brief is never written anywhere durable -- see
-`_Results` and `mark()` below. That is the whole privacy design: this handles
-privileged client documents, and the safest store is no store.
+Deliberately small. One process, no database, no object store. Nothing reaches
+disk: an upload lives in a temp directory for the length of one request, and
+everything kept afterwards is kept in memory, capped, expiring, and gone when
+the process restarts.
+
+Two things outlive a request, both on purpose:
+
+  RESULTS  the marked .docx, so the person who uploaded it can download it.
+  SHARED   the RENDERED result page, so a colleague can be sent a read-only
+           link. This is the one place the findings -- including the passages
+           they quote -- are held for someone other than the uploader, so the
+           share box says exactly that before anyone clicks it, and the shared
+           copy carries no download, no form, and no link back into the app.
+
+The document itself is never in either store.
 
 Env:
-    APP_PASSWORD  required. Single shared password; there are no user accounts.
-    SECRET_KEY    required in production; signs the session cookie.
-    RESULT_TTL    seconds a finished result stays downloadable (default 1800).
-    MAX_UPLOAD_MB default 25.
+    APP_PASSWORD       required. One shared password; there are no accounts.
+    SECRET_KEY         required in production; signs the session cookie.
+    RESULT_TTL         seconds a finished document stays downloadable (1800).
+    SHARED_RESULT_TTL  seconds a shared read-only result lives (86400).
+    SHARE_TTL          seconds a signed URL share link lives (14 days).
+    MAX_UPLOAD_MB      default 25.
 """
 from __future__ import annotations
 
@@ -42,6 +54,11 @@ from toa.review import review as review_document
 
 MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "25"))
 RESULT_TTL = int(os.environ.get("RESULT_TTL", "1800"))
+# A shared result outlives the upload that made it, because the point is for
+# someone else to open it later. It is the ONE thing here that is kept beyond
+# a request, so it is kept deliberately: the rendered page only, never the
+# document, in memory only, capped, expiring, and gone on restart.
+SHARED_RESULT_TTL = int(os.environ.get("SHARED_RESULT_TTL", str(24 * 3600)))
 LOGIN_WINDOW, LOGIN_MAX_TRIES = 300, 8
 
 app = Flask(__name__)
@@ -98,6 +115,10 @@ class _Results:
 
 
 RESULTS = _Results()
+# Shared read-only snapshots. Separate store so the two lifetimes and caps do
+# not have to agree, and so a download token can never be used as a share link
+# or the reverse.
+SHARED = _Results(ttl=SHARED_RESULT_TTL, cap=60)
 _LOGIN_HITS: list = []
 
 
@@ -272,9 +293,7 @@ def _process(data: bytes, name: str, mode: str):
     # Read from the ORIGINAL upload: the marked copy's printed table is gone.
     by_category = describe_authorities(pre_text, result.authorities, pre_region)
     token = RESULTS.put(payload)
-    return render_template(
-        "result.html",
-        token=token,
+    ctx = dict(
         name=document_title(pre_text, name),
         filename=name,
         source=g.get("source_url"),
@@ -290,8 +309,14 @@ def _process(data: bytes, name: str, mode: str):
         warnings=pf.warnings,
         audit=payload["audit"],
         ttl_min=RESULT_TTL // 60,
-        share=g.get("share_url"),
     )
+    snapshot = url_for("shared",
+                       token=_publish_snapshot("result.html", token=None, **ctx),
+                       _external=True)
+    return render_template("result.html", token=token,
+                           share=g.get("share_url"),
+                           share_snapshot=snapshot,
+                           snapshot_hours=SHARED_RESULT_TTL // 3600, **ctx)
 
 
 @app.post("/mark")
@@ -380,12 +405,39 @@ def _review(src, name, pf):
     for bucket in (rv.missing, rv.page_diffs):
         bucket.sort(key=lambda f: (f.locations[0].page or 0,
                                    f.locations[0].offset) if f.locations else (0, 0))
-    return render_template("review.html", name=title, filename=name, rv=rv,
-                           entries=len(rv.entries),
-                           warnings=pf.review_warnings,
-                           is_pdf=pf.is_pdf,
-                           source=g.get("source_url"),
-                           share=g.get("share_url"))
+    ctx = dict(name=title, filename=name, rv=rv, entries=len(rv.entries),
+               warnings=pf.review_warnings, is_pdf=pf.is_pdf,
+               source=g.get("source_url"))
+    snapshot = url_for("shared", token=_publish_snapshot("review.html", **ctx),
+                       _external=True)
+    return render_template("review.html", share=g.get("share_url"),
+                           share_snapshot=snapshot,
+                           snapshot_hours=SHARED_RESULT_TTL // 3600, **ctx)
+
+
+def _publish_snapshot(template: str, **ctx) -> str:
+    """Render the read-only variant of a result page and keep it for sharing.
+
+    The snapshot is HTML, not the document: whoever opens the link sees the
+    findings and the passages they quote, and has no way to reach the file.
+    """
+    html = render_template(template, shared_view=True, share=None,
+                           share_snapshot=None, **ctx)
+    return SHARED.put({"html": html})
+
+
+@app.get("/shared/<token>")
+def shared(token):
+    """A shared result. No password: the token is the credential, and it is
+    24 unguessable bytes."""
+    item = SHARED.get(token)
+    if not item:
+        return render_template(
+            "error.html",
+            msg="That shared link has expired. Results are kept for a short "
+                "time and then deleted, and they do not survive a restart of "
+                "the service. Ask whoever sent it to run the check again."), 404
+    return item["html"]
 
 
 @app.get("/download/<token>")

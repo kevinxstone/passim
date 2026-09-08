@@ -1,0 +1,21 @@
+{% if share or share_snapshot %}
+<div class="share">
+  {% if share %}
+  <b>Send this check to someone</b>
+  <p>Re-runs the check on the same document. Needs no password, and stops
+  working after two weeks.</p>
+  <input type="text" readonly value="{{ share }}"
+         onclick="this.select()" aria-label="Share link">
+  {% endif %}
+  {% if share_snapshot %}
+  <b{% if share %} style="margin-top:.9rem"{% endif %}>Share these results</b>
+  <p>A read-only copy of this page, for someone without a password. It cannot
+  reach your document{% if token %} and does not include the download{% endif %}.
+  Sharing keeps a copy of these findings, including the passages quoted above,
+  in memory for {{ snapshot_hours }} hours; it is deleted after that and does
+  not survive a restart.</p>
+  <input type="text" readonly value="{{ share_snapshot }}"
+         onclick="this.select()" aria-label="Read-only link">
+  {% endif %}
+</div>
+{% endif %}

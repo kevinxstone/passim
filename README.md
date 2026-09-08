@@ -286,10 +286,17 @@ APP_PASSWORD=choose-something SECRET_KEY=$(python -c 'import secrets;print(secre
   .venv/bin/python web/app.py        # http://localhost:8000
 ```
 
-It is built for privileged documents, so the storage design is that there is
-none. An upload lives in a `TemporaryDirectory` for one request; the marked
-result is held in that process's memory under an unguessable token and dropped
-after `RESULT_TTL` (default 30 minutes) or when the user clicks Discard.
+It is built for privileged documents, so nothing reaches disk. An upload lives
+in a `TemporaryDirectory` for one request; the marked result is held in that
+process's memory under an unguessable token and dropped after `RESULT_TTL`
+(default 30 minutes) or when the user clicks Discard.
+
+Sharing an uploaded document's results keeps one more thing: the **rendered
+page**, for `SHARED_RESULT_TTL` (default 24 hours), so a colleague can open a
+read-only copy without a password. That is the only place findings are held
+for anyone but the uploader, so the share box says so plainly before the link
+is created, and the shared copy carries no download, no form and no link back
+into the app. The document itself is never stored either way.
 Nothing is written to disk, no document text reaches the logs, and a traceback
 is never shown to the user because it can quote the brief. One shared password
 guards every route except the health check, and the server refuses to accept
