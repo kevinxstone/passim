@@ -506,3 +506,17 @@ def test_every_result_says_it_is_computer_generated_and_unreviewed(authed, mode)
                     .get_data(as_text=True).split())
     assert "computer generated" in page
     assert "no legal professional has" in page.lower()
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_every_page_carries_the_beta_notice(authed, client):
+    """Including the ones a stranger lands on from a shared link, and the
+    login page they see before that."""
+    pages = [client.get("/login"),
+             authed.get("/"),
+             _upload_mode(authed, BRIEF, "b.docx", "review"),
+             _upload_mode(authed, BRIEF, "b.docx", "generate")]
+    for r in pages:
+        body = " ".join(r.get_data(as_text=True).split())
+        assert 'class="beta"' in body and ">Beta<" in body
+        assert "computer generated" in body

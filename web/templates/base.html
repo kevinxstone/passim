@@ -11,6 +11,15 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,
      BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+/* Sits above everything on every page, including the ones a stranger reaches
+   by a shared link with no idea what this is. */
+.beta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .7rem;
+      padding:.5rem 1.25rem;background:var(--pen-soft);color:var(--ink);
+      border-bottom:1px solid var(--rule);font-size:.86rem;line-height:1.4}
+.beta b{background:var(--pen);color:#fff;border-radius:999px;
+        padding:.05rem .55rem;font-size:.74rem;letter-spacing:.07em;
+        text-transform:uppercase;white-space:nowrap}
+.beta span{color:var(--muted)}
 main{max-width:60rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
 .narrow{max-width:34rem}
 h1{font-size:1.6rem;margin:0 0 .4rem;letter-spacing:-.01em}
@@ -126,7 +135,13 @@ input[type=url]{width:100%;padding:.6rem;border:1px solid var(--rule);
 .srcline a:hover{text-decoration:underline}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);
        color:var(--muted);font-size:.86rem}
-</style></head><body><main class="{% block width %}{% endblock %}">
+</style></head><body>
+<div class="beta" role="note">
+  <b>Beta</b>
+  <span>Early software under active development. Output is computer generated
+  and unreviewed — check it against the document before relying on it.</span>
+</div>
+<main class="{% block width %}{% endblock %}">
 {% block body %}{% endblock %}
 <footer>{% block foot %}Documents are processed in memory and deleted. Nothing is stored.{% endblock %}</footer>
 </main></body></html>
