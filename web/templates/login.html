@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block width %}narrow{% endblock %}
+{% block body %}
+<h1>Table of Authorities</h1>
+<p class="sub">Enter the shared password to continue.</p>
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+<form method="post" class="card">
+  <label for="p">Password</label>
+  <input id="p" name="password" type="password" autocomplete="current-password" autofocus required>
+  <button type="submit">Sign in</button>
+</form>
+{% endblock %}

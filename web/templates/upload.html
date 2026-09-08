@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block width %}narrow{% endblock %}
+{% block body %}
+<h1>Mark a brief</h1>
+<p class="sub">Upload a Word document. You get it back with every citation marked,
+ready for Word to build the table.</p>
+<form method="post" action="{{ url_for('mark') }}" enctype="multipart/form-data" class="card">
+  <label for="f">Word document (.docx, up to {{ max_mb }} MB)</label>
+  <input id="f" name="docx" type="file" accept=".docx" required>
+  <button type="submit">Mark citations</button>
+</form>
+<div class="next">
+  <b>Before you upload</b>
+  <ol>
+    <li>Accept or reject any tracked changes, and clear any comments.</li>
+    <li>Close the document in Word.</li>
+    <li>A heading reading “Table of Authorities” tells the tool where the table goes.
+        Without one it lands at the top of the document.</li>
+  </ol>
+</div>
+<p style="margin-top:1.5rem"><a href="{{ url_for('logout') }}">Sign out</a></p>
+{% endblock %}

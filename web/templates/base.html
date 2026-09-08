@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{% block title %}Table of Authorities{% endblock %}</title>
+<style>
+:root{--paper:#fff;--ink:#1d2733;--muted:#5d6874;--rule:#dde1e7;--soft:#f4f6f9;
+      --pen:#8c2f39;--pen-soft:#f9eef0;--ok:#1f6b45;--ok-soft:#ecf5f0}
+@media (prefers-color-scheme:dark){:root{--paper:#151920;--ink:#e7e9ed;--muted:#9aa4b2;
+      --rule:#2b323d;--soft:#1b2029;--pen:#dd8892;--pen-soft:#2a1e21;--ok:#7bc2a0;--ok-soft:#1a241f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,
+     BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:60rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+.narrow{max-width:34rem}
+h1{font-size:1.6rem;margin:0 0 .4rem;letter-spacing:-.01em}
+h2{font-size:1.05rem;margin:2rem 0 .6rem}
+p{margin:.5rem 0} a{color:var(--pen)}
+.sub{color:var(--muted);margin:0 0 1.75rem}
+.card{border:1px solid var(--rule);border-radius:8px;padding:1.25rem;background:var(--soft)}
+label{display:block;font-weight:600;margin-bottom:.4rem;font-size:.94rem}
+input[type=password],input[type=file]{width:100%;padding:.6rem;border:1px solid var(--rule);
+     border-radius:6px;background:var(--paper);color:var(--ink);font-size:1rem}
+button{margin-top:1rem;padding:.62rem 1.15rem;border:0;border-radius:6px;background:var(--pen);
+     color:#fff;font-size:1rem;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.err{background:var(--pen-soft);border-left:3px solid var(--pen);padding:.7rem .95rem;
+     border-radius:0 5px 5px 0;margin:.9rem 0}
+.warn{background:var(--pen-soft);border-left:3px solid var(--pen);padding:.6rem .9rem;
+     border-radius:0 5px 5px 0;margin:.5rem 0;font-size:.94rem}
+.next{background:var(--ok-soft);border-left:3px solid var(--ok);padding:1rem 1.15rem;
+      border-radius:0 6px 6px 0;margin:1.25rem 0}
+.next ol{margin:.5rem 0 0;padding-left:1.2rem} .next li{margin:.3rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin-top:.5rem}
+td,th{text-align:left;padding:.4rem .8rem .4rem 0;border-bottom:1px solid var(--rule)}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;width:5rem}
+.dl{display:inline-block;margin:.25rem .5rem .25rem 0;padding:.62rem 1.15rem;border-radius:6px;
+    background:var(--pen);color:#fff;text-decoration:none;font-weight:600}
+.ghost{background:transparent;color:var(--muted);border:1px solid var(--rule)}
+details{margin-top:1.5rem;border-top:1px solid var(--rule);padding-top:1rem}
+summary{cursor:pointer;font-weight:600}
+pre{overflow-x:auto;background:var(--soft);padding:1rem;border-radius:6px;font-size:.82rem;
+    border:1px solid var(--rule);white-space:pre-wrap}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);
+       color:var(--muted);font-size:.86rem}
+</style></head><body><main class="{% block width %}{% endblock %}">
+{% block body %}{% endblock %}
+<footer>{% block foot %}Documents are processed in memory and deleted. Nothing is stored.{% endblock %}</footer>
+</main></body></html>

@@ -1,0 +1,14 @@
+# The server needs the code and nothing else. Everything below is corpus,
+# evidence or tooling -- and input/ holds a real client brief, which must
+# never leave this machine as part of a deploy archive.
+input/
+out/
+spikes/
+tests/
+.venv/
+*.pdf
+verify_in_word.py
+verify_marked.py
+make_clean_copy.py
+LEARNINGS.md
+FEASIBILITY.md

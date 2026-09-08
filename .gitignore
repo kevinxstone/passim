@@ -35,3 +35,7 @@ spikes/*.docx
 
 # scratch
 spikes/tmp.table
+
+__pycache__/
+*.pyc
+.env

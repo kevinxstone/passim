@@ -180,6 +180,43 @@ Other Authorities|Ernst Fränkel, The Dual State (Oxford U. Press 1941)|Fränkel
 The tool marks every body occurrence of `LOCATE_STRING`; anything it can't locate is
 flagged in the audit for the operator.
 
+## Web front end
+
+`web/app.py` is a small Flask front end so someone without a terminal can use
+the tool: sign in, upload a `.docx`, download it marked. It runs the same
+`run_pipeline` the CLI does and adds nothing to the marking itself.
+
+```bash
+pip install -r requirements.txt
+APP_PASSWORD=choose-something SECRET_KEY=$(python -c 'import secrets;print(secrets.token_hex(32))') \
+  .venv/bin/python web/app.py        # http://localhost:8000
+```
+
+It is built for privileged documents, so the storage design is that there is
+none. An upload lives in a `TemporaryDirectory` for one request; the marked
+result is held in that process's memory under an unguessable token and dropped
+after `RESULT_TTL` (default 30 minutes) or when the user clicks Discard.
+Nothing is written to disk, no document text reaches the logs, and a traceback
+is never shown to the user because it can quote the brief. One shared password
+guards every route except the health check, and the server refuses to accept
+documents at all if `APP_PASSWORD` is unset.
+
+| Variable | |
+|---|---|
+| `APP_PASSWORD` | required; the shared password |
+| `SECRET_KEY` | required in production; signs the session cookie |
+| `RESULT_TTL` | seconds a result stays downloadable (default 1800) |
+| `MAX_UPLOAD_MB` | default 25 |
+
+Deployment is `railway.toml` plus `.railwayignore`, which keeps `input/` and
+`out/` out of the build archive -- the corpus contains a real client brief.
+Run one worker: finished documents live in that process's memory.
+
+**The table is still built by Word.** The download is a marked document, not a
+finished table; the result page says so and gives the Cmd+A, F9 steps. Nothing
+on a Linux server can build it, which is why `verify_in_word.py` drives real
+Word over AppleScript instead.
+
 ## Input format
 
 The tool marks an editable **`.docx`** (not PDF, not legacy `.doc`). Accept all

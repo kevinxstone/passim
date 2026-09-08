@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ name }}</h1>
+<p class="sub">{{ total }} authorities found, {{ marks }} citations marked.</p>
+
+<a class="dl" href="{{ url_for('download', token=token) }}">Download {{ out_name }}</a>
+<a class="dl ghost" href="{{ url_for('discard', token=token) }}">Discard and start over</a>
+
+<div class="next">
+  <b>The table is not built yet. Word has to do that.</b>
+  <ol>
+    <li>Open the downloaded file in Word.</li>
+    <li>Press <b>Cmd&nbsp;+&nbsp;A</b> to select all, then <b>fn&nbsp;+&nbsp;F9</b> to update fields.</li>
+    <li>If Word asks about the Table of Contents, choose <b>Update page numbers only</b>.</li>
+    <li>The Table of Authorities appears under its heading.</li>
+  </ol>
+</div>
+
+{% if not heading_found %}
+<div class="warn">No “Table of Authorities” heading was found, so the table has been
+placed at the very start of the document. Move it where it belongs before updating fields.</div>
+{% endif %}
+{% for w in warnings %}<div class="warn">{{ w }}</div>{% endfor %}
+
+<h2>What it found</h2>
+<table>
+  <thead><tr><th>Category</th><th class="n">Authorities</th></tr></thead>
+  <tbody>
+  {% for cat, n in counts.items() %}<tr><td>{{ cat }}</td><td class="n">{{ n }}</td></tr>{% endfor %}
+  <tr><td><b>Total</b></td><td class="n"><b>{{ total }}</b></td></tr>
+  </tbody>
+</table>
+{% if skipped %}<p class="sub" style="margin-top:.75rem">{{ skipped }} citation occurrences
+could not be marked, usually because the text is split awkwardly across formatting runs.
+They are listed in the audit below.</p>{% endif %}
+
+<details><summary>Full audit report</summary><pre>{{ audit }}</pre></details>
+
+<footer>This document is held for {{ ttl_min }} minutes so you can download it, then
+deleted. Nothing is written to disk. <a href="{{ url_for('index') }}">Mark another</a>.</footer>
+{% endblock %}
+{% block foot %}{% endblock %}
