@@ -379,8 +379,33 @@ one stamped mark, and reports the rest in `audit["empty_categories"]`; the CLI s
 so. A pre-existing test asserted the old behaviour by building an `Authority` with
 `occurrences=[]` and expecting a field — a shortcut that encoded the bug.
 
-Open follow-up: the cite itself is legitimate body text on page 1. `find_toa_region`'s
-body-heading regex is shaped by the D. Or. briefs and does not know appellate
-front-matter sections that are really body — CONSTITUTIONAL PROVISION(S) INVOLVED,
-QUESTION(S) PRESENTED, STATEMENT OF JURISDICTION, STANDARD OF REVIEW. Teaching it
-those would mark the cite and earn the section honestly.
+**Done 2026-09-08.** `_BODY_HEADING_RE` now knows the appellate front-matter
+sections that are really body — CONSTITUTIONAL (AND STATUTORY) PROVISION(S)
+INVOLVED / AT ISSUE, QUESTION(S) PRESENTED, STATEMENT OF (THE) ISSUE(S), ISSUE(S)
+PRESENTED, STATEMENT OF JURISDICTION, JURISDICTIONAL STATEMENT, STANDARD OF REVIEW.
+`kent-sample`'s cite is marked and Word builds its Constitutional Provisions table
+(14 entries). No other corpus document's region moved. Same commit: the strip
+walks runs in document order with a proper field stack instead of per parent, so
+a hand mark on a hyperlinked cite (begin outside the `w:hyperlink`, end inside)
+is removed rather than missed, and a stray end no longer poisons the counter.
+
+
+## L17. Oregon statutes and rules need a detector; Oregon reporters do not (2026-09-08)
+
+eyecite copes with Oregon's no-period reporter style unaided — `316 Or 499, 853 P2d
+798`, `443 US 307, 99 S Ct 2781` — both OJD samples were already at 100% case recall
+with parallel cites kept in one row. What it cannot see is `ORS 164.205(2)` or
+`ORCP 21 A(8)`: no section symbol, no title/section split, nothing a reporter-driven
+parser can anchor on, so both samples scored 0 on statutes and rules.
+
+`toa/oregon.py` recovers ORS (Statutes) and ORCP / ORAP / UTCR (Rules): **3/3 and 4/4
+against the printed tables.** Two conventions, both copied from the federal
+detectors rather than invented: ORS groups by section with subsections dropped
+(`ORS 164.205` for `164.205(2)`), as `statute.py` does for `§ 1229a`; the rules keep
+the full cite (`ORCP 21 A(8)`), as `rules.py` does, because that is what the printed
+tables list. OCR'd input glues the sub-rule letter to the number (`71B`) and puts
+spaces inside parentheses (`(1 )`); both are normalised. An OCR misread such as
+`ORCP 718` for `71B` is left alone — input quality, not detection.
+
+The extras it surfaces are real: three ORAP rules from each sample's certificate of
+compliance and `ORS 164.215` in the criminal brief, none tabled by the author.

@@ -903,27 +903,29 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # samples hit 100% case recall, parallel cites kept in one row -- but ORS
     # and ORCP have no detector at all, so Statutes and Rules come back empty.
     ("or-sample-civil", "text",
-     {"authorities": 9, "by_category": {"Cases": 9},
-      "marks": 20, "crossrun": 0, "skipped": 18,
-      "categories": ["Cases"],
-      "gaps": "0/2 ORS statutes (ORS 19.010(1), ORS 30.265(1)) and 0/1 ORCP "
-              "rule (ORCP 21 A(8)); printed table nests under an INDEX heading"}),
+     {"authorities": 15, "by_category": {"Cases": 9, "Statutes": 2, "Rules": 4},
+      "marks": 26, "crossrun": 0, "skipped": 21,
+      "categories": ["Cases", "Statutes", "Rules"],
+      "gaps": "none against its printed table (3/3 via toa/oregon.py); the 3 "
+              "ORAP rules are real cites from the certificate of compliance "
+              "the author did not table"}),
 
     ("or-sample-criminal", "text",
-     {"authorities": 8, "by_category": {"Cases": 8},
-      "marks": 18, "crossrun": 0, "skipped": 13,
-      "categories": ["Cases"],
-      "gaps": "0/4 ORS statutes; 0/1 Miscellaneous (Criminal Law Revision "
-              "Commission commentary)"}),
+     {"authorities": 16, "by_category": {"Cases": 8, "Statutes": 5, "Rules": 3},
+      "marks": 37, "crossrun": 0, "skipped": 17,
+      "categories": ["Cases", "Statutes", "Rules"],
+      "gaps": "4/4 ORS via toa/oregon.py (ORS 164.215 and 3 ORAP rules are "
+              "real untabled cites); 0/1 Miscellaneous (Criminal Law Revision "
+              "Commission commentary -- sidecar territory)"}),
 
     # A real, scanned-then-OCR'd Oregon Court of Appeals brief: OCR noise
     # between entries, "A/co" for "Alco", a triple parallel cite (188 Or 434,
     # 214 P2d 993, 216 P2d 269), "rev den" subsequent history, and three
     # different dot-leader styles inside one table (solid, spaced, none).
     ("or-coa-knox", "text",
-     {"authorities": 17, "by_category": {"Cases": 17},
-      "marks": 35, "crossrun": 1, "skipped": 17,
-      "categories": ["Cases"],
+     {"authorities": 22, "by_category": {"Cases": 17, "Statutes": 1, "Rules": 4},
+      "marks": 45, "crossrun": 1, "skipped": 22,
+      "categories": ["Cases", "Statutes", "Rules"],
       "gaps": "every printed entry wraps (party name on its own line, cite on "
               "the next), which is the STANDARD Oregon appellate format -- the "
               "line-break half of model._is_name_only blocks backward "
@@ -990,14 +992,13 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     ("kent-sample", "docx",
      {"authorities": 14, "by_category": {"Cases": 13,
                                          "Constitutional Provisions": 1},
-      "marks": 108, "crossrun": 60, "skipped": 14,
-      "categories": ["Cases"],   # its one Const cite sits in the front matter
+      "marks": 109, "crossrun": 60, "skipped": 13,
+      "categories": ["Cases", "Constitutional Provisions"],
       "flags": {"strip_existing": True},   # ships hand-marked (49 complex TA)
       "gaps": "one body cite keeps a leading 'of' ('of United States v. "
-              "Sampson'); Whittlesey is anchored on a name-only short form; "
-              "'U.S. Const. amend. XIV, § 1' is cited only under CONSTITUTIONAL "
-              "PROVISION INVOLVED, which find_toa_region treats as front matter, "
-              "so it gets no mark and (now) no empty TOA section"}),
+              "Sampson'); Whittlesey is anchored on a name-only short form. "
+              "The Const cite under CONSTITUTIONAL PROVISION INVOLVED is now "
+              "body (L16 follow-up) and earns its section"}),
 ])
 def test_end_to_end_generalization_baseline(tmp_path, stem, kind, expected):
     """Pin current behaviour on the wider corpus so changes are visible.
@@ -1485,3 +1486,130 @@ def test_complex_encoding_marks_round_trip_and_balance(tmp_path):
     for it in re.element.body.iter(qn("w:instrText")):
         if " TA " in (it.text or ""):
             assert it.getparent().find(qn("w:rPr")) is None, "TA code run must not be hidden (L15)"
+
+
+# --------------------------------------------------------------------------
+# follow-ups from the Word-verification session
+# --------------------------------------------------------------------------
+def test_appellate_front_matter_sections_are_body():
+    """CONSTITUTIONAL PROVISION INVOLVED / QUESTION PRESENTED / STATEMENT OF
+    JURISDICTION / STANDARD OF REVIEW sit between the printed table and the
+    argument but are body text with page numbers of their own. A cite there
+    must be marked and its category must earn a TOA field (L16)."""
+    doc = Document()
+    doc.add_paragraph("TABLE OF AUTHORITIES")
+    doc.add_paragraph("U.S. Const. amend. XIV, § 1 ........ 1")
+    doc.add_paragraph("CONSTITUTIONAL PROVISION INVOLVED")
+    doc.add_paragraph("No State shall deprive any person of liberty without due "
+                      "process of law. U.S. Const. amend. XIV, § 1.")
+    doc.add_paragraph("STATEMENT OF THE CASE")
+    doc.add_paragraph("Body text.")
+    full_text, run_index = extract_runs(doc)
+    region = find_toa_region(full_text)
+    assert region.body_start == full_text.index("CONSTITUTIONAL PROVISION INVOLVED")
+    assert region.end == region.body_start          # the printed table stops there
+    result = build_authorities(full_text, toa_region=region)
+    audit = mark_document(doc, result.authorities, run_index, region, full_text)
+    assert audit["skipped_toa"] == 1                 # the printed-table copy
+    assert "Constitutional Provisions" in audit["toa_categories"]
+    assert audit["empty_categories"] == []
+
+
+def test_body_heading_regex_still_ignores_table_labels():
+    """The new alternatives must not swallow ordinary category labels or the
+    TOA heading itself."""
+    from toa.extract import _BODY_HEADING_RE as R
+    for line in ("TABLE OF AUTHORITIES", "Cases", "Statutes", "Other Authorities",
+                 "Constitutional Provisions", "Rules"):
+        assert not R.fullmatch(line), line
+    for line in ("QUESTIONS PRESENTED", "Question Presented",
+                 "CONSTITUTIONAL PROVISIONS INVOLVED", "STATEMENT OF JURISDICTION",
+                 "STANDARD OF REVIEW", "II. STATEMENT OF THE ISSUES"):
+        assert R.fullmatch(line), line
+
+
+def test_strip_removes_a_ta_field_whose_runs_span_parents():
+    """A hand mark on a hyperlinked cite has its begin run outside the
+    w:hyperlink and the rest inside. The per-parent walk could only miss it;
+    the document-order walk removes it and leaves the hyperlink's text."""
+    doc = Document()
+    p = doc.add_paragraph("See ")
+    begin, instr, end = _complex_ta_runs("Arizona v. United States, 567 U.S. 387 (2012)", "Arizona")
+    p._p.append(begin)                               # begin: direct child of w:p
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("w:anchor"), "x")
+    link.append(instr); link.append(end)             # rest: inside the hyperlink
+    t = OxmlElement("w:r"); tt = OxmlElement("w:t"); tt.text = "Arizona, 567 U.S. 387"
+    t.append(tt); link.append(t)
+    p._p.append(link)
+    # and a NON-TA field that also spans parents must survive
+    b2, i2, e2 = _complex_ta_runs("x", "y")
+    i2.find(qn("w:instrText")).text = " PAGEREF _Toc1 \\h "
+    p._p.append(b2); link2 = OxmlElement("w:hyperlink"); link2.append(i2); link2.append(e2); p._p.append(link2)
+
+    removed = strip_existing_ta_marks(doc)
+
+    assert removed == 1
+    assert _count_ta(doc) == (0, 0)
+    assert "Arizona, 567 U.S. 387" in p.text, "visible hyperlink text must survive"
+    assert any(" PAGEREF " in (it.text or "") for it in p._p.iter(qn("w:instrText")))
+    kinds = [fc.get(qn("w:fldCharType")) for fc in p._p.iter(qn("w:fldChar"))]
+    assert kinds == ["begin", "end"], "only the PAGEREF's pair remains"
+
+
+def test_strip_still_removes_a_ta_field_after_a_spanning_one():
+    """The old walk left its depth counter negative after an unmatched end and
+    then skipped every later TA field in that parent."""
+    doc = Document()
+    p = doc.add_paragraph("")
+    # an end run whose begin lives elsewhere (simulate: the begin is in a prior paragraph)
+    prev = doc.add_paragraph("")
+    b0, i0, e0 = _complex_ta_runs("x", "y"); i0.find(qn("w:instrText")).text = " TOC \\o "
+    prev._p.append(b0); prev._p.append(i0); p._p.append(e0)
+    doc.element.body.remove(prev._p); doc.element.body.insert(0, prev._p)
+    for r in _complex_ta_runs("Bennett v. Spear, 520 U.S. 154 (1997)", "Bennett"):
+        p._p.append(r)                                # a TA field AFTER the stray end
+    assert strip_existing_ta_marks(doc) == 1
+    assert _count_ta(doc) == (0, 0)
+
+
+def test_oregon_detector_groups_like_the_federal_detectors():
+    from toa.oregon import find_oregon_citations
+    text = ("Under ORS 164.205(2) and again ORS 164.205, see ORS 19.270(1 ) and "
+            "ORS 659A.030(1)(b). The court applied ORCP 21 A(8), ORCP 71 B and "
+            "ORCP 71B(1 )(a); see ORAP 5.05(2)(d)(ii) and UTCR 5.100. "
+            "ORS alone is not a cite, nor is ORSTATE 1.")
+    rows = {(a.category_label, a.long_cite): len(a.occurrences)
+            for a in find_oregon_citations(text)}
+    assert rows == {
+        ("Statutes", "ORS 164.205"): 2,        # subsections dropped, like § 1229a
+        ("Statutes", "ORS 19.270"): 1,          # OCR "(1 )" tolerated
+        ("Statutes", "ORS 659A.030"): 1,        # letter inside the chapter
+        ("Rules", "ORCP 21 A(8)"): 1,           # full cite kept, like Fed. R. Civ. P.
+        ("Rules", "ORCP 71 B"): 1,
+        ("Rules", "ORCP 71 B(1)(a)"): 1,        # "71B" and "(1 )" normalised
+        ("Rules", "ORAP 5.05(2)(d)(ii)"): 1,
+        ("Rules", "UTCR 5.100"): 1,
+    }
+    # anchors sit at the END of the cite so the mark lands after it
+    a = next(x for x in find_oregon_citations(text) if x.long_cite == "ORS 19.270")
+    s, e = a.occurrences[0]
+    assert text[e - 1] == ")" and text[s:e] == ")"
+
+
+def test_oregon_citations_reach_the_pipeline():
+    """The two OJD samples scored 0/6 on statutes and rules; they must now
+    produce Statutes and Rules sections that reach the marked document."""
+    from mark_toa import run_pipeline
+    from toa.build_demo_docx import build_docx_from_text
+    src = ROOT / "input" / "or-sample-civil.txt"
+    import tempfile, pathlib
+    d = pathlib.Path(tempfile.mkdtemp())
+    build_docx_from_text(src, d / "in.docx")
+    s = run_pipeline(d / "in.docx", d / "m.docx", d / "a.md")
+    labels = {a.category_label for a in s.result.authorities}
+    assert {"Statutes", "Rules"} <= labels
+    assert "Statutes" in s.mark_audit["toa_categories"]
+    assert "Rules" in s.mark_audit["toa_categories"]
+    longs = {a.long_cite for a in s.result.authorities}
+    assert {"ORS 19.010", "ORS 30.265", "ORCP 21 A(8)"} <= longs

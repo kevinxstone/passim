@@ -5,7 +5,8 @@ one Authority row per resolved cluster (with a canonical `long_cite` that is
 byte-identical across every occurrence -- Word groups TOA rows by exact \\l
 match), merges same-case duplicates (pincites, parallel reporters, exact-WL),
 then appends the regex-detector rows eyecite cannot see (docket-number cases,
-letter-suffixed statutes, constitutional provisions, federal rules).
+letter-suffixed statutes, constitutional provisions, federal rules, Oregon
+statutes and rules).
 """
 
 from __future__ import annotations
@@ -24,6 +25,7 @@ from toa.authority import Authority, name_looks_suspicious
 from toa.classify import classify
 from toa.constitution import find_constitutional_citations
 from toa.docket import find_docket_citations, normalize_docket
+from toa.oregon import find_oregon_citations
 from toa.rules import find_rule_citations
 from toa.statute import find_statute_supplements
 
@@ -628,7 +630,8 @@ def build_authorities(full_text: str,
     # neither). Dedup by mark-anchor span in case eyecite ever overlaps.
     marked_spans = {s for a in authorities for s in a.occurrences}
     for extra in (find_constitutional_citations(full_text)
-                  + find_rule_citations(full_text)):
+                  + find_rule_citations(full_text)
+                  + find_oregon_citations(full_text)):
         extra.occurrences = [s for s in extra.occurrences
                              if s not in marked_spans]
         authorities.append(extra)

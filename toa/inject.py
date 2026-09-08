@@ -48,7 +48,6 @@ def _in_region(span, region) -> bool:
 # TA marks
 # --------------------------------------------------------------------------
 def _mark_runs(locator, authorities, toa_region, audit, encoding="simple"):
-    audit.setdefault("_stamped_categories", set())   # callers may pass a bare dict
     """Insert TA marks. Returns nothing; mutates the document tree.
 
     Two passes:
@@ -65,6 +64,7 @@ def _mark_runs(locator, authorities, toa_region, audit, encoding="simple"):
          anchor addnext only on a LIVE element and otherwise append to the
          (always-live) paragraph.
     """
+    audit.setdefault("_stamped_categories", set())   # callers may pass a bare dict
     groups: dict = {}
     crossrun: list = []
     for auth in authorities:
@@ -182,45 +182,49 @@ def strip_existing_ta_marks(doc) -> int:
     """Remove TA marks the document already carries, in both encodings.
 
     A brief that has been hand-marked with Word's Mark Citation (Alt+Shift+I)
-    arrives full of COMPLEX-field TA marks. Marking it again stacks our
-    fldSimple marks on top: on Mac only ours index (LEARNINGS L1) so the table
-    looks right, but on Windows both forms index and every authority is tabled
-    twice. Stripping first makes the result correct on either platform.
+    arrives full of complex-field TA marks. Marking it again stacks ours on top
+    and Word tables every authority twice (L9). Stripping first makes the
+    result correct.
 
     Must run BEFORE extract_runs -- it removes elements, which moves every
     offset the run_index is built from.
 
-    Only TA fields go. TOC, PAGEREF, HYPERLINK and the rest are left alone,
-    and the nesting counter keeps a PAGEREF inside a TOC from being mistaken
-    for the end of an enclosing field.
+    Runs are walked in DOCUMENT ORDER across each root, not per parent: a
+    field's begin and end runs routinely sit under different parents (a mark
+    placed on a hyperlinked cite has its begin outside the w:hyperlink and its
+    end inside, or a multi-paragraph TOC spans dozens). The first version
+    walked per parent and could only miss such fields, never damage them, but
+    it left the depth counter negative for the rest of that parent and skipped
+    any TA field that followed. Only TA fields go; TOC, PAGEREF, HYPERLINK and
+    the rest are left alone, and nesting is tracked so a PAGEREF inside a TOC
+    is not mistaken for the end of the enclosing field.
     """
     removed = 0
     for _kind, root in _iter_roots(doc):
-        for parent in root.iter():
-            runs = [r for r in parent if r.tag == _W_R]
-            if not runs:
-                continue
-            depth, buf, instr = 0, [], []
-            for r in runs:
-                fld = r.find(_W_FLDCHAR)
-                kind = fld.get(qn("w:fldCharType")) if fld is not None else None
-                if kind == "begin":
-                    depth += 1
-                    if depth == 1:
-                        buf, instr = [], []
-                if depth:
-                    buf.append(r)
-                    it = r.find(_W_INSTRTEXT)
-                    if it is not None and it.text:
-                        instr.append(it.text)
-                if kind == "end":
-                    depth -= 1
-                    if depth == 0:
-                        if " TA " in "".join(instr):
-                            for el in buf:
-                                parent.remove(el)
-                            removed += 1
-                        buf, instr = [], []
+        stack: list[tuple[list, list]] = []      # one (runs, instr) frame per open field
+        for r in list(root.iter(_W_R)):
+            fld = r.find(_W_FLDCHAR)
+            kind = fld.get(qn("w:fldCharType")) if fld is not None else None
+            if kind == "begin":
+                stack.append(([], []))
+            if stack:
+                runs, instr = stack[-1]
+                runs.append(r)
+                it = r.find(_W_INSTRTEXT)
+                if it is not None and it.text:
+                    instr.append(it.text)
+            if kind == "end" and stack:
+                runs, instr = stack.pop()
+                if stack:                          # closed a nested field: fold it
+                    outer_runs, outer_instr = stack[-1]  # into the enclosing one
+                    outer_runs.extend(x for x in runs if x not in outer_runs)
+                    outer_instr.extend(instr)
+                elif " TA " in "".join(instr):
+                    for el in runs:
+                        parent = el.getparent()
+                        if parent is not None:
+                            parent.remove(el)
+                    removed += 1
         for fs in list(root.iter(_W_FLDSIMPLE)):
             if " TA " in (fs.get(qn("w:instr")) or ""):
                 fs.getparent().remove(fs)

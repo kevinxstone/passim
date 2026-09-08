@@ -220,11 +220,21 @@ class ToaRegion(NamedTuple):
 _TOA_HEADING_RE = re.compile(r"table\s+of\s+authorities\s*:?", re.IGNORECASE)
 _TOC_HEADING_RE = re.compile(r"table\s+of\s+contents\s*:?", re.IGNORECASE)
 # a heading line that starts the body. Optional "I." / "1." / "A." prefix.
+#
+# The second group is the appellate front matter that is really BODY: it sits
+# between the printed table and the argument, carries page numbers of its own,
+# and is where the constitutional provision or question under review is cited.
+# Treating it as front matter left kent-sample's "U.S. Const. amend. XIV, § 1"
+# unmarked and its category with nothing to table (LEARNINGS L16).
 _BODY_HEADING_RE = re.compile(
     r"(?:[IVXLC]+\.|\d+\.|[A-Z]\.)?\s*"
     r"(?:introduction|preliminary\s+statement|statement\s+of\s+the\s+case|"
     r"statement\s+of\s+facts|summary\s+of\s+(?:the\s+)?argument|argument|"
-    r"background|statement)\s*\.?",
+    r"background|statement|"
+    r"constitutional\s+(?:and\s+statutory\s+)?provisions?\s+(?:involved|at\s+issue)|"
+    r"questions?\s+presented|statement\s+of\s+(?:the\s+)?issues?|"
+    r"issues?\s+presented|statement\s+of\s+jurisdiction|jurisdictional\s+statement|"
+    r"standard\s+of\s+review)\s*\.?",
     re.IGNORECASE,
 )
 

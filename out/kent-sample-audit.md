@@ -5,12 +5,12 @@
 - Distinct authorities: **14**
     - Cases: 13 authorities, 120 occurrences
     - Constitutional Provisions: 1 authorities, 2 occurrences
-- TA marks stamped: **108** (48 single-run + 60 cross-run)
-- Occurrences skipped inside printed-TOA region: **14**
+- TA marks stamped: **109** (49 single-run + 60 cross-run)
+- Occurrences skipped inside printed-TOA region: **13**
 - Cross-run spans recovered (now marked): **60**
 - Occurrences truly unmappable (skipped): **0**
-- Printed TOA replaced: 20 paragraph(s)/table(s) removed, 1 section-break paragraph(s) preserved
-- TOA field categories emitted: Cases
+- Printed TOA replaced: 18 paragraph(s)/table(s) removed, 1 section-break paragraph(s) preserved
+- TOA field categories emitted: Cases, Constitutional Provisions
 
 ## Authorities by category
 
