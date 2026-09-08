@@ -1,3 +1,9 @@
+> **2026-09-07 — the conclusion below was reversed.** The complex-field form in
+> `diagnostic.py` failed to index because its field-code runs carried
+> `<w:vanish/>`, not because it was complex; Word's own bare complex form indexes
+> fine and is now the tool's only encoding. `w:fldSimple` also hangs Word on any
+> document authored in Word. See `LEARNINGS.md` L14 and L15. Kept as history.
+
 # Spikes — manual verification steps
 
 Two de-risk spikes gate the rest of the build.
