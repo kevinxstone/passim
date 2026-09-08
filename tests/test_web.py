@@ -63,9 +63,12 @@ def test_a_password_protected_server_refuses_to_run_without_one(monkeypatch):
 
 
 @pytest.mark.parametrize("name, body, expect", [
-    ("brief.pdf", b"%PDF-1.4", "not a .docx"),
-    ("brief.doc", b"\xd0\xcf\x11\xe0", "not a .docx"),
+    # a real format we do not read, named plainly
+    ("brief.doc", b"\xd0\xcf\x11\xe0", "neither a .docx nor a .pdf"),
+    ("brief.rtf", b"{\\rtf1", "neither a .docx nor a .pdf"),
+    # right extension, unreadable content
     ("brief.docx", b"this is not a zip", "not a readable"),
+    ("brief.pdf", b"%PDF-1.4 truncated", "could not be read as a PDF"),
 ])
 def test_bad_input_gets_a_sentence_not_a_traceback(authed, tmp_path, name, body, expect):
     f = tmp_path / name
@@ -246,3 +249,38 @@ def test_the_build_page_is_navigable_by_category(authed):
     assert len(entries) == 85                       # every authority is listed
     for e in entries[:5]:
         assert f'id="{e}"' in page
+
+
+# ---- PDFs ------------------------------------------------------------------
+
+PDF = ROOT / "input" / "dor-pcun-opp.pdf"
+
+
+@pytest.mark.skipif(not PDF.exists(), reason="corpus PDF not present")
+def test_a_pdf_can_be_reviewed_through_the_web(authed):
+    r = _upload_mode(authed, PDF, "appeal brief.pdf", "review")
+    assert r.status_code == 200
+    page = r.get_data(as_text=True)
+    assert "Rows in the table" in page
+    assert "/download/" not in page             # nothing produced
+
+
+@pytest.mark.skipif(not PDF.exists(), reason="corpus PDF not present")
+def test_building_from_a_pdf_is_refused_with_the_reason_and_the_alternative(authed):
+    r = _upload_mode(authed, PDF, "appeal brief.pdf", "generate")
+    assert r.status_code == 200
+    page = r.get_data(as_text=True)
+    assert "cannot be built into a PDF" in page
+    assert "Check this PDF instead" in page     # points at the mode that works
+    assert "Word original" in page
+    assert "/download/" not in page
+
+
+def test_a_docx_renamed_to_pdf_is_handled_by_its_content(authed, tmp_path):
+    """Extension is a hint; the format is decided by the bytes. A Word file
+    named .pdf must still be markable."""
+    f = tmp_path / "really-a-docx.pdf"
+    f.write_bytes(BRIEF.read_bytes())
+    r = _upload_mode(authed, f, "really-a-docx.pdf", "generate")
+    assert r.status_code == 200
+    assert "/download/" in r.get_data(as_text=True)

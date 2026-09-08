@@ -35,8 +35,14 @@ from toa.model import (_space_glued_reporters, _TOA_CATEGORY_LINE,
 # authority: party names get abbreviated differently in a table than in text
 # ("Aguilar v. U.S.." for "Aguilar v. U.S. Immigr. & Customs Enf't Div."),
 # but "510 F.3d 1" is the same string in both places.
+# A reporter token starts with a capital ("F.", "Supp.", "App'x", "Cal.5th")
+# OR is a bare series ordinal ("3d", "2d", "4th"). Requiring a capital on every
+# token silently dropped "F. Supp. 3d" and "F. Supp. 2d" -- two of the most
+# common reporters in a federal brief -- because "3d" does not start with one.
+# Those rows then had no key at all and were quietly set aside as uncheckable.
+_REP_TOKEN = r"(?:[A-Z][A-Za-z0-9.'’&]*|\d(?:d|th|st|nd)\.?|&)"
 _REPORTER_KEY = re.compile(
-    r"\b(\d{1,4})\s+([A-Z][A-Za-z0-9.'&]*(?:\s+[A-Z][A-Za-z0-9.'&]*){0,3}?)\s+(\d{1,5})\b")
+    rf"\b(\d{{1,4}})\s+({_REP_TOKEN}(?:\s+{_REP_TOKEN}){{0,3}}?)\s+(\d{{1,5}})\b")
 _WL_KEY = re.compile(r"\b(\d{4})\s+WL\s+(\d+)\b")
 _LAW_KEY = re.compile(
     r"\b(\d+)\s+(U\.S\.C\.|C\.F\.R\.)\s*§*\s*(\d+[A-Za-z]?(?:\.\d+)?)", re.I)
@@ -94,6 +100,17 @@ class PrintedEntry:
         return [int(n) for n in re.findall(r"\d+", self.pages)]
 
 
+# A running header or footer that fell inside the table region: the ECF stamp
+# a court applies down the side of every page, or the document's own footer.
+# Left in, "Page iii - PLAINTIFFS' REPLY ISO MOTION ... 77 Filed 12" becomes a
+# table row and then a finding, which is noise of exactly the kind that stops
+# a reader trusting the report.
+_FURNITURE = re.compile(
+    r"(?i)\b(?:case\s+\d+:\d+-[a-z]{2}-\d|document\s+\d+\s+filed|"
+    r"filed\s+\d{1,2}/\d{1,2}/\d{2,4}|page\s+\d+\s+of\s+\d+|"
+    r"pageid|appellate\s+case:)")
+
+
 def parse_printed_entries(full_text: str, region) -> list:
     """Every row of the printed table, in order.
 
@@ -115,7 +132,7 @@ def parse_printed_entries(full_text: str, region) -> list:
             category = " ".join(cat.group(0).split()).rstrip(":")
         raw = _TOA_CATEGORY_LINE.sub("", raw)
         text = " ".join(raw.split()).strip(" .")
-        if not text:
+        if not text or _FURNITURE.search(text):
             continue
         entries.append(PrintedEntry(text=text, pages=m.group("pages").strip(),
                                     offset=seg - len(raw), category=category))

@@ -4,8 +4,8 @@
 <p class="sub">Upload a Word document and choose what to do with it.</p>
 
 <form method="post" action="{{ url_for('mark') }}" enctype="multipart/form-data" class="card">
-  <label for="f">Word document (.docx, up to {{ max_mb }} MB)</label>
-  <input id="f" name="docx" type="file" accept=".docx" required>
+  <label for="f">Word document or PDF (up to {{ max_mb }} MB)</label>
+  <input id="f" name="docx" type="file" accept=".docx,.pdf" required>
 
   <div class="modes" style="margin-top:1.1rem">
     <label class="mode">

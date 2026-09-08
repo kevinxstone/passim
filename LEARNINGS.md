@@ -600,3 +600,29 @@ Three things it needed that building never did:
 Also: snippets are quoted document text rendered into HTML. Escape first, then
 insert the single highlight tag -- there is a test that a brief containing
 `<script>` stays inert.
+
+
+## L23. Two reporters that were never being matched (2026-09-08)
+
+Adding PDF support meant running the review over the corpus PDFs, and the
+counts looked wrong: on one brief, twelve of eighty-six table rows had no
+citation key at all and were quietly filed under "could not be checked".
+
+The join key's reporter pattern required every token to start with a capital,
+which is true of "U.S." and "F.3d" and false of **"F. Supp. 3d"** and
+**"F. Supp. 2d"** -- the series ordinal is a digit. Two of the most common
+reporters in federal practice never keyed, so every district-court opinion in
+a table was invisible to the comparison. "I. & N. Dec." failed too, on the
+bare ampersand. Both now key, and across four corpus briefs matched rows rose
+(58->63, 58->60, 66->69) while uncheckable rows halved.
+
+Also fixed: ECF stamps and page footers sitting inside the table region were
+parsed as table rows, so "Page iii - PLAINTIFFS' REPLY ISO MOTION ... 77 Filed
+12" became a finding. Court-applied furniture is now filtered out.
+
+The lesson is about where the bug was found. Nothing in the suite failed --
+the counts were characterisation values pinned from the same broken code. It
+surfaced because a NEW input path made me read the numbers again and ask why
+one document had so many uncheckable rows. Pinned baselines protect against
+regression and are silent about a defect that was there when they were
+written.

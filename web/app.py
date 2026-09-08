@@ -31,6 +31,7 @@ from docx import Document
 from mark_toa import run_pipeline
 from toa.extract import extract_runs, find_toa_region
 from toa.model import build_authorities
+from toa.pdf import PdfError, extract_text as pdf_text, is_pdf
 from toa.preflight import inspect
 from toa.review import describe_authorities
 from toa.review import review as review_document
@@ -170,11 +171,12 @@ def mark():
     if not up or not up.filename:
         return render_template("error.html", msg="No file was chosen."), 400
     name = Path(up.filename).name
-    if not name.lower().endswith(".docx"):
+    if not name.lower().endswith((".docx", ".pdf")):
         return render_template(
             "error.html",
-            msg=f"{name} is not a .docx file. Word's older .doc format and PDFs "
-                f"cannot be marked. Open it in Word and Save As .docx first."), 400
+            msg=f"{name} is neither a .docx nor a .pdf. Word's older .doc "
+                f"format is a different format again; open it in Word and "
+                f"Save As .docx first."), 400
 
     # One temp directory, deleted on the way out of this block. The marked
     # document is read back into memory before that happens.
@@ -185,8 +187,11 @@ def mark():
 
         pf = inspect(src, check_lock=False)
         if not pf.ok:
-            return render_template("error.html",
-                                   msg=f"{name} is {pf.error}"), 400
+            # PDF errors are already whole sentences aimed at a reader
+            msg = pf.error if pf.is_pdf else f"{name} is {pf.error}"
+            return render_template("error.html", msg=msg), 400
+        if mode == "generate" and not pf.can_mark:
+            return render_template("cannot_build.html", name=name), 200
         verb = "reviewed" if mode == "review" else "marked"
         try:
             if mode == "review":
@@ -242,7 +247,8 @@ def _review(src, name, pf):
     Nothing is produced for filing -- the output is a list of places to look,
     which is why this mode is the safer one to hand to someone else.
     """
-    full_text, _ = extract_runs(Document(str(src)))
+    full_text = (pdf_text(src) if is_pdf(src)
+                 else extract_runs(Document(str(src)))[0])
     region = find_toa_region(full_text)
     authorities = build_authorities(full_text, toa_region=region).authorities
     rv = review_document(full_text, authorities, region)

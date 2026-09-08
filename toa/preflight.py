@@ -19,6 +19,7 @@ PARTS = ("document.xml", "footnotes.xml", "endnotes.xml")
 class Preflight:
     ok: bool                       # False -> error is set and nothing else is meaningful
     error: str | None = None
+    kind: str = "docx"             # "docx" | "pdf"
     ta_marks: int = 0
     insertions: int = 0
     deletions: int = 0
@@ -27,6 +28,16 @@ class Preflight:
     compat_mode: int = 0
     lock_file: str | None = None
     warnings: list = field(default_factory=list)
+
+    @property
+    def is_pdf(self) -> bool:
+        return self.kind == "pdf"
+
+    @property
+    def can_mark(self) -> bool:
+        """Marking means writing Word field codes into the document. A PDF has
+        nowhere to put them, so it can be reviewed and not built."""
+        return self.kind == "docx"
 
     @property
     def word_authored(self) -> bool:
@@ -76,12 +87,31 @@ def _lockfile(path) -> str | None:
 
 
 def inspect(path, *, check_lock: bool = True) -> Preflight:
-    """Read `path` and report what marking it would involve.
+    """Read `path` and report what marking or reviewing it would involve.
+
+    Handles both Word documents and PDFs; `kind` says which, and `can_mark`
+    says whether a table can be built from it.
 
     `check_lock` is for uploads: a temp file the server just wrote cannot have
     a Word owner file beside it, and looking for one only risks a false hit on
     a neighbouring upload.
     """
+    from toa.pdf import PdfError, extract_text, is_pdf
+
+    if is_pdf(path):
+        try:
+            text = extract_text(path)
+        except PdfError as exc:
+            return Preflight(False, error=str(exc), kind="pdf")
+        pf = Preflight(True, kind="pdf",
+                       heading=bool(re.search(r"TABLE\s+OF\s+AUTHORITIES",
+                                              text, re.I)))
+        if not pf.heading:
+            pf.warnings.append(
+                "No 'TABLE OF AUTHORITIES' heading was found in this PDF, so "
+                "there may be no table in it to check.")
+        return pf
+
     try:
         z = zipfile.ZipFile(path)
         names = z.namelist()

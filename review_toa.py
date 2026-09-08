@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Check the Table of Authorities a document already has.
 
-    .venv/bin/python review_toa.py "brief.docx"
+    .venv/bin/python review_toa.py "brief.docx"      # or brief.pdf
 
 Reads the printed table, compares it against every authority the body cites,
 and reports what is missing, what is tabled but never cited, and where the
@@ -19,6 +19,7 @@ from docx import Document
 
 from toa.extract import extract_runs, find_toa_region
 from toa.model import build_authorities
+from toa.pdf import PdfError, extract_text, is_pdf
 from toa.review import review
 
 
@@ -39,15 +40,22 @@ def _show(f, indent="    "):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("docx", help="the .docx to check")
+    ap.add_argument("path", help="the .docx or .pdf to check")
     args = ap.parse_args(argv)
 
-    full_text, _ = extract_runs(Document(args.docx))
+    if is_pdf(args.path):
+        try:
+            full_text = extract_text(args.path)
+        except PdfError as exc:
+            print(f"error: {exc}")
+            return 2
+    else:
+        full_text, _ = extract_runs(Document(args.path))
     region = find_toa_region(full_text)
     authorities = build_authorities(full_text, toa_region=region).authorities
     rv = review(full_text, authorities, region)
 
-    print(f"{Path(args.docx).name}\n")
+    print(f"{Path(args.path).name}\n")
     if not rv.has_table:
         print("  No Table of Authorities found to check.")
         print(f"  The brief cites {len(authorities)} authorities. "

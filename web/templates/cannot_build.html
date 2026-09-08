@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block width %}narrow{% endblock %}
+{% block body %}
+<h1>{{ name }}</h1>
+<p class="verdict">A table cannot be built into a PDF.</p>
+<p>Building a table means writing Word field codes into the document, so that
+Word can assemble the table and keep its page numbers right. A PDF is a
+finished page image. There is nowhere to put the codes and nothing to
+recalculate.</p>
+<div class="next">
+  <b>What you can do</b>
+  <ol>
+    <li><b>Check this PDF instead.</b> That works: it reads the table already
+        in the document and tells you what is missing.</li>
+    <li><b>To build a table, upload the Word original.</b> The .docx the PDF
+        was exported from.</li>
+  </ol>
+</div>
+<p style="margin-top:1.5rem"><a href="{{ url_for('index') }}">Back</a></p>
+{% endblock %}

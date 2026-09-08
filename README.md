@@ -197,6 +197,14 @@ The tool does two things with a brief, and the safer one is the default:
 The check is the one to hand to someone else. It cannot put a wrong citation
 in front of a court, because it does not produce a document.
 
+**A PDF can be checked but not built.** Building means writing Word field codes
+into the document; a PDF is a finished page image with nowhere to put them.
+PDF text is read with `pdfplumber`, chosen over the alternatives by measuring
+review results against the `pdftotext -layout` corpus baseline rather than by
+reputation: a printed table is recognised by its line shape, and pypdf's
+layout mode matched 0 of 6 rows on one corpus brief. A scanned PDF has no text
+to read and is refused by name rather than silently returning nothing.
+
 Page numbers in a review are **estimated** by interpolating the table's own
 page numbers between the entries that matched. They are for finding a passage,
 not for citing.

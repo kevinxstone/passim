@@ -1,6 +1,11 @@
 eyecite==2.7.8
 python-docx==1.2.0
 
+# PDF reading (toa/pdf.py). pdfplumber preserves the line layout the printed
+# table is recognised by; chosen over pypdf by measuring review results against
+# the pdftotext -layout corpus baseline.
+pdfplumber==0.11.7
+
 # web front end (web/app.py)
 flask==3.1.2
 gunicorn==23.0.0
