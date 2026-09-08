@@ -401,3 +401,56 @@ def test_every_result_reached_by_link_offers_a_share_link(authed, local_doc):
     # an uploaded file has no URL to share, so it offers none
     page = _upload_mode(authed, BRIEF, "b.docx", "review").get_data(as_text=True)
     assert "Send this" not in page
+
+
+def _app_with_env(monkeypatch, **env):
+    for k, v in env.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setenv("APP_PASSWORD", PASSWORD)
+    monkeypatch.setenv("SECRET_KEY", "test-secret")
+    for mod in [m for m in list(sys.modules) if m == "app"]:
+        del sys.modules[mod]
+    import app as webapp
+    webapp.PASSWORD = PASSWORD
+    webapp.app.config["TESTING"] = True
+    return webapp
+
+
+def test_share_links_use_https_when_deployed_behind_the_proxy(monkeypatch):
+    """Railway terminates TLS and forwards plain HTTP, so without the proxy
+    middleware every absolute URL comes out http:// -- which for a share link
+    means handing someone an insecure link to a legal document.
+
+    Checked at the WSGI layer, which is where the middleware actually runs.
+    """
+    deployed = _app_with_env(monkeypatch, RAILWAY_ENVIRONMENT="production")
+    seen = {}
+
+    @deployed.app.route("/__sharetest")
+    def _t():                                          # pragma: no cover
+        seen["link"] = deployed.share_link("https://example.com/b.pdf", "review")
+        return "ok"
+
+    c = deployed.app.test_client()
+    c.post("/login", data={"password": PASSWORD})
+    c.get("/__sharetest", headers={"X-Forwarded-Proto": "https",
+                                   "X-Forwarded-Host": "toa.example.com"})
+    assert seen["link"].startswith("https://toa.example.com/check?")
+
+
+def test_the_forwarded_scheme_is_ignored_when_not_deployed(monkeypatch):
+    """Trusting that header off a proxy would let any caller choose the host
+    its share links point at."""
+    local = _app_with_env(monkeypatch)                 # no RAILWAY_ENVIRONMENT
+    monkeypatch.delenv("RAILWAY_ENVIRONMENT", raising=False)
+    seen = {}
+
+    @local.app.route("/__sharetest2")
+    def _t2():                                         # pragma: no cover
+        seen["link"] = local.share_link("https://example.com/b.pdf", "review")
+        return "ok"
+
+    c = local.app.test_client()
+    c.post("/login", data={"password": PASSWORD})
+    c.get("/__sharetest2", headers={"X-Forwarded-Host": "evil.example.com"})
+    assert "evil.example.com" not in seen["link"]

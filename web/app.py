@@ -27,6 +27,7 @@ from pathlib import Path
 from flask import (Flask, abort, g, redirect, render_template, request,
                    send_file, session, url_for)
 from markupsafe import Markup, escape
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from docx import Document
 
@@ -53,6 +54,14 @@ app.config.update(
     PERMANENT_SESSION_LIFETIME=60 * 60 * 8,
 )
 PASSWORD = os.environ.get("APP_PASSWORD", "")
+
+# Railway terminates TLS at its edge and forwards plain HTTP, so without this
+# the app believes it is serving over http:// and every absolute URL it builds
+# -- share links above all -- comes out with the wrong scheme. Trust exactly
+# one hop, and only when actually deployed: trusting the header locally would
+# let anything set its own scheme and host.
+if os.environ.get("RAILWAY_ENVIRONMENT"):
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
 
 class _Results:
