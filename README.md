@@ -24,9 +24,10 @@ the table with page numbers, dot leaders, and automatic *passim*.
    **constitutional** provisions (`U.S. Const. amend. V`), and **rules**
    (`Fed. R. Civ. P. 25(d)`). Freeform authorities (books, dictionaries, settlements)
    are supplied via a manual-add sidecar (`--additional`).
-4. **Mark for Word** — each occurrence gets a `w:fldSimple` `TA` field spliced into
-   the run (the run's formatting is preserved); one `TOA` field per present category
-   is inserted where the brief's existing printed TOA was. The printed table's
+4. **Mark for Word** — each occurrence gets a `TA` field spliced into the run, as
+   a bare complex field shaped exactly like Word's own Mark Citation output (the
+   run's formatting is preserved); one `TOA` field per category that actually
+   received a mark is inserted where the brief's existing printed TOA was. The printed table's
    paragraphs are removed, a paragraph carrying a section break is emptied but kept
    so front-matter page numbering survives, and a table of contents is never touched
    (nor do citations that appear in TOC lines get marked). If no `TABLE OF
@@ -99,10 +100,12 @@ and re-run with `--additional`.
 .venv/bin/python verify_marked.py "out/whatever-marked.docx"
 ```
 
-Checks everything about the marked file that can be checked without Word: the
-TA encoding (L1), that every mark's category has a TOA field to be tabled in,
-that no long cite ended up under two categories (Word groups rows by exact
-`\l` match), and that `updateFields` is set.
+Checks everything about the marked file that can be checked without Word: that
+no mark is written as `w:fldSimple` (hangs Word on Word-authored documents, L14),
+that no field-code run is hidden text (Word silently skips those, L15), that
+every mark's category has a TOA field to be tabled in, that no long cite ended
+up under two categories (Word groups rows by exact `\l` match), that
+`updateFields` is set, and that no stale Word lock file sits beside it.
 
 **LibreOffice is not a substitute for the Word step.** Tested on 26.8: it opens
 the file and round-trips all the `TA`/`TOA` field codes intact, but it has no
@@ -152,7 +155,7 @@ first.
 .venv/bin/python mark_toa.py path/to/brief.docx --additional extra.txt
 
 # Brief already part-marked by hand (Alt+Shift+I)? Clear those marks first,
-# or Word for Windows indexes both sets and tables every authority twice.
+# or Word indexes both sets and tables every authority twice.
 .venv/bin/python mark_toa.py path/to/brief.docx --strip-existing-marks
 ```
 
