@@ -701,3 +701,42 @@ ceilings and one corpus-wide rate, because the thing that made this findable
 was having a number at all. Every existing baseline still passed while the
 reviewer was wrong two times in five: characterisation tests pin behaviour,
 and say nothing about whether the behaviour is correct.
+
+
+## L26. A second pass over the findings, and the danger in it (2026-09-08)
+
+Chasing the residual false findings one cause at a time -- treaties, law-review
+articles, regulation subsections -- was going to keep going as long as briefs
+keep containing citation formats nobody anticipated. The operator suggested
+the general form instead: check each finding again before reporting it.
+
+`review.second_pass` re-checks every finding against the document's raw TEXT
+rather than against anything the parser produced. "Missing" claims the
+authority is absent from the printed table, so if its citation is sitting in
+the table's text the finding is wrong and is dropped; "never cited" likewise
+against the body. It composed with the specific fixes and took the corpus from
+18 false findings to 0.
+
+Two things this taught that the number alone hides.
+
+**The pass must only ever subtract.** A text search is tolerant by design, and
+a tolerant search that could ADD findings would invent them.
+
+**A loose verifier is worse than no verifier.** The first version rendered a
+rule key as a bare `\b4\b`, which matches any stray "4" in a brief, so it
+would have withdrawn every rule finding in the corpus -- silently, while the
+false-positive number went DOWN and looked like success. It was caught only by
+measuring the other direction: re-checking each withdrawal by a third method
+(literal string search, neither the key-matching that produced the finding nor
+the regex that withdrew it). Sixteen withdrawals, five unjustifiable. After
+tightening: eleven, all confirmed by hand.
+
+So the accuracy work needs both measurements, and a claimed improvement in one
+direction means nothing without the other. Both are tests now.
+
+Also fixed here, found while reading the residue rather than by any failing
+test: the ECF stamp a court prints on each page sits inside the table region,
+and dropping the whole segment it appeared in threw away the first real row on
+every page of the table -- reported, of course, as an authority missing from
+the table. Furniture is now removed line by line. And a law section number can
+carry letters and a hyphen ("2000bb-1"), which was being truncated to "2000b".

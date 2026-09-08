@@ -218,9 +218,15 @@ def test_the_summary_boxes_jump_to_their_sections(authed):
     scrolling. Every count box that has a section links to it, and every
     section it names exists on the page."""
     page = _upload_mode(authed, BRIEF, "brief.docx", "review").get_data(as_text=True)
-    for anchor in ("#missing", "#uncited", "#pages", "#unchecked"):
-        assert f'href="{anchor}"' in page, f"no jump link to {anchor}"
-        assert f'id="{anchor[1:]}"' in page, f"nothing to land on at {anchor}"
+    import re
+    linked = set(re.findall(r'class="stat[^"]*" href="#([a-z]+)"', page))
+    assert "missing" in linked, "the headline finding must be reachable"
+    # every box that links has a section to land on, and vice versa
+    for anchor in linked:
+        assert f'id="{anchor}"' in page, f"nothing to land on at #{anchor}"
+    for section in ("missing", "uncited", "pages", "unchecked"):
+        if f'id="{section}"' in page:
+            assert f'href="#{section}"' in page, f"#{section} has no jump link"
     # counts with no section behind them stay plain text
     assert 'href="#matched"' not in page
 

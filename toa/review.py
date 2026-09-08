@@ -44,8 +44,12 @@ _REP_TOKEN = r"(?:[A-Z][A-Za-z0-9.'’&]*|\d(?:d|th|st|nd)\.?|&)"
 _REPORTER_KEY = re.compile(
     rf"\b(\d{{1,4}})\s+({_REP_TOKEN}(?:\s+{_REP_TOKEN}){{0,3}}?)\s+(\d{{1,5}})\b")
 _WL_KEY = re.compile(r"\b(\d{4})\s+WL\s+(\d+)\b")
+# The section part must admit letters and a hyphenated suffix: "2000bb-1" was
+# being truncated to "2000b", so a table row and its body citation keyed
+# differently and the row was reported as never cited.
 _LAW_KEY = re.compile(
-    r"\b(\d+)\s+(U\.S\.C\.|C\.F\.R\.)\s*§*\s*(\d+[A-Za-z]?(?:\.\d+)?)", re.I)
+    r"\b(\d+)\s+(U\.S\.C\.|C\.F\.R\.)\s*§*\s*"
+    r"(\d+[A-Za-z]*(?:\.\d+)?(?:-\d+[A-Za-z]*)?)", re.I)
 _RULE_KEY = re.compile(
     r"\b(?:Fed\.?\s*R\.?\s*(?:Civ|Crim|App|Evid)\.?\s*P\.?|F\.?R\.?C\.?P\.?)\s*"
     r"(\d+(?:\.\d+)?(?:\([a-z0-9]+\))*)", re.I)
@@ -133,10 +137,11 @@ class PrintedEntry:
 
 
 # A running header or footer that fell inside the table region: the ECF stamp
-# a court applies down the side of every page, or the document's own footer.
-# Left in, "Page iii - PLAINTIFFS' REPLY ISO MOTION ... 77 Filed 12" becomes a
-# table row and then a finding, which is noise of exactly the kind that stops
-# a reader trusting the report.
+# a court applies to every page, or the document's own footer. Left in,
+# "Page iii - PLAINTIFFS' REPLY ISO MOTION ... 77 Filed 12" becomes a table row
+# and then a finding, which is noise of exactly the kind that stops a reader
+# trusting the report. Matched and removed LINE BY LINE: the stamp shares its
+# segment with the first real row on the page.
 _FURNITURE = re.compile(
     r"(?i)\b(?:case\s+\d+:\d+-[a-z]{2}-\d|document\s+\d+\s+filed|"
     r"filed\s+\d{1,2}/\d{1,2}/\d{2,4}|page\s+\d+\s+of\s+\d+|"
@@ -163,8 +168,13 @@ def parse_printed_entries(full_text: str, region) -> list:
         for cat in _TOA_CATEGORY_LINE.finditer(raw):
             category = " ".join(cat.group(0).split()).rstrip(":")
         raw = _TOA_CATEGORY_LINE.sub("", raw)
+        # Drop the furniture LINE, keep the rest of the segment. Discarding the
+        # whole segment threw away the row printed under it -- and because the
+        # stamp sits at the top of every page, that was the first authority on
+        # each page of the table, silently reported as missing (L26).
+        raw = "\n".join(l for l in raw.splitlines() if not _FURNITURE.search(l))
         text = " ".join(raw.split()).strip(" .")
-        if not text or _FURNITURE.search(text):
+        if not text:
             continue
         entries.append(PrintedEntry(text=text, pages=m.group("pages").strip(),
                                     offset=seg - len(raw), category=category))
@@ -286,6 +296,7 @@ class ReviewResult:
     uncited: list = field(default_factory=list)     # tabled, never cited
     page_diffs: list = field(default_factory=list)
     unmatched_entries: list = field(default_factory=list)
+    withdrawn: int = 0          # findings the second pass could not confirm
 
     @property
     def clean(self) -> bool:
@@ -360,7 +371,7 @@ def review(full_text: str, authorities: list, region) -> ReviewResult:
         elif not (ekeys & seen_keys):
             res.uncited.append(Finding(kind="uncited", cite=e.text,
                                        category=e.category, table_pages=e.pages))
-    return res
+    return second_pass(res, full_text, region)
 
 
 def _row_for(long_cite: str, by_key: dict, keys: set | None = None):
@@ -370,6 +381,97 @@ def _row_for(long_cite: str, by_key: dict, keys: set | None = None):
         if k in by_key:
             return by_key[k]
     return None
+
+
+# --------------------------------------------------------------------------
+# second pass: confirm each finding by a different method
+# --------------------------------------------------------------------------
+# A finding is produced by matching parsed authorities against parsed table
+# rows. Confirming it the same way proves nothing, so the second pass goes back
+# to the TEXT and looks for the citation itself. The two disagree whenever a
+# citation is present but was never parsed -- a treaty, a law-review article, a
+# regulation subsection, a case the extractor mangled -- and in every one of
+# those the finding is wrong and the text is right.
+#
+# Withdrawal is deliberately one-way: this pass can only DROP a finding, never
+# add one. A text search is tolerant by design and would invent findings if it
+# were allowed to.
+# Tolerant of what actually breaks the parser -- a line break or doubled
+# spacing inside a citation -- and nothing else. A verifier that matches
+# loosely does not merely fail to help: it withdraws TRUE findings, silently,
+# which is worse than the false ones it was built to remove. The first version
+# rendered a rule key as a bare "\b4\b" and would have deleted every rule
+# finding in the corpus against any stray "4" in the brief (L26).
+_GAP = r"\s{0,4}"
+
+
+def _verify_patterns(key) -> list:
+    """Regexes that would find `key`'s citation in running text."""
+    kind = key[0]
+    if kind == "wl":
+        return [rf"\b{key[1]}{_GAP}WL{_GAP}{key[2]}\b"]
+    if kind == "law":
+        code = re.escape(key[2]).replace(r"\.", r"\.\s*")
+        return [rf"\b{key[1]}\s+{code}\s*§*\s*{re.escape(key[3])}"]
+    if kind == "rule":
+        # a rule number means nothing on its own; it has to be cited AS a rule
+        num = re.escape(key[1])
+        return [rf"(?:\bRules?\b|\bR\.)(?:\s*[A-Za-z]{{1,5}}\.){{0,3}}\s*{num}"]
+    if kind == "cite":
+        vol, rep, page = key[1], key[2], key[3]
+        # the reporter is stored letters-only ("fsupp3d"); allow the
+        # punctuation and spacing its printed form carries
+        sep = r"[\s.,'’&]*"
+        loose = sep.join(re.escape(ch) for ch in rep)
+        # the reporter's own closing period sits between it and the page
+        # ("98 HARV. L. REV. 1357", "1465 U.N.T.S. 85"), so that gap has to
+        # admit punctuation, not only whitespace
+        return [rf"\b{vol}{_GAP}{loose}{sep}{_GAP}{page}\b"]
+    return []
+
+
+def _appears_in(keys, text: str) -> bool:
+    """Does any of these citations appear in `text` as text?"""
+    for key in keys:
+        for pat in _verify_patterns(key):
+            try:
+                if re.search(pat, text, re.IGNORECASE):
+                    return True
+            except re.error:                 # a pathological key: do not withdraw
+                continue
+    return False
+
+
+def second_pass(res: "ReviewResult", full_text: str, region) -> "ReviewResult":
+    """Drop findings the document's own text contradicts.
+
+    A "missing" finding claims the authority is absent from the printed table;
+    if its citation is sitting in the table's text, it is not. An "uncited"
+    finding claims the brief never cites the row; if the citation is in the
+    body, it does. Both are checked against the raw text, not against anything
+    the parser produced.
+    """
+    if not res.has_table or region is None:
+        return res
+    table_text = full_text[region.start:region.end]
+    body_text = full_text[region.body_start:]
+
+    kept_missing = []
+    for f in res.missing:
+        if _appears_in(citation_keys(f.cite), table_text):
+            res.withdrawn += 1
+        else:
+            kept_missing.append(f)
+    res.missing = kept_missing
+
+    kept_uncited = []
+    for f in res.uncited:
+        if _appears_in(citation_keys(f.cite), body_text):
+            res.withdrawn += 1
+        else:
+            kept_uncited.append(f)
+    res.uncited = kept_uncited
+    return res
 
 
 def _page_list(locations) -> str:

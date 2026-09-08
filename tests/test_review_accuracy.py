@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT))
 
 from toa.extract import extract_runs, find_toa_region     # noqa: E402
 from toa.model import build_authorities                   # noqa: E402
-from toa.review import review                             # noqa: E402
+from toa.review import citation_keys, review               # noqa: E402
 
 # An independent reader of citation-shaped text. Deliberately NOT
 # review.citation_keys: verifying a finding with the code that produced it
@@ -107,11 +107,13 @@ def test_a_word_document_produces_no_false_findings_at_all(stem):
         f"{r['false_uncited']}")
 
 
-# Ceilings measured on the corpus. Upper bounds, never targets.
+# Ceilings measured on the corpus. Upper bounds, never targets. Every one is
+# zero since the second pass landed; they stay as named entries rather than a
+# blanket assertion so a regression says which document broke.
 PDF_CEILING = {
-    "or-coa-knox": (0, 0), "clear-reply": (2, 4), "sg-urias": (0, 2),
-    "dor-pcun-opp": (5, 2), "brief": (1, 0), "ca-kuciemba": (0, 0),
-    "ca5-criminal": (0, 2),
+    "or-coa-knox": (0, 0), "clear-reply": (0, 0), "sg-urias": (0, 0),
+    "dor-pcun-opp": (0, 0), "brief": (0, 0), "ca-kuciemba": (0, 0),
+    "ca5-criminal": (0, 0),
 }
 
 
@@ -139,8 +141,75 @@ def test_the_corpus_wide_false_finding_rate_does_not_regress():
             continue
         findings += r["missing"] + r["uncited"]
         false += len(r["false_missing"]) + len(r["false_uncited"])
-    assert findings > 100, "corpus shrank; this measurement means little now"
-    rate = false / findings
-    assert rate <= 0.16, (
-        f"false-finding rate rose to {rate:.1%} ({false}/{findings}); "
-        f"it was 14.8% when this ceiling was set")
+    assert findings > 90, "corpus shrank; this measurement means little now"
+    assert false == 0, (
+        f"{false} of {findings} findings are contradicted by the document's "
+        f"own text; the corpus was clean when this was set")
+
+
+# ---- the second pass must not delete true findings --------------------------
+
+def _with_and_without_second_pass(stem):
+    import toa.review as R
+    text, region, _ = _load(stem)
+    authorities = build_authorities(text, toa_region=region).authorities
+    real = R.second_pass
+    R.second_pass = lambda res, *a, **k: res
+    try:
+        raw = R.review(text, authorities, region)
+    finally:
+        R.second_pass = real
+    return text, region, raw, R.review(text, authorities, region)
+
+
+@pytest.mark.parametrize("stem", WORD_DOCS + PDF_DOCS)
+def test_the_second_pass_only_withdraws_findings_the_text_contradicts(stem):
+    """The pass exists to drop findings the document contradicts. A verifier
+    that matches too loosely deletes TRUE findings instead, silently, which is
+    worse than the false ones it was built to remove -- the first version
+    rendered a rule as a bare "\\b4\\b" and would have deleted every rule
+    finding against any stray "4".
+
+    Each withdrawal is re-checked here by literal search, which is a third
+    method: not the key-matching that produced the finding, and not the
+    regexes that withdrew it.
+    """
+    text, region, raw, final = _with_and_without_second_pass(stem)
+    if not raw.has_table:
+        pytest.skip(f"{stem} has no printed table")
+    table = " ".join(text[region.start:region.end].split())
+    body = " ".join(text[region.body_start:].split())
+
+    for kind, before, after, haystack in (
+            ("missing", raw.missing, final.missing, table),
+            ("uncited", raw.uncited, final.uncited, body)):
+        dropped = {f.cite for f in before} - {f.cite for f in after}
+        for cite in dropped:
+            keys = citation_keys(cite)
+            found = any(
+                re.search(rf"\b{k[1]}\D{{0,12}}{k[2]}\b", haystack)
+                for k in keys if k[0] == "wl") or any(
+                re.search(rf"\b{k[1]}\s+{re.escape(k[2])}\s*§*\s*"
+                          rf"{re.escape(k[3])}", haystack, re.I)
+                for k in keys if k[0] == "law") or any(
+                re.search(r"\b" + r"[\s.,'’&]*".join(re.escape(c) for c in k[2])
+                          + r"[\s.,'’&]*", haystack, re.I)
+                and k[1] in haystack and k[3] in haystack
+                for k in keys if k[0] == "cite") or any(
+                re.search(rf"(?:Rules?|R\.)[^.]{{0,24}}{re.escape(k[1])}",
+                          haystack, re.I)
+                for k in keys if k[0] == "rule")
+            assert found, (
+                f"{stem}: the second pass withdrew a {kind} finding the text "
+                f"does not actually contradict: {cite!r}")
+
+
+def test_the_second_pass_keeps_the_findings_that_matter():
+    """The twelve authorities the MJMA brief cites and never tables are the
+    reason this mode exists. Verification must not quietly remove them."""
+    _, _, raw, final = _with_and_without_second_pass("mjma-response")
+    kept = {f.cite for f in final.missing}
+    assert len(kept) == len(raw.missing) == 12
+    for name in ("Gerstein v. Pugh", "County of Riverside", "Cheng Fan Kwok",
+                 "Erlich v. Glasner", "Wilson v. Webster", "8 U.S.C. § 1357"):
+        assert any(name in c for c in kept), f"{name} was lost"

@@ -203,17 +203,28 @@ Measured, not asserted. `tests/test_review_accuracy.py` verifies every finding
 by a different method than produced it -- searching the raw text for the
 citation rather than key-matching -- and fails if the rate rises.
 
-| Input | False findings |
+| | False findings |
 |---|---|
-| Word documents | **0** of 15 |
-| PDF text | 18 of 107 |
-| Corpus overall | **14.8%** |
+| Corpus, first measurement | 69 of 170 (**40.6%**) |
+| After the three fixes in L25 | 18 of 122 |
+| After the second pass (L26) | **0** of 102 |
 
-It was 40.6% before L25. The residue is entirely in PDF extraction, where line
-breaks land inside citations and page furniture interleaves, and the review
-page says so when the input was a PDF. Ceilings are per-document as well as
-corpus-wide, so a change that trades one document's accuracy for another's
-still fails.
+Every finding goes through a **second pass** that tries to confirm it against
+the document's raw text rather than against anything the parser produced. A
+"missing" finding claims the authority is absent from the table; if its
+citation is sitting in the table's text, the finding is withdrawn. Likewise
+for "never cited" against the body. The pass can only drop a finding, never
+add one.
+
+That cuts both ways, so it is tested in both directions: no finding may
+survive that the text contradicts, and no finding may be withdrawn that the
+text supports. The second check matters more than it looks -- the first
+version rendered a rule citation as a bare `\b4\b` and would have deleted
+every rule finding in the corpus against any stray "4" in a brief.
+
+Zero on this corpus is not zero in general: the pass can only withdraw a
+finding whose citation it can locate as text. PDF input remains the weaker
+path and the review page says so.
 
 **A PDF can be checked but not built.** Building means writing Word field codes
 into the document; a PDF is a finished page image with nowhere to put them.

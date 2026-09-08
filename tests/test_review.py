@@ -122,9 +122,14 @@ def test_findings_do_not_swamp_the_reader_on_a_competent_table(mjma):
 
 
 @pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
-def test_a_row_in_the_table_that_the_body_never_cites_is_reported(mjma):
+def test_a_row_cited_only_in_short_form_is_not_called_uncited(mjma):
+    """The table lists "Fed. R. Civ. P. 12(b)" and the body says "Rule 12(b)"
+    fourteen times. Key-matching sees no full-form citation and calls the row
+    uncited; the second pass finds the rule in the text and withdraws it. That
+    is the right answer -- the rule plainly IS cited."""
     _, _, rv = mjma
-    assert [f.cite for f in rv.uncited] == ["Fed. R. Civ. P. 12(b)"]
+    assert [f.cite for f in rv.uncited] == []
+    assert rv.withdrawn >= 1
 
 
 @pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
