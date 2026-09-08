@@ -409,3 +409,38 @@ spaces inside parentheses (`(1 )`); both are normalised. An OCR misread such as
 
 The extras it surfaces are real: three ORAP rules from each sample's certificate of
 compliance and `ORS 164.215` in the criminal brief, none tabled by the author.
+
+
+## L18. Three more citation families eyecite cannot see, three more detectors (2026-09-08)
+
+The pattern from L17 held three more times: eyecite is reporter-driven, so anything
+without a reporter or a section symbol needs a targeted regex, and the printed
+tables say exactly what to match.
+
+| Family | Example | Detector | Printed-table recall |
+|---|---|---|---|
+| Symbol-less U.S.C. / C.F.R. (SG house style) | `8 U.S.C. 1252(b)(4)(B)`, `8 U.S.C. 1101 et seq.` | `statute.find_bare_law_citations` | `sg-urias` **14/14** sections (was 0) |
+| California codes and regs | `Labor Code § 3600`, `Lab. Code §3600`, `8 CCR section 3205(c)(7)` | `california.py` | `ca-kuciemba` **10/10** (was 0) |
+| Sentencing guidelines | `USSG §2D1.1(b)(5)`, `USSG 6A1.3` | `guidelines.py` | `ca5-criminal` **3/3** (was 0) |
+
+Design points worth keeping:
+
+- **A brief can carry both forms of one section.** The real client brief writes a
+  few U.S.C. sections without `§`; those occurrences now *fold into* the eyecite
+  row for the same title + section (`Authority.absorb`) instead of tabling twice —
+  it gained 4 marks and no new authorities. The fold key must never match a range:
+  the first `_law_key` let the regex backtrack to section `122` so `1-1332` no
+  longer looked like a range, and a bare `8 U.S.C. 1221` would have been swallowed
+  by `§§ 1221-1332`. A `\b` fixed it; a test guards it.
+- **Canonicalise code names before grouping.** One California brief writes `Labor
+  Code`, `Lab. Code` and `Lab. Code §3600` for the same section; the detector maps
+  every spelling to the Style Manual abbreviation, so they are one row.
+- **Where there is no Word category, pick the honest bucket.** Word's built-in TOA
+  categories have no guidelines slot; USSG goes to Other Authorities. Moving a
+  group between categories is one click in Word; a custom category number is not.
+- **The SG table counts subsections; the tool counts sections.** 34 printed entries
+  are 14 sections. The tool's convention (from `§ 1229a`) is section-level, and the
+  recall figure is stated at that granularity rather than dressed up as 34/34.
+- `ca-kuciemba`'s only Rules cite (`Fed. Rules Civ. Proc. 12(b)(6)`) sits entirely
+  in its printed table — the body says "rule 12(b)(6)" — so under L16 it earns no
+  section. Correct, and the gaps note says so.

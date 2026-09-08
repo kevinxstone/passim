@@ -4,11 +4,11 @@
 
 - Distinct authorities: **85**
     - Cases: 73 authorities, 178 occurrences
-    - Statutes: 6 authorities, 31 occurrences
+    - Statutes: 6 authorities, 35 occurrences
     - Regulations: 1 authorities, 2 occurrences
     - Rules: 4 authorities, 9 occurrences
     - Other Authorities: 1 authorities, 2 occurrences
-- TA marks stamped: **148** (99 single-run + 49 cross-run)
+- TA marks stamped: **152** (103 single-run + 49 cross-run)
 - Occurrences skipped inside printed-TOA region: **74**
 - Cross-run spans recovered (now marked): **49**
 - Occurrences truly unmappable (skipped): **0**
@@ -173,9 +173,9 @@
 - **28 U.S.C. § 2201**  
   short: `28 U.S.C. § 2201` -- 2 occurrence(s)
 - **28 U.S.C. § 2241**  
-  short: `28 U.S.C. § 2241` -- 8 occurrence(s)
+  short: `28 U.S.C. § 2241` -- 10 occurrence(s)
 - **28 U.S.C. § 2243**  
-  short: `28 U.S.C. § 2243` -- 6 occurrence(s)
+  short: `28 U.S.C. § 2243` -- 8 occurrence(s)
 - **8 U.S.C. § 1252**  
   short: `8 U.S.C. § 1252` -- 6 occurrence(s)
 - **8 U.S.C. § 1357**  

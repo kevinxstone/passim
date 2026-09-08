@@ -864,32 +864,39 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # truncated session laws ("Pub. L. No. 104-208,") plus a Federal Register
     # cite misfiled as a statute.
     ("sg-urias", "text",
-     {"authorities": 63, "by_category": {"Cases": 57, "Statutes": 6},
-      "marks": 194, "crossrun": 0, "skipped": 63,
-      "categories": ["Cases", "Statutes"],
-      "gaps": "0/34 section-symbol-less statutes; no Regulations, Treaty or "
-              "Miscellaneous category; I. & N. Dec. and 'Acosta, In re' names"}),
+     {"authorities": 77, "by_category": {"Cases": 57, "Statutes": 18, "Regulations": 2},
+      "marks": 265, "crossrun": 0, "skipped": 92,
+      "categories": ["Cases", "Statutes", "Regulations"],
+      "gaps": "14/14 printed statute/reg SECTIONS via statute.find_bare_law_citations "
+              "(the table itemises 34 subsection entries); no Treaty or "
+              "Miscellaneous category; 6 session-law rows ('Pub. L. No. 104-208,') "
+              "are eyecite misparses; I. & N. Dec. and 'Acosta, In re' names"}),
 
     # California Style Manual puts the year first -- "Arena v. Owens-Corning
     # (1998) 63 Cal.App.4th 1178" -- which is not the Bluebook shape eyecite
     # expects. State codes ("Labor Code § 3600") and state regs ("8 CCR
     # section 3205(c)(7)") have no detector, so Statutes comes back empty.
     ("ca-kuciemba", "text",
-     {"authorities": 54, "by_category": {"Cases": 54},
-      "marks": 95, "crossrun": 0, "skipped": 51,
-      "categories": ["Cases"],
-      "gaps": "0/8 state-code statutes; 0/2 Other Authorities incl. the third "
-              "rule spelling 'Fed. Rules Civ. Proc. 12(b)(6)'; supra "
-              "resolution prints 'Unknown overlap case' to stderr"}),
+     {"authorities": 64,
+      "by_category": {"Cases": 54, "Statutes": 8, "Regulations": 1, "Rules": 1},
+      "marks": 101, "crossrun": 0, "skipped": 61,
+      "categories": ["Cases", "Statutes", "Regulations"],
+      "gaps": "10/10 printed statutes and regs via california.py; the one Rules "
+              "cite ('Fed. Rules Civ. Proc. 12(b)(6)') is found but sits only in "
+              "the printed table (the body says 'rule 12(b)(6)'), so under L16 it "
+              "earns no section; supra resolution prints 'Unknown overlap case' "
+              "to stderr"}),
 
     # Widest category coverage of any single document. Rules and § statutes do
     # work here; the sentencing-guidelines class ("USSG §1B1.8") and the
     # law-review / treatise Miscellaneous entries have no detector at all.
     ("ca5-criminal", "text",
-     {"authorities": 57, "by_category": {"Cases": 50, "Statutes": 4, "Rules": 3},
-      "marks": 67, "crossrun": 0, "skipped": 60,
-      "categories": ["Cases", "Statutes", "Rules"],
-      "gaps": "0/3 USSG guidelines; 0/3 Miscellaneous (law reviews, treatise); "
+     {"authorities": 61,
+      "by_category": {"Cases": 50, "Statutes": 4, "Rules": 3, "Other Authorities": 4},
+      "marks": 86, "crossrun": 0, "skipped": 65,
+      "categories": ["Cases", "Statutes", "Rules", "Other Authorities"],
+      "gaps": "3/3 USSG via guidelines.py (tabled under Other Authorities, plus one "
+              "untabled §1B1.3); 0/3 Miscellaneous (law reviews, treatise); "
               "blank-reporter '__U.S. __, 136 S.Ct. 1338' and in-entry "
               "subsequent history not modelled"}),
 
@@ -962,7 +969,7 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
      {"authorities": 85,
       "by_category": {"Cases": 73, "Statutes": 6, "Rules": 4,
                       "Regulations": 1, "Other Authorities": 1},
-      "marks": 148, "crossrun": 49, "skipped": 74,
+      "marks": 152, "crossrun": 49, "skipped": 74,
       "categories": ["Cases", "Statutes", "Regulations", "Rules",
                      "Other Authorities"],
       "flags": {"strip_existing": True,
@@ -980,7 +987,7 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
      {"authorities": 84,
       "by_category": {"Cases": 73, "Statutes": 6, "Rules": 3,
                       "Regulations": 1, "Other Authorities": 1},
-      "marks": 149, "crossrun": 50, "skipped": 0,
+      "marks": 153, "crossrun": 50, "skipped": 0,
       "categories": ["Cases", "Statutes", "Regulations", "Rules",
                      "Other Authorities"],
       "heading_found": False,
@@ -1613,3 +1620,111 @@ def test_oregon_citations_reach_the_pipeline():
     assert "Rules" in s.mark_audit["toa_categories"]
     longs = {a.long_cite for a in s.result.authorities}
     assert {"ORS 19.010", "ORS 30.265", "ORCP 21 A(8)"} <= longs
+
+
+# --------------------------------------------------------------------------
+# symbol-less U.S.C., California codes, sentencing guidelines
+# --------------------------------------------------------------------------
+def test_bare_usc_and_cfr_detector_groups_by_section():
+    from toa.statute import find_bare_law_citations
+    text = ("Under 8 U.S.C. 1252(b)(4)(B) and 8 U.S.C. 1252(a)(2), see 8 U.S.C. "
+            "1101 et seq., 8 U.S.C. 1229a(a), 28 U.S.C. 2254(d), 8 C.F.R. "
+            "1003.1(b) and 8 C.F.R. 1003.1(d)(3). 8 U.S.C. § 1357 has a symbol.")
+    rows = {(a.category_label, a.long_cite): len(a.occurrences)
+            for a in find_bare_law_citations(text)}
+    assert rows == {
+        ("Statutes", "8 U.S.C. 1252"): 2,       # subsections dropped
+        ("Statutes", "8 U.S.C. 1101"): 1,       # et seq. tolerated
+        ("Statutes", "8 U.S.C. 1229a"): 1,      # letter suffix kept
+        ("Statutes", "28 U.S.C. 2254"): 1,
+        ("Regulations", "8 C.F.R. 1003.1"): 2,  # decimal section kept
+    }
+
+
+def test_bare_usc_folds_into_the_eyecite_row_for_the_same_section():
+    """One brief citing both '8 U.S.C. § 1357' and '8 U.S.C. 1357(a)' must table
+    ONE authority carrying every occurrence, not two rows."""
+    text = ("Congress said so. 8 U.S.C. § 1357(a)(2). Later the bare form appears: "
+            "8 U.S.C. 1357(a)(2) again, and 8 U.S.C. 1357.")
+    rows = [a for a in build_authorities(text).authorities if "1357" in a.long_cite]
+    assert len(rows) == 1
+    assert rows[0].long_cite == "8 U.S.C. § 1357"          # eyecite's form wins
+    assert len(rows[0].occurrences) == 3
+
+
+def test_california_codes_canonicalise_and_group():
+    from toa.california import find_california_citations
+    text = ("Labor Code § 3600; Lab. Code § 3600; Lab. Code §3600; Labor Code "
+            "§ 3601(a); Labor Code §§ 3212.86-3212.88; Civ. Code § 1714; "
+            "Code Civ. Proc. § 998; 8 CCR section 3205(c)(7); "
+            "Cal. Code Regs., tit. 8, § 3205.")
+    rows = {(a.category_label, a.long_cite): len(a.occurrences)
+            for a in find_california_citations(text)}
+    assert rows == {
+        ("Statutes", "Lab. Code § 3600"): 3,               # three spellings, one row
+        ("Statutes", "Lab. Code § 3601"): 1,               # (a) dropped
+        ("Statutes", "Lab. Code §§ 3212.86-3212.88"): 1,   # range kept verbatim
+        ("Statutes", "Civ. Code § 1714"): 1,
+        ("Statutes", "Code Civ. Proc. § 998"): 1,
+        ("Regulations", "8 CCR § 3205"): 2,                # both reg spellings, one row
+    }
+
+
+def test_federal_rules_accept_the_california_spelling():
+    """'Fed. Rules Civ. Proc.' is the California Style Manual spelling. It
+    must be found, and it must group with the Bluebook spelling of the same
+    rule; the first spelling seen names the row (rules.py convention)."""
+    rows = {a.long_cite: len(a.occurrences) for a in find_rule_citations(
+        "Fed. Rules Civ. Proc. 12(b)(6); Fed. R. Civ. P. 12(b)(6); Fed. R. App. P. 4.")}
+    assert rows == {"Fed. Rules Civ. Proc. 12(b)(6)": 2, "Fed. R. App. P. 4": 1}
+    rows = {a.long_cite for a in find_rule_citations(
+        "Fed. R. Civ. P. 12(b)(6) then Fed. Rules Civ. Proc. 12(b)(6).")}
+    assert rows == {"Fed. R. Civ. P. 12(b)(6)"}
+
+
+def test_sentencing_guidelines_group_by_section():
+    from toa.guidelines import find_guideline_citations
+    text = "See USSG §2D1.1(b)(5) and USSG §2D1.1; USSG 6A1.3 and USSG §6A1.3; U.S.S.G. § 1B1.8(a)."
+    rows = {a.long_cite: len(a.occurrences) for a in find_guideline_citations(text)}
+    assert rows == {"USSG §2D1.1": 2, "USSG §6A1.3": 2, "USSG §1B1.8": 1}
+    assert {a.category_label for a in find_guideline_citations(text)} == {"Other Authorities"}
+
+
+def test_new_detectors_reach_the_pipeline_on_their_corpus_documents():
+    """The three documents that motivated these detectors must now produce
+    the categories they were missing."""
+    from mark_toa import run_pipeline
+    from toa.build_demo_docx import build_docx_from_text
+    import tempfile, pathlib
+    d = pathlib.Path(tempfile.mkdtemp())
+    def run(stem):
+        build_docx_from_text(ROOT / "input" / f"{stem}.txt", d / "in.docx")
+        return run_pipeline(d / "in.docx", d / "m.docx", d / "a.md")
+    sg = run("sg-urias")
+    assert "8 U.S.C. 1252" in {a.long_cite for a in sg.result.authorities}
+    assert "Regulations" in sg.mark_audit["toa_categories"]
+    ca = run("ca-kuciemba")
+    longs = {a.long_cite for a in ca.result.authorities}
+    assert {"Lab. Code § 3600", "Civ. Code § 1714", "8 CCR § 3205",
+            "Fed. Rules Civ. Proc. 12(b)(6)"} <= longs
+    assert {"Statutes", "Regulations"} <= set(ca.mark_audit["toa_categories"])
+    # the rule is found, but the body only ever says "rule 12(b)(6)": every
+    # occurrence is in the printed table, so under L16 it earns no section
+    assert ca.mark_audit["empty_categories"] == ["Rules"]
+    c5 = run("ca5-criminal")
+    assert {"USSG §1B1.8", "USSG §2D1.1", "USSG §6A1.3"} <= {a.long_cite for a in c5.result.authorities}
+    assert "Other Authorities" in c5.mark_audit["toa_categories"]
+
+
+def test_law_key_never_matches_a_range():
+    """A bare '8 U.S.C. 1221' must not fold into the range row '§§ 1221-1332'.
+    The first cut of the guard let the regex backtrack to section '122' so the
+    tail read '1-1332' -- a range -- and matched anyway. The \\b is the fix."""
+    from toa.model import _law_key
+    assert _law_key("8 U.S.C. §§ 1221-1332") is None
+    assert _law_key("8 U.S.C. §§ 1221–1332") is None          # en dash too
+    assert _law_key("8 U.S.C. § 1252") == ("8", "u.s.c.", "1252")
+    assert _law_key("8 U.S.C. 1252(b)(4)(B)") == ("8", "u.s.c.", "1252")
+    assert _law_key("8 C.F.R. 1003.1(b)") == ("8", "c.f.r.", "1003.1")
+    assert _law_key("28 U.S.C. § 2254(d)") == ("28", "u.s.c.", "2254")
+    assert _law_key("Lab. Code § 3600") is None

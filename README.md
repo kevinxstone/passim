@@ -22,9 +22,12 @@ the table with page numbers, dot leaders, and automatic *passim*.
 3. **Recover what eyecite can't parse** — targeted detectors add district-court
    **docket-number** cases, letter-suffixed **statute** sections (e.g. `§ 1229a`),
    **constitutional** provisions (`U.S. Const. amend. V`), **rules**
-   (`Fed. R. Civ. P. 25(d)`), and **Oregon** statutes and rules (`ORS 164.205(2)`,
-   `ORCP 21 A(8)`, `ORAP 5.05(2)(a)`). Freeform authorities (books, dictionaries,
-   settlements) are supplied via a manual-add sidecar (`--additional`).
+   (`Fed. R. Civ. P. 25(d)`, `Fed. Rules Civ. Proc. 12(b)(6)`), U.S.C. and C.F.R.
+   written **without a section symbol** (`8 U.S.C. 1252(b)(4)(B)`, Solicitor
+   General style), **Oregon** statutes and rules (`ORS 164.205(2)`, `ORCP 21 A(8)`),
+   **California** codes and regulations (`Lab. Code § 3600`, `8 CCR § 3205`), and
+   **sentencing guidelines** (`USSG §2D1.1`). Freeform authorities (books,
+   dictionaries, settlements) are supplied via a manual-add sidecar (`--additional`).
 4. **Mark for Word** — each occurrence gets a `TA` field spliced into the run, as
    a bare complex field shaped exactly like Word's own Mark Citation output (the
    run's formatting is preserved); one `TOA` field per category that actually
@@ -211,10 +214,12 @@ toa/                   library
                        offset->run mapping, printed-TOA region finder
   model.py             eyecite pipeline, same-case merging, detector assembly
   docket.py            docket-number case detector
-  statute.py           letter-suffixed statute detector
+  statute.py           letter-suffixed and symbol-less U.S.C. / C.F.R. detectors
   constitution.py      constitutional-provision detector
   rules.py             federal-rule detector
   oregon.py            ORS / ORCP / ORAP / UTCR detector
+  california.py        California code and CCR detector
+  guidelines.py        USSG detector
   additional.py        manual-add sidecar loader
   inject.py            TA/TOA insertion + printed-TOA replacement
   audit.py             human-review report

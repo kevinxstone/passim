@@ -12,12 +12,14 @@ import re
 
 from toa.authority import Authority
 
-# Fed. R. Civ. P. 25(d)  /  Fed. R. Civ. Proc. 65(c)  /  Fed. R. Evid. 702
+# Fed. R. Civ. P. 25(d)  /  Fed. R. Civ. Proc. 65(c)  /  Fed. Rules Civ. Proc.
+# 12(b)(6)  /  Fed. R. Evid. 702
+# - "R." or "Rules" (the California Style Manual spells it out)
 # - set: Civ / Crim / App / Evid / Bankr
 # - "P." or "Proc." (Evid/Bankr often have no P.); make it optional
 # - rule number with optional (a)(1) subsections
 _RULE_RE = re.compile(
-    r"Fed\.\s+R\.\s+(?P<set>Civ|Crim|App|Evid|Bankr)\.\s+"
+    r"Fed\.\s+(?:R\.|Rules)\s+(?P<set>Civ|Crim|App|Evid|Bankr)\.\s+"
     r"(?:(?:P|Proc)\.\s+)?"
     r"(?P<rule>\d+(?:\([a-z0-9]+\))*)"
 )

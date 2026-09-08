@@ -5,8 +5,8 @@ one Authority row per resolved cluster (with a canonical `long_cite` that is
 byte-identical across every occurrence -- Word groups TOA rows by exact \\l
 match), merges same-case duplicates (pincites, parallel reporters, exact-WL),
 then appends the regex-detector rows eyecite cannot see (docket-number cases,
-letter-suffixed statutes, constitutional provisions, federal rules, Oregon
-statutes and rules).
+letter-suffixed and symbol-less statutes, constitutional provisions, federal
+rules, Oregon and California codes and rules, sentencing guidelines).
 """
 
 from __future__ import annotations
@@ -23,11 +23,13 @@ from eyecite.models import (
 
 from toa.authority import Authority, name_looks_suspicious
 from toa.classify import classify
+from toa.california import find_california_citations
 from toa.constitution import find_constitutional_citations
 from toa.docket import find_docket_citations, normalize_docket
+from toa.guidelines import find_guideline_citations
 from toa.oregon import find_oregon_citations
 from toa.rules import find_rule_citations
-from toa.statute import find_statute_supplements
+from toa.statute import find_bare_law_citations, find_statute_supplements
 
 
 @dataclass
@@ -559,6 +561,22 @@ def _merge_docket_rows(authorities, docket_auths, merges):
     return remaining
 
 
+# a single section only: a range ("§§ 1221-1332") is its own authority and
+# must never absorb a bare cite of its first section
+_LAW_KEY_RE = re.compile(
+    r"^(\d+)\s+(u\.s\.c\.|c\.f\.r\.)\s+§*\s*(\d+[a-z]?(?:\.\d+)?)\b(?!\s*[-–]\s*\d)")
+# the \b is load-bearing: without it the lookahead lets the engine backtrack to
+# a shorter section ("122") so that "1-1332" no longer reads as a range
+
+
+def _law_key(long_cite: str):
+    """(title, code, section) for a U.S.C./C.F.R. long cite in either the
+    eyecite form ("8 U.S.C. § 1252") or the bare form ("8 U.S.C. 1252"), so the
+    two can be recognised as one authority. None for anything else."""
+    m = _LAW_KEY_RE.match(" ".join(long_cite.split()).lower())
+    return m.groups() if m else None
+
+
 def build_authorities(full_text: str,
                       exclude_declaration_dockets: bool = False,
                       toa_region=None) -> AuthorityResult:
@@ -626,12 +644,29 @@ def build_authorities(full_text: str,
         if supp.long_cite not in existing:
             authorities.append(supp)
 
-    # constitutional-provision + federal-rule citations (eyecite parses
-    # neither). Dedup by mark-anchor span in case eyecite ever overlaps.
+    # U.S.C. / C.F.R. written without a section symbol (SG house style). A
+    # brief can carry both forms of one section, so a bare row is FOLDED into
+    # the eyecite row for the same title + section rather than tabled twice.
+    by_law_key = {_law_key(a.long_cite): a for a in authorities
+                  if a.category_label in ("Statutes", "Regulations")
+                  and _law_key(a.long_cite)}
+    for bare in find_bare_law_citations(full_text):
+        twin = by_law_key.get(_law_key(bare.long_cite))
+        if twin is not None:
+            twin.absorb(bare)
+        else:
+            authorities.append(bare)
+            by_law_key[_law_key(bare.long_cite)] = bare
+
+    # constitutional provisions, federal and Oregon rules, Oregon and
+    # California codes, sentencing guidelines: eyecite parses none of them.
+    # Dedup by mark-anchor span in case eyecite ever overlaps.
     marked_spans = {s for a in authorities for s in a.occurrences}
     for extra in (find_constitutional_citations(full_text)
                   + find_rule_citations(full_text)
-                  + find_oregon_citations(full_text)):
+                  + find_oregon_citations(full_text)
+                  + find_california_citations(full_text)
+                  + find_guideline_citations(full_text)):
         extra.occurrences = [s for s in extra.occurrences
                              if s not in marked_spans]
         authorities.append(extra)

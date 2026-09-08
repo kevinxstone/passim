@@ -41,3 +41,35 @@ def find_statute_supplements(full_text: str) -> list:
             occurrences=occ,
         ))
     return authorities
+
+
+# --------------------------------------------------------------------------
+# U.S.C. / C.F.R. written WITHOUT a section symbol (Solicitor General house
+# style: "8 U.S.C. 1252(b)(4)(B)", "8 U.S.C. 1101 et seq.", "8 C.F.R. 1003.1(b)")
+# --------------------------------------------------------------------------
+# eyecite's law parser keys on the symbol, so a whole SG brief scores zero on
+# statutes. Grouped by title + section with subsections dropped, the same
+# convention find_statute_supplements uses for "§ 1229a(b)(4)(A)". The long
+# cite keeps the document's own symbol-less form; model.build_authorities folds
+# a row into an eyecite "8 U.S.C. § 1252" row when both forms occur.
+_BARE_LAW_RE = re.compile(
+    r"\b(?P<title>\d+)\s+(?P<code>U\.S\.C\.|C\.F\.R\.)\s+(?!§)"
+    r"(?P<sec>\d+[a-z]?(?:\.\d+)?)"
+    r"(?P<sub>(?:\([0-9a-zA-Z]+\))*)"
+    r"(?P<etseq>\s+et\s+seq\.)?"
+)
+
+
+def find_bare_law_citations(full_text: str) -> list:
+    """Return Authority objects for symbol-less U.S.C. (Statutes) and C.F.R.
+    (Regulations) citations, grouped by title + section."""
+    groups: dict[tuple, dict] = {}
+    for m in _BARE_LAW_RE.finditer(full_text):
+        label = "Regulations" if m.group("code") == "C.F.R." else "Statutes"
+        long_cite = f"{m.group('title')} {m.group('code')} {m.group('sec')}"
+        key = (label, long_cite)
+        g = groups.setdefault(key, {"long": long_cite, "occ": []})
+        g["occ"].append((m.end() - 1, m.end()))
+    return [Authority(long_cite=g["long"], short_cite=g["long"],
+                      category_label=label, occurrences=g["occ"])
+            for (label, _k), g in groups.items()]
