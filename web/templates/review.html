@@ -91,6 +91,16 @@
 
 {% for w in warnings %}<div class="warn">{{ w }}</div>{% endfor %}
 
+{% if share %}
+<div class="share">
+  <b>Send this check to someone</b>
+  <p>This link re-runs the check on the same document and needs no password.
+  It stops working after two weeks.</p>
+  <input type="text" readonly value="{{ share }}"
+         onclick="this.select()" aria-label="Share link">
+</div>
+{% endif %}
+
 {% if rv.missing %}
 <section id="missing">
 <h2>Cited in the brief, missing from the table</h2>

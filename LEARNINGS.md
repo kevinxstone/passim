@@ -626,3 +626,33 @@ surfaced because a NEW input path made me read the numbers again and ask why
 one document had so many uncheckable rows. Pinned baselines protect against
 regression and are silent about a defect that was there when they were
 written.
+
+
+## L24. A link that carries a password is not the same as a share link (2026-09-08)
+
+The ask was to put the document URL, the mode and the password in the query
+string so a link could be sent to someone who would immediately see their
+review. Both halves were built, because they are not the same feature.
+
+A password in a link hands over the whole service, permanently, to anyone the
+link reaches -- and links reach further than the person they were sent to:
+browser history, server logs, referrer headers, link previews in chat. The
+signed form (`sig` + `exp`, HMAC over url + mode + expiry with the app secret)
+authorises exactly one document in one mode until a deadline. It cannot be
+repointed at another document, cannot be escalated from review to the mode
+that writes a file, and dies on its own. Tests cover all three attempts.
+
+The `key` form stayed, because it is what someone will reach for and refusing
+it just means they paste the password into an email instead. It is documented
+with what it costs.
+
+The real work was not the link, it was `fetch`. Any server that will retrieve
+a URL on request is a way into the network it runs on: cloud metadata hands
+out credentials, internal admin pages answer without auth, and Railway names
+every service `*.railway.internal`. Resolving the host and rejecting private,
+loopback, link-local and reserved addresses is the floor, and it has to be
+re-applied on every redirect, because the first hop is public exactly so the
+second one does not have to be. What that design does NOT close -- a hostname
+that resolves differently between the check and the connection -- is written
+in the module docstring, because an unnamed residual risk reads as an
+overlooked one.

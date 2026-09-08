@@ -5,7 +5,16 @@
 
 <form method="post" action="{{ url_for('mark') }}" enctype="multipart/form-data" class="card">
   <label for="f">Word document or PDF (up to {{ max_mb }} MB)</label>
-  <input id="f" name="docx" type="file" accept=".docx,.pdf" required>
+  <input id="f" name="docx" type="file" accept=".docx,.pdf">
+
+  <p class="orline"><span>or</span></p>
+
+  <label for="u">Link to a document</label>
+  <input id="u" name="url" type="url" inputmode="url"
+         placeholder="https://example.com/brief.pdf">
+  <p class="hint">Any link that opens without signing in. A Google Docs or
+  SharePoint file needs its published or download link, not the one from the
+  address bar.</p>
 
   <div class="modes" style="margin-top:1.1rem">
     <label class="mode">

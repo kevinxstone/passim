@@ -14,6 +14,8 @@ Env:
 """
 from __future__ import annotations
 
+import hashlib
+import hmac
 import io
 import os
 import secrets
@@ -22,7 +24,7 @@ import threading
 import time
 from pathlib import Path
 
-from flask import (Flask, abort, redirect, render_template, request,
+from flask import (Flask, abort, g, redirect, render_template, request,
                    send_file, session, url_for)
 from markupsafe import Markup, escape
 
@@ -31,6 +33,7 @@ from docx import Document
 from mark_toa import run_pipeline
 from toa.extract import extract_runs, find_toa_region
 from toa.model import build_authorities
+from toa.fetch import FetchError, fetch as fetch_url
 from toa.pdf import PdfError, extract_text as pdf_text, is_pdf
 from toa.preflight import inspect
 from toa.review import describe_authorities
@@ -95,6 +98,37 @@ def _rate_limited() -> bool:
     return len(_LOGIN_HITS) >= LOGIN_MAX_TRIES
 
 
+SHARE_TTL = int(os.environ.get("SHARE_TTL", str(14 * 24 * 3600)))
+
+
+def _share_sig(doc_url: str, mode: str, expires: int) -> str:
+    """HMAC over exactly the three things the link authorises."""
+    msg = f"{doc_url}\n{mode}\n{expires}".encode()
+    return hmac.new(app.config["SECRET_KEY"].encode() if isinstance(
+        app.config["SECRET_KEY"], str) else app.config["SECRET_KEY"],
+        msg, hashlib.sha256).hexdigest()[:32]
+
+
+def share_link(doc_url: str, mode: str, ttl: int = SHARE_TTL) -> str:
+    """A link that opens one document in one mode, and expires.
+
+    Preferred over putting the password in the query string: it grants exactly
+    this one result rather than the whole service, it cannot be replayed
+    against a different document, and it stops working on its own.
+    """
+    expires = int(time.time()) + ttl
+    return url_for("check", url=doc_url, mode=mode, exp=expires,
+                   sig=_share_sig(doc_url, mode, expires), _external=True)
+
+
+def _share_ok(doc_url: str, mode: str, exp: str, sig: str) -> bool:
+    if not (exp and sig and exp.isdigit()):
+        return False
+    if int(exp) < time.time():
+        return False
+    return hmac.compare_digest(_share_sig(doc_url, mode, int(exp)), sig)
+
+
 @app.template_filter("highlight")
 def _highlight(location):
     """The snippet with the citation marked. Escapes first, then inserts the
@@ -138,10 +172,14 @@ def login():
                                    error="Too many attempts. Wait five minutes."), 429
         _LOGIN_HITS.append(time.time())
         if secrets.compare_digest(request.form.get("password", ""), PASSWORD):
+            nxt = session.get("next")
             session.clear()
             session["ok"] = True
             session.permanent = True
             _LOGIN_HITS.clear()
+            # a share link that needed a password lands where it was going
+            if nxt and nxt.startswith("/") and not nxt.startswith("//"):
+                return redirect(nxt)
             return redirect(url_for("index"))
         return render_template("login.html", error="Incorrect password."), 401
     return render_template("login.html")
@@ -160,30 +198,33 @@ def index():
     return render_template("upload.html", max_mb=MAX_UPLOAD_MB)
 
 
-@app.post("/mark")
-def mark():
-    if not _authed():
-        return redirect(url_for("login"))
-    mode = request.form.get("mode", "generate")
-    if mode not in ("generate", "review"):
-        mode = "generate"
-    up = request.files.get("docx")
-    if not up or not up.filename:
-        return render_template("error.html", msg="No file was chosen."), 400
-    name = Path(up.filename).name
+def _normalise_mode(value, default="generate"):
+    return value if value in ("generate", "review") else default
+
+
+def _process(data: bytes, name: str, mode: str):
+    """Run one document through one mode. The single path for an uploaded file
+    and for one fetched from a URL, so the two cannot drift apart."""
+    name = Path(name).name or "document"
     if not name.lower().endswith((".docx", ".pdf")):
-        return render_template(
-            "error.html",
-            msg=f"{name} is neither a .docx nor a .pdf. Word's older .doc "
-                f"format is a different format again; open it in Word and "
-                f"Save As .docx first."), 400
+        # a URL often ends in something else entirely; trust the bytes
+        if data[:5] == b"%PDF-":
+            name += ".pdf"
+        elif data[:2] == b"PK":
+            name += ".docx"
+        else:
+            return render_template(
+                "error.html",
+                msg=f"{name} is neither a Word document nor a PDF. Word's older "
+                    f".doc format is a different format again; open it in Word "
+                    f"and Save As .docx first."), 400
 
     # One temp directory, deleted on the way out of this block. The marked
     # document is read back into memory before that happens.
     with tempfile.TemporaryDirectory(prefix="toa-") as tmp:
         tmp = Path(tmp)
         src, out_docx, out_audit = tmp / name, tmp / "marked.docx", tmp / "audit.md"
-        up.save(src)
+        src.write_bytes(data)
 
         pf = inspect(src, check_lock=False)
         if not pf.ok:
@@ -241,6 +282,67 @@ def mark():
     )
 
 
+@app.post("/mark")
+def mark():
+    if not _authed():
+        return redirect(url_for("login"))
+    mode = _normalise_mode(request.form.get("mode"))
+    doc_url = (request.form.get("url") or "").strip()
+    up = request.files.get("docx")
+
+    if doc_url:
+        try:
+            data, name = fetch_url(doc_url, max_bytes=app.config["MAX_CONTENT_LENGTH"])
+        except FetchError as exc:
+            return render_template("error.html", msg=str(exc)), 400
+        g.share_url = share_link(doc_url, mode)
+        return _process(data, name, mode)
+
+    if not up or not up.filename:
+        return render_template(
+            "error.html", msg="Choose a file, or paste a link to one."), 400
+    return _process(up.read(), up.filename, mode)
+
+
+@app.get("/check")
+def check():
+    """Open one document straight from a link.
+
+        /check?url=<document>&mode=review&key=<password>
+        /check?url=<document>&mode=review&exp=...&sig=...   (signed, expiring)
+
+    The signed form is what the Share button produces and what should be sent
+    to anyone else. The `key` form exists because it is the obvious thing to
+    reach for, but a password in a link travels into browser history, server
+    logs and chat previews, and hands over the whole service rather than one
+    result.
+    """
+    doc_url = (request.args.get("url") or "").strip()
+    mode = _normalise_mode(request.args.get("mode"), "review")
+    if not doc_url:
+        return redirect(url_for("index"))
+
+    key = request.args.get("key") or ""
+    signed = _share_ok(doc_url, mode, request.args.get("exp", ""),
+                       request.args.get("sig", ""))
+    if not (_authed() or signed
+            or (PASSWORD and key and secrets.compare_digest(key, PASSWORD))):
+        if request.args.get("exp") or request.args.get("sig"):
+            return render_template(
+                "error.html",
+                msg="That share link has expired or is not valid. Ask whoever "
+                    "sent it for a new one."), 403
+        session["next"] = request.full_path
+        return redirect(url_for("login"))
+
+    try:
+        data, name = fetch_url(doc_url, max_bytes=app.config["MAX_CONTENT_LENGTH"])
+    except FetchError as exc:
+        return render_template("error.html", msg=str(exc)), 400
+    g.share_url = share_link(doc_url, mode)
+    return _process(data, name, mode)
+
+
 def _review(src, name, pf):
     """Compare a brief's printed table against what its body cites.
 
@@ -264,7 +366,8 @@ def _review(src, name, pf):
                                    f.locations[0].offset) if f.locations else (0, 0))
     return render_template("review.html", name=name, rv=rv,
                            entries=len(rv.entries),
-                           warnings=pf.review_warnings)
+                           warnings=pf.review_warnings,
+                           share=g.get("share_url"))
 
 
 @app.get("/download/<token>")

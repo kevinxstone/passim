@@ -209,6 +209,34 @@ Page numbers in a review are **estimated** by interpolating the table's own
 page numbers between the entries that matched. They are for finding a passage,
 not for citing.
 
+## Links
+
+A document can be given as a URL instead of a file, and a result can be sent
+to someone as a link.
+
+```
+/check?url=<document>&mode=review&sig=...&exp=...   # signed, expiring
+/check?url=<document>&mode=review&key=<password>    # password in the query
+```
+
+The **Share** box on a review produces the signed form. Prefer it: it grants
+one document in one mode, cannot be replayed against a different document or
+escalated to the mode that writes a file, and expires (`SHARE_TTL`, default
+14 days). The `key` form works because it is the obvious thing to reach for,
+but a password in a link travels into browser history, server logs, referrer
+headers and chat previews, and it hands over the whole service rather than one
+result.
+
+Fetching a URL server-side is how a server gets used to reach its own network,
+so `toa/fetch.py` resolves the host and refuses every private, loopback,
+link-local and reserved address, re-checks on each redirect, and caps size and
+time. Cloud metadata endpoints and Railway's `*.railway.internal` names are
+covered by that. The residual risk it does not close -- DNS rebinding -- is
+named in the module docstring rather than left implicit.
+
+A link has to open without signing in. Google Docs and SharePoint need their
+published or download link, not the one in the address bar.
+
 ## Web front end
 
 `web/app.py` is a small Flask front end so someone without a terminal can use

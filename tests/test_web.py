@@ -64,8 +64,8 @@ def test_a_password_protected_server_refuses_to_run_without_one(monkeypatch):
 
 @pytest.mark.parametrize("name, body, expect", [
     # a real format we do not read, named plainly
-    ("brief.doc", b"\xd0\xcf\x11\xe0", "neither a .docx nor a .pdf"),
-    ("brief.rtf", b"{\\rtf1", "neither a .docx nor a .pdf"),
+    ("brief.doc", b"\xd0\xcf\x11\xe0", "neither a Word document nor a PDF"),
+    ("brief.rtf", b"{\\rtf1", "neither a Word document nor a PDF"),
     # right extension, unreadable content
     ("brief.docx", b"this is not a zip", "not a readable"),
     ("brief.pdf", b"%PDF-1.4 truncated", "could not be read as a PDF"),
@@ -284,3 +284,107 @@ def test_a_docx_renamed_to_pdf_is_handled_by_its_content(authed, tmp_path):
     r = _upload_mode(authed, f, "really-a-docx.pdf", "generate")
     assert r.status_code == 200
     assert "/download/" in r.get_data(as_text=True)
+
+
+# ---- links: fetching a document, and sharing a result ----------------------
+
+@pytest.fixture
+def local_doc(monkeypatch, tmp_path):
+    """A tiny http server offering the corpus brief, with the private-address
+    guard opened for loopback only."""
+    import http.server, socket, threading
+    import toa.fetch as F
+    real = F._public_address
+    monkeypatch.setattr(F, "_public_address",
+                        lambda h: None if h == "127.0.0.1" else real(h))
+    body = BRIEF.read_bytes()
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):                                 # noqa: N802
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    s0 = socket.socket(); s0.bind(("127.0.0.1", 0)); port = s0.getsockname()[1]; s0.close()
+    srv = http.server.HTTPServer(("127.0.0.1", port), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{port}/petition.docx"
+    srv.shutdown()
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_a_document_can_be_given_as_a_link_instead_of_a_file(authed, local_doc):
+    r = authed.post("/mark", data={"url": local_doc, "mode": "review"})
+    assert r.status_code == 200
+    page = r.get_data(as_text=True)
+    assert "missing from the table" in page
+    assert "Send this check to someone" in page       # offers a share link
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_a_link_opens_the_check_directly_with_the_password(authed, local_doc, client):
+    """The form the user asked for: everything in the query string."""
+    import urllib.parse as up
+    q = up.urlencode({"url": local_doc, "mode": "review", "key": PASSWORD})
+    r = client.get(f"/check?{q}")                     # a FRESH client, no session
+    assert r.status_code == 200
+    assert "missing from the table" in r.get_data(as_text=True)
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_a_signed_share_link_works_without_the_password(authed, local_doc, client):
+    page = authed.post("/mark", data={"url": local_doc, "mode": "review"}
+                       ).get_data(as_text=True)
+    import re
+    share = re.search(r'value="(http[^"]*?/check\?[^"]*)"', page).group(1)
+    from markupsafe import Markup
+    share = str(Markup(share).unescape())
+    assert "key=" not in share and "sig=" in share    # no password in the link
+    path = share[share.index("/check"):]
+    r = client.get(path)                              # fresh client, no session
+    assert r.status_code == 200
+    assert "missing from the table" in r.get_data(as_text=True)
+
+
+def test_a_tampered_or_expired_share_link_is_refused(client):
+    import time, urllib.parse as up
+    import app as webapp
+    doc = "https://example.com/brief.pdf"
+    # right signature, expired
+    exp = int(time.time()) - 10
+    q = up.urlencode({"url": doc, "mode": "review", "exp": exp,
+                      "sig": webapp._share_sig(doc, "review", exp)})
+    assert client.get(f"/check?{q}").status_code == 403
+    # live signature, but pointed at a different document
+    exp = int(time.time()) + 600
+    q = up.urlencode({"url": "https://evil.example/other.pdf", "mode": "review",
+                      "exp": exp, "sig": webapp._share_sig(doc, "review", exp)})
+    assert client.get(f"/check?{q}").status_code == 403
+    # live signature, but escalated to the mode that writes a document
+    q = up.urlencode({"url": doc, "mode": "generate", "exp": exp,
+                      "sig": webapp._share_sig(doc, "review", exp)})
+    assert client.get(f"/check?{q}").status_code == 403
+
+
+def test_check_without_any_credential_asks_for_the_password_and_returns_there(client):
+    import urllib.parse as up
+    q = up.urlencode({"url": "https://example.com/brief.pdf", "mode": "review"})
+    r = client.get(f"/check?{q}")
+    assert r.status_code == 302 and "/login" in r.headers["Location"]
+    with client.session_transaction() as sess:
+        assert "/check" in sess["next"]
+
+
+def test_the_server_will_not_fetch_its_own_network(authed):
+    for target in ("http://169.254.169.254/latest/meta-data/",
+                   "http://localhost:8080/admin",
+                   "file:///etc/passwd"):
+        r = authed.post("/mark", data={"url": target, "mode": "review"})
+        assert r.status_code == 400
+        body = r.get_data(as_text=True)
+        assert "private network" in body or "http and https" in body

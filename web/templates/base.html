@@ -105,6 +105,19 @@ mark{background:#ffe9a8;color:#3a2c00;padding:.05rem .15rem;border-radius:2px;fo
 @media (prefers-color-scheme:dark){mark{background:#5c4a12;color:#ffeeb8}}
 .more{font-size:.85rem;color:var(--muted);margin-top:.4rem}
 .section-note{color:var(--muted);margin:0 0 .5rem;font-size:.94rem}
+.orline{display:flex;align-items:center;gap:.75rem;color:var(--muted);
+        font-size:.85rem;margin:1.1rem 0 .9rem}
+.orline::before,.orline::after{content:"";flex:1;height:1px;background:var(--rule)}
+.hint{color:var(--muted);font-size:.85rem;margin:.4rem 0 0}
+input[type=url]{width:100%;padding:.6rem;border:1px solid var(--rule);
+                border-radius:6px;background:var(--paper);color:var(--ink);font-size:1rem}
+.share{border:1px solid var(--rule);border-radius:8px;padding:.9rem 1.1rem;
+       background:var(--soft);margin:1.25rem 0}
+.share b{display:block;margin-bottom:.2rem}
+.share p{color:var(--muted);font-size:.88rem;margin:0 0 .6rem}
+.share input{width:100%;padding:.5rem .6rem;border:1px solid var(--rule);
+             border-radius:6px;background:var(--paper);color:var(--ink);
+             font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);
        color:var(--muted);font-size:.86rem}
 </style></head><body><main class="{% block width %}{% endblock %}">
