@@ -5,6 +5,7 @@ input/
 out/
 spikes/
 tests/
+outreach/
 .venv/
 *.pdf
 verify_in_word.py

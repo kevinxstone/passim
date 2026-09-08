@@ -39,3 +39,8 @@ spikes/tmp.table
 __pycache__/
 *.pyc
 .env
+
+# Outreach: harvested contact data and the API response cache. The puller is
+# tracked; what it collects is not -- it is other people's contact details.
+outreach/.cache/
+outreach/*.csv
