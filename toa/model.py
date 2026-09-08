@@ -194,8 +194,10 @@ def extend_party_name(full_text: str, full_span_start: int) -> int:
 # leader dot looks like, and is not a leader.
 _TOA_ENTRY_TAIL = re.compile(
     r"(?:\.(?:\s*\.){2,}|\t)[ \t]*"
-    r"(?:passim|\d+(?:\s*[-–]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-–]\s*\d+)?)*)"
+    r"(?P<pages>passim|\d+(?:\s*[-–]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-–]\s*\d+)?)*)"
     r"[ \t]*\n")
+# the `pages` group is read by toa/review.py; snap_to_toa_entry only wants the
+# match bounds, so capturing here costs it nothing
 
 # how far back to look for that marker (a wrapped entry plus its neighbour)
 _TOA_LOOKBACK = 400

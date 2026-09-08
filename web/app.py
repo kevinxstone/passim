@@ -22,11 +22,18 @@ import threading
 import time
 from pathlib import Path
 
-from flask import (Flask, abort, flash, redirect, render_template, request,
+from flask import (Flask, abort, redirect, render_template, request,
                    send_file, session, url_for)
+from markupsafe import Markup, escape
+
+from docx import Document
 
 from mark_toa import run_pipeline
+from toa.extract import extract_runs, find_toa_region
+from toa.model import build_authorities
 from toa.preflight import inspect
+from toa.review import describe_authorities
+from toa.review import review as review_document
 
 MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "25"))
 RESULT_TTL = int(os.environ.get("RESULT_TTL", "1800"))
@@ -87,6 +94,18 @@ def _rate_limited() -> bool:
     return len(_LOGIN_HITS) >= LOGIN_MAX_TRIES
 
 
+@app.template_filter("highlight")
+def _highlight(location):
+    """The snippet with the citation marked. Escapes first, then inserts the
+    one tag, so document text can never inject markup."""
+    snippet = escape(location.snippet or "")
+    needle = escape(location.highlight or "")
+    if needle and needle in snippet:
+        snippet = snippet.replace(needle, Markup("<mark>") + needle
+                                  + Markup("</mark>"), 1)
+    return Markup(snippet)
+
+
 @app.after_request
 def _headers(resp):
     resp.headers.setdefault("X-Content-Type-Options", "nosniff")
@@ -144,6 +163,9 @@ def index():
 def mark():
     if not _authed():
         return redirect(url_for("login"))
+    mode = request.form.get("mode", "generate")
+    if mode not in ("generate", "review"):
+        mode = "generate"
     up = request.files.get("docx")
     if not up or not up.filename:
         return render_template("error.html", msg="No file was chosen."), 400
@@ -165,14 +187,19 @@ def mark():
         if not pf.ok:
             return render_template("error.html",
                                    msg=f"{name} is {pf.error}"), 400
+        verb = "reviewed" if mode == "review" else "marked"
         try:
+            if mode == "review":
+                return _review(src, name, pf)
+            pre_text, _ = extract_runs(Document(str(src)))
+            pre_region = find_toa_region(pre_text)
             summary = run_pipeline(src, out_docx, out_audit,
                                    strip_existing=pf.strip_existing)
         except Exception as exc:                    # noqa: BLE001
             # never surface a traceback: it can quote the document's text
             return render_template(
                 "error.html",
-                msg=f"{name} could not be marked ({type(exc).__name__}). If it "
+                msg=f"{name} could not be {verb} ({type(exc).__name__}). If it "
                     f"opens normally in Word, send it to Kevin to look at."), 500
 
         payload = {
@@ -186,6 +213,9 @@ def mark():
     for a in result.authorities:
         counts[a.category_label] = counts.get(a.category_label, 0) + 1
     ma = summary.mark_audit
+    # located entries, so "check the table before filing" has somewhere to look.
+    # Read from the ORIGINAL upload: the marked copy's printed table is gone.
+    by_category = describe_authorities(pre_text, result.authorities, pre_region)
     token = RESULTS.put(payload)
     return render_template(
         "result.html",
@@ -193,6 +223,7 @@ def mark():
         name=name,
         out_name=payload["name"],
         counts=counts,
+        by_category=by_category,
         total=len(result.authorities),
         marks=ma["marked"] + ma.get("marked_crossrun", 0),
         skipped=ma.get("skipped_unmappable", 0),
@@ -201,6 +232,31 @@ def mark():
         audit=payload["audit"],
         ttl_min=RESULT_TTL // 60,
     )
+
+
+def _review(src, name, pf):
+    """Compare a brief's printed table against what its body cites.
+
+    Nothing is produced for filing -- the output is a list of places to look,
+    which is why this mode is the safer one to hand to someone else.
+    """
+    full_text, _ = extract_runs(Document(str(src)))
+    region = find_toa_region(full_text)
+    authorities = build_authorities(full_text, toa_region=region).authorities
+    rv = review_document(full_text, authorities, region)
+    if not rv.has_table:
+        return render_template(
+            "no_table.html", name=name,
+            heading_found=region is not None,
+            cited=len(authorities)), 200
+
+    # everything sorted by where it appears, so a reader can work top to bottom
+    for bucket in (rv.missing, rv.page_diffs):
+        bucket.sort(key=lambda f: (f.locations[0].page or 0,
+                                   f.locations[0].offset) if f.locations else (0, 0))
+    return render_template("review.html", name=name, rv=rv,
+                           entries=len(rv.entries),
+                           warnings=pf.review_warnings)
 
 
 @app.get("/download/<token>")

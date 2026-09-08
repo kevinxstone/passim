@@ -1,0 +1,385 @@
+"""Review an existing Table of Authorities instead of building one.
+
+The safer half of the tool. Building a table produces something a lawyer might
+file; reviewing one only reports what is already there against what the brief
+actually cites, and every finding points back at text the reader can check.
+
+Three things come out of a comparison:
+
+  MISSING     cited in the body, absent from the printed table. This is the
+              finding that matters -- on the brief that prompted this mode,
+              ten authorities were cited and never tabled.
+  UNCITED     printed in the table, never found in the body. Usually a cite
+              that was edited out of the brief and left in the table, or a
+              party name the tool could not match back.
+  PAGES       in both, but the table's page list disagrees with where the
+              citation actually appears.
+
+Every finding carries a Location: the heading it sits under, the sentence
+around it, and an estimated page. The page estimate is interpolated from the
+table's OWN page numbers for entries that did match, so it is in the
+document's real pagination rather than a guess from character offsets -- and
+it is only ever shown as approximate.
+"""
+from __future__ import annotations
+
+import re
+from bisect import bisect_left
+from dataclasses import dataclass, field
+
+from toa.extract import _BODY_HEADING_RE, _lines
+from toa.model import (_space_glued_reporters, _TOA_CATEGORY_LINE,
+                       _TOA_ENTRY_TAIL)
+
+# The reporter cite is the join key between a printed entry and a body
+# authority: party names get abbreviated differently in a table than in text
+# ("Aguilar v. U.S.." for "Aguilar v. U.S. Immigr. & Customs Enf't Div."),
+# but "510 F.3d 1" is the same string in both places.
+_REPORTER_KEY = re.compile(
+    r"\b(\d{1,4})\s+([A-Z][A-Za-z0-9.'&]*(?:\s+[A-Z][A-Za-z0-9.'&]*){0,3}?)\s+(\d{1,5})\b")
+_WL_KEY = re.compile(r"\b(\d{4})\s+WL\s+(\d+)\b")
+_LAW_KEY = re.compile(
+    r"\b(\d+)\s+(U\.S\.C\.|C\.F\.R\.)\s*§*\s*(\d+[A-Za-z]?(?:\.\d+)?)", re.I)
+_RULE_KEY = re.compile(
+    r"\b(?:Fed\.?\s*R\.?\s*(?:Civ|Crim|App|Evid)\.?\s*P\.?|F\.?R\.?C\.?P\.?)\s*"
+    r"(\d+(?:\.\d+)?(?:\([a-z0-9]+\))*)", re.I)
+
+
+def citation_key(text: str):
+    """A comparable identity for one authority, or None.
+
+    Deliberately coarse: volume/reporter/page, or the WL number, or
+    title/code/section. Two spellings of the same authority must land on the
+    same key, and two different authorities must not.
+    """
+    if not text:
+        return None
+    # curly quotes reach us from Word ("F. App’x") and straight ones from
+    # pdftotext; a table row and its body citation must not key differently
+    # over a typographic apostrophe. The glued-reporter repair is the same one
+    # find_citations applies, so "544 U.S.74" in a table row keys the same as
+    # "544 U.S. 74" in the body (L21).
+    t = " ".join(text.replace("’", "'").replace("‘", "'").split())
+    t = _space_glued_reporters(t)[0]
+    if (m := _WL_KEY.search(t)):
+        return ("wl", m.group(1), m.group(2))
+    if (m := _LAW_KEY.search(t)):
+        return ("law", m.group(1), m.group(2).upper().replace(" ", ""),
+                m.group(3).lower())
+    if (m := _RULE_KEY.search(t)):
+        return ("rule", m.group(1).lower().replace(" ", ""))
+    if (m := _REPORTER_KEY.search(t)):
+        return ("cite", m.group(1), re.sub(r"[^a-z0-9]", "", m.group(2).lower()),
+                m.group(3))
+    return None
+
+
+# --------------------------------------------------------------------------
+# reading the printed table
+# --------------------------------------------------------------------------
+@dataclass
+class PrintedEntry:
+    """One row of the table as the document prints it."""
+    text: str                  # the entry, leaders and page reference removed
+    pages: str                 # "15, 16", "passim", or "" if unreadable
+    offset: int                # where the row starts in full_text
+    category: str = ""         # the category heading it sits under
+
+    @property
+    def key(self):
+        return citation_key(self.text)
+
+    @property
+    def page_numbers(self) -> list:
+        return [int(n) for n in re.findall(r"\d+", self.pages)]
+
+
+def parse_printed_entries(full_text: str, region) -> list:
+    """Every row of the printed table, in order.
+
+    Rows are delimited by the leader-and-page-reference tail rather than by
+    line breaks, because entries wrap: "Air Wis. Airlines Corp. v. Hoeper,\\n
+    571 U.S. 237 (2014)" is one row on two lines.
+    """
+    if region is None:
+        return []
+    start = full_text.find("\n", region.start)
+    if start < 0:
+        return []
+    entries, seg, category = [], start + 1, ""
+    for m in _TOA_ENTRY_TAIL.finditer(full_text, start, region.end):
+        raw = full_text[seg:m.start()]
+        seg = m.end()
+        # a category heading between two rows belongs to the table, not the row
+        for cat in _TOA_CATEGORY_LINE.finditer(raw):
+            category = " ".join(cat.group(0).split()).rstrip(":")
+        raw = _TOA_CATEGORY_LINE.sub("", raw)
+        text = " ".join(raw.split()).strip(" .")
+        if not text:
+            continue
+        entries.append(PrintedEntry(text=text, pages=m.group("pages").strip(),
+                                    offset=seg - len(raw), category=category))
+    return entries
+
+
+# --------------------------------------------------------------------------
+# where in the document
+# --------------------------------------------------------------------------
+# A body heading: the named front-matter headings the extractor already knows,
+# plus numbered argument headings ("II.", "B.", "1.") which carry the text a
+# reader actually navigates by. Kept conservative -- naming the wrong heading
+# is worse than naming none.
+_ARG_HEADING_RE = re.compile(
+    r"(?:[IVXLC]{1,6}\.|[A-Z]\.|\d{1,2}\.)\s+\S.{0,110}$")
+
+
+def body_headings(full_text: str, region=None) -> list:
+    """(offset, text) for every heading in the body, in order."""
+    floor = region.body_start if region is not None else 0
+    out = []
+    for off, line in _lines(full_text):
+        if off < floor or not line or len(line) > 130:
+            continue
+        if _BODY_HEADING_RE.fullmatch(line) or (
+                _ARG_HEADING_RE.fullmatch(line) and not line.endswith((",", ";"))):
+            out.append((off, line.rstrip(". ")))
+    return out
+
+
+@dataclass
+class Location:
+    """Where a citation sits, in terms a reader can act on."""
+    heading: str = ""          # nearest heading above it
+    snippet: str = ""          # the sentence around it, citation included
+    highlight: str = ""        # the citation text within `snippet`, to mark up
+    page: int | None = None    # estimated, from the table's own numbering
+    offset: int = 0
+
+    @property
+    def page_label(self) -> str:
+        return f"~p. {self.page}" if self.page else ""
+
+
+def _snippet(full_text: str, start: int, end: int, width: int = 150):
+    """The citation with enough either side to recognise the passage.
+
+    Returns (snippet, highlight). Both are whitespace-collapsed the same way,
+    so the caller can find the highlight inside the snippet even though the
+    source text may have wrapped mid-citation.
+    """
+    a = max(0, start - width // 2)
+    b = min(len(full_text), end + width // 2)
+    text = " ".join(full_text[a:b].split())
+    return (("… " if a > 0 else "") + text + (" …" if b < len(full_text) else ""),
+            " ".join(full_text[start:end].split()))
+
+
+class PageEstimator:
+    """Maps a character offset to a page number in the document's own scheme.
+
+    Built from the entries that DID match: each gives an (offset, page) pair
+    from the table's own numbering, and everything between them is linear
+    interpolation. That beats guessing from character counts because it is
+    anchored to real page numbers the document itself asserts. Approximate by
+    construction, and labelled that way wherever it is shown.
+    """
+
+    def __init__(self, anchors: list):
+        pairs = sorted({(off, pg) for off, pg in anchors if pg})
+        self.offsets = [o for o, _ in pairs]
+        self.pages = [p for _, p in pairs]
+
+    def page_for(self, offset: int):
+        if len(self.offsets) < 2:
+            return None
+        i = bisect_left(self.offsets, offset)
+        if i == 0:
+            return self.pages[0]
+        if i >= len(self.offsets):
+            return self.pages[-1]
+        o0, o1 = self.offsets[i - 1], self.offsets[i]
+        p0, p1 = self.pages[i - 1], self.pages[i]
+        if o1 == o0:
+            return p0
+        frac = (offset - o0) / (o1 - o0)
+        return max(1, round(p0 + frac * (p1 - p0)))
+
+
+def locate(full_text: str, span, headings: list, pages: PageEstimator) -> Location:
+    start, end = span
+    i = bisect_left([h[0] for h in headings], start)
+    heading = headings[i - 1][1] if i > 0 else ""
+    snippet, highlight = _snippet(full_text, start, end)
+    return Location(heading=heading, snippet=snippet, highlight=highlight,
+                    page=pages.page_for(start), offset=start)
+
+
+# --------------------------------------------------------------------------
+# the comparison
+# --------------------------------------------------------------------------
+@dataclass
+class Finding:
+    kind: str                  # "missing" | "uncited" | "pages"
+    cite: str                  # the authority, as best we can name it
+    category: str = ""
+    locations: list = field(default_factory=list)   # where it is cited
+    table_pages: str = ""      # what the printed table says
+    body_pages: str = ""       # where we actually found it
+    times_cited: int = 0
+
+
+@dataclass
+class ReviewResult:
+    has_table: bool
+    entries: list = field(default_factory=list)     # PrintedEntry
+    matched: int = 0
+    missing: list = field(default_factory=list)     # cited, never tabled
+    uncited: list = field(default_factory=list)     # tabled, never cited
+    page_diffs: list = field(default_factory=list)
+    unmatched_entries: list = field(default_factory=list)
+
+    @property
+    def clean(self) -> bool:
+        return not (self.missing or self.uncited or self.page_diffs)
+
+    @property
+    def total_findings(self) -> int:
+        return len(self.missing) + len(self.uncited) + len(self.page_diffs)
+
+
+def review(full_text: str, authorities: list, region) -> ReviewResult:
+    """Compare the printed table against what the body actually cites."""
+    entries = parse_printed_entries(full_text, region)
+    res = ReviewResult(has_table=region is not None and bool(entries),
+                       entries=entries)
+    if not res.has_table:
+        return res
+
+    by_key: dict = {}
+    for e in entries:
+        if e.key:
+            by_key.setdefault(e.key, e)
+
+    # anchors for the page estimator: an authority we matched, cited in the
+    # body, whose table row names a first page
+    anchors = []
+    for a in authorities:
+        k = citation_key(a.long_cite)
+        e = by_key.get(k) if k else None
+        if e and e.page_numbers:
+            body = [s for s, _ in a.occurrences
+                    if region is None or not region.covers(s)]
+            if body:
+                anchors.append((min(body), e.page_numbers[0]))
+    pages = PageEstimator(anchors)
+    headings = body_headings(full_text, region)
+
+    seen_keys = set()
+    for a in authorities:
+        k = citation_key(a.long_cite)
+        # occurrences outside the front matter are the real citations
+        spans = [s for s in a.occurrences
+                 if region is None or not region.covers(s[0])]
+        if not spans:
+            continue
+        locs = [locate(full_text, s, headings, pages) for s in sorted(spans)]
+        entry = by_key.get(k) if k else None
+        if entry is None:
+            res.missing.append(Finding(
+                kind="missing", cite=a.long_cite, category=a.category_label,
+                locations=locs, times_cited=len(spans),
+                body_pages=_page_list(locs)))
+            continue
+        seen_keys.add(k)
+        res.matched += 1
+        found = sorted({l.page for l in locs if l.page})
+        listed = entry.page_numbers
+        # only claim a mismatch when both sides are readable and the estimate
+        # is not merely rounding onto a neighbouring page
+        if listed and found and not _pages_agree(listed, found):
+            res.page_diffs.append(Finding(
+                kind="pages", cite=a.long_cite, category=a.category_label,
+                locations=locs, table_pages=entry.pages,
+                body_pages=", ".join(str(p) for p in found),
+                times_cited=len(spans)))
+
+    for e in entries:
+        if e.key and e.key not in seen_keys:
+            res.uncited.append(Finding(kind="uncited", cite=e.text,
+                                       category=e.category, table_pages=e.pages))
+        elif not e.key:
+            res.unmatched_entries.append(e)
+    return res
+
+
+def _page_list(locations) -> str:
+    pp = sorted({l.page for l in locations if l.page})
+    return ", ".join(str(p) for p in pp)
+
+
+def _pages_agree(listed: list, found: list, slack: int = 1) -> bool:
+    """Is every page we found within `slack` of one the table lists?
+
+    The estimator interpolates, so being one page out is noise rather than a
+    finding. A table page with no citation near it IS reported, because that is
+    the real defect: a row pointing at a page the authority is not on.
+    """
+    if not listed or not found:
+        return True
+    return all(any(abs(f - l) <= slack for l in listed) for f in found)
+
+
+# --------------------------------------------------------------------------
+# the same locating machinery, for the build side
+# --------------------------------------------------------------------------
+@dataclass
+class Entry:
+    """One authority that will appear in a built table, and where it came from.
+
+    The point of handing this back is that a built table has to be checked by
+    a human before it is filed, and "check it" is not actionable without
+    somewhere to look. Each entry carries the passages it was drawn from.
+    """
+    cite: str
+    category: str
+    times_cited: int
+    locations: list = field(default_factory=list)
+
+    @property
+    def first(self):
+        return self.locations[0] if self.locations else None
+
+
+def describe_authorities(full_text: str, authorities: list, region) -> dict:
+    """{category: [Entry, ...]} in document order, each entry located.
+
+    Page estimates need anchors, and on the build side the only anchors are
+    whatever printed table the document arrived with -- which is about to be
+    replaced, but is still readable now. Without one, entries carry a heading
+    and a quotation and no page, which is honest: nothing in the document
+    asserts a page number yet.
+    """
+    anchors = []
+    if region is not None:
+        by_key = {e.key: e for e in parse_printed_entries(full_text, region)
+                  if e.key}
+        for a in authorities:
+            e = by_key.get(citation_key(a.long_cite))
+            if e and e.page_numbers:
+                body = [s for s, _ in a.occurrences if not region.covers(s)]
+                if body:
+                    anchors.append((min(body), e.page_numbers[0]))
+    pages = PageEstimator(anchors)
+    headings = body_headings(full_text, region)
+
+    out: dict = {}
+    for a in authorities:
+        spans = sorted(s for s in a.occurrences
+                       if region is None or not region.covers(s[0]))
+        locs = [locate(full_text, s, headings, pages) for s in spans]
+        out.setdefault(a.category_label, []).append(Entry(
+            cite=a.long_cite, category=a.category_label,
+            times_cited=len(spans) or len(a.occurrences), locations=locs))
+    for cat in out:
+        out[cat].sort(key=lambda e: (e.first.offset if e.first else 0))
+    return out

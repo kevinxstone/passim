@@ -1,10 +1,19 @@
 {% extends "base.html" %}
 {% block body %}
 <h1>{{ name }}</h1>
-<p class="sub">{{ total }} authorities found, {{ marks }} citations marked.</p>
+<p class="verdict">{{ total }} authorities found and {{ marks }} citations marked.
+Your table is ready for Word to build.</p>
 
 <a class="dl" href="{{ url_for('download', token=token) }}">Download {{ out_name }}</a>
-<a class="dl ghost" href="{{ url_for('discard', token=token) }}">Discard and start over</a>
+<a class="dl ghost" href="{{ url_for('discard', token=token) }}">Discard</a>
+
+<div class="err" style="margin-top:1.25rem">
+  <b>Check this table before you file it.</b> The citations were found
+  automatically, and automated citation parsing gets things wrong: it can miss
+  an authority, split one into two, cut a party name short, or table something
+  that is not really an authority. Read every entry against the brief. What
+  you file is your work, not the tool’s.
+</div>
 
 <div class="next">
   <b>The table is not built yet. Word has to do that.</b>
@@ -17,26 +26,45 @@
 </div>
 
 {% if not heading_found %}
-<div class="warn">No “Table of Authorities” heading was found, so the table has been
-placed at the very start of the document. Move it where it belongs before updating fields.</div>
+<div class="warn">No “Table of Authorities” heading was found, so the table has
+been placed at the very start of the document. Move it where it belongs before
+updating fields.</div>
 {% endif %}
 {% for w in warnings %}<div class="warn">{{ w }}</div>{% endfor %}
 
-<h2>What it found</h2>
-<table>
-  <thead><tr><th>Category</th><th class="n">Authorities</th></tr></thead>
-  <tbody>
-  {% for cat, n in counts.items() %}<tr><td>{{ cat }}</td><td class="n">{{ n }}</td></tr>{% endfor %}
-  <tr><td><b>Total</b></td><td class="n"><b>{{ total }}</b></td></tr>
-  </tbody>
-</table>
-{% if skipped %}<p class="sub" style="margin-top:.75rem">{{ skipped }} citation occurrences
-could not be marked, usually because the text is split awkwardly across formatting runs.
-They are listed in the audit below.</p>{% endif %}
+<h2>What will be in your table</h2>
+<p class="section-note">Every entry, with the first place in the brief it was
+drawn from, so you can check them against the text. Pages are estimated{% if
+by_category %} from the table the document already had{% endif %} and are for
+finding the passage, not for citing.</p>
+
+{% for cat, items in by_category.items() %}
+  <h2 style="font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;
+             color:var(--muted);margin-top:1.75rem">{{ cat }} ({{ items | length }})</h2>
+  {% for e in items %}
+    <div class="finding">
+      <p class="cite">{{ e.cite }}</p>
+      <div class="where">
+        {% if e.first and e.first.page %}<span class="pill pg">{{ e.first.page_label }}</span>{% endif %}
+        {% if e.first and e.first.heading %}<span class="pill">{{ e.first.heading }}</span>{% endif %}
+        <span>cited {{ e.times_cited }} time{{ '' if e.times_cited == 1 else 's' }}</span>
+        {% if not e.first %}<span class="pill">only in the existing table</span>{% endif %}
+      </div>
+      {% if e.first %}<p class="quote">{{ e.first | highlight }}</p>{% endif %}
+    </div>
+  {% endfor %}
+{% endfor %}
+
+{% if skipped %}
+<div class="warn" style="margin-top:1.5rem">{{ skipped }} citation
+{{ 'occurrence' if skipped == 1 else 'occurrences' }} could not be marked,
+usually because the text is split awkwardly across formatting runs. They are
+listed in the audit below and will be absent from the table’s page numbers.</div>
+{% endif %}
 
 <details><summary>Full audit report</summary><pre>{{ audit }}</pre></details>
 
-<footer>This document is held for {{ ttl_min }} minutes so you can download it, then
-deleted. Nothing is written to disk. <a href="{{ url_for('index') }}">Mark another</a>.</footer>
+<footer>Held for {{ ttl_min }} minutes so you can download it, then deleted.
+Nothing is written to disk. <a href="{{ url_for('index') }}">Do another</a>.</footer>
 {% endblock %}
 {% block foot %}{% endblock %}

@@ -39,6 +39,18 @@ class Preflight:
         return self.ta_marks > 0
 
     @property
+    def review_warnings(self) -> list:
+        """The subset that still means something when nothing is being changed.
+
+        Reviewing a table rewrites nothing, so the note about existing TA marks
+        being removed and re-created is not just irrelevant there, it is
+        alarming and untrue. Tracked changes and comments still matter: they
+        move the text the citations are read out of.
+        """
+        return [w for w in self.warnings
+                if not w.startswith("The document already carries")]
+
+    @property
     def blocking(self) -> list:
         """Warnings the operator must clear BEFORE marking, as opposed to
         things that merely change the result."""

@@ -1,0 +1,167 @@
+"""Reviewing an existing table rather than building one.
+
+The corpus case that matters is mjma-response: a filed brief whose hand-built
+table really does omit authorities the body cites. Those omissions are the
+reason this mode exists, so they are pinned here.
+"""
+import sys
+from pathlib import Path
+
+import pytest
+from docx import Document
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from toa.extract import extract_runs, find_toa_region      # noqa: E402
+from toa.model import build_authorities                    # noqa: E402
+from toa.review import (PageEstimator, body_headings, citation_key,  # noqa: E402
+                        parse_printed_entries, review)
+
+BRIEF = ROOT / "input" / "mjma-response.docx"
+
+
+# ---- the join key -----------------------------------------------------------
+
+@pytest.mark.parametrize("a, b", [
+    # a typographic apostrophe must not split an authority in two
+    ("Alam v. Carter, 843 F. App’x 953 (9th Cir. 2021)", "843 F. App'x 953"),
+    # the brief's own glued reporter, keyed the same either way (L21)
+    ("Wilkinson v. Dotson, 544 U.S.74 (2005)", "Wilkinson v. Dotson, 544 U.S. 74"),
+    # a table row names the section, the body cites a subsection
+    ("8 U.S.C. § 1252(b)(9)", "8 U.S.C. §§ 1252"),
+    ("Fed. R. Civ. P. 12(b)", "FRCP 12(b)"),
+    ("Marvan v. Slaughter, 2025 WL 1940043 (D. Mont. 2025)", "2025 WL 1940043"),
+])
+def test_the_same_authority_spelled_two_ways_keys_the_same(a, b):
+    assert citation_key(a) == citation_key(b) is not None
+
+
+def test_different_authorities_never_share_a_key():
+    keys = {citation_key(c) for c in [
+        "488 F.3d 1061", "488 F.3d 1062", "489 F.3d 1061",
+        "8 U.S.C. § 1252", "8 U.S.C. § 1357", "28 U.S.C. § 1252",
+        "2025 WL 1940043", "2025 WL 1940044"]}
+    assert len(keys) == 8
+
+
+def test_prose_with_no_citation_has_no_key():
+    for text in ("", "Paul D. Halliday, Habeas Corpus: From England to Empire",
+                 "See the discussion above."):
+        assert citation_key(text) is None
+
+
+# ---- the page estimator -----------------------------------------------------
+
+def test_page_estimate_interpolates_between_known_anchors():
+    est = PageEstimator([(0, 1), (1000, 11), (2000, 21)])
+    assert est.page_for(0) == 1
+    assert est.page_for(500) == 6            # halfway between 1 and 11
+    assert est.page_for(1500) == 16
+    assert est.page_for(99999) == 21         # past the last anchor
+    assert est.page_for(-5) == 1
+
+
+def test_page_estimate_declines_to_guess_without_two_anchors():
+    assert PageEstimator([]).page_for(100) is None
+    assert PageEstimator([(0, 1)]).page_for(100) is None
+
+
+# ---- the real brief ---------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def mjma():
+    full, _ = extract_runs(Document(str(BRIEF)))
+    region = find_toa_region(full)
+    authorities = build_authorities(full, toa_region=region).authorities
+    return full, region, review(full, authorities, region)
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_the_printed_table_is_read_row_by_row(mjma):
+    _, _, rv = mjma
+    assert rv.has_table
+    assert len(rv.entries) == 75
+    first = rv.entries[0]
+    assert first.text == "A. A. R. P. v. Trump, 605 U.S. 91 (2025)"
+    assert first.pages == "11, 14" and first.page_numbers == [11, 14]
+    assert first.category == "Cases"
+    # a wrapped row is one entry, not two
+    assert all("\n" not in e.text for e in rv.entries)
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_authorities_the_filed_table_omits_are_reported_with_a_location(mjma):
+    _, _, rv = mjma
+    missing = {f.cite for f in rv.missing}
+    # every one of these is cited in the brief and absent from its table
+    for cite in ["Gerstein v. Pugh", "County of Riverside v. McLaughlin",
+                 "Cheng Fan Kwok v. INS", "Erlich v. Glasner",
+                 "Wilson v. Webster", "Street v. Craven", "Pride v. Correa",
+                 "Terenkian v. Republic of Iraq", "Dreier v. United States",
+                 "8 U.S.C. § 1357"]:
+        assert any(cite in m for m in missing), f"{cite} should be reported missing"
+
+    riverside = next(f for f in rv.missing if "Riverside" in f.cite)
+    assert riverside.times_cited == 7
+    loc = riverside.locations[0]
+    assert loc.heading and loc.page                 # somewhere to look
+    assert "County of Riverside" in loc.snippet     # and the text to confirm it
+    assert loc.page_label.startswith("~p. ")        # always flagged approximate
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_findings_do_not_swamp_the_reader_on_a_competent_table(mjma):
+    """72 of 75 rows match. A reviewer opening this should see a short list of
+    real problems, not one finding per row -- that was the first version's
+    behaviour, from anchoring page estimates on the table's own rows."""
+    _, _, rv = mjma
+    assert rv.matched == 72
+    assert len(rv.page_diffs) <= 3
+    assert not rv.clean
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_a_row_in_the_table_that_the_body_never_cites_is_reported(mjma):
+    _, _, rv = mjma
+    assert [f.cite for f in rv.uncited] == ["Fed. R. Civ. P. 12(b)"]
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_a_treatise_row_is_set_aside_rather_than_called_a_defect(mjma):
+    """A book has no reporter cite to key on. It belongs in 'could not check',
+    never in 'never cited in the brief'."""
+    _, _, rv = mjma
+    assert [e.text for e in rv.unmatched_entries] == [
+        "Paul D. Halliday, Habeas Corpus: From England to Empire (2010)"]
+    assert not any("Halliday" in f.cite for f in rv.uncited)
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_locations_carry_a_heading_from_the_body_not_the_front_matter(mjma):
+    full, region, rv = mjma
+    heads = body_headings(full, region)
+    assert heads and all(off >= region.body_start for off, _ in heads)
+    for f in rv.missing:
+        for loc in f.locations:
+            assert loc.offset >= region.body_start
+
+
+def test_a_document_with_no_table_reports_that_and_stops():
+    text = "INTRODUCTION\n\nSee Roe v. Wade, 410 U.S. 113 (1973).\n"
+    rv = review(text, build_authorities(text).authorities, None)
+    assert not rv.has_table and not rv.missing and rv.total_findings == 0
+
+
+def test_review_never_warns_about_marks_being_rewritten(tmp_path):
+    """Reviewing changes nothing, so the strip-and-remark note -- true and
+    useful on the build side -- must not appear. It is alarming and false
+    when the document is only being read."""
+    from toa.preflight import inspect
+    pf = inspect(BRIEF)
+    assert pf.ta_marks > 0
+    assert any("already carries" in w for w in pf.warnings)
+    assert not any("already carries" in w for w in pf.review_warnings)
+    # the ones that still matter survive the filter
+    pf.warnings.append("Tracked changes are present (3 insertions, 0 deletions).")
+    assert any("Tracked changes" in w for w in pf.review_warnings)

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% macro finding(f, show_quotes=True) %}
+  <div class="finding">
+    <p class="cite">{{ f.cite }}</p>
+    <div class="where">
+      {% if f.locations and f.locations[0].page %}
+        <span class="pill pg">{{ f.locations[0].page_label }}</span>
+      {% endif %}
+      {% if f.locations and f.locations[0].heading %}
+        <span class="pill">{{ f.locations[0].heading }}</span>
+      {% endif %}
+      {% if f.times_cited %}
+        <span>cited {{ f.times_cited }} time{{ '' if f.times_cited == 1 else 's' }}</span>
+      {% endif %}
+      {% if f.category %}<span>· {{ f.category }}</span>{% endif %}
+    </div>
+    {% if show_quotes %}
+      {% for loc in f.locations[:2] %}
+        <p class="quote">{{ loc | highlight }}</p>
+      {% endfor %}
+      {% if f.locations | length > 2 %}
+        <p class="more">and {{ f.locations | length - 2 }} more
+          {{ 'place' if f.locations | length == 3 else 'places' }} in the document</p>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endmacro %}
+
+{% block body %}
+<h1>{{ name }}</h1>
+
+{% if rv.clean %}
+  <p class="verdict">Every authority the brief cites appears in the table, and
+  every row in the table is cited. Nothing to fix.</p>
+{% else %}
+  <p class="verdict">
+  {% if rv.missing %}
+    <b>{{ rv.missing | length }}
+    {{ 'authority is' if rv.missing | length == 1 else 'authorities are' }}
+    cited in the brief but missing from the table.</b>
+  {% endif %}
+  {% if rv.uncited %}
+    {{ rv.uncited | length }} {{ 'row is' if rv.uncited | length == 1 else 'rows are' }}
+    in the table but never cited.
+  {% endif %}
+  {% if rv.page_diffs %}
+    {{ rv.page_diffs | length }} page
+    {{ 'reference disagrees' if rv.page_diffs | length == 1 else 'references disagree' }}
+    with the text.
+  {% endif %}
+  </p>
+{% endif %}
+
+<div class="stats">
+  <span class="stat">Rows in the table <b>{{ entries }}</b></span>
+  <span class="stat good">Matched <b>{{ rv.matched }}</b></span>
+  {% if rv.missing %}<span class="stat bad">Missing <b>{{ rv.missing | length }}</b></span>{% endif %}
+  {% if rv.uncited %}<span class="stat bad">Not cited <b>{{ rv.uncited | length }}</b></span>{% endif %}
+  {% if rv.page_diffs %}<span class="stat">Page differences <b>{{ rv.page_diffs | length }}</b></span>{% endif %}
+</div>
+
+{% for w in warnings %}<div class="warn">{{ w }}</div>{% endfor %}
+
+{% if rv.missing %}
+<h2>Cited in the brief, missing from the table</h2>
+<p class="section-note">In the order they appear in the document. The page is
+estimated from your table’s own page numbers, so use it to find the passage,
+not to cite by.</p>
+{% for f in rv.missing %}{{ finding(f) }}{% endfor %}
+{% endif %}
+
+{% if rv.uncited %}
+<h2>In the table, not found in the brief</h2>
+<p class="section-note">Usually an authority that was edited out of the brief
+and left behind in the table. Worth confirming before you remove the row.</p>
+{% for f in rv.uncited %}
+  <div class="finding">
+    <p class="cite">{{ f.cite }}</p>
+    <div class="where">
+      <span class="pill">table says p. {{ f.table_pages }}</span>
+      {% if f.category %}<span>· {{ f.category }}</span>{% endif %}
+    </div>
+  </div>
+{% endfor %}
+{% endif %}
+
+{% if rv.page_diffs %}
+<h2>Page references that disagree</h2>
+<p class="section-note">The table lists one set of pages; the citation was
+found on another. Estimated pages are approximate, so treat a difference of
+one page as noise.</p>
+{% for f in rv.page_diffs %}
+  <div class="finding">
+    <p class="cite">{{ f.cite }}</p>
+    <div class="where">
+      <span class="pill">table says {{ f.table_pages }}</span>
+      <span class="pill pg">found near {{ f.body_pages }}</span>
+      {% if f.locations and f.locations[0].heading %}
+        <span class="pill">{{ f.locations[0].heading }}</span>{% endif %}
+    </div>
+    {% for loc in f.locations[:1] %}<p class="quote">{{ loc | highlight }}</p>{% endfor %}
+  </div>
+{% endfor %}
+{% endif %}
+
+{% if rv.unmatched_entries %}
+<h2>Rows that could not be checked</h2>
+<p class="section-note">These have no reporter citation to match on, so they
+were left alone rather than reported as problems. Books, legislative history
+and the like.</p>
+{% for e in rv.unmatched_entries %}
+  <div class="finding">
+    <p class="cite">{{ e.text }}</p>
+    <div class="where"><span class="pill">table says p. {{ e.pages }}</span></div>
+  </div>
+{% endfor %}
+{% endif %}
+
+<div class="next" style="margin-top:2rem">
+  <b>What this check does and does not do</b>
+  <ol>
+    <li>It reads the table already in your document. It changes nothing and
+        produces nothing to file.</li>
+    <li>Citation parsing is automated and imperfect. Treat every item above as
+        a place to look, and confirm it against the document yourself.</li>
+    <li>A citation the brief gives only by reporter, with no case name, is
+        reported under its reporter.</li>
+  </ol>
+</div>
+
+<p style="margin-top:1.5rem"><a href="{{ url_for('index') }}">Check another document</a></p>
+{% endblock %}
+{% block foot %}Nothing was stored. Your document was read in memory and discarded.{% endblock %}

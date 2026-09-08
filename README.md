@@ -180,6 +180,27 @@ Other Authorities|Ernst Fränkel, The Dual State (Oxford U. Press 1941)|Fränkel
 The tool marks every body occurrence of `LOCATE_STRING`; anything it can't locate is
 flagged in the audit for the operator.
 
+## Two modes
+
+The tool does two things with a brief, and the safer one is the default:
+
+- **Check a table** (`review_toa.py`, or "Check my table" on the web).
+  Reads the Table of Authorities the document already has, compares it against
+  every authority the body cites, and reports what is missing, what is tabled
+  but never cited, and where page references disagree. Each finding carries a
+  heading, a quotation and an estimated page, so it can be checked in the
+  document. Nothing is written and nothing is produced for filing.
+- **Build a table** (`mark_toa.py`, or "Build a table"). Marks every citation
+  and inserts the fields for Word to build from. The output has to be read
+  against the brief before it is filed, and the result page says so.
+
+The check is the one to hand to someone else. It cannot put a wrong citation
+in front of a court, because it does not produce a document.
+
+Page numbers in a review are **estimated** by interpolating the table's own
+page numbers between the entries that matched. They are for finding a passage,
+not for citing.
+
 ## Web front end
 
 `web/app.py` is a small Flask front end so someone without a terminal can use

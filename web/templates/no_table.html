@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block width %}narrow{% endblock %}
+{% block body %}
+<h1>{{ name }}</h1>
+<p class="verdict">There is no Table of Authorities in this document to check.</p>
+<div class="warn">
+{% if heading_found %}
+  A “Table of Authorities” heading is there, but no table rows were found under
+  it. If the table has not been built yet, open the document in Word, press
+  Cmd&nbsp;+&nbsp;A then fn&nbsp;+&nbsp;F9, save, and upload it again.
+{% else %}
+  No “Table of Authorities” heading was found either.
+{% endif %}
+</div>
+<p>The brief cites <b>{{ cited }}</b> authorities. If you want a table built
+from them, upload it again and choose <b>Build a table</b>.</p>
+<p style="margin-top:1.5rem"><a href="{{ url_for('index') }}">Back</a></p>
+{% endblock %}

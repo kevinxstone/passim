@@ -44,3 +44,6 @@ __pycache__/
 # tracked; what it collects is not -- it is other people's contact details.
 outreach/.cache/
 outreach/*.csv
+
+# playwright scratch
+.playwright-mcp/

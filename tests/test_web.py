@@ -130,3 +130,80 @@ def test_an_oversized_upload_is_refused_with_the_limit_named(authed):
                     data={"docx": (io.BytesIO(b"0" * (limit + 1024)), "big.docx")})
     assert r.status_code == 413
     assert str(webapp.MAX_UPLOAD_MB) in r.get_data(as_text=True)
+
+
+# ---- the two modes ----------------------------------------------------------
+
+def _upload_mode(c, path, name, mode):
+    return c.post("/mark", content_type="multipart/form-data",
+                  data={"docx": (io.BytesIO(Path(path).read_bytes()), name),
+                        "mode": mode})
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_review_mode_reports_the_gaps_and_produces_no_document(authed):
+    """The brief's own table omits authorities its body cites. Review mode
+    names them, says where to look, and hands back nothing to file."""
+    r = _upload_mode(authed, BRIEF, "brief.docx", "review")
+    assert r.status_code == 200
+    page = r.get_data(as_text=True)
+
+    assert "missing from the table" in page
+    for cite in ["Gerstein v. Pugh", "County of Riverside", "Cheng Fan Kwok"]:
+        assert cite in page
+    # a place to look: an estimated page, a heading, and the quoted passage
+    assert "~p. " in page and "ARGUMENT" in page
+    assert "<mark>" in page                     # the citation is highlighted
+    # and nothing to download
+    assert "/download/" not in page
+    assert "fn" not in page or "F9" not in page
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_generate_mode_warns_that_the_table_must_be_checked(authed):
+    r = _upload_mode(authed, BRIEF, "brief.docx", "generate")
+    assert r.status_code == 200
+    page = r.get_data(as_text=True)
+    assert "Check this table before you file it" in page
+    assert "gets things wrong" in page
+    assert "/download/" in page and "F9" in page
+    # every entry is listed with somewhere to look
+    assert "What will be in your table" in page
+    assert "Gerstein v. Pugh" in page and "<mark>" in page
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_an_unknown_mode_falls_back_to_building(authed):
+    r = _upload_mode(authed, BRIEF, "brief.docx", "nonsense")
+    assert r.status_code == 200 and "/download/" in r.get_data(as_text=True)
+
+
+def test_review_of_a_document_with_no_table_says_so(authed, tmp_path):
+    from docx import Document as D
+    d = D()
+    for line in ["INTRODUCTION", "", "See Roe v. Wade, 410 U.S. 113 (1973)."]:
+        d.add_paragraph(line)
+    f = tmp_path / "notable.docx"
+    d.save(f)
+    r = _upload_mode(authed, f, "notable.docx", "review")
+    assert r.status_code == 200
+    page = r.get_data(as_text=True)
+    assert "no Table of Authorities in this document" in page
+    assert "Build a table" in page               # points at the other mode
+
+
+def test_document_text_cannot_inject_markup_into_a_snippet(authed, tmp_path):
+    """Snippets are quoted document text. It is escaped before the one
+    highlight tag goes in, so a brief containing markup stays inert."""
+    from docx import Document as D
+    d = D()
+    for line in ["TABLE OF AUTHORITIES", "",
+                 "Roe v. Wade, 410 U.S. 113 (1973)\t5", "",
+                 "INTRODUCTION", "",
+                 "<script>alert(1)</script> See Doe v. Poe, 500 U.S. 44 (1991)."]:
+        d.add_paragraph(line)
+    f = tmp_path / "inject.docx"
+    d.save(f)
+    page = _upload_mode(authed, f, "inject.docx", "review").get_data(as_text=True)
+    assert "<script>alert(1)</script>" not in page
+    assert "&lt;script&gt;" in page

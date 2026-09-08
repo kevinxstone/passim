@@ -563,3 +563,40 @@ cases the filed table omits, subsection-level rows, "Rule 12(b)" short
 references, and two page lists that reflect a typo in the brief (Boumediene
 cited under St. Cyr's volume) and a misattribution in the filed table
 (Wilson v. Webster credited to Wilson v. Hewlett-Packard).
+
+
+## L22. The check is worth more than the build, and needs different plumbing (2026-09-08)
+
+Comparing the built table against the filed one (L20, L21) kept turning up
+authorities the *brief* cited and its *table* omitted -- twelve of them. That
+is a finding a lawyer wants and a product that cannot misfire: reviewing a
+table produces no document, so it cannot put a wrong citation before a court.
+It became the default mode.
+
+Three things it needed that building never did:
+
+1. **A join key.** A table row and its body citation are rarely the same
+   string: "Aguilar v. U.S.." against "Aguilar v. U.S. Immigr. & Customs
+   Enf't Div. of Dep't of Homeland Sec." The reporter cite is the identity --
+   volume, reporter, page -- and matching on it needs the same normalisations
+   the marker already learned: curly apostrophes ("F. App'x" from Word versus
+   pdftotext) and the brief's own glued reporters ("544 U.S.74", L21). Without
+   both, real matches show up as defects and the report is noise.
+2. **Somewhere to look.** "Gerstein v. Pugh is missing" is not actionable.
+   Every finding carries the nearest heading, the sentence around the
+   citation, and an estimated page. The estimate is interpolated from the
+   *table's own* page numbers for rows that did match, which puts it in the
+   document's real pagination rather than in character offsets. First version
+   anchored on each authority's first occurrence, which is usually its row in
+   the printed table -- every anchor landed in the front matter, every body
+   offset fell past the end of the anchor list, and all sixty "page
+   differences" read `found=18`. Sixty findings on a table with three real
+   defects is worse than none: it teaches the reader to close the tab.
+3. **Warnings that match the verb.** The build side warns that existing TA
+   marks will be removed and re-created. On the review side that is false and
+   alarming, because nothing is being rewritten. Preflight now exposes
+   `review_warnings` as well as `warnings`.
+
+Also: snippets are quoted document text rendered into HTML. Escape first, then
+insert the single highlight tag -- there is a test that a brief containing
+`<script>` stays inert.
