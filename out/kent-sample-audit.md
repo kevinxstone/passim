@@ -16,7 +16,7 @@
 
 ### Cases (\c 1)
 
-- **Booth v. Md., 482 U.S. 496, 517 (1987)**  
+- **Booth v. Md., 482 U.S. 496 (1987)**  
   short: `Booth` -- 4 occurrence(s)
 - **Cal. v. Ramos, 463 U.S. 992 (1983)**  
   short: `Cal.` -- 2 occurrence(s)
@@ -82,7 +82,7 @@ Every Id./supra/short-case citation, in document order, with the parent authorit
 - `IdCitation` 'Id.' -> Payne v. Tennessee. 501 U.S. 808 (1991)
 - `ShortCaseCitation` '501 U.S. at 825' -> Payne v. Tennessee. 501 U.S. 808 (1991)
 - `IdCitation` 'Id.,' -> Payne v. Tennessee. 501 U.S. 808 (1991)
-- `IdCitation` 'Id.,' -> Booth v. Md., 482 U.S. 496, 517 (1987)
+- `IdCitation` 'Id.,' -> Booth v. Md., 482 U.S. 496 (1987)
 - `IdCitation` 'Id.' -> (unresolved)
 - `IdCitation` 'Id.,' -> (unresolved)
 - `IdCitation` 'Id.' -> (unresolved)
@@ -154,7 +154,7 @@ Every Id./supra/short-case citation, in document order, with the parent authorit
 - `IdCitation` 'Id.' -> People v. Kelly, 42 Cal. 4th 763 (Cal. 2007)
 - `ShortCaseCitation` '501 U.S. at 832' -> Payne v. Tennessee. 501 U.S. 808 (1991)
 - `IdCitation` 'Id.' -> Payne v. Tennessee. 501 U.S. 808 (1991)
-- `ShortCaseCitation` '482 U.S. at 517' -> Booth v. Md., 482 U.S. 496, 517 (1987)
+- `ShortCaseCitation` '482 U.S. at 517' -> Booth v. Md., 482 U.S. 496 (1987)
 - `IdCitation` 'Id.' -> (unresolved)
 - `ShortCaseCitation` '428 U.S. at 203' -> Gregg v. Georgia 428 U.S. 153 (1976)
 - `ShortCaseCitation` '501 U.S. at 821' -> Payne v. Tennessee. 501 U.S. 808 (1991)

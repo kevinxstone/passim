@@ -22,13 +22,13 @@
 
 - **(D.D.C. Dec. 2, 2025) 5, 9, 32, 36 Exodus Refugee Immigration, Inc., 164 F. Supp. 3d 718 (S.D. Ind. 2016)**  
   short: `(D.D.C. Dec. 2` -- 2 occurrence(s)
-- **310 F. Supp. 3d 1150, 1160 (D. Or. 2018)**  
-  short: `310 F. Supp. 3d 1150` -- 3 occurrence(s)
+- **310 F. Supp. 3d 1150 (D. Or. 2018)**  
+  short: `310 F. Supp. 3d 1150 (D. Or. 2018)` -- 3 occurrence(s)
 - **A-B-D- et. al v. Hermosillo et. al., 6:25-cv-02014-AA, (D.Or.,Dec. 5, 2025)**  
   short: `A-B-D- et. al` -- 3 occurrence(s)
 - **Al Otro Lado v. Exec. Office for Immigr. Review, 138 F.4th 1102**  
   short: `Al Otro Lado` -- 2 occurrence(s)
-- **Aleman Gonzalez, 596 U.S. 543, 553 n.4 (2022)**  
+- **Aleman Gonzalez, 596 U.S. 543 (2022)**  
   short: `Aleman Gonzalez` -- 1 occurrence(s)
 - **Armstrong v. Manzo, 380 U.S. 545 (1965)**  
   short: `Armstrong` -- 2 occurrence(s)
@@ -66,7 +66,7 @@
   short: `Friends of the Earth, Inc.` -- 1 occurrence(s)
 - **Galvin v. Hay, 374 F.3d 739 (9th Cir. 2004)**  
   short: `Galvin` -- 2 occurrence(s)
-- **Garcia v. Thomas, 683 F.3d 952, 958 (9th Cir. 2012) (Thomas, J., concurring)**  
+- **Garcia v. Thomas, 683 F.3d 952 (9th Cir. 2012)**  
   short: `Garcia` -- 1 occurrence(s)
 - **Gonzales v. DHS, 508 F.3d 1227 (9th Cir. 2007)**  
   short: `Gonzales` -- 5 occurrence(s)
@@ -92,7 +92,7 @@
   short: `J.Y.L.C.` -- 3 occurrence(s)
 - **Jean v. Nelson, 727 F.2d 957 (11th Cir. 1984)**  
   short: `Jean` -- 1 occurrence(s)
-- **Jennings v. Rodriguez, 583 U.S. 281, 294 (2018)**  
+- **Jennings v. Rodriguez, 583 U.S. 281 (2018)**  
   short: `Jennings` -- 1 occurrence(s)
 - **Jimenez v. Bostock, 2025 WL 2430381 (D.Or. Aug. 22, 2025)**  
   short: `Jimenez` -- 1 occurrence(s)
@@ -114,11 +114,11 @@
   short: `McCullen` -- 2 occurrence(s)
 - **Mercado v. Noem, 2025 WL 2658779, (S.D.N.Y. Sept. 17, 2025)**  
   short: `Mercado` -- 6 occurrence(s)
-- **Mercado, 2025 WL 268779, at *36**  
+- **Mercado, 2025 WL 268779**  
   short: `Mercado` -- 1 occurrence(s)
 - **Mi Familia Vota v. Fontes, 129 F.4th 691 (9th Cir. 2025)**  
   short: `Mi Familia Vota` -- 2 occurrence(s)
-- **Morrissey v. Brewer, 408 U.S. 471, 481, 92 S. Ct. 2593, 2600, 33 L. Ed. 2d 484 (1972)**  
+- **Morrissey v. Brewer, 408 U.S. 471, 92 S. Ct. 2593, 33 L. Ed. 2d 484 (1972)**  
   short: `Morrissey` -- 4 occurrence(s)
 - **N.A.A.C.P. W. Region v. City of Richmond, 743 F.2d 1346 (9th Cir. 1984)**  
   short: `W. Region` -- 2 occurrence(s)
@@ -126,7 +126,7 @@
   short: `NAACP` -- 1 occurrence(s)
 - **NAACP v. State ex rel. Patterson, 357 U.S. 449 (1958)**  
   short: `NAACP` -- 1 occurrence(s)
-- **Nadarajah v. Gonzales, 443 F.3d 1069, 1075 (9th Cir. 2006)**  
+- **Nadarajah v. Gonzales, 443 F.3d 1069 (9th Cir. 2006)**  
   short: `Nadarajah` -- 2 occurrence(s)
 - **Nat’l Council of La Raza v. Cegavske, 800 F.3d 1032 (9th Cir. 2015)**  
   short: `Nat’l Council of La Raza` -- 2 occurrence(s)
@@ -142,11 +142,11 @@
   short: `Ortega` -- 2 occurrence(s)
 - **Pennsylvania Psychiatric Soc. v. Green Spring Health Servs., 280 F.3d 278 (3d Cir. 2002)**  
   short: `Pennsylvania Psychiatric Soc.` -- 2 occurrence(s)
-- **Perdomo v. Noem, 2025 WL 3192939, at *12**  
+- **Perdomo v. Noem, 2025 WL 3192939**  
   short: `Perdomo` -- 1 occurrence(s)
 - **Perera v. Jennings, 598 F. Supp. 3d 736 (N.D. Cal. 2022)**  
   short: `Perera` -- 2 occurrence(s)
-- **Perez Perez v. Wolf, 943 F.3d 853, 866 (9th Cir. 2019)**  
+- **Perez Perez v. Wolf, 943 F.3d 853 (9th Cir. 2019)**  
   short: `Perez Perez` -- 2 occurrence(s)
 - **Powers v. Ohio, 499 U.S. 400 (1991)**  
   short: `Powers` -- 3 occurrence(s)
@@ -256,7 +256,7 @@
 
 Same case collapsed into one TOA row -- pincites (different pages), parallel reporters, exact-WL duplicates, or a docket-number cite of a case that also has a reporter cite. Dropped rows' occurrences fold into the kept row.
 
-- kept **Morrissey v. Brewer, 408 U.S. 471, 481, 92 S. Ct. 2593, 2600, 33 L. Ed. 2d 484 (1972)** — dropped duplicate(s): Morrissey v. Brewer, 408 U.S. 471 (1972), Morrissey v. Brewer, 408 U.S. 471, 481, 92 S. Ct. 2593, 2600, 33 L. Ed. 2d 484 (1972)
+- kept **Morrissey v. Brewer, 408 U.S. 471, 92 S. Ct. 2593, 33 L. Ed. 2d 484 (1972)** — dropped duplicate(s): Morrissey v. Brewer, 408 U.S. 471 (1972), Morrissey v. Brewer, 408 U.S. 471, 92 S. Ct. 2593, 33 L. Ed. 2d 484 (1972)
 - kept **Oregon v. Trump, No. 3:25-cv-1756-IM, 2025 WL 3126773** — dropped duplicate(s): Oregon v. Trump, No. 3:25-cv-01756-IM, (D.Or. Nov. 7, 2025)
 
 ## Suspicious case names (verify/fix manually)
@@ -264,12 +264,12 @@ Same case collapsed into one TOA row -- pincites (different pages), parallel rep
 These long cites look wrong: a leading phrase was dropped or a lead-in picked up (starts mid-name), the cite starts with a date / page fragment or a bare reporter, or no party pattern ("v.", "In re", ...) appears at all. Verify against the source and fix by hand if needed.
 
 - **(D.D.C. Dec. 2, 2025) 5, 9, 32, 36 Exodus Refugee Immigration, Inc., 164 F. Supp. 3d 718 (S.D. Ind. 2016)**  (short: `(D.D.C. Dec. 2`)
-- **310 F. Supp. 3d 1150, 1160 (D. Or. 2018)**  (short: `310 F. Supp. 3d 1150`)
-- **Aleman Gonzalez, 596 U.S. 543, 553 n.4 (2022)**  (short: `Aleman Gonzalez`)
+- **310 F. Supp. 3d 1150 (D. Or. 2018)**  (short: `310 F. Supp. 3d 1150 (D. Or. 2018)`)
+- **Aleman Gonzalez, 596 U.S. 543 (2022)**  (short: `Aleman Gonzalez`)
 - **Friends of the Earth, Inc. v. Laidlaw Env’t Servs. (TOC), Inc., 528 U.S. 167 (2000)**  (short: `Friends of the Earth, Inc.`)
 - **Int’l Union, United Auto., Aerospace & Agr. Implement Workers of Am. v. Brock, 477 U.S. 274 (1986)**  (short: `Int’l Union, United Auto., Aerospace & Agr. Implement Workers of Am.`)
 - **Jimenez, 2025 WL 243038 *6-7**  (short: `Jimenez`)
-- **Mercado, 2025 WL 268779, at *36**  (short: `Mercado`)
+- **Mercado, 2025 WL 268779**  (short: `Mercado`)
 - **U.S. Currency, 354 F.3d 1110 (9th Cir. 2004)**  (short: `U.S. Currency`)
 
 ## Short-form resolutions (verify)
@@ -289,10 +289,10 @@ Every Id./supra/short-case citation, in document order, with the parent authorit
 - `ShortCaseCitation` '508 F.3d at 1233' -> Gonzales v. DHS, 508 F.3d 1227 (9th Cir. 2007)
 - `ShortCaseCitation` '508 F.3d at 1233' -> Gonzales v. DHS, 508 F.3d 1227 (9th Cir. 2007)
 - `ShortCaseCitation` '342 F. Supp.\n3d at 1076' -> (unresolved)
-- `ShortCaseCitation` '443 F.3d at 1075' -> Nadarajah v. Gonzales, 443 F.3d 1069, 1075 (9th Cir. 2006)
+- `ShortCaseCitation` '443 F.3d at 1075' -> Nadarajah v. Gonzales, 443 F.3d 1069 (9th Cir. 2006)
 - `IdCitation` 'id.' -> (unresolved)
-- `ShortCaseCitation` '943 F.3d at 866' -> Perez Perez v. Wolf, 943 F.3d 853, 866 (9th Cir. 2019)
-- `ShortCaseCitation` '310 F. Supp.3d at 1150' -> 310 F. Supp. 3d 1150, 1160 (D. Or. 2018)
+- `ShortCaseCitation` '943 F.3d at 866' -> Perez Perez v. Wolf, 943 F.3d 853 (9th Cir. 2019)
+- `ShortCaseCitation` '310 F. Supp.3d at 1150' -> 310 F. Supp. 3d 1150 (D. Or. 2018)
 - `IdCitation` 'Id.' -> (unresolved)
 - `IdCitation` 'id.' -> (unresolved)
 - `IdCitation` 'id.' -> (unresolved)
@@ -303,7 +303,7 @@ Every Id./supra/short-case citation, in document order, with the parent authorit
 - `ShortCaseCitation` '148 F.4th at 676' -> (unresolved)
 - `ShortCaseCitation` '499 U.S. at 410' -> Powers v. Ohio, 499 U.S. 400 (1991)
 - `ShortCaseCitation` '148 F.4th at 677' -> (unresolved)
-- `ShortCaseCitation` '310 F.Supp.3d at 1162' -> 310 F. Supp. 3d 1150, 1160 (D. Or. 2018)
+- `ShortCaseCitation` '310 F.Supp.3d at 1162' -> 310 F. Supp. 3d 1150 (D. Or. 2018)
 - `ShortCaseCitation` '602 U.S. at 394' -> FDA v. Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)
 - `ShortCaseCitation` '602 U.S. at 395' -> FDA v. Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)
 - `IdCitation` 'Id.' -> FDA v. Alliance for Hippocratic Medicine, 602 U.S. 367 (2024)

@@ -89,29 +89,70 @@ def ta_field_simple(long_cite: str, short_cite: str, category: int = 1):
     return fs
 
 
+def _case_name_len(long_cite: str) -> int:
+    """Length of the case-name prefix of a Cases long cite, or 0.
+
+    The name runs up to the comma before the volume ("Arce v. United States"
+    in "Arce v. United States, 899 F.3d 796 (9th Cir. 2018)"), and only counts
+    when it looks like a case name -- "X v. Y", "In re X", "Ex parte X",
+    "Matter of X" -- so a statute or rule never gets italics."""
+    m = re.search(r",\s+\d+\s+[A-Z]", long_cite)
+    if not m:
+        return 0
+    name = long_cite[:m.start()]
+    if " v. " in name or name.startswith(("In re ", "Ex parte ", "Matter of ")):
+        return m.start()
+    return 0
+
+
+def _instr_run(text: str, italic: bool = False):
+    r = OxmlElement("w:r")
+    if italic:
+        rpr = OxmlElement("w:rPr")
+        rpr.append(OxmlElement("w:i"))
+        rpr.append(OxmlElement("w:iCs"))
+        r.append(rpr)
+    r.append(_instr(text))
+    return r
+
+
 def ta_field_complex(long_cite: str, short_cite: str, category: int = 1):
-    """A TA mark as a COMPLEX field: begin / instrText / end, as bare runs.
+    """A TA mark as a COMPLEX field, shaped exactly like Word's own Mark
+    Citation output: bare begin/end runs, and the field code split so the case
+    name sits in its own ITALIC run.
 
-    This is exactly the shape Word writes for Mark Citation (Alt+Shift+I), and
-    it is the one encoding that both opens and indexes everywhere we have
-    tested (LEARNINGS L15): Word-authored documents and python-docx-built
-    ones, Word for Mac 16.112, F9 on the real client brief -> every table.
+    Word carries formatting from the TA code into the built entry (no `\\f`
+    switch), which is how a hand-built table shows "A. A. R. P. v. Trump" in
+    italics; our earlier one-run code produced roman names (L20). The runs
+    still carry no <w:vanish/>: Word does not index a hidden TA code (L15).
 
-    The runs carry NO rPr. In particular no <w:vanish/>: Word does not index a
-    TA field whose field-code runs are marked hidden, which is the real cause
-    behind L1 -- the spike's complex form carried vanish, so it never indexed,
-    and the fldSimple form only worked because its vanish sat on the inner
-    result run instead. Field codes are hidden by Word itself; do not "help".
+    Because the code is split across runs, anything that reads a TA code must
+    reassemble instrText from begin to end -- as strip_existing_ta_marks,
+    verify_marked and the test helper do, and as Word's own marks already
+    required.
     """
-    ell = _escape_field_arg(long_cite)
+    n = _case_name_len(long_cite) if category == 1 else 0
     ess = _escape_field_arg(short_cite)
-    instr = f' TA \\l "{ell}" \\s "{ess}" \\c {category} '
-    runs = []
-    for child in (_fldchar("begin"), _instr(instr), _fldchar("end")):
-        r = OxmlElement("w:r")
-        r.append(child)
-        runs.append(r)
+    tail = f'" \\s "{ess}" \\c {category} '
+    runs = [OxmlElement("w:r")]
+    runs[0].append(_fldchar("begin"))
+    if n:
+        runs.append(_instr_run(" TA \\l \""))
+        runs.append(_instr_run(_escape_field_arg(long_cite[:n]), italic=True))
+        runs.append(_instr_run(_escape_field_arg(long_cite[n:]) + tail))
+    else:
+        runs.append(_instr_run(f' TA \\l "{_escape_field_arg(long_cite)}' + tail))
+    end = OxmlElement("w:r")
+    end.append(_fldchar("end"))
+    runs.append(end)
     return runs
+
+
+def field_code(runs) -> str:
+    """The full field code of a complex field given its runs (instrText
+    joined in order) -- the inverse of the split above."""
+    return "".join((r.find(qn("w:instrText")).text or "")
+                   for r in runs if r.find(qn("w:instrText")) is not None)
 
 
 TA_ENCODINGS = ("simple", "complex")

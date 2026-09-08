@@ -12,17 +12,17 @@
 - Occurrences skipped inside printed-TOA region: **74**
 - Cross-run spans recovered (now marked): **49**
 - Occurrences truly unmappable (skipped): **0**
-- Printed TOA replaced: 83 paragraph(s)/table(s) removed, 1 section-break paragraph(s) preserved
+- Printed TOA replaced: 80 paragraph(s)/table(s) removed, 1 section-break paragraph(s) preserved
 - TOA field categories emitted: Cases, Statutes, Regulations, Rules, Other Authorities
 
 ## Authorities by category
 
 ### Cases (\c 1)
 
-- **245 F.3d 1054, 1057 (9th Cir. 2001)**  
-  short: `245 F.3d 1054` -- 1 occurrence(s)
-- **291 F.3d 594, 599 (9th Cir. 2002)**  
-  short: `291 F.3d 594` -- 1 occurrence(s)
+- **245 F.3d 1054 (9th Cir. 2001)**  
+  short: `245 F.3d 1054 (9th Cir. 2001)` -- 1 occurrence(s)
+- **291 F.3d 594 (9th Cir. 2002)**  
+  short: `291 F.3d 594 (9th Cir. 2002)` -- 1 occurrence(s)
 - **A. A. R. P. v. Trump, 605 U.S. 91 (2025)**  
   short: `P.` -- 3 occurrence(s)
 - **Abdala v. I.N.S., 488 F.3d 1061 (9th Cir. 2007)**  
@@ -47,19 +47,19 @@
   short: `Boumediene` -- 2 occurrence(s)
 - **Celotex Corp. v. Catrett, 477 U.S. 317 (1986)**  
   short: `Celotex Corp.` -- 2 occurrence(s)
-- **Cheng Fan Kwok v. INS, 392 U.S. 206, 207 (1968)**  
+- **Cheng Fan Kwok v. INS, 392 U.S. 206 (1968)**  
   short: `Cheng Fan Kwok` -- 1 occurrence(s)
 - **Corley v. Cardwell, 544 F.2d 349 (9th Cir. 1976)**  
   short: `Corley` -- 3 occurrence(s)
 - **Corral v. Barr, 776 F. App’x 953 (9th Cir. 2019)**  
   short: `Corral` -- 2 occurrence(s)
-- **County of Riverside v. McLaughlin, 500 U.S. 44, 54-55 (1991) (limiting constitutional periods of custody incident to arrest to no more than 48 hours)**  
+- **County of Riverside v. McLaughlin, 500 U.S. 44 (1991)**  
   short: `County of Riverside` -- 7 occurrence(s)
 - **Dep’t of Homeland Sec. v. Regents of Univ. of Cal., 140 S. Ct. 1891 (2020)**  
   short: `Dep’t of Homeland Sec.` -- 3 occurrence(s)
-- **Dreier v. United States, 106 F.3d 844, 847 (9th Cir. 1996) (quotation marks omitted)**  
+- **Dreier v. United States, 106 F.3d 844 (9th Cir. 1996)**  
   short: `Dreier` -- 1 occurrence(s)
-- **Erlich v. Glasner, 374 F.2d 681, 683 (9th Cir. 1967) (concluding it was reversible error for the district court to grant a motion to dismiss that had been converted to a motion for summary judgment without providing all parties a reasonable opportunity to present material relevant to a Rule 56 motion)**  
+- **Erlich v. Glasner, 374 F.2d 681 (9th Cir. 1967)**  
   short: `Erlich` -- 1 occurrence(s)
 - **Federal Bureau of Investigations v. Fikre, 601 U.S. 234 (2024)**  
   short: `Federal Bureau of Investigations` -- 3 occurrence(s)
@@ -117,7 +117,7 @@
   short: `Pinson` -- 2 occurrence(s)
 - **Preiser v. Rodriguez, 411 U.S. 475 (1973)**  
   short: `Preiser` -- 6 occurrence(s)
-- **Pride v. Correa, 719 F.3d 1130, 1133 n.6 (9th Cir. 2013) (quoting Safe Air for Everyone, 373 F.3d at 1039)**  
+- **Pride v. Correa, 719 F.3d 1130 (9th Cir. 2013)**  
   short: `Pride` -- 1 occurrence(s)
 - **Reno v. American-Arab Anti-Discrimination Committee, 525 U.S. 471 (1999)**  
   short: `Reno` -- 3 occurrence(s)
@@ -137,7 +137,7 @@
   short: `Stone` -- 2 occurrence(s)
 - **Street v. Craven, 418 F.2d 273 (9th Cir. 1969)**  
   short: `Street` -- 1 occurrence(s)
-- **Terenkian v. Republic of Iraq, 694 F.3d 1122, 1131 (9th Cir. 2012)**  
+- **Terenkian v. Republic of Iraq, 694 F.3d 1122 (9th Cir. 2012)**  
   short: `Terenkian` -- 1 occurrence(s)
 - **Thornhill Pub. Co. v. Gen. Tel. & Elecs. Corp, 594 F.2d 730 (9th Cir. 1979)**  
   short: `Thornhill Pub. Co.` -- 2 occurrence(s)
@@ -155,13 +155,13 @@
   short: `United States ex rel.` -- 3 occurrence(s)
 - **United States v. Korematsu, 323 U.S. 214 (1944)**  
   short: `United States` -- 2 occurrence(s)
-- **United States. Gerstein v. Pugh, 420 U.S. 103, 111-113 (1975) (finding unconstitutional practice of holding a person in custody incident to arrest for 30 days or more)**  
+- **United States. Gerstein v. Pugh, 420 U.S. 103 (1975)**  
   short: `Gerstein` -- 3 occurrence(s)
 - **Walters v. Reno, 145 F.3d 1032 (9th Cir. 1998)**  
   short: `Walters` -- 2 occurrence(s)
 - **Wilson v. Hewlett-Packard Co., 668 F.3d 1136 (9th Cir. 2012)**  
   short: `Wilson` -- 2 occurrence(s)
-- **Wilson v. Webster, 467 F.2d 1282, 1283-84 (9th Cir. 1972) (the “continued existence” of arrest records of individuals whose criminal charges had been dismissed “may seriously and unjustifiably serve to impair fundamental rights of the persons to whom they relate”)**  
+- **Wilson v. Webster, 467 F.2d 1282 (9th Cir. 1972)**  
   short: `Wilson` -- 1 occurrence(s)
 - **Zadvydas v. Davis, 533 U.S. 678 (2001)**  
   short: `Zadvydas` -- 2 occurrence(s)
@@ -210,12 +210,12 @@
 
 These long cites look wrong: a leading phrase was dropped or a lead-in picked up (starts mid-name), the cite starts with a date / page fragment or a bare reporter, or no party pattern ("v.", "In re", ...) appears at all. Verify against the source and fix by hand if needed.
 
-- **245 F.3d 1054, 1057 (9th Cir. 2001)**  (short: `245 F.3d 1054`)
-- **291 F.3d 594, 599 (9th Cir. 2002)**  (short: `291 F.3d 594`)
+- **245 F.3d 1054 (9th Cir. 2001)**  (short: `245 F.3d 1054 (9th Cir. 2001)`)
+- **291 F.3d 594 (9th Cir. 2002)**  (short: `291 F.3d 594 (9th Cir. 2002)`)
 - **A. A. R. P. v. Trump, 605 U.S. 91 (2025)**  (short: `P.`)
 - **Astoria Fed. Sav. & Loan, 501 U.S. 104 (1991)**  (short: `Astoria Fed. Sav. & Loan`)
 - **United States ex rel., 263 U.S. 149 (1923)**  (short: `United States ex rel.`)
-- **United States. Gerstein v. Pugh, 420 U.S. 103, 111-113 (1975) (finding unconstitutional practice of holding a person in custody incident to arrest for 30 days or more)**  (short: `Gerstein`)
+- **United States. Gerstein v. Pugh, 420 U.S. 103 (1975)**  (short: `Gerstein`)
 
 ## Short-form resolutions (verify)
 
@@ -244,14 +244,14 @@ Every Id./supra/short-case citation, in document order, with the parent authorit
 - `IdCitation` 'Id.' -> Preiser v. Rodriguez, 411 U.S. 475 (1973)
 - `ShortCaseCitation` '394 U.S. at 292' -> Harris v. Nelson, 394 U.S. 286 (1969)
 - `IdCitation` 'Id.' -> Harris v. Nelson, 394 U.S. 286 (1969)
-- `IdCitation` 'Id.' -> United States. Gerstein v. Pugh, 420 U.S. 103, 111-113 (1975) (finding unconstitutional practice of holding a person in custody incident to arrest for 30 days or more)
-- `ShortCaseCitation` '420 U.S. at 115' -> United States. Gerstein v. Pugh, 420 U.S. 103, 111-113 (1975) (finding unconstitutional practice of holding a person in custody incident to arrest for 30 days or more)
-- `ShortCaseCitation` '500 U.S. at 55' -> County of Riverside v. McLaughlin, 500 U.S. 44, 54-55 (1991) (limiting constitutional periods of custody incident to arrest to no more than 48 hours)
-- `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44, 54-55 (1991) (limiting constitutional periods of custody incident to arrest to no more than 48 hours)
-- `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44, 54-55 (1991) (limiting constitutional periods of custody incident to arrest to no more than 48 hours)
-- `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44, 54-55 (1991) (limiting constitutional periods of custody incident to arrest to no more than 48 hours)
-- `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44, 54-55 (1991) (limiting constitutional periods of custody incident to arrest to no more than 48 hours)
-- `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44, 54-55 (1991) (limiting constitutional periods of custody incident to arrest to no more than 48 hours)
+- `IdCitation` 'Id.' -> United States. Gerstein v. Pugh, 420 U.S. 103 (1975)
+- `ShortCaseCitation` '420 U.S. at 115' -> United States. Gerstein v. Pugh, 420 U.S. 103 (1975)
+- `ShortCaseCitation` '500 U.S. at 55' -> County of Riverside v. McLaughlin, 500 U.S. 44 (1991)
+- `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44 (1991)
+- `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44 (1991)
+- `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44 (1991)
+- `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44 (1991)
+- `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44 (1991)
 - `IdCitation` 'Id.' -> 8 U.S.C. § 1357
 - `IdCitation` 'Id.' -> 8 U.S.C. § 1357
 - `ShortCaseCitation` '604 U.S. at 672' -> Trump v. J.G.G., 604 U.S. 670 (2025)

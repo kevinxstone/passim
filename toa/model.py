@@ -252,6 +252,57 @@ _LEADING_SIGNAL_RE = re.compile(
     re.IGNORECASE)
 
 
+# the court/year parenthetical that closes a citation: "(9th Cir. 2001)",
+# "(D.D.C. Dec. 2, 2025)", "(2025)". Anything after it is a parenthetical
+# about the case, not part of the citation, and a table entry stops before it.
+_COURT_YEAR_PAREN_RE = re.compile(r"\([^()]*\b(?:1[6-9]|20)\d{2}\)")
+
+
+# "<vol> <Reporter> <page>, <pin>" where the pin is followed by "," or "(":
+# the reporter token is 1-4 words of letters/periods ("U.S.", "F. Supp. 3d",
+# "S. Ct.", "Cal. App. 4th", "WL"), the pin a page, a range, or "497 & n.40"
+_POSITIONAL_PINCITE_RE = re.compile(
+    r"(\b\d+\s+(?:[A-Z][A-Za-z0-9.]*\s+){1,4}\*?\d+)"
+    r",\s*\*?\d+(?:\s*[-–]\s*\d+)?(?:\s*&?\s*n\.\s*\d+)?"
+    r"(?=\s*[,(])")
+
+
+def _trim_to_citation(normalized: str, anchor) -> str:
+    """Cut a verbatim span down to the citation proper, the way a table entry
+    reads: drop the pincite after the reporter page and everything after the
+    court/year parenthetical. "A. A. R. P. v. Trump, 605 U.S. 91, 96-98 (2025)
+    (applying the voluntary cessation doctrine ...)" becomes "A. A. R. P. v.
+    Trump, 605 U.S. 91 (2025)", which is what the hand-built original tables
+    (L20). Parallel cites between the page and the year survive."""
+    pin = (getattr(anchor.metadata, "pin_cite", None) or "").strip()
+    pin = re.sub(r"^at\s+", "", pin)
+    if pin:
+        normalized = re.sub(
+            r",\s*(?:at\s+)?(?:pp?\.\s*)?" + re.escape(pin) + r"(?=\s*[,(]|\s*$)",
+            "", normalized, count=1)
+    reporter_cite = " ".join(anchor.matched_text().split())
+    i = normalized.find(reporter_cite)
+    if i >= 0:
+        # positional fallback, applied after EVERY reporter cite in the span:
+        # a bare page / page range / "497 & n.40" right after a reporter page
+        # and followed by another cite or the year paren is a pincite whatever
+        # the metadata says. Needed for a parallel cite, where the merge keeps
+        # the S. Ct. anchor and only the U.S. anchor knew about ", 481" (L20).
+        # ", 92 S. Ct." is not touched: a letter follows the number.
+        normalized = _POSITIONAL_PINCITE_RE.sub(r"\1", normalized)
+        i = normalized.find(reporter_cite)
+        after = i + len(reporter_cite)
+        m = _COURT_YEAR_PAREN_RE.search(normalized, after)
+        if m:
+            return normalized[:m.end()]
+        # the span stopped before the year (eyecite ends a parallel cite's
+        # first span at its pincite): a table entry still carries the year
+        year = getattr(anchor.metadata, "year", None)
+        if year and f"({year})" not in normalized:
+            normalized = normalized.rstrip(",. ") + f" ({year})"
+    return normalized
+
+
 def verbatim_long_cite(anchor, full_text: str, toa_region=None):
     """Verbatim anchor text via full_span(), whitespace-normalized.
 
@@ -291,6 +342,10 @@ def verbatim_long_cite(anchor, full_text: str, toa_region=None):
         return None
     if len(normalized) < len(reporter_cite):
         return None
+    # trim first: when eyecite's span runs on into the NEXT citation, cutting
+    # at this citation's own court/year parenthetical removes the run-on; the
+    # guard below then only fires when the run-on survived the cut
+    normalized = _trim_to_citation(normalized, anchor)
     if normalized.count(" v. ") > 1:
         return None
     return normalized

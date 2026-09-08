@@ -475,3 +475,56 @@ signal word eyecite had folded into the span — "and Arce v. United States",
 "and United States v. Booker". `verbatim_long_cite` now strips a leading
 and / but / see (also) / cf. / accord / compare / citing / quoting / of. Not
 "in" (it would take "In re Primus") and not "or" (Oregon's "Or.").
+
+
+## L20. Match the hand-built table's shape, not just its contents (2026-09-08)
+
+The operator compared the built table against the brief's original, hand-built
+one. Every entry was there; the table still looked wrong. Four differences, and
+the last one is the reason the first three had not been noticed:
+
+1. **Entry text.** Ours carried the pincite and the trailing parenthetical --
+   "A. A. R. P. v. Trump, 605 U.S. 91, 96-98 (2025) (applying the voluntary
+   cessation doctrine and finding ...)" ran to three lines; the original reads
+   "A. A. R. P. v. Trump, 605 U.S. 91 (2025)". `verbatim_long_cite` now trims to
+   the citation proper: the pincite goes (eyecite's metadata first, then a
+   positional rule after *every* reporter cite in the span, because on a
+   parallel cite the merge keeps the S. Ct. anchor and only the U.S. anchor knew
+   about ", 481"), and the entry ends at the court/year parenthetical. The
+   reporter token must admit digits -- "F.3d", "Cal.5th", "P2d" -- or only
+   "U.S." and "S. Ct." ever match.
+2. **Italic case names.** Word's own Mark Citation splits the field code into
+   runs and puts `<w:i/>` on the name; with no `\f` switch, Word carries that
+   into the entry. Ours was one plain run, so every name came out roman.
+   `ta_field_complex` now writes the name as its own italic run. Consequence:
+   every reader of a field code -- the strip, `verify_marked`, the test helper --
+   must reassemble instrText from begin to end. Word's own marks already
+   required that; we had been reading fragments and getting away with it.
+3. **The field paragraph and the spacing.** The original keeps two blank
+   paragraphs between the heading and the table and one after it, and its TOA
+   fields sit in `toa heading` paragraphs. Block deletion had swept the blanks
+   away with the table. `_delete_between` now keeps the leading and trailing
+   blank paragraphs, the fields land after the leading ones, and they carry
+   `pStyle=TOAHeading`. The heading check in `verify_marked` walks up past
+   those blanks.
+4. **Nothing looked at the built table's *appearance*.** `verify_in_word` reads
+   entry text and counts. The comparison that caught all of this was reading the
+   built paragraphs' style, first-word italics and text out of a saved copy and
+   setting them beside the original's cached result. Word refuses `save as` into
+   a folder it has not been granted (a sandbox sheet, then a timeout); `save`
+   in place on a copy of the marked file works.
+
+Also learned: Word writes `\l` only on an authority's first mark and `\s` alone
+on the rest, so "every mark has a `\l`" is not an invariant; "every mark has a
+`\s`, and every `\s` is defined by some `\l`" is, and it flags real defects in
+hand-marked briefs (two short cites in the client's original were never given a
+long form).
+
+Verified: the built table from the clean copy matches the original row for row
+in style, italics and text; the tracked real-brief output still builds 84
+entries. Residual: three bare reporter cites sort to the top of ours. Two are nameless
+in the brief itself ("ECF 100 at 36, citing 245 F.3d 1054, 1057"), and the
+paralegal left them out of the table; the third is J.E.F.M. v. Lynch, named
+one sentence before its cite across "ECF 100 at 32, citing", which eyecite
+cannot bridge. One party name the paralegal abbreviated ("U.S..") we keep in
+full, as the brief has it.

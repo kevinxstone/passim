@@ -152,13 +152,38 @@ def _clear_paragraph_keep_props(p):
             p.remove(child)
 
 
-def _delete_between(body, first, last, audit) -> None:
+def _is_blank_paragraph(el) -> bool:
+    """A paragraph with no text, no field, and no section break -- spacing."""
+    if el.tag != _W_P:
+        return False
+    ppr = el.find(_W_PPR)
+    if ppr is not None and ppr.find(_W_SECTPR) is not None:
+        return False
+    if el.find(".//" + qn("w:instrText")) is not None or el.find(".//" + qn("w:fldSimple")) is not None:
+        return False
+    return not "".join(t.text or "" for t in el.iter(qn("w:t"))).strip()
+
+
+def _delete_between(body, first, last, audit):
     """Remove the block-level children strictly between `first` and `last`
     (paragraphs and tables), emptying instead of removing any paragraph that
-    carries a section break."""
+    carries a section break -- EXCEPT the blank paragraphs that lead and
+    trail the printed table, which are the author's spacing between the
+    heading and the table and between the table and the body, and are kept
+    (L20). Returns the element the live fields should be inserted after: the
+    last leading blank, or `first` when there is none.
+    """
     children = list(body)
     i, j = children.index(first), children.index(last)
-    for el in children[i + 1:j]:
+    inner = children[i + 1:j]
+    lead = 0
+    while lead < len(inner) and _is_blank_paragraph(inner[lead]):
+        lead += 1
+    trail = 0
+    while trail < len(inner) - lead and _is_blank_paragraph(inner[-1 - trail]):
+        trail += 1
+    audit["toa_spacing_kept"] = (lead, trail)
+    for el in inner[lead:len(inner) - trail]:
         if el.tag == _W_P:
             ppr = el.find(_W_PPR)
             if ppr is not None and ppr.find(_W_SECTPR) is not None:
@@ -170,6 +195,7 @@ def _delete_between(body, first, last, audit) -> None:
         elif el.tag == _W_TBL:
             body.remove(el)
             audit["toa_deleted_blocks"] += 1
+    return inner[lead - 1] if lead else first
 
 
 _W_R = qn("w:r")
@@ -319,6 +345,15 @@ def _insert_toa_fields(after_elem, authorities, audit) -> None:
     anchor = after_elem
     for label in present:
         new_p = OxmlElement("w:p")
+        # the paragraph Word's own Insert Table of Authorities uses for the
+        # field: the built-in "toa heading" style, so the category line above
+        # each table sits where the author's would (L20). A document without
+        # the style falls back to Normal harmlessly.
+        ppr = OxmlElement("w:pPr")
+        ps = OxmlElement("w:pStyle")
+        ps.set(qn("w:val"), "TOAHeading")
+        ppr.append(ps)
+        new_p.append(ppr)
         anchor.addnext(new_p)
         append_runs_to_paragraph(
             _ParaShim(new_p),
@@ -351,15 +386,16 @@ def _replace_printed_toa(doc, authorities, locator, toa_region, audit,
         # heading text lives outside the body (a footnote?) -- treat as absent
         return _replace_printed_toa(doc, authorities, locator, None, audit)
 
+    insert_after = head_entry["p"]
     if end_block is not None and end_block is not head_block:
-        _delete_between(body, head_block, end_block, audit)
+        insert_after = _delete_between(body, head_block, end_block, audit)
         # only safe once the body is known to start in a LATER block -- when
         # the heading and the body's first heading share a paragraph, the tail
         # of that paragraph is body text, not printed table
         if full_text is not None:
             _trim_heading_paragraph(head_entry["p"], toa_region, audit,
                                     locator, full_text)
-    _insert_toa_fields(head_entry["p"], authorities, audit)
+    _insert_toa_fields(insert_after, authorities, audit)
     audit["toa_heading_found"] = True
 
 
@@ -389,6 +425,7 @@ def mark_document(doc, authorities, run_index, toa_region, full_text=None,
         "toa_categories": [],
         "toa_deleted_blocks": 0,
         "toa_section_breaks_kept": 0,
+        "toa_spacing_kept": (0, 0),    # blank paragraphs kept before / after the table
         "toa_heading_trimmed": False,  # printed-table text shared the heading's
                                        # paragraph and was cut off it
         "_stamped_categories": set(),  # categories that received >= 1 mark

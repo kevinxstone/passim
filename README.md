@@ -28,10 +28,13 @@ the table with page numbers, dot leaders, and automatic *passim*.
    **California** codes and regulations (`Lab. Code § 3600`, `8 CCR § 3205`), and
    **sentencing guidelines** (`USSG §2D1.1`). Freeform authorities (books,
    dictionaries, settlements) are supplied via a manual-add sidecar (`--additional`).
-4. **Mark for Word** — each occurrence gets a `TA` field spliced into the run, as
-   a bare complex field shaped exactly like Word's own Mark Citation output (the
-   run's formatting is preserved); one `TOA` field per category that actually
-   received a mark is inserted where the brief's existing printed TOA was. The printed table's
+4. **Mark for Word** — each occurrence gets a `TA` field spliced into the run,
+   shaped exactly like Word's own Mark Citation output: a bare complex field with
+   the case name in its own italic run, so the built entry shows the name in
+   italics. Entries read like a hand-built table — the citation proper, without
+   pincites or parentheticals. One `TOA` field per category that actually received
+   a mark is inserted where the brief's existing printed TOA was, in a
+   `toa heading` paragraph, with the author's blank spacing around the table kept. The printed table's
    paragraphs are removed, a paragraph carrying a section break is emptied but kept
    so front-matter page numbering survives, and a table of contents is never touched
    (nor do citations that appear in TOC lines get marked). If no `TABLE OF

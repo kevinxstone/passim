@@ -35,9 +35,9 @@
   short: `B.D.A.A.` -- 2 occurrence(s)
 - **Barham v. Ramsey, 434 F.3d 565 (D.C. Cir. 2006)**  
   short: `Barham` -- 2 occurrence(s)
-- **Bennett v. Spear, 520 U.S. 154, 178 (1997)**  
+- **Bennett v. Spear, 520 U.S. 154 (1997)**  
   short: `Bennett` -- 2 occurrence(s)
-- **Castanon-Nava v. U.S. Dep’t Homeland Security, 161 F.4th 1048, 1060 (7th Cir. Dec. 11, 2025)**  
+- **Castanon-Nava v. U.S. Dep’t Homeland Security, 161 F.4th 1048 (7th Cir. Dec. 11, 2025)**  
   short: `Castanon-Nava` -- 1 occurrence(s)
 - **Castañon Nava v. Dep't of Homeland Sec., 2025 WL 2842146 (N.D. Ill. Oct. 7, 2025)**  
   short: `Castañon Nava` -- 3 occurrence(s)
@@ -55,7 +55,7 @@
   short: `Drakes Bay Oyster Co.` -- 2 occurrence(s)
 - **E. Bay Sanctuary Covenant v. Biden, 993 F.3d 640 (9th Cir. 2021)**  
   short: `E. Bay Sanctuary Covenant` -- 3 occurrence(s)
-- **Elrod v. Burns, 427 U.S. 347, 373 (1976)**  
+- **Elrod v. Burns, 427 U.S. 347 (1976)**  
   short: `Elrod` -- 2 occurrence(s)
 - **Escobar Molina v. U.S. Dep’t Homeland Security, -- F. Supp. 3d --, 2025 WL 3465518**  
   short: `Escobar Molina` -- 20 occurrence(s)
@@ -73,7 +73,7 @@
   short: `M-L-G-G-` -- 2 occurrence(s)
 - **Melendres v. Arpaio, 695 F.3d 990 (9th Cir. 2012)**  
   short: `Melendres` -- 3 occurrence(s)
-- **Moreno Galvez v. Cuccinelli, 492 F. Supp. 3d 1169, 1181**  
+- **Moreno Galvez v. Cuccinelli, 492 F. Supp. 3d 1169**  
   short: `Moreno Galvez` -- 1 occurrence(s)
 - **Moreno Galvez v. Jaddou, 52 F.4th 821 (9th Cir. 2022)**  
   short: `Moreno Galvez` -- 1 occurrence(s)
@@ -147,7 +147,7 @@
 
 Same case collapsed into one TOA row -- pincites (different pages), parallel reporters, exact-WL duplicates, or a docket-number cite of a case that also has a reporter cite. Dropped rows' occurrences fold into the kept row.
 
-- kept **Bennett v. Spear, 520 U.S. 154, 178 (1997)** — dropped duplicate(s): 178
+- kept **Bennett v. Spear, 520 U.S. 154 (1997)** — dropped duplicate(s): 178
 
 ## Suspicious case names (verify/fix manually)
 

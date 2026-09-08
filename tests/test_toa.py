@@ -53,7 +53,9 @@ W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 # --------------------------------------------------------------------------
 def _ta_instrs(doc) -> list[str]:
     """Every TA field code in the document (body + footnotes + endnotes), in
-    either encoding: a w:fldSimple's w:instr, or a complex field's instrText.
+    either encoding: a w:fldSimple's w:instr, or a complex field's code
+    reassembled from its instrText runs begin to end (the case name is its
+    own italic run, so a single instrText is only a fragment).
 
     Notes are included because marks stamped into a footnote are indexed by
     the body's TOA (LEARNINGS L4) and so must survive the round trip too --
@@ -66,10 +68,22 @@ def _ta_instrs(doc) -> list[str]:
         for fs in root.iter(qn("w:fldSimple")):
             if " TA " in (fs.get(qn("w:instr")) or ""):
                 out.append(fs.get(qn("w:instr")))
-        # complex: one instrText per mark (we write the whole code in one run)
-        for it in root.iter(qn("w:instrText")):
-            if " TA " in (it.text or ""):
-                out.append(it.text)
+        stack = []
+        for r in root.iter(qn("w:r")):
+            fc = r.find(qn("w:fldChar"))
+            kind = fc.get(qn("w:fldCharType")) if fc is not None else None
+            if kind == "begin":
+                stack.append([])
+            if stack:
+                it = r.find(qn("w:instrText"))
+                if it is not None and it.text:
+                    stack[-1].append(it.text)
+            if kind == "end" and stack:
+                parts = stack.pop()
+                if stack:
+                    stack[-1].extend(parts)
+                elif " TA " in "".join(parts):
+                    out.append("".join(parts))
     return out
 
 
@@ -1002,8 +1016,7 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
       "marks": 109, "crossrun": 60, "skipped": 13,
       "categories": ["Cases", "Constitutional Provisions"],
       "flags": {"strip_existing": True},   # ships hand-marked (49 complex TA)
-      "gaps": "one body cite keeps a leading 'of' ('of United States v. "
-              "Sampson'); Whittlesey is anchored on a name-only short form. "
+      "gaps": "Whittlesey is anchored on a name-only short form. "
               "The Const cite under CONSTITUTIONAL PROVISION INVOLVED is now "
               "body (L16 follow-up) and earns its section"}),
 ])
@@ -1436,25 +1449,33 @@ def test_verify_marked_flags_a_stale_word_lock_file(tmp_path, capsys):
 # --------------------------------------------------------------------------
 # TA mark encoding follows the document's compatibility mode (L14)
 # --------------------------------------------------------------------------
-def test_complex_ta_field_is_three_bare_runs_with_one_code():
-    """Word's own shape for Mark Citation: begin / instrText / end, and NO rPr.
-    A <w:vanish/> on these runs makes Word skip the mark when building the
-    table -- the real cause behind L1 (LEARNINGS L15). Guard it."""
+def test_complex_ta_field_matches_words_own_shape():
+    """Word's Mark Citation output: begin / code runs / end, the case name in
+    its own italic run so the built entry shows it in italics (L20), and no
+    rPr anywhere else -- a <w:vanish/> on a code run makes Word skip the mark
+    (L15). Statutes get one plain code run: no italics."""
+    from toa.fields import field_code
     runs = ta_field_complex("Arizona v. United States, 567 U.S. 387 (2012)", "Arizona", 1)
-    assert [r.find(qn("w:fldChar")) is not None for r in runs] == [True, False, True]
+    assert len(runs) == 5
     assert runs[0].find(qn("w:fldChar")).get(qn("w:fldCharType")) == "begin"
-    assert runs[2].find(qn("w:fldChar")).get(qn("w:fldCharType")) == "end"
-    code = runs[1].find(qn("w:instrText")).text
-    assert code == ' TA \\l "Arizona v. United States, 567 U.S. 387 (2012)" \\s "Arizona" \\c 1 '
-    assert all(r.find(qn("w:rPr")) is None for r in runs), (
-        "field-code runs must carry no rPr -- vanish there kills indexing (L15)")
+    assert runs[-1].find(qn("w:fldChar")).get(qn("w:fldCharType")) == "end"
+    assert field_code(runs) == ' TA \\l "Arizona v. United States, 567 U.S. 387 (2012)" \\s "Arizona" \\c 1 '
+    italic = [r for r in runs if r.find(qn("w:rPr")) is not None]
+    assert len(italic) == 1
+    assert italic[0].find(qn("w:instrText")).text == "Arizona v. United States"
+    assert italic[0].find(qn("w:rPr")).find(qn("w:i")) is not None
+    assert not any(r.find(qn("w:rPr")) is not None and r.find(qn("w:rPr")).find(qn("w:vanish")) is not None
+                   for r in runs)
+    statute = ta_field_complex("8 U.S.C. § 1252", "8 U.S.C. § 1252", 2)
+    assert len(statute) == 3 and all(r.find(qn("w:rPr")) is None for r in statute)
 
 
 def test_ta_field_dispatches_on_encoding():
     simple = ta_field("A v. B, 1 U.S. 1 (2000)", "A", 1, "simple")
     assert len(simple) == 1 and simple[0].tag == qn("w:fldSimple")
     cx = ta_field("A v. B, 1 U.S. 1 (2000)", "A", 1, "complex")
-    assert len(cx) == 3 and all(r.tag == qn("w:r") for r in cx)
+    assert len(cx) == 5 and all(r.tag == qn("w:r") for r in cx)   # name is its own italic run
+    assert len(ta_field("8 U.S.C. § 1252", "8 U.S.C. § 1252", 2, "complex")) == 3
     with pytest.raises(ValueError):
         ta_field("A v. B, 1 U.S. 1 (2000)", "A", 1, "ruby")
 
@@ -1491,8 +1512,8 @@ def test_complex_encoding_marks_round_trip_and_balance(tmp_path):
         depth += {"begin": 1, "end": -1}.get(k, 0); assert depth >= 0
     assert not list(x for x in re.element.body.iter(qn("w:fldSimple")) if " TA " in (x.get(qn("w:instr")) or ""))
     for it in re.element.body.iter(qn("w:instrText")):
-        if " TA " in (it.text or ""):
-            assert it.getparent().find(qn("w:rPr")) is None, "TA code run must not be hidden (L15)"
+        rpr = it.getparent().find(qn("w:rPr"))
+        assert rpr is None or rpr.find(qn("w:vanish")) is None, "TA code run must not be hidden (L15)"
 
 
 # --------------------------------------------------------------------------
@@ -1770,3 +1791,93 @@ def test_heading_split_across_runs_with_trailing_table_text():
     audit = mark_document(doc, result.authorities, run_index, region, full_text)
     assert doc.paragraphs[0].text.strip() == "TABLE OF AUTHORITIES"
     assert audit["toa_heading_trimmed"] is True
+
+
+# --------------------------------------------------------------------------
+# entries read like a hand-built table (L20)
+# --------------------------------------------------------------------------
+def test_long_cite_is_trimmed_to_the_citation_proper():
+    """A table entry stops after the court/year parenthetical and carries no
+    pincite: what the client's hand-built original shows, against our
+    three-line "A. A. R. P. v. Trump, 605 U.S. 91, 96-98 (2025) (applying
+    the voluntary cessation doctrine ...)"."""
+    text = ("The Court held otherwise. See A. A. R. P. v. Trump, 605 U.S. 91, 96-98 "
+            "(2025) (applying the doctrine). That rule is old. See Morrissey v. "
+            "Brewer, 408 U.S. 471, 481, 92 S. Ct. 2593 (1972). The district court "
+            "agreed. See Escobar Molina v. DHS, 2025 WL 3465518, at *31 (D.D.C. "
+            "Dec. 2, 2025) (cleaned up). So did the Ninth Circuit. See Dreier v. "
+            "United States, 106 F.3d 844, 847 (9th Cir. 1996) (quotation marks "
+            "omitted).")
+    longs = {a.long_cite for a in build_authorities(text).authorities}
+    assert "A. A. R. P. v. Trump, 605 U.S. 91 (2025)" in longs
+    assert "Morrissey v. Brewer, 408 U.S. 471, 92 S. Ct. 2593 (1972)" in longs   # parallel kept
+    assert "Escobar Molina v. DHS, 2025 WL 3465518 (D.D.C. Dec. 2, 2025)" in longs
+    assert "Dreier v. United States, 106 F.3d 844 (9th Cir. 1996)" in longs
+    assert not any("(applying" in l or "quotation marks" in l or "cleaned up" in l for l in longs)
+
+
+def test_toa_field_paragraphs_use_the_toa_heading_style():
+    doc, _toc = _front_matter_doc()
+    full_text, run_index = extract_runs(doc)
+    region = find_toa_region(full_text)
+    result = build_authorities(full_text, toa_region=region)
+    mark_document(doc, result.authorities, run_index, region, full_text)
+    # assert what we WROTE: python-docx's template has no TOAHeading style, so
+    # resolving it here would report the Normal fallback (Word does the same,
+    # harmlessly, in a document without the style)
+    for p in doc.paragraphs:
+        if PLACEHOLDER in p.text:
+            ps = p._p.find(qn("w:pPr")).find(qn("w:pStyle"))
+            assert ps is not None and ps.get(qn("w:val")) == "TOAHeading"
+
+
+def test_ta_instrs_reassembles_words_own_split_marks():
+    """Word splits a hand mark's code across several runs; the helper (and
+    verify_marked) must read the whole code, not the first fragment."""
+    doc = Document(str(ROOT / "input" / "mjma-response.docx"))
+    codes = _ta_instrs(doc)
+    # one code per FIELD (begin..end), the same count strip_existing_ta_marks
+    # removes -- not per instrText fragment, of which there are more
+    assert len(codes) == strip_existing_ta_marks(Document(str(ROOT / "input" / "mjma-response.docx"))) == 129
+    assert all(code.lstrip().startswith("TA ") for code in codes)
+    assert sum('\\l "' in c and '\\s "' in c for c in codes) >= 70, "codes must be whole, not fragments"
+
+
+def test_parallel_cite_row_drops_the_pincite_the_merge_never_saw():
+    """The parallel merge keeps the fullest row, whose anchor is the second
+    reporter; only the first reporter's metadata knew about ", 481". The
+    positional fallback removes it; ", 92 S. Ct." is not a pincite."""
+    text = "That rule is old. See Morrissey v. Brewer, 408 U.S. 471, 481, 92 S. Ct. 2593 (1972)."
+    rows = [a.long_cite for a in build_authorities(text).authorities if "Morrissey" in a.long_cite]
+    assert rows == ["Morrissey v. Brewer, 408 U.S. 471, 92 S. Ct. 2593 (1972)"]
+    text = "See Bufkin v. Collins, 604 U.S. 369, 372-73 (2025)."
+    assert [a.long_cite for a in build_authorities(text).authorities] == ["Bufkin v. Collins, 604 U.S. 369 (2025)"]
+
+
+def test_blank_paragraphs_around_the_printed_table_are_kept():
+    """The author's spacing -- blank paragraphs between the heading and the
+    table and between the table and the body -- survives replacement; only
+    the table itself goes, and the live fields land after the leading
+    blanks, where the author's table began (L20)."""
+    doc = Document()
+    doc.add_paragraph("TABLE OF AUTHORITIES")
+    doc.add_paragraph("")                                    # leading blank
+    doc.add_paragraph("")
+    doc.add_paragraph("Cases")
+    doc.add_paragraph("Arizona v. United States, 567 U.S. 387 (2012) ..... 3")
+    doc.add_paragraph("")                                    # interior blank: goes
+    doc.add_paragraph("Bennett v. Spear, 520 U.S. 154 (1997) ..... 5")
+    doc.add_paragraph("")                                    # trailing blank
+    doc.add_paragraph("INTRODUCTION")
+    doc.add_paragraph("See Arizona v. United States, 567 U.S. 387 (2012); Bennett v. Spear, 520 U.S. 154 (1997).")
+    full_text, run_index = extract_runs(doc)
+    region = find_toa_region(full_text)
+    result = build_authorities(full_text, toa_region=region)
+    audit = mark_document(doc, result.authorities, run_index, region, full_text)
+    texts = [p.text for p in doc.paragraphs]
+    assert audit["toa_spacing_kept"] == (2, 1)
+    assert texts[:3] == ["TABLE OF AUTHORITIES", "", ""]
+    assert texts[3] == PLACEHOLDER                           # after the leading blanks
+    assert texts[texts.index("INTRODUCTION") - 1] == ""      # trailing blank kept
+    assert "Cases" not in texts and not any("....." in t for t in texts)
+    assert audit["toa_deleted_blocks"] == 4                  # Cases, 2 entries, interior blank

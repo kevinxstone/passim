@@ -55,8 +55,12 @@ def _heading_above_first_toa(z):
     root = etree.fromstring(z.read("word/document.xml"))
     for p in root.iter(W + "p"):
         if any(" TOA " in (it.text or "") for it in p.iter(W + "instrText")):
+            # walk up over the author's blank spacing paragraphs, which the
+            # tool now keeps between the heading and the table (L20)
             prev = p.getprevious()
-            while prev is not None and prev.tag != W + "p":
+            while prev is not None and (
+                    prev.tag != W + "p"
+                    or not "".join(t.text or "" for t in prev.iter(W + "t")).strip()):
                 prev = prev.getprevious()
             if prev is None:
                 return None
@@ -69,31 +73,61 @@ def verify(path):
     xml = _xml(z)
     marks = [html.unescape(m) for m in re.findall(r'<w:fldSimple[^>]*w:instr="([^"]*)"', xml)
              if " TA " in m]
-    instr = [html.unescape(t) for t in
-             re.findall(r"<w:instrText[^>]*>(.*?)</w:instrText>", xml, re.S)]
-    complex_codes = [t for t in instr if " TA " in t]
+    # complex fields: reassemble each code from begin to end. Word's own marks
+    # and ours both split the code across runs (the case name is its own italic
+    # run), so a per-instrText read sees only fragments.
+    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    complex_codes, hidden_ta, toa = [], 0, set()
+    for n in z.namelist():
+        if not n.endswith(PARTS):
+            continue
+        root = etree.fromstring(z.read(n))
+        stack = []
+        for r in root.iter(W + "r"):
+            fc = r.find(W + "fldChar")
+            kind = fc.get(W + "fldCharType") if fc is not None else None
+            if kind == "begin":
+                stack.append(([], []))
+            if stack:
+                runs, parts = stack[-1]
+                runs.append(r)
+                it = r.find(W + "instrText")
+                if it is not None and it.text:
+                    parts.append(it.text)
+            if kind == "end" and stack:
+                runs, parts = stack.pop()
+                code = "".join(parts)
+                if stack:
+                    stack[-1][1].extend(parts)
+                    continue
+                if " TA " in code:
+                    complex_codes.append(code)
+                    for x in runs:
+                        rpr = x.find(W + "rPr")
+                        if rpr is not None and rpr.find(W + "vanish") is not None:
+                            hidden_ta += 1
+                            break
+                elif " TOA " in code:
+                    m = re.search(r'\\c\s+"?(\d+)', code)
+                    if m:
+                        toa.add(m.group(1))
     complex_ta = len(complex_codes)
     codes = marks + complex_codes                    # every TA code, either encoding
-    toa = sorted({m.group(1) for t in instr if " TOA " in t
-                  for m in [re.search(r'\\c\s+"?(\d+)', t)] if m})
+    toa = sorted(toa)
+    # Word's own Mark Citation writes \l only on an authority's FIRST mark and
+    # \s alone on the later ones; we write both on every mark. The invariant
+    # that holds for both: every mark names a short cite, and every short cite
+    # is defined by at least one mark carrying the long cite.
     longs = [m.group(1) for i in codes for m in [re.search(r'\\l\s+"(.*?)"\s+\\s', i)] if m]
+    shorts = [m.group(1) for i in codes for m in [re.search(r'\\s\s+"(.*?)"', i)] if m]
+    defined = {m.group(1) for i in codes if "\\l" in i
+               for m in [re.search(r'\\s\s+"(.*?)"', i)] if m}
+    undefined = sorted(set(shorts) - defined)
     cats = [m.group(1) for i in codes for m in [re.search(r'\\c\s+"?(\d+)', i)] if m]
     settings = z.read("word/settings.xml").decode("utf8", "replace")
     m = re.search(r'compatibilityMode[^>]*w:val="(\d+)"', settings)
     compat = int(m.group(1)) if m else 0
     got_simple, got_complex = len(marks), complex_ta
-    # a TA field-code run marked hidden is silently NOT indexed by Word (L15)
-    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-    hidden_ta = 0
-    for n in z.namelist():
-        if not n.endswith(PARTS):
-            continue
-        root = etree.fromstring(z.read(n))
-        for it in root.iter(W + "instrText"):
-            if " TA " in (it.text or ""):
-                rpr = it.getparent().find(W + "rPr")
-                if rpr is not None and rpr.find(W + "vanish") is not None:
-                    hidden_ta += 1
     # the heading the reader sees above the built table. The Word check reads
     # the table bodies, not this line, so a heading trimmed to "TABLE OF"
     # shipped through three verified runs of the real brief (L19).
@@ -118,8 +152,10 @@ def verify(path):
         ("no long cite in two categories",
          not [l for l in set(longs) if len({c for l2, c in zip(longs, cats) if l2 == l}) > 1],
          "a long cite appears under two \\c values"),
-        ("every TA mark has a \\l long cite", len(longs) == len(codes),
-         f"{len(codes) - len(longs)} mark(s) missing \\l"),
+        ("every TA mark names a \\s short cite", len(shorts) == len(codes),
+         f"{len(codes) - len(shorts)} mark(s) missing \\s"),
+        ("every short cite is defined by a mark carrying \\l", not undefined,
+         f"no \\l anywhere for {undefined[:3]}"),
         # LEARNINGS L2: schema position matters, but presence is what we can check
         ("updateFields is set", "updateFields" in settings, "absent"),
         ("heading above the first TOA field reads TABLE OF AUTHORITIES", heading_ok,
