@@ -13,5 +13,14 @@
 </div>
 <p>The brief cites <b>{{ cited }}</b> authorities. If you want a table built
 from them, upload it again and choose <b>Build a table</b>.</p>
+{% if share %}
+<div class="share">
+  <b>Send this to someone</b>
+  <p>This link re-runs the same check on the same document and needs no
+  password. It stops working after two weeks.</p>
+  <input type="text" readonly value="{{ share }}"
+         onclick="this.select()" aria-label="Share link">
+</div>
+{% endif %}
 <p style="margin-top:1.5rem"><a href="{{ url_for('index') }}">Back</a></p>
 {% endblock %}

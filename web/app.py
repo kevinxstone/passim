@@ -279,6 +279,7 @@ def _process(data: bytes, name: str, mode: str):
         warnings=pf.warnings,
         audit=payload["audit"],
         ttl_min=RESULT_TTL // 60,
+        share=g.get("share_url"),
     )
 
 
@@ -358,7 +359,7 @@ def _review(src, name, pf):
         return render_template(
             "no_table.html", name=name,
             heading_found=region is not None,
-            cited=len(authorities)), 200
+            cited=len(authorities), share=g.get("share_url")), 200
 
     # everything sorted by where it appears, so a reader can work top to bottom
     for bucket in (rv.missing, rv.page_diffs):

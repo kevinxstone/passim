@@ -388,3 +388,16 @@ def test_the_server_will_not_fetch_its_own_network(authed):
         assert r.status_code == 400
         body = r.get_data(as_text=True)
         assert "private network" in body or "http and https" in body
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_every_result_reached_by_link_offers_a_share_link(authed, local_doc):
+    """A share link is the point of the URL form, so it must not depend on
+    which result page you happen to land on."""
+    for mode in ("review", "generate"):
+        page = authed.post("/mark", data={"url": local_doc, "mode": mode}
+                           ).get_data(as_text=True)
+        assert "/check?" in page and "sig=" in page, f"no share link in {mode}"
+    # an uploaded file has no URL to share, so it offers none
+    page = _upload_mode(authed, BRIEF, "b.docx", "review").get_data(as_text=True)
+    assert "Send this" not in page

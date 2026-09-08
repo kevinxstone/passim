@@ -32,6 +32,16 @@ updating fields.</div>
 {% endif %}
 {% for w in warnings %}<div class="warn">{{ w }}</div>{% endfor %}
 
+{% if share %}
+<div class="share">
+  <b>Send this to someone</b>
+  <p>This link re-runs the same check on the same document and needs no
+  password. It stops working after two weeks.</p>
+  <input type="text" readonly value="{{ share }}"
+         onclick="this.select()" aria-label="Share link">
+</div>
+{% endif %}
+
 <h2 id="entries">What will be in your table</h2>
 <div class="stats">
   {% for cat, items in by_category.items() %}
