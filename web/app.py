@@ -377,6 +377,7 @@ def _review(src, name, pf):
     return render_template("review.html", name=name, rv=rv,
                            entries=len(rv.entries),
                            warnings=pf.review_warnings,
+                           is_pdf=pf.is_pdf,
                            share=g.get("share_url"))
 
 

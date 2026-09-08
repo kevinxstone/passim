@@ -167,12 +167,22 @@ and the like.</p>
 {% endif %}
 
 <div class="next" style="margin-top:2rem">
-  <b>What this check does and does not do</b>
+  <b>How far to trust this</b>
   <ol>
     <li>It reads the table already in your document. It changes nothing and
         produces nothing to file.</li>
-    <li>Citation parsing is automated and imperfect. Treat every item above as
-        a place to look, and confirm it against the document yourself.</li>
+    {% if is_pdf %}
+    <li><b>This was a PDF, where the check is less reliable.</b> Extracting
+        text from a PDF breaks citations across lines and mixes in page
+        furniture. On our test set about one finding in seven was wrong on PDF
+        input, against none at all on Word files. <b>If you have the Word
+        original, check that instead.</b></li>
+    {% else %}
+    <li>On Word documents this check produced no incorrect finding across our
+        test set. That is a small set, not a guarantee.</li>
+    {% endif %}
+    <li>Every item above is a place to look, not a conclusion. Confirm it
+        against the document before acting on it.</li>
     <li>A citation the brief gives only by reporter, with no case name, is
         reported under its reporter.</li>
   </ol>

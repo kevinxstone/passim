@@ -197,6 +197,24 @@ The tool does two things with a brief, and the safer one is the default:
 The check is the one to hand to someone else. It cannot put a wrong citation
 in front of a court, because it does not produce a document.
 
+### How accurate is the check?
+
+Measured, not asserted. `tests/test_review_accuracy.py` verifies every finding
+by a different method than produced it -- searching the raw text for the
+citation rather than key-matching -- and fails if the rate rises.
+
+| Input | False findings |
+|---|---|
+| Word documents | **0** of 15 |
+| PDF text | 18 of 107 |
+| Corpus overall | **14.8%** |
+
+It was 40.6% before L25. The residue is entirely in PDF extraction, where line
+breaks land inside citations and page furniture interleaves, and the review
+page says so when the input was a PDF. Ceilings are per-document as well as
+corpus-wide, so a change that trades one document's accuracy for another's
+still fails.
+
 **A PDF can be checked but not built.** Building means writing Word field codes
 into the document; a PDF is a finished page image with nowhere to put them.
 PDF text is read with `pdfplumber`, chosen over the alternatives by measuring

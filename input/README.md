@@ -131,12 +131,17 @@ Bella v. Aurora Air, Inc.,
       279 Or 13, 17-18, 566 P2d 489 (1977)          9, 14
 ```
 
-eyecite anchors on the reporter cite, the name is on the previous line, and the
-guard blocks the recovery — so the row is tabled as `566 P2d 489 (1977)` with no
-name. That is 14 of 17 rows on `or-coa-knox`, against 7 cases in its printed table.
-This is the largest open name-fidelity gap in the tool, and it is Oregon-shaped:
-closing it means finding a line-break-tolerant boundary rule that still keeps page
-furniture out (see `LEARNINGS.md` L8 for why the guard exists).
+This was the largest name-fidelity gap in the tool, and it was Oregon-shaped.
+**Closed in L25.** Two causes, neither of them the one the note above assumed:
+this table aligns its page column with spaces rather than dot leaders, so no
+entry boundary was found at all and every row snapped back to the heading; and
+the name-recovery guard refused to cross any line break, which is the normal
+shape of an Oregon entry. Four-or-more spaces now count as a leader inside the
+printed-TOA region, and a wrapped name may cross up to two line breaks provided
+no digit intervenes -- the digit test is what actually keeps a neighbouring
+entry out (see `LEARNINGS.md` L8 for why the guard exists, and L25 for what
+replaced it). Named cases on `or-coa-knox` went from 3 of 22 to 11, matched
+rows from 7 to 17, and its false findings from 10 to none.
 
 The two brief collections in the Oregon Digital Collection hold **4,450** Supreme Court
 and **41,824** Court of Appeals briefs, all public PDFs, if more Oregon material is

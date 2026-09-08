@@ -454,3 +454,23 @@ def test_the_forwarded_scheme_is_ignored_when_not_deployed(monkeypatch):
     c.post("/login", data={"password": PASSWORD})
     c.get("/__sharetest2", headers={"X-Forwarded-Host": "evil.example.com"})
     assert "evil.example.com" not in seen["link"]
+
+
+@pytest.mark.skipif(not PDF.exists(), reason="corpus PDF not present")
+def test_a_pdf_review_says_it_is_the_less_reliable_input(authed):
+    """Someone checking a PDF should be told, on the page, that this is the
+    weaker path and that the Word original is better."""
+    # HTML wraps freely, so compare against collapsed whitespace: the reader
+    # sees one sentence however the template happens to be laid out
+    page = " ".join(_upload_mode(authed, PDF, "brief.pdf", "review")
+                    .get_data(as_text=True).split())
+    assert "less reliable" in page
+    assert "If you have the Word original, check that instead" in page
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_a_word_review_does_not_carry_the_pdf_caveat(authed):
+    page = " ".join(_upload_mode(authed, BRIEF, "brief.docx", "review")
+                    .get_data(as_text=True).split())
+    assert "less reliable" not in page
+    assert "no incorrect finding across our test set" in page

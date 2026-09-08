@@ -189,11 +189,18 @@ def extend_party_name(full_text: str, full_span_start: int) -> int:
 # ("-- F. Supp. 3d --, 2025 WL 3465518"), and CA5 entries carry in-entry
 # subsequent history ("rev'd en banc on other grounds, 123 F.3d 831 (5th Cir.
 # 1997)"). Matching any of those would cut the entry in half.
-# The leader is a tab or at least THREE dots (solid "....", spaced ". . .",
-# or the CA5 mix ".. . ."); two dots is what an abbreviation period plus one
-# leader dot looks like, and is not a leader.
+# The leader is a tab, at least THREE dots (solid "....", spaced ". . .", or
+# the CA5 mix ".. . ."), or a run of FOUR OR MORE spaces. Two dots is what an
+# abbreviation period plus one leader dot looks like, and is not a leader.
+#
+# The space form is how or-coa-knox aligns its page column -- no dots at all,
+# just padding -- and without it not one entry boundary was found in that
+# table, so every row snapped back to the heading and 19 of 22 authorities
+# lost their party names (L25). Four spaces because prose does not contain
+# them and a column does; the lookbehind keeps it off an indented line's
+# leading whitespace. Only ever applied inside the printed-TOA region.
 _TOA_ENTRY_TAIL = re.compile(
-    r"(?:\.(?:\s*\.){2,}|\t)[ \t]*"
+    r"(?:\.(?:\s*\.){2,}|\t|(?<=[)\d\w.,])[ ]{4,})[ \t]*"
     r"(?P<pages>passim|\d+(?:\s*[-–]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-–]\s*\d+)?)*)"
     r"[ \t]*\n")
 # the `pages` group is read by toa/review.py; snap_to_toa_entry only wants the
@@ -231,7 +238,20 @@ def _is_name_only(full_text: str, start: int, end: int) -> bool:
     repeated category headings) could be in the way.
     """
     between = full_text[start:end]
-    return "\n" not in between and not any(c.isdigit() for c in between)
+    if any(c.isdigit() for c in between):
+        return False
+    # A wrapped entry is the normal shape in Oregon tables, where the name sits
+    # on its own line and the citation is indented under it:
+    #
+    #     Bella v. Aurora Air, Inc.,
+    #           279 Or 13, 17-18, 566 P2d 489 (1977)        9, 14
+    #
+    # so refusing every line break cost 19 of 22 party names on or-coa-knox.
+    # Two breaks is a wrapped name plus the blank line tables put between rows;
+    # more than that means page furniture is in the way. The digit test above
+    # still does the real work -- a neighbouring entry, a page reference and a
+    # running header all carry digits (L25).
+    return between.count("\n") <= 2
 
 
 def snap_to_toa_entry(full_text: str, cite_start: int, toa_region):
@@ -700,27 +720,107 @@ def _unspace(offset: int, ins: list) -> int:
     return offset - bisect.bisect_left(ins, offset)
 
 
-def find_citations(full_text: str) -> list:
-    """eyecite's get_citations over `full_text`, with glued reporters repaired
-    on a copy and every span mapped back to the original text, so the
-    citations index the runs the document actually has. matched_text() keeps
-    the repaired form ("544 U.S. 74"); verbatim_long_cite then fails its
-    substring check for such a cite and the reconstructed form is used, which
-    prints the cite with its space."""
-    spaced, ins = _space_glued_reporters(full_text)
+# A citation broken across a line, which is what a PDF text extraction does to
+# roughly one citation in twenty: "Heckler v. Chaney, 470\nU.S. 821", "568
+# U.S.\n\n398", "Jean v. Nelson, 727\n\nF.2d 957". eyecite sees no citation
+# there at all, so the authority is never built -- and then its row in the
+# printed table is reported as never cited, which is the single largest source
+# of false findings on PDF input (L25).
+#
+# Repaired by writing a space over each newline, which is a SAME-LENGTH
+# substitution, so every offset in the document stays valid and nothing has to
+# be remapped.
+_BROKEN_VOL = re.compile(r"(\b\d{1,4})([ \t]*\n[ \t\n]*)(?=[A-Z][A-Za-z0-9.'’]*[ \t]+\d)")
+_BROKEN_PAGE = re.compile(
+    r"(\b\d{1,4}[ \t]+(?:[A-Z][A-Za-z0-9.'’]*|\d(?:d|th)\.?)"
+    r"(?:[ \t]+(?:[A-Z][A-Za-z0-9.'’]*|\d(?:d|th)\.?)){0,3})([ \t]*\n[ \t\n]*)(?=\d{1,5}\b)")
+
+
+def _break_spans(text: str, start: int):
+    """Whitespace runs inside a citation that should be a single space.
+
+    Yields (from, to) in `text` for the characters to DROP, keeping one space.
+    """
+    for pattern in (_BROKEN_VOL, _BROKEN_PAGE):
+        for m in pattern.finditer(text, start):
+            yield m.span(2)               # the whole run; one space replaces it
+
+
+def repair_line_breaks(text: str, start: int = 0):
+    """Rejoin citations split across lines.
+
+    Returns (repaired, removed) where `removed` is the sorted list of ORIGINAL
+    offsets that were dropped, so a span in the repaired text maps back with
+    `_reoffset`. Collapsing to a single space rather than writing spaces over
+    the newlines matters: eyecite will not match "715 F.3d  1127" with two
+    spaces any more than with a line break, so a same-length substitution
+    looks like a repair and fixes nothing.
+
+    Only from `start` onward, so the front matter is untouched -- the printed
+    table is recognised by its line shape and flattening it would destroy the
+    structure the entry parser reads.
+    """
+    cuts = sorted(_break_spans(text, start))
+    if not cuts:
+        return text, []
+    out, removed, last = [], [], 0
+    for a, b in cuts:
+        if a < last:                      # overlapping matches: keep the first
+            continue
+        out.append(text[last:a])
+        out.append(" ")                   # one space stands in for the run;
+        removed.extend(range(a + 1, b))   # position `a` survives, holding it
+        last = b
+    out.append(text[last:])
+    return "".join(out), removed
+
+
+def _reoffset(offset: int, removed: list) -> int:
+    """Repaired-text offset -> original offset."""
+    lo, hi = 0, len(removed)
+    while lo < hi:                        # how many removals precede it
+        mid = (lo + hi) // 2
+        if removed[mid] - mid <= offset:
+            lo = mid + 1
+        else:
+            hi = mid
+    return offset + lo
+
+
+def find_citations(full_text: str, *, body_start: int = 0) -> list:
+    """eyecite over `full_text`, with the two text defects a real brief carries
+    repaired first and every span mapped back so the citations index the
+    document as it actually is.
+
+    Repairs, in order:
+      1. citations split across a line ("715 F.3d\\n\\n1127") -- rejoined,
+         which SHORTENS the text, from `body_start` only;
+      2. a reporter glued to its page ("544 U.S.74") -- separated, which
+         LENGTHENS it (L21).
+
+    matched_text() reflects the repaired form, so verbatim_long_cite fails its
+    substring check for a repaired cite and the reconstructed form is used --
+    which prints the citation correctly rather than with the defect.
+    """
+    joined, removed = repair_line_breaks(full_text, body_start)
+    spaced, inserted = _space_glued_reporters(joined)
     cites = get_citations(spaced)
-    if not ins:
+    if not inserted and not removed:
         return cites
+
+    def back(offset: int) -> int:
+        return _reoffset(_unspace(offset, inserted), removed)
+
     for c in cites:
-        s, e = c.span()
-        fs, fe = c.full_span()        # read BEFORE span_start/end are set
-        c.span_start, c.span_end = _unspace(s, ins), _unspace(e, ins)
-        c.full_span_start, c.full_span_end = _unspace(fs, ins), _unspace(fe, ins)
+        s0, e0 = c.span()
+        fs, fe = c.full_span()            # read BEFORE span_start/end are set
+        c.span_start, c.span_end = back(s0), back(e0)
+        c.full_span_start, c.full_span_end = back(fs), back(fe)
         md = getattr(c, "metadata", None)
         for attr in ("pin_cite_span_start", "pin_cite_span_end"):
             v = getattr(md, attr, None) if md is not None else None
             if v is not None:
-                setattr(md, attr, _unspace(v, ins))
+                setattr(md, attr, back(v))
     return cites
 
 
@@ -738,7 +838,9 @@ def build_authorities(full_text: str,
     without it the printed table can supply an authority's long cite. It never
     changes which occurrences are collected, only which one is read for text.
     """
-    cites = find_citations(full_text)
+    cites = find_citations(
+        full_text,
+        body_start=toa_region.body_start if toa_region is not None else 0)
     resolved = resolve_citations(cites)
 
     built: list = []  # (Authority, anchor)

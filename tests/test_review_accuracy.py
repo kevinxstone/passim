@@ -1,0 +1,146 @@
+"""How often does the reviewer make a claim that is not true?
+
+A review is only worth sending to someone if its findings hold up. These tests
+verify findings by a DIFFERENT method from the one that produced them: each
+finding is checked by searching the raw text for the citation, rather than by
+the key-matching the reviewer uses. When the two methods disagree, the finding
+is wrong.
+
+Two failure modes, and they are not equally bad:
+
+  a FALSE MISSING says "you left this out of your table" when the row is
+  sitting there. It sends someone to fix nothing, and it is the finding most
+  likely to be believed, since it is the headline number.
+  a FALSE UNCITED says "this row is never cited" when the brief does cite it.
+  Acting on it would delete a row that belongs.
+
+The ceilings below are what the corpus currently achieves. They are upper
+bounds, not targets: a change that raises one is a regression even if every
+other test passes.
+"""
+import re
+import sys
+import warnings
+from pathlib import Path
+
+import pytest
+from docx import Document
+
+warnings.filterwarnings("ignore")
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from toa.extract import extract_runs, find_toa_region     # noqa: E402
+from toa.model import build_authorities                   # noqa: E402
+from toa.review import review                             # noqa: E402
+
+# An independent reader of citation-shaped text. Deliberately NOT
+# review.citation_keys: verifying a finding with the code that produced it
+# proves nothing.
+_REP = re.compile(r"\b(\d{1,4})\s+((?:[A-Z][A-Za-z0-9.'’&]*|\d(?:d|th|st|nd)\.?|&)"
+                  r"(?:\s+(?:[A-Z][A-Za-z0-9.'’&]*|\d(?:d|th|st|nd)\.?|&)){0,3}?)"
+                  r"\s+(\d{1,5})\b")
+_WL = re.compile(r"\b(\d{4})\s+WL\s+(\d+)\b")
+_LAW = re.compile(r"\b(\d+)\s+(U\.S\.C\.|C\.F\.R\.)\s*§*\s*(\d+[A-Za-z]?(?:\.\d+)?)", re.I)
+
+
+def _sigs(text: str) -> set:
+    t = " ".join(text.replace("’", "'").split())
+    out = set()
+    for m in _REP.finditer(t):
+        out.add(("c", m.group(1), re.sub(r"[^a-z0-9]", "", m.group(2).lower()),
+                 m.group(3)))
+    for m in _WL.finditer(t):
+        out.add(("w", m.group(1), m.group(2)))
+    for m in _LAW.finditer(t):
+        out.add(("l", m.group(1), m.group(2).upper().replace(" ", ""),
+                 m.group(3).lower()))
+    return out
+
+
+def _load(stem: str):
+    p = ROOT / "input" / stem
+    if (p.with_suffix(".docx")).exists():
+        text, _ = extract_runs(Document(str(p.with_suffix(".docx"))))
+    else:
+        text = p.with_suffix(".txt").read_text()
+    region = find_toa_region(text)
+    rv = review(text, build_authorities(text, toa_region=region).authorities, region)
+    return text, region, rv
+
+
+def _false(stem):
+    text, region, rv = _load(stem)
+    if not rv.has_table:
+        return None
+    table = _sigs(text[region.start:region.end])
+    body = _sigs(text[region.body_start:])
+    return {
+        "missing": len(rv.missing),
+        "false_missing": [f.cite for f in rv.missing if _sigs(f.cite) & table],
+        "uncited": len(rv.uncited),
+        "false_uncited": [f.cite for f in rv.uncited if _sigs(f.cite) & body],
+    }
+
+
+# Word documents are what the tool is aimed at, and what a firm actually has.
+WORD_DOCS = ["mjma-response", "kent-sample"]
+# PDF text extractions: line breaks land inside citations, page furniture
+# interleaves, and some citations simply do not survive. Held to a looser
+# standard, deliberately and visibly.
+PDF_DOCS = ["or-coa-knox", "clear-reply", "sg-urias", "dor-pcun-opp",
+            "brief", "ca-kuciemba", "ca5-criminal"]
+
+
+@pytest.mark.parametrize("stem", WORD_DOCS)
+def test_a_word_document_produces_no_false_findings_at_all(stem):
+    """The standard for the format the tool is built for. Any regression here
+    means someone is being sent to check something that is already correct."""
+    r = _false(stem)
+    if r is None:
+        pytest.skip(f"{stem} has no printed table")
+    assert r["false_missing"] == [], (
+        f"{stem}: reported as missing, but present in the table: "
+        f"{r['false_missing']}")
+    assert r["false_uncited"] == [], (
+        f"{stem}: reported as never cited, but cited in the body: "
+        f"{r['false_uncited']}")
+
+
+# Ceilings measured on the corpus. Upper bounds, never targets.
+PDF_CEILING = {
+    "or-coa-knox": (0, 0), "clear-reply": (2, 4), "sg-urias": (0, 2),
+    "dor-pcun-opp": (5, 2), "brief": (1, 0), "ca-kuciemba": (0, 0),
+    "ca5-criminal": (0, 2),
+}
+
+
+@pytest.mark.parametrize("stem", PDF_DOCS)
+def test_pdf_text_stays_within_its_measured_false_finding_ceiling(stem):
+    r = _false(stem)
+    if r is None:
+        pytest.skip(f"{stem} has no printed table")
+    max_missing, max_uncited = PDF_CEILING[stem]
+    assert len(r["false_missing"]) <= max_missing, (
+        f"{stem}: false 'missing' rose to {len(r['false_missing'])} "
+        f"(ceiling {max_missing}): {r['false_missing']}")
+    assert len(r["false_uncited"]) <= max_uncited, (
+        f"{stem}: false 'never cited' rose to {len(r['false_uncited'])} "
+        f"(ceiling {max_uncited}): {r['false_uncited']}")
+
+
+def test_the_corpus_wide_false_finding_rate_does_not_regress():
+    """One number for the whole corpus, so a change that trades one document's
+    accuracy for another's cannot slip through the per-document ceilings."""
+    findings = false = 0
+    for stem in WORD_DOCS + PDF_DOCS:
+        r = _false(stem)
+        if r is None:
+            continue
+        findings += r["missing"] + r["uncited"]
+        false += len(r["false_missing"]) + len(r["false_uncited"])
+    assert findings > 100, "corpus shrank; this measurement means little now"
+    rate = false / findings
+    assert rate <= 0.16, (
+        f"false-finding rate rose to {rate:.1%} ({false}/{findings}); "
+        f"it was 14.8% when this ceiling was set")

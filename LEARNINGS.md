@@ -656,3 +656,48 @@ second one does not have to be. What that design does NOT close -- a hostname
 that resolves differently between the check and the connection -- is written
 in the module docstring, because an unnamed residual risk reads as an
 overlooked one.
+
+
+## L25. Measuring the reviewer's false findings, and the three causes (2026-09-08)
+
+Asked whether a review could be trusted on someone else's document, the only
+honest answer was a number, and there wasn't one. Built a checker that
+verifies each finding by a DIFFERENT method than produced it -- searching the
+raw text for the citation rather than key-matching -- on the theory that
+verifying with the same code proves nothing. First measurement: **40.6% of
+findings were false** (69 of 170). A tool that is wrong two times in five is
+not something to send to a lawyer.
+
+Three causes, all fixed:
+
+1. **Parallel citations, keyed on the first only.** A row reading "Bella v.
+   Aurora Air, Inc., 279 Or 13, 566 P2d 489 (1977)" keyed on "279 Or 13", so a
+   body citation of "566 P2d 489" never matched it and the authority was
+   reported missing from a table it was sitting in. Ten of thirteen findings
+   on one Oregon brief. An authority now carries EVERY identity in its text
+   and matches on any intersection.
+2. **Citations split across a line.** PDF extraction breaks them anywhere:
+   "Heckler v. Chaney, 470\nU.S. 821", "568 U.S.\n\n398", "727\n\nF.2d 957".
+   eyecite sees no citation, the authority is never built, and its row is then
+   reported as never cited. Repaired before parsing, with spans mapped back so
+   they still index the real document. The first attempt wrote spaces over the
+   newlines to keep offsets stable -- but eyecite rejects "715 F.3d  1127" for
+   the same reason it rejects the line break, so a same-length substitution
+   looked like a fix and changed nothing. Collapsing properly means an offset
+   map, the same machinery the glued-reporter repair already needed.
+3. **Space-aligned page columns.** or-coa-knox aligns its page numbers with
+   padding rather than dot leaders, so not one entry boundary was found, every
+   row snapped back to the heading, and 19 of 22 authorities lost their party
+   names. Four or more spaces now count as a leader, inside the printed-TOA
+   region only.
+
+Result: **14.8%** corpus-wide, and **zero on Word documents** -- both Word
+briefs produce no false finding at all. The residue is entirely in PDF text
+extraction, which is now stated in the product rather than left for a user to
+discover.
+
+The measurement is a test now (`test_review_accuracy.py`), with per-document
+ceilings and one corpus-wide rate, because the thing that made this findable
+was having a number at all. Every existing baseline still passed while the
+reviewer was wrong two times in five: characterisation tests pin behaviour,
+and say nothing about whether the behaviour is correct.

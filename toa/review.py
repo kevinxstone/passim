@@ -51,6 +51,34 @@ _RULE_KEY = re.compile(
     r"(\d+(?:\.\d+)?(?:\([a-z0-9]+\))*)", re.I)
 
 
+def citation_keys(text: str) -> set:
+    """EVERY citation identity in `text`, not just the first.
+
+    A single authority routinely carries more than one: Oregon and California
+    print parallel cites ("279 Or 13, 566 P2d 489"), and a table row may give
+    subsequent history ("rev\u2019d, 123 F.3d 831"). Keying on the first match
+    alone meant a row filed under "279 Or 13" never matched a body citation of
+    "566 P2d 489", and the authority was reported missing from a table it was
+    sitting in -- 10 of 13 findings on one Oregon brief (L25).
+    """
+    if not text:
+        return set()
+    t = " ".join(text.replace("\u2019", "'").replace("\u2018", "'").split())
+    t = _space_glued_reporters(t)[0]
+    keys = set()
+    for m in _WL_KEY.finditer(t):
+        keys.add(("wl", m.group(1), m.group(2)))
+    for m in _LAW_KEY.finditer(t):
+        keys.add(("law", m.group(1), m.group(2).upper().replace(" ", ""),
+                  m.group(3).lower()))
+    for m in _RULE_KEY.finditer(t):
+        keys.add(("rule", m.group(1).lower().replace(" ", "")))
+    for m in _REPORTER_KEY.finditer(t):
+        keys.add(("cite", m.group(1),
+                  re.sub(r"[^a-z0-9]", "", m.group(2).lower()), m.group(3)))
+    return keys
+
+
 def citation_key(text: str):
     """A comparable identity for one authority, or None.
 
@@ -94,6 +122,10 @@ class PrintedEntry:
     @property
     def key(self):
         return citation_key(self.text)
+
+    @property
+    def keys(self) -> set:
+        return citation_keys(self.text)
 
     @property
     def page_numbers(self) -> list:
@@ -272,17 +304,17 @@ def review(full_text: str, authorities: list, region) -> ReviewResult:
     if not res.has_table:
         return res
 
+    # every identity a row carries points back at that row
     by_key: dict = {}
     for e in entries:
-        if e.key:
-            by_key.setdefault(e.key, e)
+        for k in e.keys:
+            by_key.setdefault(k, e)
 
     # anchors for the page estimator: an authority we matched, cited in the
     # body, whose table row names a first page
     anchors = []
     for a in authorities:
-        k = citation_key(a.long_cite)
-        e = by_key.get(k) if k else None
+        e = _row_for(a.long_cite, by_key)
         if e and e.page_numbers:
             body = [s for s, _ in a.occurrences
                     if region is None or not region.covers(s)]
@@ -293,21 +325,22 @@ def review(full_text: str, authorities: list, region) -> ReviewResult:
 
     seen_keys = set()
     for a in authorities:
-        k = citation_key(a.long_cite)
+        akeys = citation_keys(a.long_cite)
         # occurrences outside the front matter are the real citations
         spans = [s for s in a.occurrences
                  if region is None or not region.covers(s[0])]
         if not spans:
             continue
         locs = [locate(full_text, s, headings, pages) for s in sorted(spans)]
-        entry = by_key.get(k) if k else None
+        entry = _row_for(a.long_cite, by_key, akeys)
         if entry is None:
             res.missing.append(Finding(
                 kind="missing", cite=a.long_cite, category=a.category_label,
                 locations=locs, times_cited=len(spans),
                 body_pages=_page_list(locs)))
             continue
-        seen_keys.add(k)
+        seen_keys.update(akeys & set(by_key))
+        seen_keys.update(entry.keys)
         res.matched += 1
         found = sorted({l.page for l in locs if l.page})
         listed = entry.page_numbers
@@ -321,12 +354,22 @@ def review(full_text: str, authorities: list, region) -> ReviewResult:
                 times_cited=len(spans)))
 
     for e in entries:
-        if e.key and e.key not in seen_keys:
+        ekeys = e.keys
+        if not ekeys:
+            res.unmatched_entries.append(e)
+        elif not (ekeys & seen_keys):
             res.uncited.append(Finding(kind="uncited", cite=e.text,
                                        category=e.category, table_pages=e.pages))
-        elif not e.key:
-            res.unmatched_entries.append(e)
     return res
+
+
+def _row_for(long_cite: str, by_key: dict, keys: set | None = None):
+    """The printed row this authority belongs to, matched on ANY shared
+    citation identity rather than on one canonical key."""
+    for k in (keys if keys is not None else citation_keys(long_cite)):
+        if k in by_key:
+            return by_key[k]
+    return None
 
 
 def _page_list(locations) -> str:

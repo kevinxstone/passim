@@ -822,11 +822,11 @@ def _corpus_source(stem, kind, tmp_path):
     ("brief",
      {"exclude_declaration_dockets": True,
       "additional": ROOT / "input" / "brief-additional.txt"},
-     {"authorities": 57, "marks": 106, "skipped": 55,
+     {"authorities": 57, "marks": 110, "skipped": 55,
       "categories": ["Cases", "Statutes", "Regulations", "Other Authorities"]}),
     ("clear-reply",
      {"additional": ROOT / "input" / "clear-reply-additional.txt"},
-     {"authorities": 108, "marks": 148, "skipped": 99,
+     {"authorities": 108, "marks": 151, "skipped": 99,
       "categories": ["Cases", "Constitutional Provisions", "Statutes",
                      "Regulations", "Rules", "Other Authorities"]}),
 ])
@@ -880,8 +880,8 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # truncated session laws ("Pub. L. No. 104-208,") plus a Federal Register
     # cite misfiled as a statute.
     ("sg-urias", "text",
-     {"authorities": 77, "by_category": {"Cases": 57, "Statutes": 18, "Regulations": 2},
-      "marks": 265, "crossrun": 0, "skipped": 92,
+     {"authorities": 78, "by_category": {"Statutes": 19, "Cases": 57, "Regulations": 2},
+      "marks": 277, "crossrun": 0, "skipped": 92,
       "categories": ["Cases", "Statutes", "Regulations"],
       "gaps": "14/14 printed statute/reg SECTIONS via statute.find_bare_law_citations "
               "(the table itemises 34 subsection entries); no Treaty or "
@@ -893,9 +893,9 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # expects. State codes ("Labor Code § 3600") and state regs ("8 CCR
     # section 3205(c)(7)") have no detector, so Statutes comes back empty.
     ("ca-kuciemba", "text",
-     {"authorities": 64,
-      "by_category": {"Cases": 54, "Statutes": 8, "Regulations": 1, "Rules": 1},
-      "marks": 101, "crossrun": 0, "skipped": 61,
+     {"authorities": 66,
+      "by_category": {"Cases": 56, "Rules": 1, "Statutes": 8, "Regulations": 1},
+      "marks": 115, "crossrun": 2, "skipped": 61,
       "categories": ["Cases", "Statutes", "Regulations"],
       "gaps": "10/10 printed statutes and regs via california.py; the one Rules "
               "cite ('Fed. Rules Civ. Proc. 12(b)(6)') is found but sits only in "
@@ -908,8 +908,8 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # law-review / treatise Miscellaneous entries have no detector at all.
     ("ca5-criminal", "text",
      {"authorities": 61,
-      "by_category": {"Cases": 50, "Statutes": 4, "Rules": 3, "Other Authorities": 4},
-      "marks": 86, "crossrun": 0, "skipped": 65,
+      "by_category": {"Statutes": 4, "Cases": 50, "Rules": 3, "Other Authorities": 4},
+      "marks": 88, "crossrun": 0, "skipped": 65,
       "categories": ["Cases", "Statutes", "Rules", "Other Authorities"],
       "gaps": "3/3 USSG via guidelines.py (tabled under Other Authorities, plus one "
               "untabled §1B1.3); 0/3 Miscellaneous (law reviews, treatise); "
@@ -935,7 +935,7 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
 
     ("or-sample-criminal", "text",
      {"authorities": 16, "by_category": {"Cases": 8, "Statutes": 5, "Rules": 3},
-      "marks": 37, "crossrun": 0, "skipped": 17,
+      "marks": 38, "crossrun": 1, "skipped": 17,
       "categories": ["Cases", "Statutes", "Rules"],
       "gaps": "4/4 ORS via toa/oregon.py (ORS 164.215 and 3 ORAP rules are "
               "real untabled cites); 0/1 Miscellaneous (Criminal Law Revision "
@@ -961,16 +961,16 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # U.S. Attorney's office -- the only government-authored brief in the
     # corpus, and the only place a defence-side citation habit is exercised.
     ("dor-pcun-opp", "text",
-     {"authorities": 94,
-      "by_category": {"Cases": 86, "Statutes": 7, "Regulations": 1},
-      "marks": 153, "crossrun": 3, "skipped": 82,
+     {"authorities": 95,
+      "by_category": {"Statutes": 7, "Regulations": 1, "Cases": 87},
+      "marks": 164, "crossrun": 10, "skipped": 82,
       "categories": ["Cases", "Statutes", "Regulations"],
       "gaps": "no Rules or Other Authorities emitted"}),
 
     ("dor-pcun-mtd", "text",
-     {"authorities": 77,
-      "by_category": {"Cases": 61, "Statutes": 13, "Rules": 3},
-      "marks": 149, "crossrun": 1, "skipped": 67,
+     {"authorities": 78,
+      "by_category": {"Statutes": 13, "Cases": 62, "Rules": 3},
+      "marks": 145, "crossrun": 11, "skipped": 67,
       "categories": ["Cases", "Statutes", "Rules"],
       "gaps": "no Constitutional Provisions or Other Authorities emitted"}),
 
@@ -983,8 +983,7 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # 1/1 Treatises via the sidecar).
     ("mjma-response", "docx",
      {"authorities": 86,
-      "by_category": {"Cases": 74, "Statutes": 6, "Rules": 4,
-                      "Regulations": 1, "Other Authorities": 1},
+      "by_category": {"Statutes": 6, "Regulations": 1, "Cases": 74, "Rules": 4, "Other Authorities": 1},
       "marks": 153, "crossrun": 50, "skipped": 75,
       "categories": ["Cases", "Statutes", "Regulations", "Rules",
                      "Other Authorities"],
@@ -1001,8 +1000,7 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # the body only ever gives in short form ("Rule 12(b)").
     ("mjma-response-notoa", "docx",
      {"authorities": 85,
-      "by_category": {"Cases": 74, "Statutes": 6, "Rules": 3,
-                      "Regulations": 1, "Other Authorities": 1},
+      "by_category": {"Statutes": 6, "Regulations": 1, "Cases": 74, "Rules": 3, "Other Authorities": 1},
       "marks": 154, "crossrun": 51, "skipped": 0,
       "categories": ["Cases", "Statutes", "Regulations", "Rules",
                      "Other Authorities"],
@@ -1013,8 +1011,7 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
               "fields; short-form-only rule references are not resolved"}),
 
     ("kent-sample", "docx",
-     {"authorities": 14, "by_category": {"Cases": 13,
-                                         "Constitutional Provisions": 1},
+     {"authorities": 14, "by_category": {"Cases": 13, "Constitutional Provisions": 1},
       "marks": 109, "crossrun": 60, "skipped": 13,
       "categories": ["Cases", "Constitutional Provisions"],
       "flags": {"strip_existing": True},   # ships hand-marked (49 complex TA)
