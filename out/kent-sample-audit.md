@@ -26,8 +26,6 @@
   short: `Hicks` -- 4 occurrence(s)
 - **Mills v. Md., 486 U.S. 367 (1988)**  
   short: `Mills` -- 3 occurrence(s)
-- **of United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)**  
-  short: `United States` -- 5 occurrence(s)
 - **Payne v. Tennessee. 501 U.S. 808 (1991)**  
   short: `Payne` -- 30 occurrence(s)
 - **People v. Kelly, 42 Cal. 4th 763 (Cal. 2007)**  
@@ -40,6 +38,8 @@
   short: `State` -- 2 occurrence(s)
 - **State v. Leon. 142 Idaho 705 (Idaho 2006)**  
   short: `State` -- 4 occurrence(s)
+- **United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)**  
+  short: `United States` -- 5 occurrence(s)
 - **Whittlesey, 340 Md. 30 (Md. 1995)**  
   short: `Whittlesey` -- 6 occurrence(s)
 
@@ -56,7 +56,6 @@
 
 These long cites look wrong: a leading phrase was dropped or a lead-in picked up (starts mid-name), the cite starts with a date / page fragment or a bare reporter, or no party pattern ("v.", "In re", ...) appears at all. Verify against the source and fix by hand if needed.
 
-- **of United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)**  (short: `United States`)
 - **Whittlesey, 340 Md. 30 (Md. 1995)**  (short: `Whittlesey`)
 
 ## Short-form resolutions (verify)
@@ -138,10 +137,10 @@ Every Id./supra/short-case citation, in document order, with the parent authorit
 - `ShortCaseCitation` '327 Ark. at 728' -> Hicks v. State 327 Ark. 727 (Ark. 1997)
 - `ShortCaseCitation` '42 Cal. 4th at 796' -> People v. Kelly, 42 Cal. 4th 763 (Cal. 2007)
 - `ShortCaseCitation` '501 U.S. at 825' -> Payne v. Tennessee. 501 U.S. 808 (1991)
-- `IdCitation` 'Id.' -> of United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)
-- `IdCitation` 'Id.' -> of United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)
-- `IdCitation` 'Id.' -> of United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)
-- `IdCitation` 'Id.' -> of United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)
+- `IdCitation` 'Id.' -> United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)
+- `IdCitation` 'Id.' -> United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)
+- `IdCitation` 'Id.' -> United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)
+- `IdCitation` 'Id.' -> United States v. Sampson. 335 F.Supp.2d 166 (D. Mass 2004)
 - `ShortCaseCitation` '42 Cal. 4th at 793' -> People v. Kelly, 42 Cal. 4th 763 (Cal. 2007)
 - `IdCitation` 'Id.' -> People v. Kelly, 42 Cal. 4th 763 (Cal. 2007)
 - `ShortCaseCitation` '501 U.S. at 831' -> Payne v. Tennessee. 501 U.S. 808 (1991)

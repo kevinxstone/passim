@@ -243,6 +243,15 @@ def snap_to_toa_entry(full_text: str, cite_start: int, toa_region):
     return boundary
 
 
+# A signal word eyecite sometimes folds into the start of full_span(): "and
+# Arce v. United States", "of United States v. Sampson", "and United States v.
+# Booker" all shipped as long cites. Stripped after normalisation. Deliberately
+# NOT "in" (it would take "In re Primus") and not "or" (Oregon's "Or.").
+_LEADING_SIGNAL_RE = re.compile(
+    r"^(?:and|but|see\s+also|see|cf\.|accord|compare|citing|quoting|of)\s+",
+    re.IGNORECASE)
+
+
 def verbatim_long_cite(anchor, full_text: str, toa_region=None):
     """Verbatim anchor text via full_span(), whitespace-normalized.
 
@@ -276,7 +285,7 @@ def verbatim_long_cite(anchor, full_text: str, toa_region=None):
         # extend_party_name cannot because it stops at " v. " -- "Alliance for
         # Hippocratic Medicine" <- "FDA v. Alliance ...".
         start = entry_start
-    normalized = " ".join(full_text[start:end].split())
+    normalized = _LEADING_SIGNAL_RE.sub("", " ".join(full_text[start:end].split()))
     reporter_cite = " ".join(anchor.matched_text().split())
     if not reporter_cite or reporter_cite not in normalized:
         return None

@@ -1728,3 +1728,45 @@ def test_law_key_never_matches_a_range():
     assert _law_key("8 C.F.R. 1003.1(b)") == ("8", "c.f.r.", "1003.1")
     assert _law_key("28 U.S.C. § 2254(d)") == ("28", "u.s.c.", "2254")
     assert _law_key("Lab. Code § 3600") is None
+
+
+def test_heading_split_across_runs_survives_the_trim():
+    """Word splits headings into several runs ("TABLE OF " + "AUTHORITIES")
+    at spelling and formatting boundaries. The trim used to keep only the run
+    holding the heading's START and strip every later run, so the real client
+    brief's heading shipped as "TABLE OF" (L19). The cut is by offset now."""
+    doc = Document()
+    p = doc.add_paragraph()
+    p.add_run("TABLE OF ")
+    p.add_run("AUTHORITIES")
+    doc.add_paragraph("Arizona v. United States, 567 U.S. 387 (2012) ..... 3")
+    doc.add_paragraph("INTRODUCTION")
+    doc.add_paragraph("See Arizona v. United States, 567 U.S. 387 (2012).")
+    full_text, run_index = extract_runs(doc)
+    region = find_toa_region(full_text)
+    result = build_authorities(full_text, toa_region=region)
+    audit = mark_document(doc, result.authorities, run_index, region, full_text)
+    assert doc.paragraphs[0].text == "TABLE OF AUTHORITIES"
+    assert audit["toa_heading_trimmed"] is False           # nothing to cut
+    assert _body_texts(doc)[1] == PLACEHOLDER
+
+
+def test_heading_split_across_runs_with_trailing_table_text():
+    """Both at once: a multi-run heading AND a stray category label after a
+    line break in a third run. Keep the whole heading, cut the label."""
+    doc = Document()
+    p = doc.add_paragraph()
+    p.add_run("TABLE OF ")
+    r = p.add_run("AUTHORITIES")
+    r._r.append(OxmlElement("w:br"))
+    r.add_text("Cases")                                    # straddles the line end
+    p.add_run(" ........ 3")                               # wholly past it
+    doc.add_paragraph("Arizona v. United States, 567 U.S. 387 (2012) ..... 3")
+    doc.add_paragraph("INTRODUCTION")
+    doc.add_paragraph("See Arizona v. United States, 567 U.S. 387 (2012).")
+    full_text, run_index = extract_runs(doc)
+    region = find_toa_region(full_text)
+    result = build_authorities(full_text, toa_region=region)
+    audit = mark_document(doc, result.authorities, run_index, region, full_text)
+    assert doc.paragraphs[0].text.strip() == "TABLE OF AUTHORITIES"
+    assert audit["toa_heading_trimmed"] is True

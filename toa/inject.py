@@ -265,7 +265,7 @@ def _truncate_run_text(run, keep: int) -> None:
         seen += len(s)
 
 
-def _trim_heading_paragraph(head_entry, toa_region, audit) -> None:
+def _trim_heading_paragraph(p, toa_region, audit, locator, full_text) -> None:
     """Drop printed-TOA content that shares the heading's paragraph.
 
     _delete_between works at block level, so it cannot reach text sitting in
@@ -273,29 +273,29 @@ def _trim_heading_paragraph(head_entry, toa_region, audit) -> None:
     followed by a line break rather than a paragraph break is common in
     pdftotext-rebuilt input. Left alone, the printed table's first category
     label survives and Word's own `\\h` heading lands under it, so the built
-    table shows "Cases" twice; dot leaders and a stray "Page(s)" leak the same
-    way. Authored .docx normally puts the heading in its own paragraph, where
-    this is a no-op.
+    table shows "Cases" twice.
+
+    The cut is made by OFFSET: everything in the paragraph past the end of the
+    heading LINE goes, everything up to it stays, whatever run it sits in. The
+    first version cut by run position -- keep the run holding the heading's
+    start, strip every later run -- which assumed a heading is one run. Word
+    splits headings into several ("TABLE OF " + "AUTHORITIES") at spelling and
+    formatting boundaries, so on the real client brief the heading shipped as
+    "TABLE OF" through three Word-verified runs (L19). A run carrying a
+    commentReference or bookmark keeps that anchor even when its text goes.
     """
-    run, text = head_entry["run"], head_entry["text"]
-    nl = text.find("\n", toa_region.start - head_entry["start"])
+    nl = full_text.find("\n", toa_region.start)
+    line_end = len(full_text) if nl < 0 else nl
     trimmed = False
-    if nl >= 0:                                  # heading line ends inside this run
-        _truncate_run_text(run, nl)
+    for e in locator.entries_in(p):
+        if e["end"] <= line_end:
+            continue                                 # heading text: keep whole
+        keep = max(0, line_end - e["start"])
+        run = e["run"]
+        _truncate_run_text(run, keep)
+        if keep == 0 and not [c for c in run if c.tag != _W_RPR]:
+            p.remove(run)
         trimmed = True
-    p, after_head = head_entry["p"], False
-    for r in p.findall(qn("w:r")):               # later runs are printed-TOA body
-        if r is run:
-            after_head = True
-        elif after_head:
-            # strip the TEXT, but keep the run if it anchors anything else. A
-            # run here can carry a w:commentReference, w:footnoteReference or a
-            # bookmark; deleting it outright orphans the matching
-            # commentRangeStart/End and Word HANGS on the resulting file.
-            _truncate_run_text(r, 0)
-            if not [c for c in r if c.tag != _W_RPR]:
-                p.remove(r)
-            trimmed = True
     if trimmed:
         audit["toa_heading_trimmed"] = True
 
@@ -329,7 +329,8 @@ def _insert_toa_fields(after_elem, authorities, audit) -> None:
     audit["toa_categories"] = present
 
 
-def _replace_printed_toa(doc, authorities, locator, toa_region, audit):
+def _replace_printed_toa(doc, authorities, locator, toa_region, audit,
+                         full_text=None):
     body = doc.element.body
     if toa_region is None:
         # No printed TOA found. Don't fail silently: put a heading + the live
@@ -355,7 +356,9 @@ def _replace_printed_toa(doc, authorities, locator, toa_region, audit):
         # only safe once the body is known to start in a LATER block -- when
         # the heading and the body's first heading share a paragraph, the tail
         # of that paragraph is body text, not printed table
-        _trim_heading_paragraph(head_entry, toa_region, audit)
+        if full_text is not None:
+            _trim_heading_paragraph(head_entry["p"], toa_region, audit,
+                                    locator, full_text)
     _insert_toa_fields(head_entry["p"], authorities, audit)
     audit["toa_heading_found"] = True
 
@@ -394,7 +397,8 @@ def mark_document(doc, authorities, run_index, toa_region, full_text=None,
     locator = RunLocator(run_index)
     audit["ta_encoding"] = encoding
     _mark_runs(locator, authorities, toa_region, audit, encoding)
-    _replace_printed_toa(doc, authorities, locator, toa_region, audit)
+    _replace_printed_toa(doc, authorities, locator, toa_region, audit,
+                         full_text)
     audit["_stamped_categories"] = sorted(audit["_stamped_categories"])
     set_update_fields(doc)
     return audit

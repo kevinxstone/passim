@@ -127,8 +127,6 @@
   short: `Rodrigues De Oliveira` -- 2 occurrence(s)
 - **Safe Air for Everyone v. Meyer, 373 F.3d 1035 (9th Cir. 2004)**  
   short: `Everyone` -- 8 occurrence(s)
-- **See Trump v. J.G.G., 604 U.S. 670 (2025)**  
-  short: `Trump` -- 3 occurrence(s)
 - **Singh v. Gonzales, 499 F.3d 969 (9th Cir. 2007)**  
   short: `Singh` -- 2 occurrence(s)
 - **Skinner v. Switzer, 562 U.S. 521 (2020)**  
@@ -147,6 +145,8 @@
   short: `Trinity Lutheran Church of Columbia, Inc.` -- 5 occurrence(s)
 - **Trump v. Hawaii, 585 U.S. 667 (2018)**  
   short: `Trump` -- 2 occurrence(s)
+- **Trump v. J.G.G., 604 U.S. 670 (2025)**  
+  short: `Trump` -- 3 occurrence(s)
 - **U.S. Dep’t of Homeland Security v. Thuraissigiam, 591 U.S. 103 (2020)**  
   short: `U.S. Dep’t of Homeland Security` -- 2 occurrence(s)
 - **U.S. v. Garcia-Beltran, 443 F.3d 1126 (9th Cir. 2006)**  
@@ -214,7 +214,6 @@ These long cites look wrong: a leading phrase was dropped or a lead-in picked up
 - **291 F.3d 594, 599 (9th Cir. 2002)**  (short: `291 F.3d 594`)
 - **A. A. R. P. v. Trump, 605 U.S. 91 (2025)**  (short: `P.`)
 - **Astoria Fed. Sav. & Loan, 501 U.S. 104 (1991)**  (short: `Astoria Fed. Sav. & Loan`)
-- **See Trump v. J.G.G., 604 U.S. 670 (2025)**  (short: `Trump`)
 - **United States ex rel., 263 U.S. 149 (1923)**  (short: `United States ex rel.`)
 - **United States. Gerstein v. Pugh, 420 U.S. 103, 111-113 (1975) (finding unconstitutional practice of holding a person in custody incident to arrest for 30 days or more)**  (short: `Gerstein`)
 
@@ -255,7 +254,7 @@ Every Id./supra/short-case citation, in document order, with the parent authorit
 - `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44, 54-55 (1991) (limiting constitutional periods of custody incident to arrest to no more than 48 hours)
 - `IdCitation` 'Id.' -> 8 U.S.C. § 1357
 - `IdCitation` 'Id.' -> 8 U.S.C. § 1357
-- `ShortCaseCitation` '604 U.S. at 672' -> See Trump v. J.G.G., 604 U.S. 670 (2025)
+- `ShortCaseCitation` '604 U.S. at 672' -> Trump v. J.G.G., 604 U.S. 670 (2025)
 - `ShortCaseCitation` '391 U.S. at  67' -> Peyton v. Rowe, 391 U.S. 54 (1968)
 - `SupraCitation` 'supra,' -> (unresolved)
 - `ShortCaseCitation` '411 U.S. at 487' -> Preiser v. Rodriguez, 411 U.S. 475 (1973)

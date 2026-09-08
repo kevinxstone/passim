@@ -148,6 +148,12 @@ class RunLocator:
         self._entries = run_index
         self._starts = [e["start"] for e in run_index]
 
+    def entries_in(self, p):
+        """Every run entry belonging to paragraph element `p`, in document
+        order -- so a caller can reason about a paragraph's runs by OFFSET
+        rather than assuming any one run holds a whole line."""
+        return [e for e in self._entries if e["p"] is p]
+
     def find(self, offset):
         """The entry whose [start, end) contains `offset`, or None. A
         paragraph-separator position belongs to no run and returns None."""

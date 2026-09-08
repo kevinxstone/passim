@@ -47,6 +47,23 @@ def _stale_lock(path):
     return None
 
 
+def _heading_above_first_toa(z):
+    """Text of the paragraph immediately before the first TOA field's
+    paragraph, whitespace-collapsed; None if there is no TOA field or nothing
+    precedes it."""
+    W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    root = etree.fromstring(z.read("word/document.xml"))
+    for p in root.iter(W + "p"):
+        if any(" TOA " in (it.text or "") for it in p.iter(W + "instrText")):
+            prev = p.getprevious()
+            while prev is not None and prev.tag != W + "p":
+                prev = prev.getprevious()
+            if prev is None:
+                return None
+            return " ".join("".join(t.text or "" for t in prev.iter(W + "t")).split())
+    return None
+
+
 def verify(path):
     z = zipfile.ZipFile(path)
     xml = _xml(z)
@@ -77,6 +94,13 @@ def verify(path):
                 rpr = it.getparent().find(W + "rPr")
                 if rpr is not None and rpr.find(W + "vanish") is not None:
                     hidden_ta += 1
+    # the heading the reader sees above the built table. The Word check reads
+    # the table bodies, not this line, so a heading trimmed to "TABLE OF"
+    # shipped through three verified runs of the real brief (L19).
+    heading = _heading_above_first_toa(z)
+    heading_ok = heading is not None and re.search(r"table\s+of\s+authorities\s*$",
+                                                  heading, re.I) is not None
+
     checks = [
         # LEARNINGS L1: Word for Mac indexes ONLY the fldSimple form
         ("at least one TA mark", (got_simple + got_complex) > 0, "0"),
@@ -98,6 +122,8 @@ def verify(path):
          f"{len(codes) - len(longs)} mark(s) missing \\l"),
         # LEARNINGS L2: schema position matters, but presence is what we can check
         ("updateFields is set", "updateFields" in settings, "absent"),
+        ("heading above the first TOA field reads TABLE OF AUTHORITIES", heading_ok,
+         f"reads {heading!r}" if heading is not None else "no paragraph precedes the first TOA field"),
         # not a property of the file, but the thing most likely to make Word
         # hang on it -- and it presents as "the document is corrupt"
         ("no stale Word lock file beside it", _stale_lock(path) is None,

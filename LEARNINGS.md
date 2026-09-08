@@ -444,3 +444,34 @@ Design points worth keeping:
 - `ca-kuciemba`'s only Rules cite (`Fed. Rules Civ. Proc. 12(b)(6)`) sits entirely
   in its printed table — the body says "rule 12(b)(6)" — so under L16 it earns no
   section. Correct, and the gaps note says so.
+
+## L19. A heading is not one run, and a check that never looks at the heading cannot see it (2026-09-08)
+
+The operator opened the marked client brief and the heading above the built
+table read **"TABLE OF"**. The source heading is two runs — `'TABLE OF '` +
+`'AUTHORITIES'` — because Word splits headings at spelling and formatting
+boundaries, and `_trim_heading_paragraph` (L-heading-trim, `252da78`) cut by run
+position: keep the run holding the heading's start, strip every later run. On
+python-docx-built input a heading is one run, so every demo looked right. On the
+real brief it took the "AUTHORITIES" run with the table text.
+
+Two failures, both worth keeping:
+
+1. **The fix.** The cut is now by offset: everything past the end of the heading
+   *line* in `full_text` goes, everything up to it stays, whatever run it sits
+   in. `RunLocator.entries_in(p)` gives a paragraph's runs with their offsets so
+   the trim never has to assume where a line's text lives.
+2. **The miss.** The marked brief passed `verify_marked` and was F9-verified in
+   Word three separate times with the wrong heading, because the Word check
+   reads the *table bodies* it builds and nothing read the line above them. A
+   verification that does not look at what the reader sees first is not
+   verifying the deliverable. `verify_marked` now checks that the paragraph
+   above the first TOA field ends in "TABLE OF AUTHORITIES"; it fails the old
+   output.
+
+Same screenshot, same session: several case names shipped with a leading
+signal word eyecite had folded into the span — "and Arce v. United States",
+"and Augustine v. United States", and earlier "of United States v. Sampson" and
+"and United States v. Booker". `verbatim_long_cite` now strips a leading
+and / but / see (also) / cf. / accord / compare / citing / quoting / of. Not
+"in" (it would take "In re Primus") and not "or" (Oregon's "Or.").
