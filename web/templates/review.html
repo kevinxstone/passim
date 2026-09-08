@@ -169,20 +169,29 @@ and the like.</p>
 <div class="next" style="margin-top:2rem">
   <b>How far to trust this</b>
   <ol>
+    <li><b>This review is computer generated. No legal professional has read
+        it, or the document it describes.</b> It is a starting point for your
+        own check, not advice and not a substitute for one. Nothing here has
+        been reviewed by a lawyer, and it should not be relied on as though it
+        had been.</li>
     <li>It reads the table already in your document. It changes nothing and
         produces nothing to file.</li>
+    <li>Every item above is a place to look, not a conclusion. Confirm each
+        one against the document before acting on it — and a citation this
+        check never noticed will not appear at all, so a short list is not
+        proof that a table is complete.</li>
     {% if is_pdf %}
-    <li><b>This was a PDF, where the check is less reliable.</b> Extracting
-        text from a PDF breaks citations across lines and mixes in page
-        furniture. On our test set about one finding in seven was wrong on PDF
-        input, against none at all on Word files. <b>If you have the Word
-        original, check that instead.</b></li>
+    <li><b>This was a PDF, which is the weaker input.</b> Extracting text from
+        a PDF breaks citations across lines, and a scanned document loses
+        characters outright. Findings are checked against the document’s text
+        before being shown, so what you see above is unlikely to be invented,
+        but a citation the extraction mangled can still be missed silently.
+        <b>If you have the Word original, check that instead.</b></li>
     {% else %}
-    <li>On Word documents this check produced no incorrect finding across our
-        test set. That is a small set, not a guarantee.</li>
+    <li>Word documents are the input this check handles best, because the text
+        comes out of the file intact rather than being reconstructed from a
+        printed page.</li>
     {% endif %}
-    <li>Every item above is a place to look, not a conclusion. Confirm it
-        against the document before acting on it.</li>
     <li>A citation the brief gives only by reporter, with no case name, is
         reported under its reporter.</li>
   </ol>

@@ -470,7 +470,7 @@ def test_a_pdf_review_says_it_is_the_less_reliable_input(authed):
     # sees one sentence however the template happens to be laid out
     page = " ".join(_upload_mode(authed, PDF, "brief.pdf", "review")
                     .get_data(as_text=True).split())
-    assert "less reliable" in page
+    assert "the weaker input" in page
     assert "If you have the Word original, check that instead" in page
 
 
@@ -478,8 +478,8 @@ def test_a_pdf_review_says_it_is_the_less_reliable_input(authed):
 def test_a_word_review_does_not_carry_the_pdf_caveat(authed):
     page = " ".join(_upload_mode(authed, BRIEF, "brief.docx", "review")
                     .get_data(as_text=True).split())
-    assert "less reliable" not in page
-    assert "no incorrect finding across our test set" in page
+    assert "the weaker input" not in page
+    assert "the input this check handles best" in page
 
 
 @pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
@@ -495,3 +495,14 @@ def test_a_document_fetched_by_link_shows_its_name_and_a_link_back(authed, local
 def test_an_uploaded_document_offers_no_source_link(authed):
     page = _upload_mode(authed, BRIEF, "brief.docx", "review").get_data(as_text=True)
     assert "open the source document" not in page
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+@pytest.mark.parametrize("mode", ["review", "generate"])
+def test_every_result_says_it_is_computer_generated_and_unreviewed(authed, mode):
+    """A lawyer may open this from a link, having been sent it by someone else.
+    Neither page may leave the impression a professional has looked at it."""
+    page = " ".join(_upload_mode(authed, BRIEF, "brief.docx", mode)
+                    .get_data(as_text=True).split())
+    assert "computer generated" in page
+    assert "no legal professional has" in page.lower()
