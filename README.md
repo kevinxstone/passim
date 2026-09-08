@@ -205,7 +205,7 @@ input/                 test corpus + provenance (input/README.md)
 toa/                   library
   authority.py         the Authority row model shared by every detector
   classify.py          category labels + Word category numbers
-  fields.py            Word TA/TOA field builders (fldSimple)
+  fields.py            Word TA/TOA field builders (bare complex fields, L15)
   extract.py           docx text extraction (body/tables/footnotes/hyperlinks),
                        offset->run mapping, printed-TOA region finder
   model.py             eyecite pipeline, same-case merging, detector assembly
