@@ -29,16 +29,17 @@ PDF; this one is scored against Word's own output.
 
 | | Tool vs Word's table |
 |---|---:|
-| Cases | 62/63 |
+| Cases | 63/63 |
 | Statutes | 5/5 |
 | Rules | 4/4 |
 | Regulations | 1/1 |
 | Treatises | 1/1 (via `--additional`) |
-| **Total** | **73/74 = 98.6%** |
+| **Total** | **74/74** |
 
-The single miss is `Wilkinson v. Dotson, 544 U.S.74 (2005)` — the brief itself
-misspells the citation with no space after `U.S.`, so eyecite cannot parse it. The
-tool also surfaced ~10 body cites the human never tabled.
+`Wilkinson v. Dotson, 544 U.S.74 (2005)` was the one miss until L21: the brief
+prints the citation with no space after `U.S.`, which eyecite cannot parse, and
+`find_citations` now repairs that on a copy and maps the spans back. The tool
+also surfaces ~10 body cites the human never tabled.
 
 Two variants are tracked:
 

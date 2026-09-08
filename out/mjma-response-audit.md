@@ -2,15 +2,15 @@
 
 ## Summary
 
-- Distinct authorities: **85**
-    - Cases: 73 authorities, 178 occurrences
+- Distinct authorities: **86**
+    - Cases: 74 authorities, 180 occurrences
     - Statutes: 6 authorities, 35 occurrences
     - Regulations: 1 authorities, 2 occurrences
     - Rules: 4 authorities, 9 occurrences
     - Other Authorities: 1 authorities, 2 occurrences
-- TA marks stamped: **152** (103 single-run + 49 cross-run)
-- Occurrences skipped inside printed-TOA region: **74**
-- Cross-run spans recovered (now marked): **49**
+- TA marks stamped: **153** (103 single-run + 50 cross-run)
+- Occurrences skipped inside printed-TOA region: **75**
+- Cross-run spans recovered (now marked): **50**
 - Occurrences truly unmappable (skipped): **0**
 - Printed TOA replaced: 80 paragraph(s)/table(s) removed, 1 section-break paragraph(s) preserved
 - TOA field categories emitted: Cases, Statutes, Regulations, Rules, Other Authorities
@@ -65,6 +65,8 @@
   short: `Federal Bureau of Investigations` -- 3 occurrence(s)
 - **Flint v. Dennison, 488 F.3d 816 (9th Cir. 2007)**  
   short: `Flint` -- 2 occurrence(s)
+- **Gerstein v. Pugh, 420 U.S. 103 (1975)**  
+  short: `Gerstein` -- 3 occurrence(s)
 - **Gicharu v. Carr, 983 F.3d 13 (1st Cir. 2020)**  
   short: `Gicharu` -- 2 occurrence(s)
 - **Gonzalez v. U.S. Immigration and Customs Enforcement, 975 F.3d 788 (9th Cir. 2010)**  
@@ -155,10 +157,10 @@
   short: `United States ex rel.` -- 3 occurrence(s)
 - **United States v. Korematsu, 323 U.S. 214 (1944)**  
   short: `United States` -- 2 occurrence(s)
-- **United States. Gerstein v. Pugh, 420 U.S. 103 (1975)**  
-  short: `Gerstein` -- 3 occurrence(s)
 - **Walters v. Reno, 145 F.3d 1032 (9th Cir. 1998)**  
   short: `Walters` -- 2 occurrence(s)
+- **Wilkinson v. Dotson, 544 U.S. 74 (2005)**  
+  short: `Wilkinson` -- 2 occurrence(s)
 - **Wilson v. Hewlett-Packard Co., 668 F.3d 1136 (9th Cir. 2012)**  
   short: `Wilson` -- 2 occurrence(s)
 - **Wilson v. Webster, 467 F.2d 1282 (9th Cir. 1972)**  
@@ -214,8 +216,8 @@ These long cites look wrong: a leading phrase was dropped or a lead-in picked up
 - **291 F.3d 594 (9th Cir. 2002)**  (short: `291 F.3d 594 (9th Cir. 2002)`)
 - **A. A. R. P. v. Trump, 605 U.S. 91 (2025)**  (short: `P.`)
 - **Astoria Fed. Sav. & Loan, 501 U.S. 104 (1991)**  (short: `Astoria Fed. Sav. & Loan`)
+- **Gerstein v. Pugh, 420 U.S. 103 (1975)**  (short: `Gerstein`)
 - **United States ex rel., 263 U.S. 149 (1923)**  (short: `United States ex rel.`)
-- **United States. Gerstein v. Pugh, 420 U.S. 103 (1975)**  (short: `Gerstein`)
 
 ## Short-form resolutions (verify)
 
@@ -244,8 +246,8 @@ Every Id./supra/short-case citation, in document order, with the parent authorit
 - `IdCitation` 'Id.' -> Preiser v. Rodriguez, 411 U.S. 475 (1973)
 - `ShortCaseCitation` '394 U.S. at 292' -> Harris v. Nelson, 394 U.S. 286 (1969)
 - `IdCitation` 'Id.' -> Harris v. Nelson, 394 U.S. 286 (1969)
-- `IdCitation` 'Id.' -> United States. Gerstein v. Pugh, 420 U.S. 103 (1975)
-- `ShortCaseCitation` '420 U.S. at 115' -> United States. Gerstein v. Pugh, 420 U.S. 103 (1975)
+- `IdCitation` 'Id.' -> Gerstein v. Pugh, 420 U.S. 103 (1975)
+- `ShortCaseCitation` '420 U.S. at 115' -> Gerstein v. Pugh, 420 U.S. 103 (1975)
 - `ShortCaseCitation` '500 U.S. at 55' -> County of Riverside v. McLaughlin, 500 U.S. 44 (1991)
 - `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44 (1991)
 - `IdCitation` 'Id.' -> County of Riverside v. McLaughlin, 500 U.S. 44 (1991)

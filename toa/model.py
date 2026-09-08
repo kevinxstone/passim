@@ -11,6 +11,7 @@ rules, Oregon and California codes and rules, sentencing guidelines).
 
 from __future__ import annotations
 
+import bisect
 import re
 from dataclasses import dataclass, field
 
@@ -85,7 +86,14 @@ def format_long_cite(full_citation) -> str:
         return full_citation.matched_text()
 
     # FullLawCitation, FullJournalCitation, anything else
-    return full_citation.matched_text()
+    return _SINGLE_SECTION_RE.sub(r"§\1", full_citation.matched_text())
+
+
+# "8 U.S.C. §§ 1252(a)(5), (b)(9)" reaches eyecite as "8 U.S.C. §§ 1252": the
+# subsections are dropped but the plural sign survives, and the table row
+# then reads "§§ 1252" for a single section. Collapse it when the cite ENDS at
+# one section; a range ("§§ 2201-2202") keeps its plural.
+_SINGLE_SECTION_RE = re.compile(r"§§(\s*\d+[a-z]?(?:\.\d+)?)$")
 
 
 # Party-name recovery vocabulary. Connectors are the lowercase words eyecite's
@@ -103,6 +111,25 @@ def _is_cap_name_word(token: str) -> bool:
     if not token or not (token[0].isalpha() and token[0].isupper()):
         return False
     return all(c.isalpha() or c in ".-'&" for c in token)
+
+
+# A capitalized word of 5+ letters ending in a period is the end of the
+# previous sentence ("...laws of the United States. Gerstein v. Pugh"), not a
+# name word -- unless it is one of the Bluebook T6 abbreviations that long.
+# Shorter ones ("Corp.", "Inc.", "Sec.", "U.S.") and apostrophe forms ("Ass'n",
+# "Comm'n") are never sentence ends in a cite and stay name words.
+_SENTENCE_END_RE = re.compile(r"^[A-Z][a-z]{4,}\.$")
+_LONG_ABBREVS = {
+    "admin.", "agric.", "assocs.", "auths.", "chems.", "consol.", "constr.",
+    "contrs.", "coops.", "corps.", "distrib.", "elecs.", "enters.", "envtl.",
+    "equip.", "hosps.", "indus.", "pharm.", "prods.", "props.", "servs.",
+    "techs.", "transp.", "univs.",
+}
+
+
+def _ends_sentence(token: str) -> bool:
+    return (bool(_SENTENCE_END_RE.match(token))
+            and token.lower() not in _LONG_ABBREVS)
 
 
 def extend_party_name(full_text: str, full_span_start: int) -> int:
@@ -139,6 +166,8 @@ def extend_party_name(full_text: str, full_span_start: int) -> int:
             break
         if low in _EXT_SIGNALS:
             break
+        if _ends_sentence(token):
+            break                       # "...the United States. Gerstein v."
         if _is_cap_name_word(token):
             kept_cap_start = j          # candidate name start
         elif low in _EXT_CONNECTORS:
@@ -641,6 +670,58 @@ def _law_key(long_cite: str):
     return m.groups() if m else None
 
 
+# "544 U.S.74": a reporter abbreviation glued to its page. eyecite's tokenizer
+# never sees a citation there. The digits after the final period of a 1-3
+# token capitalized abbreviation are a page when the volume precedes it;
+# "F.3d", "Cal.4th" and "9th Cir. 2001" do not match (no period right before
+# the digits, or no volume before the abbreviation).
+_GLUED_REPORTER_RE = re.compile(
+    r"(\b\d{1,4}\s+(?:[A-Z][A-Za-z']{0,6}\.\s?){1,3})(?<=\.)(\d{1,4}\b)")
+
+
+def _space_glued_reporters(text: str):
+    """Insert the missing space; return (spaced text, positions of the
+    inserted spaces in the SPACED text, ascending)."""
+    out, ins, last = [], [], 0
+    for m in _GLUED_REPORTER_RE.finditer(text):
+        p = m.start(2)
+        out.append(text[last:p])
+        ins.append(p + len(ins))
+        out.append(" ")
+        last = p
+    out.append(text[last:])
+    return "".join(out), ins
+
+
+def _unspace(offset: int, ins: list) -> int:
+    """Spaced-text offset -> original offset (drop the inserted spaces before it)."""
+    return offset - bisect.bisect_left(ins, offset)
+
+
+def find_citations(full_text: str) -> list:
+    """eyecite's get_citations over `full_text`, with glued reporters repaired
+    on a copy and every span mapped back to the original text, so the
+    citations index the runs the document actually has. matched_text() keeps
+    the repaired form ("544 U.S. 74"); verbatim_long_cite then fails its
+    substring check for such a cite and the reconstructed form is used, which
+    prints the cite with its space."""
+    spaced, ins = _space_glued_reporters(full_text)
+    cites = get_citations(spaced)
+    if not ins:
+        return cites
+    for c in cites:
+        s, e = c.span()
+        fs, fe = c.full_span()        # read BEFORE span_start/end are set
+        c.span_start, c.span_end = _unspace(s, ins), _unspace(e, ins)
+        c.full_span_start, c.full_span_end = _unspace(fs, ins), _unspace(fe, ins)
+        md = getattr(c, "metadata", None)
+        for attr in ("pin_cite_span_start", "pin_cite_span_end"):
+            v = getattr(md, attr, None) if md is not None else None
+            if v is not None:
+                setattr(md, attr, _unspace(v, ins))
+    return cites
+
+
 def build_authorities(full_text: str,
                       exclude_declaration_dockets: bool = False,
                       toa_region=None) -> AuthorityResult:
@@ -655,7 +736,7 @@ def build_authorities(full_text: str,
     without it the printed table can supply an authority's long cite. It never
     changes which occurrences are collected, only which one is read for text.
     """
-    cites = get_citations(full_text)
+    cites = find_citations(full_text)
     resolved = resolve_citations(cites)
 
     built: list = []  # (Authority, anchor)

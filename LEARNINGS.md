@@ -528,3 +528,38 @@ paralegal left them out of the table; the third is J.E.F.M. v. Lynch, named
 one sentence before its cite across "ECF 100 at 32, citing", which eyecite
 cannot bridge. One party name the paralegal abbreviated ("U.S..") we keep in
 full, as the brief has it.
+
+
+## L21. Three defects the original-vs-built comparison exposed (2026-09-08)
+
+Setting the built table beside the paralegal's showed three rows the tool got
+wrong on its own account, as distinct from judgment calls for the attorney.
+
+1. **A sentence end taken for a name word.** "...against the laws of the
+   United States. Gerstein v. Pugh" shipped as "United States. Gerstein v.
+   Pugh". eyecite's span was right; our own `extend_party_name` walk took
+   "States." for a capitalized name word, as it must for "Corp." and "Sec.".
+   The walk now stops at a capitalized word of five or more letters ending in
+   a period, unless it is one of the Bluebook T6 abbreviations that long
+   ("Assocs.", "Distrib.", ...). Short abbreviations and apostrophe forms are
+   never sentence ends inside a cite and stay name words.
+2. **A reporter glued to its page.** The brief prints "544 U.S.74". eyecite's
+   tokenizer never sees a citation there, so Wilkinson v. Dotson was the one
+   authority in the firm's own table the tool did not reach. `find_citations`
+   now repairs the glue on a copy, runs eyecite on that, and maps every span
+   (span, full span, pin-cite span) back to the original text, so the marks
+   still land in the runs the document actually has. matched_text() keeps the
+   repaired form, so `verbatim_long_cite` fails its substring check for such
+   a cite and the reconstructed form prints it with its space. Read the full
+   span before overwriting the span: `full_span()` falls back to `span()`.
+3. **"§§" over a single section.** "8 U.S.C. §§ 1252(a)(5), (b)(9)" reaches
+   eyecite as "8 U.S.C. §§ 1252": the subsections drop but the plural sign
+   survives, and the row read "§§ 1252". `format_long_cite` collapses the
+   sign when the cite ends at one section; a range keeps it.
+
+MJMA now scores 74/74 against Word's own table. The comparison also
+surfaced things that are not the tool's to decide and went to the attorney:
+cases the filed table omits, subsection-level rows, "Rule 12(b)" short
+references, and two page lists that reflect a typo in the brief (Boumediene
+cited under St. Cyr's volume) and a misattribution in the filed table
+(Wilson v. Webster credited to Wilson v. Hewlett-Packard).

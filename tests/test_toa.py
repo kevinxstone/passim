@@ -36,8 +36,10 @@ from toa.inject import (
     strip_existing_ta_marks,
 )
 from toa.model import (
+    _space_glued_reporters,
     build_authorities,
     extend_party_name,
+    find_citations,
     format_long_cite,
     snap_to_toa_entry,
 )
@@ -977,20 +979,20 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # Word-built table still cached in its TOA fields. That cached table is
     # ground truth from a human, so this is the only case in the corpus scored
     # against Word's own output rather than a printed table scraped from a PDF:
-    # 73/74 = 98.6% (62/63 Cases, 5/5 Statutes, 4/4 Rules, 1/1 Regulations,
+    # 74/74 = 100% (63/63 Cases, 5/5 Statutes, 4/4 Rules, 1/1 Regulations,
     # 1/1 Treatises via the sidecar).
     ("mjma-response", "docx",
-     {"authorities": 85,
-      "by_category": {"Cases": 73, "Statutes": 6, "Rules": 4,
+     {"authorities": 86,
+      "by_category": {"Cases": 74, "Statutes": 6, "Rules": 4,
                       "Regulations": 1, "Other Authorities": 1},
-      "marks": 152, "crossrun": 49, "skipped": 74,
+      "marks": 153, "crossrun": 50, "skipped": 75,
       "categories": ["Cases", "Statutes", "Regulations", "Rules",
                      "Other Authorities"],
       "flags": {"strip_existing": True,
                 "additional": ROOT / "input" / "mjma-response-additional.txt"},
-      "gaps": "Wilkinson v. Dotson is unparseable because the BRIEF misspells "
-              "it '544 U.S.74' with no space -- the only authority in Word's "
-              "own table the tool does not reach"}),
+      "gaps": "none against Word's own table: Wilkinson v. Dotson, which the "
+              "BRIEF misspells '544 U.S.74', is reached by the glued-reporter "
+              "repair (find_citations)"}),
 
     # The same brief with the printed table deleted by hand, marks left in
     # place. The only corpus case that exercises the no-heading fallback:
@@ -998,10 +1000,10 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     # warns. Rules drops 4 -> 3 because the deleted table carried a rule cite
     # the body only ever gives in short form ("Rule 12(b)").
     ("mjma-response-notoa", "docx",
-     {"authorities": 84,
-      "by_category": {"Cases": 73, "Statutes": 6, "Rules": 3,
+     {"authorities": 85,
+      "by_category": {"Cases": 74, "Statutes": 6, "Rules": 3,
                       "Regulations": 1, "Other Authorities": 1},
-      "marks": 153, "crossrun": 50, "skipped": 0,
+      "marks": 154, "crossrun": 51, "skipped": 0,
       "categories": ["Cases", "Statutes", "Regulations", "Rules",
                      "Other Authorities"],
       "heading_found": False,
@@ -1881,3 +1883,51 @@ def test_blank_paragraphs_around_the_printed_table_are_kept():
     assert texts[texts.index("INTRODUCTION") - 1] == ""      # trailing blank kept
     assert "Cases" not in texts and not any("....." in t for t in texts)
     assert audit["toa_deleted_blocks"] == 4                  # Cases, 2 entries, interior blank
+
+
+# ---- the three fixes from the MJMA original-vs-built comparison ----
+
+def test_party_name_walk_stops_at_the_end_of_the_previous_sentence():
+    """'...laws of the United States. Gerstein v. Pugh' shipped as
+    'United States. Gerstein v. Pugh' -- the walk took 'States.' for a name
+    word. A long abbreviation ('Assocs.') is still a name word."""
+    text = ("it is against the laws of the United States. Gerstein v. Pugh, "
+            "420 U.S. 103, 111-113 (1975) (finding unlawful).")
+    auths = build_authorities(text).authorities
+    assert [a.long_cite for a in auths] == ["Gerstein v. Pugh, 420 U.S. 103 (1975)"]
+    assert auths[0].short_cite == "Gerstein"
+    text2 = "See Bldg. Assocs. Trust v. Doe, 100 F.3d 1 (9th Cir. 1990)."
+    (a,) = build_authorities(text2).authorities
+    assert a.long_cite.startswith("Bldg. Assocs. Trust v. Doe")
+
+
+def test_reporter_glued_to_its_page_is_found_and_spans_index_the_original():
+    """'544 U.S.74' (the MJMA brief's typo) is invisible to eyecite; found on
+    a spaced copy, every span must still point into the ORIGINAL text."""
+    text = ("Thuraissigiam, 591 U.S. 103, 118-119 (2020); Wilkinson v. Dotson, "
+            "544 U.S.74, 79-80 (2005); Skinner v. Switzer, 562 U.S. 521 (2020).")
+    cites = find_citations(text)
+    glued = [c for c in cites if c.matched_text() == "544 U.S. 74"]
+    assert len(glued) == 1
+    assert text[slice(*glued[0].span())] == "544 U.S.74"
+    assert text[slice(*glued[0].full_span())].startswith("Wilkinson v. Dotson")
+    # the citation after the repair still indexes its own text
+    skinner = [c for c in cites if c.matched_text() == "562 U.S. 521"][0]
+    assert text[slice(*skinner.span())] == "562 U.S. 521"
+    auths = build_authorities(text).authorities
+    assert "Wilkinson v. Dotson, 544 U.S. 74 (2005)" in [a.long_cite for a in auths]
+    # nothing else is touched: "F.3d", "Cal.4th", "9th Cir. 2001" are not glue
+    for clean in ("488 F.3d 1061", "12 Cal.4th 100", "(9th Cir. 2001)", "8 U.S.C. § 1252"):
+        assert find_citations(clean) == find_citations(clean) and \
+            _space_glued_reporters(clean)[0] == clean
+
+
+def test_single_section_under_a_double_section_sign_prints_one_sign():
+    text = ("Respondents argue that 8 U.S.C. §§ 1252(a)(5), (b)(9), and (g) restrict "
+            "review. Also 28 U.S.C. §§ 2201-2202 and 8 U.S.C. § 1252(b)(9).")
+    cites = [c for c in find_citations(text) if "U.S.C." in c.matched_text()]
+    longs = [format_long_cite(c) for c in cites]
+    assert "8 U.S.C. § 1252" in longs and "8 U.S.C. §§ 1252" not in longs
+    assert "28 U.S.C. §§ 2201-2202" in longs
+    auths = build_authorities(text).authorities
+    assert [a.long_cite for a in auths if "1252" in a.long_cite] == ["8 U.S.C. § 1252"]
