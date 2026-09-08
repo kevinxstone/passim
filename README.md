@@ -123,7 +123,9 @@ written back to disk.
 
 First run per file, Word may show a modal **Grant File Access** sheet — approve
 it and re-run (the script times out at 75s rather than waiting on it; see
-`LEARNINGS.md` L12). Word is left running with the documents open.
+`LEARNINGS.md` L12). Add `--quit` to close Word cleanly afterwards; without it
+the documents stay open, and never-closed documents pile up across runs until
+Word has to be force-quit.
 
 ### 4. Build the table in Word
 

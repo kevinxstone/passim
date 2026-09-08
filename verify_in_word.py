@@ -20,9 +20,12 @@ Requires Microsoft Word (Mac). Two permission gates, both one-off:
     blocks indefinitely, so this script times out at 75s rather than waiting --
     approve the sheet, or open the file in Word by hand once, then re-run.
 
-Word is left running with the documents open (see the note on _SCRIPT). A file
-that is already open in Word is refused rather than scored stale -- close it
-and re-run.
+By default Word is left running with the documents open (see the note on
+_SCRIPT). Pass --quit to close Word cleanly afterwards: every open document is
+marked saved first (nothing is written to disk), which is what lets `quit`
+succeed. Use it on repeated runs -- documents that are never closed accumulate
+until Word has to be force-quit. A file that is already open in Word is refused
+rather than scored stale -- close it and re-run.
 """
 
 from __future__ import annotations
@@ -72,6 +75,29 @@ on run argv
     end timeout
 end run
 '''
+
+
+_QUIT = '''
+with timeout of 60 seconds
+tell application "Microsoft Word"
+    set display alerts to alerts none
+    repeat with od in (get every document)
+        try
+            set saved of od to true
+        end try
+    end repeat
+    quit saving no
+end tell
+end timeout
+'''
+
+
+def quit_word() -> bool:
+    """Quit Word without writing anything. `quit` is refused while any document
+    is dirty (L12), so every document is marked saved first."""
+    p = subprocess.run(["osascript", "-"], input=_QUIT, capture_output=True,
+                       text=True, timeout=90)
+    return p.returncode == 0
 
 
 def build_in_word(path):
@@ -139,14 +165,26 @@ def verify(path):
 
 
 def main(argv=None):
-    argv = argv if argv is not None else sys.argv[1:]
-    if not argv:
+    import argparse
+    ap = argparse.ArgumentParser(description="Build the Table of Authorities in real "
+                                 "Word and check the result.")
+    ap.add_argument("files", nargs="*", help="marked .docx files")
+    ap.add_argument("--quit", action="store_true",
+                    help="quit Word cleanly afterwards (marks documents saved first; "
+                         "writes nothing). Recommended on repeated runs")
+    args = ap.parse_args(argv)
+    if not args.files:
         print(__doc__)
         return 2
-    results = [verify(os.path.expanduser(a)) for a in argv]
+    results = [verify(os.path.expanduser(a)) for a in args.files]
     print("\n" + ("Word built every table -- end-to-end verified"
                   if all(results) else "FAILURES above"))
-    print("(documents are left open in Word, unmodified on disk)")
+    if args.quit:
+        print("Word quit cleanly" if quit_word()
+              else "could not quit Word -- quit it by hand (nothing was saved)")
+    else:
+        print("(documents are left open in Word, unmodified on disk; "
+              "use --quit to close it)")
     return 0 if all(results) else 1
 
 

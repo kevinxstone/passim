@@ -266,6 +266,8 @@ categories (with `passim` on Escobar Molina and Ramirez Ovando, matching L5),
    has been marked saved and alerts are off:
    `repeat with od in (get every document) ... set saved of od to true ... quit saving no`
    — which is how to get a regenerated file opened fresh without a force-quit.
+   `verify_in_word.py --quit` does exactly this. Use it: a session of repeated
+   F9 checks that never closed anything ended in a reboot for a memory leak.
 
 `System Events` window inspection needs Accessibility permission, which is a
 separate grant — avoid depending on it.
