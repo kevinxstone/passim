@@ -224,6 +224,8 @@ def mark():
         out_name=payload["name"],
         counts=counts,
         by_category=by_category,
+        has_pages=any(e.first and e.first.page
+                      for items in by_category.values() for e in items),
         total=len(result.authorities),
         marks=ma["marked"] + ma.get("marked_crossrun", 0),
         skipped=ma.get("skipped_unmappable", 0),

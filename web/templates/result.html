@@ -32,17 +32,42 @@ updating fields.</div>
 {% endif %}
 {% for w in warnings %}<div class="warn">{{ w }}</div>{% endfor %}
 
-<h2>What will be in your table</h2>
-<p class="section-note">Every entry, with the first place in the brief it was
-drawn from, so you can check them against the text. Pages are estimated{% if
-by_category %} from the table the document already had{% endif %} and are for
-finding the passage, not for citing.</p>
+<h2 id="entries">What will be in your table</h2>
+<div class="stats">
+  {% for cat, items in by_category.items() %}
+    <a class="stat" href="#cat-{{ loop.index }}">{{ cat }} <b>{{ items | length }}</b></a>
+  {% endfor %}
+</div>
+<p class="section-note">Every entry with the first place in the brief it was
+drawn from, so you can check them against the text. Click an authority for the
+passage. Pages are estimated{% if has_pages %} from the table the document
+already had{% endif %} and are for finding the passage, not for citing.</p>
 
 {% for cat, items in by_category.items() %}
+  {% set c = loop.index %}
+  <section id="cat-{{ c }}">
   <h2 style="font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;
              color:var(--muted);margin-top:1.75rem">{{ cat }} ({{ items | length }})</h2>
+  <div class="scanwrap">
+  <table class="scan">
+    <thead><tr>
+      <th>Authority</th><th>Page</th><th>Section</th><th class="num">Cited</th>
+    </tr></thead>
+    <tbody>
+    {% for e in items %}
+      <tr>
+        <td><a href="#e{{ c }}-{{ loop.index }}">{{ e.cite }}</a></td>
+        <td class="pg">{{ e.first.page_label if e.first and e.first.page else '—' }}</td>
+        <td class="sect">{{ e.first.heading if e.first and e.first.heading else '—' }}</td>
+        <td class="num">{{ e.times_cited }}×</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
   {% for e in items %}
-    <div class="finding">
+    <div class="finding" id="e{{ c }}-{{ loop.index }}">
       <p class="cite">{{ e.cite }}</p>
       <div class="where">
         {% if e.first and e.first.page %}<span class="pill pg">{{ e.first.page_label }}</span>{% endif %}
@@ -53,6 +78,8 @@ finding the passage, not for citing.</p>
       {% if e.first %}<p class="quote">{{ e.first | highlight }}</p>{% endif %}
     </div>
   {% endfor %}
+  <p style="margin-top:.75rem"><a class="backtop" href="#entries">↑ back to the list</a></p>
+  </section>
 {% endfor %}
 
 {% if skipped %}

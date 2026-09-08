@@ -56,10 +56,39 @@ pre{overflow-x:auto;background:var(--soft);padding:1rem;border-radius:6px;font-s
 /* verdict + stats */
 .verdict{font-size:1.15rem;line-height:1.4;margin:.35rem 0 1.25rem}
 .stats{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
-.stat{border:1px solid var(--rule);border-radius:6px;padding:.45rem .8rem;font-size:.9rem;background:var(--soft)}
+.stat{border:1px solid var(--rule);border-radius:6px;padding:.45rem .8rem;font-size:.9rem;
+      background:var(--soft);color:var(--ink);text-decoration:none;display:inline-block}
 .stat b{font-variant-numeric:tabular-nums}
 .stat.bad{border-color:var(--pen);background:var(--pen-soft)}
 .stat.good{border-color:var(--ok);background:var(--ok-soft)}
+/* a stat that jumps to its section reads as a control, not a label */
+a.stat{cursor:pointer}
+a.stat::after{content:" ↓";opacity:.55;font-size:.85em}
+a.stat:hover{filter:brightness(.97);border-color:var(--pen)}
+@media (prefers-color-scheme:dark){a.stat:hover{filter:brightness(1.35)}}
+/* summary tables: the scan layer above the detail */
+.scan{width:100%;border-collapse:collapse;font-size:.92rem;margin:.25rem 0 1.5rem}
+.scan th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+         font-weight:600;text-align:left;padding:.35rem .7rem .35rem 0;border-bottom:1px solid var(--rule);
+         white-space:nowrap}
+.scan td{padding:.42rem .7rem .42rem 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+.scan tr:last-child td{border-bottom:0}
+.scan a{color:var(--ink);text-decoration:none;font-weight:600}
+.scan a:hover{color:var(--pen);text-decoration:underline}
+.scan .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;
+           color:var(--muted);width:1%}
+.scan .pg{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--pen);
+          font-weight:600;width:1%}
+.scan .sect{color:var(--muted);font-size:.86rem;white-space:nowrap;
+            max-width:16ch;overflow:hidden;text-overflow:ellipsis}
+.scanwrap{overflow-x:auto}
+/* jump targets */
+section[id]{scroll-margin-top:1rem}
+.finding{scroll-margin-top:1rem}
+.finding:target{background:var(--pen-soft);border-radius:6px;
+                box-shadow:0 0 0 .6rem var(--pen-soft)}
+.backtop{font-size:.83rem;color:var(--muted);text-decoration:none}
+.backtop:hover{color:var(--pen)}
 /* findings */
 .finding{border-top:1px solid var(--rule);padding:1rem 0}
 .finding:first-of-type{border-top:0}

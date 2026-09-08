@@ -1,27 +1,52 @@
 {% extends "base.html" %}
-{% macro finding(f, show_quotes=True) %}
-  <div class="finding">
+
+{% macro scan_table(rows, prefix, cols) %}
+<div class="scanwrap">
+<table class="scan">
+  <thead><tr>
+    <th>Authority</th>
+    {% if 'page' in cols %}<th>Page</th>{% endif %}
+    {% if 'section' in cols %}<th>Section</th>{% endif %}
+    {% if 'cited' in cols %}<th class="num">Cited</th>{% endif %}
+    {% if 'table' in cols %}<th>Table says</th>{% endif %}
+    {% if 'found' in cols %}<th>Found near</th>{% endif %}
+  </tr></thead>
+  <tbody>
+  {% for f in rows %}
+    {% set loc = f.locations[0] if f.locations else None %}
+    <tr>
+      <td><a href="#{{ prefix }}{{ loop.index }}">{{ f.cite }}</a></td>
+      {% if 'page' in cols %}<td class="pg">{{ loc.page_label if loc and loc.page else '—' }}</td>{% endif %}
+      {% if 'section' in cols %}<td class="sect">{{ loc.heading if loc and loc.heading else '—' }}</td>{% endif %}
+      {% if 'cited' in cols %}<td class="num">{{ f.times_cited }}×</td>{% endif %}
+      {% if 'table' in cols %}<td class="num">{{ f.table_pages or '—' }}</td>{% endif %}
+      {% if 'found' in cols %}<td class="num">{{ f.body_pages or '—' }}</td>{% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{% macro detail(f, anchor) %}
+  <div class="finding" id="{{ anchor }}">
     <p class="cite">{{ f.cite }}</p>
     <div class="where">
       {% if f.locations and f.locations[0].page %}
-        <span class="pill pg">{{ f.locations[0].page_label }}</span>
-      {% endif %}
+        <span class="pill pg">{{ f.locations[0].page_label }}</span>{% endif %}
       {% if f.locations and f.locations[0].heading %}
-        <span class="pill">{{ f.locations[0].heading }}</span>
-      {% endif %}
+        <span class="pill">{{ f.locations[0].heading }}</span>{% endif %}
+      {% if f.table_pages %}<span class="pill">table says {{ f.table_pages }}</span>{% endif %}
+      {% if f.body_pages and f.kind == 'pages' %}
+        <span class="pill pg">found near {{ f.body_pages }}</span>{% endif %}
       {% if f.times_cited %}
-        <span>cited {{ f.times_cited }} time{{ '' if f.times_cited == 1 else 's' }}</span>
-      {% endif %}
+        <span>cited {{ f.times_cited }} time{{ '' if f.times_cited == 1 else 's' }}</span>{% endif %}
       {% if f.category %}<span>· {{ f.category }}</span>{% endif %}
     </div>
-    {% if show_quotes %}
-      {% for loc in f.locations[:2] %}
-        <p class="quote">{{ loc | highlight }}</p>
-      {% endfor %}
-      {% if f.locations | length > 2 %}
-        <p class="more">and {{ f.locations | length - 2 }} more
-          {{ 'place' if f.locations | length == 3 else 'places' }} in the document</p>
-      {% endif %}
+    {% for loc in f.locations[:2] %}<p class="quote">{{ loc | highlight }}</p>{% endfor %}
+    {% if f.locations | length > 2 %}
+      <p class="more">and {{ f.locations | length - 2 }} more
+        {{ 'place' if f.locations | length == 3 else 'places' }} in the document</p>
     {% endif %}
   </div>
 {% endmacro %}
@@ -54,66 +79,81 @@
 <div class="stats">
   <span class="stat">Rows in the table <b>{{ entries }}</b></span>
   <span class="stat good">Matched <b>{{ rv.matched }}</b></span>
-  {% if rv.missing %}<span class="stat bad">Missing <b>{{ rv.missing | length }}</b></span>{% endif %}
-  {% if rv.uncited %}<span class="stat bad">Not cited <b>{{ rv.uncited | length }}</b></span>{% endif %}
-  {% if rv.page_diffs %}<span class="stat">Page differences <b>{{ rv.page_diffs | length }}</b></span>{% endif %}
+  {% if rv.missing %}
+    <a class="stat bad" href="#missing">Missing <b>{{ rv.missing | length }}</b></a>{% endif %}
+  {% if rv.uncited %}
+    <a class="stat bad" href="#uncited">Not cited <b>{{ rv.uncited | length }}</b></a>{% endif %}
+  {% if rv.page_diffs %}
+    <a class="stat" href="#pages">Page differences <b>{{ rv.page_diffs | length }}</b></a>{% endif %}
+  {% if rv.unmatched_entries %}
+    <a class="stat" href="#unchecked">Not checked <b>{{ rv.unmatched_entries | length }}</b></a>{% endif %}
 </div>
 
 {% for w in warnings %}<div class="warn">{{ w }}</div>{% endfor %}
 
 {% if rv.missing %}
+<section id="missing">
 <h2>Cited in the brief, missing from the table</h2>
-<p class="section-note">In the order they appear in the document. The page is
-estimated from your table’s own page numbers, so use it to find the passage,
-not to cite by.</p>
-{% for f in rv.missing %}{{ finding(f) }}{% endfor %}
+<p class="section-note">In the order they appear in the document. Click any
+authority for the passage it was found in. Pages are estimated from your
+table’s own numbering, so use them to find the passage, not to cite by.</p>
+{{ scan_table(rv.missing, 'm', ['page', 'section', 'cited']) }}
+{% for f in rv.missing %}{{ detail(f, 'm' ~ loop.index) }}{% endfor %}
+<p style="margin-top:.75rem"><a class="backtop" href="#">↑ back to top</a></p>
+</section>
 {% endif %}
 
 {% if rv.uncited %}
+<section id="uncited">
 <h2>In the table, not found in the brief</h2>
 <p class="section-note">Usually an authority that was edited out of the brief
 and left behind in the table. Worth confirming before you remove the row.</p>
-{% for f in rv.uncited %}
-  <div class="finding">
-    <p class="cite">{{ f.cite }}</p>
-    <div class="where">
-      <span class="pill">table says p. {{ f.table_pages }}</span>
-      {% if f.category %}<span>· {{ f.category }}</span>{% endif %}
-    </div>
-  </div>
-{% endfor %}
+<div class="scanwrap">
+<table class="scan">
+  <thead><tr><th>Authority</th><th>Table says</th><th>Category</th></tr></thead>
+  <tbody>
+  {% for f in rv.uncited %}
+    <tr><td><b>{{ f.cite }}</b></td>
+        <td class="pg">p. {{ f.table_pages }}</td>
+        <td class="sect">{{ f.category or '—' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p><a class="backtop" href="#">↑ back to top</a></p>
+</section>
 {% endif %}
 
 {% if rv.page_diffs %}
+<section id="pages">
 <h2>Page references that disagree</h2>
 <p class="section-note">The table lists one set of pages; the citation was
-found on another. Estimated pages are approximate, so treat a difference of
-one page as noise.</p>
-{% for f in rv.page_diffs %}
-  <div class="finding">
-    <p class="cite">{{ f.cite }}</p>
-    <div class="where">
-      <span class="pill">table says {{ f.table_pages }}</span>
-      <span class="pill pg">found near {{ f.body_pages }}</span>
-      {% if f.locations and f.locations[0].heading %}
-        <span class="pill">{{ f.locations[0].heading }}</span>{% endif %}
-    </div>
-    {% for loc in f.locations[:1] %}<p class="quote">{{ loc | highlight }}</p>{% endfor %}
-  </div>
-{% endfor %}
+found near another. Estimates are approximate, so treat a difference of one
+page as noise.</p>
+{{ scan_table(rv.page_diffs, 'p', ['table', 'found', 'section']) }}
+{% for f in rv.page_diffs %}{{ detail(f, 'p' ~ loop.index) }}{% endfor %}
+<p style="margin-top:.75rem"><a class="backtop" href="#">↑ back to top</a></p>
+</section>
 {% endif %}
 
 {% if rv.unmatched_entries %}
+<section id="unchecked">
 <h2>Rows that could not be checked</h2>
 <p class="section-note">These have no reporter citation to match on, so they
 were left alone rather than reported as problems. Books, legislative history
 and the like.</p>
-{% for e in rv.unmatched_entries %}
-  <div class="finding">
-    <p class="cite">{{ e.text }}</p>
-    <div class="where"><span class="pill">table says p. {{ e.pages }}</span></div>
-  </div>
-{% endfor %}
+<div class="scanwrap">
+<table class="scan">
+  <thead><tr><th>Row</th><th>Table says</th></tr></thead>
+  <tbody>
+  {% for e in rv.unmatched_entries %}
+    <tr><td><b>{{ e.text }}</b></td><td class="pg">p. {{ e.pages }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p><a class="backtop" href="#">↑ back to top</a></p>
+</section>
 {% endif %}
 
 <div class="next" style="margin-top:2rem">

@@ -207,3 +207,42 @@ def test_document_text_cannot_inject_markup_into_a_snippet(authed, tmp_path):
     page = _upload_mode(authed, f, "inject.docx", "review").get_data(as_text=True)
     assert "<script>alert(1)</script>" not in page
     assert "&lt;script&gt;" in page
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_the_summary_boxes_jump_to_their_sections(authed):
+    """A first-time reader should reach any finding in one click, not by
+    scrolling. Every count box that has a section links to it, and every
+    section it names exists on the page."""
+    page = _upload_mode(authed, BRIEF, "brief.docx", "review").get_data(as_text=True)
+    for anchor in ("#missing", "#uncited", "#pages", "#unchecked"):
+        assert f'href="{anchor}"' in page, f"no jump link to {anchor}"
+        assert f'id="{anchor[1:]}"' in page, f"nothing to land on at {anchor}"
+    # counts with no section behind them stay plain text
+    assert 'href="#matched"' not in page
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_each_section_opens_with_a_scannable_table_of_its_findings(authed):
+    page = _upload_mode(authed, BRIEF, "brief.docx", "review").get_data(as_text=True)
+    assert page.count('class="scan"') >= 3          # missing, uncited, unchecked
+    # every row links to the detail card for that finding, and it is there
+    import re
+    links = re.findall(r'<a href="#(m\d+)">', page)
+    assert len(links) == 12                         # one per missing authority
+    for anchor in links:
+        assert f'id="{anchor}"' in page
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_the_build_page_is_navigable_by_category(authed):
+    page = _upload_mode(authed, BRIEF, "brief.docx", "generate").get_data(as_text=True)
+    import re
+    cats = re.findall(r'href="#(cat-\d+)"', page)
+    assert len(cats) >= 4                           # Cases, Statutes, Rules, ...
+    for c in cats:
+        assert f'id="{c}"' in page
+    entries = re.findall(r'<a href="#(e\d+-\d+)">', page)
+    assert len(entries) == 85                       # every authority is listed
+    for e in entries[:5]:
+        assert f'id="{e}"' in page
