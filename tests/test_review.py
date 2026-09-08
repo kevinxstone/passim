@@ -170,3 +170,54 @@ def test_review_never_warns_about_marks_being_rewritten(tmp_path):
     # the ones that still matter survive the filter
     pf.warnings.append("Tracked changes are present (3 insertions, 0 deletions).")
     assert any("Tracked changes" in w for w in pf.review_warnings)
+
+
+# ---- what the document is called -------------------------------------------
+
+def test_a_filing_is_named_from_its_own_caption_not_its_filename():
+    """"p17027coll8_15000.pdf" tells a reader nothing. The first page of a
+    brief names the case and says what the filing is."""
+    from toa.review import document_title
+    head = ("IN THE COURT OF APPEALS OF THE STATE OF OREGON\n"
+            "STATE OF OREGON,        Curry County Circuit Court No. 02CR1345\n"
+            "      Plaintiff-Respondent,\n"
+            "      v.\n"
+            "                        Appellate Court No. A121044\n"
+            "LARRY GENE KLAMROTH,\n"
+            "      Defendant-Appellant.\n"
+            "RESPONDENT'S BRIEF\n")
+    title = document_title(head, "p17027coll8_15000.pdf")
+    assert "Klamroth" in title and "State Of Oregon" in title
+    assert "Brief" in title
+    # the roles and docket numbers either side of the "v." are not party names
+    for junk in ("Plaintiff-Respondent", "Appellate Court", "A121044", "02CR1345"):
+        assert junk not in title
+
+
+def test_a_title_split_across_lines_is_joined():
+    from toa.review import document_title
+    head = ("UNITED STATES DISTRICT COURT\n\n"
+            "PLAINTIFFS’ OPPOSITION TO\n"
+            "DEFENDANTS’ MOTION TO DISMISS AMENDED COMPLAINT\n")
+    t = document_title(head, "x.pdf")
+    assert t.endswith("Amended Complaint")
+    assert not t.endswith("To")           # never a phrase cut in half
+
+
+def test_a_bad_guess_falls_back_to_the_filename():
+    """A wrong name reads worse than a filename, so anything that is not
+    plainly a caption is refused."""
+    from toa.review import document_title
+    for head in ("", "Dear Sir,\n\nPlease find enclosed.\n",
+                 "individually and on behalf of others similarly situated;\n"
+                 "v.\nKRISTI NOEM, Secretary of the Department of\n"):
+        assert document_title(head, "fallback.pdf") == "fallback.pdf"
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_the_real_brief_gets_a_readable_title():
+    from toa.review import document_title
+    full, _ = extract_runs(Document(str(BRIEF)))
+    t = document_title(full, "mjma-response.docx")
+    assert t != "mjma-response.docx"
+    assert "Motion To Dismiss" in t

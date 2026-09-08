@@ -37,7 +37,7 @@ from toa.model import build_authorities
 from toa.fetch import FetchError, fetch as fetch_url
 from toa.pdf import PdfError, extract_text as pdf_text, is_pdf
 from toa.preflight import inspect
-from toa.review import describe_authorities
+from toa.review import describe_authorities, document_title
 from toa.review import review as review_document
 
 MAX_UPLOAD_MB = int(os.environ.get("MAX_UPLOAD_MB", "25"))
@@ -275,7 +275,9 @@ def _process(data: bytes, name: str, mode: str):
     return render_template(
         "result.html",
         token=token,
-        name=name,
+        name=document_title(pre_text, name),
+        filename=name,
+        source=g.get("source_url"),
         out_name=payload["name"],
         counts=counts,
         by_category=by_category,
@@ -306,6 +308,7 @@ def mark():
         except FetchError as exc:
             return render_template("error.html", msg=str(exc)), 400
         g.share_url = share_link(doc_url, mode)
+        g.source_url = doc_url
         return _process(data, name, mode)
 
     if not up or not up.filename:
@@ -350,6 +353,7 @@ def check():
     except FetchError as exc:
         return render_template("error.html", msg=str(exc)), 400
     g.share_url = share_link(doc_url, mode)
+    g.source_url = doc_url
     return _process(data, name, mode)
 
 
@@ -364,9 +368,11 @@ def _review(src, name, pf):
     region = find_toa_region(full_text)
     authorities = build_authorities(full_text, toa_region=region).authorities
     rv = review_document(full_text, authorities, region)
+    title = document_title(full_text, name)
     if not rv.has_table:
         return render_template(
-            "no_table.html", name=name,
+            "no_table.html", name=title, filename=name,
+            source=g.get("source_url"),
             heading_found=region is not None,
             cited=len(authorities), share=g.get("share_url")), 200
 
@@ -374,10 +380,11 @@ def _review(src, name, pf):
     for bucket in (rv.missing, rv.page_diffs):
         bucket.sort(key=lambda f: (f.locations[0].page or 0,
                                    f.locations[0].offset) if f.locations else (0, 0))
-    return render_template("review.html", name=name, rv=rv,
+    return render_template("review.html", name=title, filename=name, rv=rv,
                            entries=len(rv.entries),
                            warnings=pf.review_warnings,
                            is_pdf=pf.is_pdf,
+                           source=g.get("source_url"),
                            share=g.get("share_url"))
 
 

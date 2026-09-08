@@ -480,3 +480,18 @@ def test_a_word_review_does_not_carry_the_pdf_caveat(authed):
                     .get_data(as_text=True).split())
     assert "less reliable" not in page
     assert "no incorrect finding across our test set" in page
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_a_document_fetched_by_link_shows_its_name_and_a_link_back(authed, local_doc):
+    page = " ".join(authed.post("/mark", data={"url": local_doc, "mode": "review"})
+                    .get_data(as_text=True).split())
+    assert "open the source document" in page
+    assert local_doc in page                       # the link really points there
+    assert "petition.docx" in page                 # and the filename is still shown
+
+
+@pytest.mark.skipif(not BRIEF.exists(), reason="corpus brief not present")
+def test_an_uploaded_document_offers_no_source_link(authed):
+    page = _upload_mode(authed, BRIEF, "brief.docx", "review").get_data(as_text=True)
+    assert "open the source document" not in page

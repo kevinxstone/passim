@@ -113,6 +113,162 @@ def citation_key(text: str):
 
 
 # --------------------------------------------------------------------------
+# what to call the document
+# --------------------------------------------------------------------------
+# A filing names itself on its first page, far better than any filename does:
+# "p17027coll8_15000.pdf" against "State of Oregon v. Larry Gene Klamroth --
+# Respondent's Brief". Both parts are read out of the caption block, which is
+# the top of page one in every brief in the corpus.
+# A caption is laid out around a line that is just "v.":
+#
+#     STATE OF OREGON,                  Curry County Circuit Court No. 02CR1345
+#           Plaintiff-Respondent,
+#           v.
+#                                       Appellate Court No. A121044
+#     LARRY GENE KLAMROTH,
+#           Defendant-Appellant.
+#
+# so the party names are NOT the lines either side of the "v." -- those are the
+# procedural roles and the docket block. Anchor on the "v." and walk outward,
+# skipping anything that is a role, a court, or a number.
+_V_LINE_RE = re.compile(r"^\s*v[s]?\.?\s*,?\s*$", re.IGNORECASE)
+_ROLE_RE = re.compile(
+    r"(?i)^\W*(?:and\s+)?(?:plaintiffs?|defendants?|appellants?|appellees?|"
+    r"respondents?|petitioners?|movants?|intervenors?|applicants?|amici?"
+    r"|amicus curiae|et\s+al)\b[\w\s\-,.]*$")
+_COURTISH_RE = re.compile(
+    r"(?i)\b(?:no\.|nos\.|case|docket|court|division|circuit|county|"
+    r"district|on appeal|appeal from|before the|filed|page \d)\b")
+# the same caption written on one line: "Smith v. Jones,"
+_INLINE_CAPTION_RE = re.compile(
+    r"^\s*(?P<first>[A-Z][A-Za-z0-9.'’\-&() ]{2,60}?)\s+v[s]?\.\s+"
+    r"(?P<second>[A-Z][A-Za-z0-9.'’\-&() ]{2,60}?)\s*,?\s*$", re.MULTILINE)
+# what the filing calls itself
+# The whole shouted line, not a lazy fragment of it: stopping at the first
+# keyword gave "Plaintiffs' Opposition To" for a line that reads "PLAINTIFFS'
+# OPPOSITION TO DEFENDANTS' MOTION TO DISMISS".
+_DOCTYPE_RE = re.compile(
+    r"^[ \t]*([A-Z][A-Z’'\-,. ]{0,90}?"
+    r"(?:BRIEF|MOTION|RESPONSE|REPLY|PETITION|MEMORANDUM|OPPOSITION|ANSWER)"
+    r"[A-Z’'\-,. ]{0,90})[ \t]*$", re.MULTILINE)
+
+
+def _left_column(line: str) -> str:
+    """The caption column of a line.
+
+    A caption sits beside the docket block, and a text extraction flattens the
+    two into one line: "STATE OF OREGON,        Curry County Circuit Court No.
+    02CR1345". Taking the whole line rejects the party name for the court
+    words sitting next to it, so split on the column gap first.
+    """
+    return re.split(r"\s{3,}", line.strip(), maxsplit=1)[0]
+
+
+def _party_like(line: str) -> bool:
+    """Is this line a party name rather than caption furniture?"""
+    t = _left_column(line).strip().strip(",.")
+    if not (3 < len(t) < 75):
+        return False
+    if _ROLE_RE.match(t) or _COURTISH_RE.search(t):
+        return False
+    if not re.search(r"[A-Za-z]{3}", t):
+        return False
+    if sum(c.isdigit() for c in t) > 2:
+        return False
+    return True
+
+
+def _caption_from_lines(head: str) -> str:
+    lines = head.splitlines()
+    for i, line in enumerate(lines):
+        if not _V_LINE_RE.match(_left_column(line)):
+            continue
+        before = next((lines[j] for j in range(i - 1, max(-1, i - 6), -1)
+                       if _party_like(lines[j])), None)
+        after = next((lines[j] for j in range(i + 1, min(len(lines), i + 7))
+                      if _party_like(lines[j])), None)
+        if before and after:
+            a, b = _tidy(_left_column(before)), _tidy(_left_column(after))
+            if _sane_party(a) and _sane_party(b):
+                return f"{a} v. {b}"
+    return ""
+
+
+# Prose that wandered into the caption block reads far worse than a filename:
+# "individually and on behalf of others similarly situated; v. KRISTI NOEM".
+# Better to show nothing than something wrong, so anything that does not look
+# like a party name is refused.
+_PROSE_RE = re.compile(
+    r"(?i)\b(?:individually|on behalf of|similarly situated|et\s+al\.?$|"
+    r"in (?:his|her|their) (?:official|individual)|as (?:the )?(?:director|"
+    r"secretary|commissioner)|a (?:nevada|delaware|california) corporation)\b")
+
+
+def _sane_party(name: str) -> bool:
+    if not (2 < len(name) <= 55):
+        return False
+    if _PROSE_RE.search(name) or ";" in name:
+        return False
+    return name[:1].isupper()
+
+
+def _tidy(name: str) -> str:
+    name = " ".join(name.split()).strip(" ,.")
+    if name.isupper() and len(name) > 4:          # captions are shouted
+        name = name.title().replace("’S", "’s").replace("'S", "'s")
+    return name
+
+
+# A filing's own title is often shouted across two or three lines:
+#     PLAINTIFFS’ OPPOSITION TO
+#     DEFENDANTS’ MOTION TO DISMISS
+# so a line-anchored match returns "Plaintiffs’ Opposition To", which reads as
+# broken. Consecutive shouted lines are joined, and a result still ending in a
+# preposition is refused -- a filename beats a sentence that stops mid-phrase.
+_SHOUTED_RE = re.compile(r"^[ \t]*[A-Z][A-Z0-9’'\-,.() ]{3,90}[ \t]*$")
+_DANGLING_RE = re.compile(r"(?i)\b(?:to|of|for|in|on|and|the|a|an|by|with)$")
+
+
+def _doctype_from_lines(head: str) -> str:
+    lines = head.splitlines()
+    for i, line in enumerate(lines):
+        if not _DOCTYPE_RE.match(line):
+            continue
+        parts = [line.strip()]
+        for j in range(i + 1, min(len(lines), i + 3)):
+            nxt = lines[j]
+            if _SHOUTED_RE.match(nxt) and not _COURTISH_RE.search(nxt):
+                parts.append(nxt.strip())
+            else:
+                break
+        cand = _tidy(" ".join(parts))
+        if 4 < len(cand) < 110 and not _COURTISH_RE.search(cand) \
+                and not _DANGLING_RE.search(cand):
+            return cand
+    return ""
+
+
+def document_title(full_text: str, fallback: str = "") -> str:
+    """A human name for the document, from how it names itself.
+
+    Display only: a wrong guess costs nothing but a slightly odd heading, and
+    the filename is always there to fall back to.
+    """
+    head = full_text[:3000]
+    caption = _caption_from_lines(head)
+    if not caption:
+        for m in _INLINE_CAPTION_RE.finditer(head):
+            a, b = m.group("first"), m.group("second")
+            if _party_like(a) and _party_like(b):
+                caption = f"{_tidy(a)} v. {_tidy(b)}"
+                break
+    doctype = _doctype_from_lines(head)
+    if caption and doctype:
+        return f"{caption} — {doctype}"
+    return caption or doctype or fallback
+
+
+# --------------------------------------------------------------------------
 # reading the printed table
 # --------------------------------------------------------------------------
 @dataclass

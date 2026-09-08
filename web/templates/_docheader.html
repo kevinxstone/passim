@@ -1,0 +1,8 @@
+<h1>{{ name }}</h1>
+{% if filename and filename != name or source %}
+<p class="srcline">
+  {% if filename and filename != name %}<span>{{ filename }}</span>{% endif %}
+  {% if source %}<a href="{{ source }}" target="_blank" rel="noopener noreferrer"
+     >open the source document ↗</a>{% endif %}
+</p>
+{% endif %}

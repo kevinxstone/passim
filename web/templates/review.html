@@ -52,7 +52,7 @@
 {% endmacro %}
 
 {% block body %}
-<h1>{{ name }}</h1>
+{% include "_docheader.html" %}
 
 {% if rv.clean %}
   <p class="verdict">Every authority the brief cites appears in the table, and

@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block width %}narrow{% endblock %}
 {% block body %}
-<h1>{{ name }}</h1>
+{% include "_docheader.html" %}
 <p class="verdict">There is no Table of Authorities in this document to check.</p>
 <div class="warn">
 {% if heading_found %}
