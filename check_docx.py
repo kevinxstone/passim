@@ -12,6 +12,22 @@ import zipfile
 PARTS = ("document.xml", "footnotes.xml", "endnotes.xml")
 
 
+def _lockfile(path):
+    """Word's owner file for `path`, if present.
+
+    Word writes `~$<name>` beside an open document and leaves it behind when
+    force-quit. A stale one makes Word believe the document is still open
+    elsewhere, and it then HANGS on open -- with no error to read, so it looks
+    like a corrupt file. Cheap to spot, expensive to diagnose.
+    """
+    d, n = os.path.split(os.path.abspath(path))
+    # Word truncates the stem to fit "~$" + 20 chars of the original name
+    for cand in os.listdir(d) if os.path.isdir(d) else []:
+        if cand.startswith("~$") and n.endswith(cand[2:]):
+            return os.path.join(d, cand)
+    return None
+
+
 def main(path):
     try:
         z = zipfile.ZipFile(path)
@@ -46,6 +62,11 @@ def main(path):
     if not heading:
         warn.append("no TOA heading found -- fields will land at the START of "
                     "the document and you must move them")
+    lock = _lockfile(path)
+    if lock:
+        warn.append(f"Word lock file present ({os.path.basename(lock)}) -- the "
+                    f"document is open in Word, or Word was force-quit. Close "
+                    f"it or delete that file, or Word will hang on the output")
 
     print("\n  suggested command:")
     print(f'    .venv/bin/python mark_toa.py "{path}"'

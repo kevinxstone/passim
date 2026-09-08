@@ -1413,3 +1413,22 @@ def test_heading_trim_keeps_comment_and_footnote_anchors(tmp_path):
     assert ids("w:commentRangeStart") == ids("w:commentReference") == {"1"}, (
         "the commentReference must survive -- orphaning it hangs Word")
     assert doc.paragraphs[0].text.strip() == "TABLE OF AUTHORITIES"
+
+
+def test_verify_marked_flags_a_stale_word_lock_file(tmp_path, capsys):
+    """A leftover ~$name owner file makes Word hang on open with no error, so
+    it presents as a corrupt document. It cost half an hour once; the checkers
+    now name it."""
+    import verify_marked
+    from mark_toa import run_pipeline
+
+    doc, _toc = _front_matter_doc()
+    src = tmp_path / "in.docx"
+    doc.save(str(src))
+    out = tmp_path / "marked-brief.docx"
+    run_pipeline(src, out, tmp_path / "a.md")
+
+    assert verify_marked.main([str(out)]) == 0          # clean
+    (tmp_path / "~$rked-brief.docx").write_bytes(b"x")  # Word's owner file
+    assert verify_marked.main([str(out)]) == 1
+    assert "lock file" in capsys.readouterr().out

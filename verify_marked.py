@@ -33,6 +33,15 @@ def _xml(z):
                    for n in z.namelist() if n.endswith(PARTS))
 
 
+def _stale_lock(path):
+    """Word's leftover `~$<name>` owner file, which makes Word hang on open."""
+    d, n = os.path.split(os.path.abspath(path))
+    for cand in (os.listdir(d) if os.path.isdir(d) else []):
+        if cand.startswith("~$") and n.endswith(cand[2:]):
+            return os.path.join(d, cand)
+    return None
+
+
 def verify(path):
     z = zipfile.ZipFile(path)
     xml = _xml(z)
@@ -64,6 +73,11 @@ def verify(path):
          f"{len(marks) - len(longs)} mark(s) missing \\l"),
         # LEARNINGS L2: schema position matters, but presence is what we can check
         ("updateFields is set", "updateFields" in settings, "absent"),
+        # not a property of the file, but the thing most likely to make Word
+        # hang on it -- and it presents as "the document is corrupt"
+        ("no stale Word lock file beside it", _stale_lock(path) is None,
+         f"{os.path.basename(_stale_lock(path) or '')} -- delete it, or Word "
+         f"will hang thinking the document is already open"),
     ]
 
     print(f"\n{os.path.basename(path)}")
