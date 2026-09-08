@@ -63,6 +63,12 @@ TOA field result so it can be found and clicked.
 
 ## L5. End-to-end CONFIRMED on the real brief (2026-07-20)
 
+> **Re-confirmed 2026-09-08, independently by the operator,** after the encoding
+> reversal (L15) and ~1,500 lines of change: 80 tests, `verify_marked` clean on
+> all four outputs, and `verify_in_word` on the real client brief building all
+> five tables — 84 entries. The numbers below are the July baseline on the
+> python-docx rebuild; the authoritative current check is L15.
+
 `mark_toa.py input/brief.docx` -> Word built a full, correct Table of Authorities:
 Cases alphabetized with page numbers + dot leaders, `passim` auto-applied to Escobar
 Molina + Ramirez Ovando, multi-page refs collapsed per authority. 93 marks, 50
