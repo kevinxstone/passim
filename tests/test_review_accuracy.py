@@ -42,6 +42,10 @@ _REP = re.compile(r"\b(\d{1,4})\s+((?:[A-Z][A-Za-z0-9.'’&]*|\d(?:d|th|st|nd)\.
                   r"\s+(\d{1,5})\b")
 _WL = re.compile(r"\b(\d{4})\s+WL\s+(\d+)\b")
 _LAW = re.compile(r"\b(\d+)\s+(U\.S\.C\.|C\.F\.R\.)\s*§*\s*(\d+[A-Za-z]?(?:\.\d+)?)", re.I)
+# State statutes and rules. The checker was blind to these, so a whole class of
+# false finding -- every ORS citation in an Oregon brief -- was invisible to
+# the measurement while the number read zero (L27).
+_CODE = re.compile(r"\b(ORS|ORCP|ORAP|UTCR|OEC|RCW|NRS|CRS)\s*(\d+(?:\.\d+)*)", re.I)
 
 
 def _sigs(text: str) -> set:
@@ -55,6 +59,8 @@ def _sigs(text: str) -> set:
     for m in _LAW.finditer(t):
         out.add(("l", m.group(1), m.group(2).upper().replace(" ", ""),
                  m.group(3).lower()))
+    for m in _CODE.finditer(t):
+        out.add(("s", m.group(1).upper(), m.group(2)))
     return out
 
 
@@ -162,6 +168,43 @@ def _with_and_without_second_pass(stem):
     return text, region, raw, R.review(text, authorities, region)
 
 
+# The guard's own reader. Deliberately written here rather than imported: if it
+# were the production matcher, it would agree with the production matcher by
+# construction and confirm nothing. Tolerant in the same two ways a scan
+# demands -- digits split by spaces, and letters read as digits -- because the
+# corpus contains scanned filings and the guard must be able to see what a
+# human sees on the page.
+_OCR_CLASS = {"0": "0O", "1": "1Il", "2": "2Z", "4": "4A", "5": "5S",
+              "6": "6G", "8": "8B", "B": "B8", "I": "I1l", "O": "O0",
+              "S": "S5", "A": "A4"}
+
+
+def _loose(token: str) -> str:
+    return r"\s?".join(
+        f"[{_OCR_CLASS[c]}]" if c in _OCR_CLASS else re.escape(c) for c in token)
+
+
+def _text_contains(keys, haystack: str) -> bool:
+    for k in keys:
+        if k[0] == "wl":
+            pat = rf"{_loose(k[1])}\s*WL\s*{_loose(k[2])}"
+        elif k[0] == "law":
+            pat = rf"{_loose(k[1])}\s+{re.escape(k[2])}\s*§*\s*{re.escape(k[3])}"
+        elif k[0] == "code":
+            num = r"\.?\s*".join(_loose(x) for x in k[2].split("."))
+            head = (re.escape(k[1]) if k[1].isupper()
+                    else r"[\s.,’']*".join(re.escape(c) for c in k[1]))
+            pat = rf"{head}[\s.,§]*{num}" + (rf"\s*{_loose(k[3])}" if k[3] else "")
+        elif k[0] == "rule":
+            pat = rf"(?:Rules?|R\.)[^.]{{0,24}}{re.escape(k[1])}"
+        else:
+            rep = r"[\s.,'’&]*".join(re.escape(c) for c in k[2])
+            pat = rf"{_loose(k[1])}\s*{rep}[\s.,'’&]*\s*{_loose(k[3])}"
+        if re.search(pat, haystack, re.IGNORECASE):
+            return True
+    return False
+
+
 @pytest.mark.parametrize("stem", WORD_DOCS + PDF_DOCS)
 def test_the_second_pass_only_withdraws_findings_the_text_contradicts(stem):
     """The pass exists to drop findings the document contradicts. A verifier
@@ -170,9 +213,8 @@ def test_the_second_pass_only_withdraws_findings_the_text_contradicts(stem):
     rendered a rule as a bare "\\b4\\b" and would have deleted every rule
     finding against any stray "4".
 
-    Each withdrawal is re-checked here by literal search, which is a third
-    method: not the key-matching that produced the finding, and not the
-    regexes that withdrew it.
+    Each withdrawal is re-checked here against the raw text by a reader written
+    for this test, so agreement is evidence rather than tautology.
     """
     text, region, raw, final = _with_and_without_second_pass(stem)
     if not raw.has_table:
@@ -185,21 +227,7 @@ def test_the_second_pass_only_withdraws_findings_the_text_contradicts(stem):
             ("uncited", raw.uncited, final.uncited, body)):
         dropped = {f.cite for f in before} - {f.cite for f in after}
         for cite in dropped:
-            keys = citation_keys(cite)
-            found = any(
-                re.search(rf"\b{k[1]}\D{{0,12}}{k[2]}\b", haystack)
-                for k in keys if k[0] == "wl") or any(
-                re.search(rf"\b{k[1]}\s+{re.escape(k[2])}\s*§*\s*"
-                          rf"{re.escape(k[3])}", haystack, re.I)
-                for k in keys if k[0] == "law") or any(
-                re.search(r"\b" + r"[\s.,'’&]*".join(re.escape(c) for c in k[2])
-                          + r"[\s.,'’&]*", haystack, re.I)
-                and k[1] in haystack and k[3] in haystack
-                for k in keys if k[0] == "cite") or any(
-                re.search(rf"(?:Rules?|R\.)[^.]{{0,24}}{re.escape(k[1])}",
-                          haystack, re.I)
-                for k in keys if k[0] == "rule")
-            assert found, (
+            assert _text_contains(citation_keys(cite), haystack), (
                 f"{stem}: the second pass withdrew a {kind} finding the text "
                 f"does not actually contradict: {cite!r}")
 

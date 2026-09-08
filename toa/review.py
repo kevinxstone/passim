@@ -50,6 +50,20 @@ _WL_KEY = re.compile(r"\b(\d{4})\s+WL\s+(\d+)\b")
 _LAW_KEY = re.compile(
     r"\b(\d+)\s+(U\.S\.C\.|C\.F\.R\.)\s*§*\s*"
     r"(\d+[A-Za-z]*(?:\.\d+)?(?:-\d+[A-Za-z]*)?)", re.I)
+# State statutes and court rules. Without these, an ORS citation had no
+# identity at all: it could never match a table row, so every one was reported
+# missing from a table it was printed in, and every ORS row was filed under
+# "could not be checked". Oregon is the jurisdiction this tool was built for,
+# so that was the worst gap in it -- and the accuracy measurement could not see
+# it, because the checker only knew federal reporters (L27).
+_STATE_CODE_KEY = re.compile(
+    r"\b(ORS|ORCP|ORAP|UTCR|OEC|CRS|RCW|NRS|MCL|CPLR)\s*"
+    r"(\d+[A-Za-z]?(?:\.\d+)*)\s*([A-Z]\b)?", re.I)
+# "Lab. Code § 3602", "Penal Code section 12.42", "Civ. Proc. Code § 1005"
+_NAMED_CODE_KEY = re.compile(
+    r"\b([A-Z][A-Za-z'’]*\.?(?:\s+[A-Z][A-Za-z'’]*\.?){0,3}?\s+Code)"
+    r"[,\s]*(?:§+|sections?|subds?\.?)?\s*(\d+[A-Za-z]?(?:\.\d+)*)")
+
 _RULE_KEY = re.compile(
     r"\b(?:Fed\.?\s*R\.?\s*(?:Civ|Crim|App|Evid)\.?\s*P\.?|F\.?R\.?C\.?P\.?)\s*"
     r"(\d+(?:\.\d+)?(?:\([a-z0-9]+\))*)", re.I)
@@ -77,6 +91,12 @@ def citation_keys(text: str) -> set:
                   m.group(3).lower()))
     for m in _RULE_KEY.finditer(t):
         keys.add(("rule", m.group(1).lower().replace(" ", "")))
+    for m in _STATE_CODE_KEY.finditer(t):
+        keys.add(("code", m.group(1).upper(), m.group(2),
+                  (m.group(3) or "").upper()))
+    for m in _NAMED_CODE_KEY.finditer(t):
+        keys.add(("code", re.sub(r"[^a-z]", "", m.group(1).lower()),
+                  m.group(2), ""))
     for m in _REPORTER_KEY.finditer(t):
         keys.add(("cite", m.group(1),
                   re.sub(r"[^a-z0-9]", "", m.group(2).lower()), m.group(3)))
@@ -560,19 +580,56 @@ def _row_for(long_cite: str, by_key: dict, keys: set | None = None):
 # finding in the corpus against any stray "4" in the brief (L26).
 _GAP = r"\s{0,4}"
 
+# Scanned filings reach us through OCR, which makes two mistakes constantly:
+# it splits numbers ("313 Or 4 78", "800 P2d 25 9") and it reads letters for
+# digits ("94I" for 941, "33I Or 455" for 331, "I2" for 12). The second pass is
+# the tolerant layer -- it can only ever WITHDRAW a finding -- so it is the
+# right place to absorb that, and the only place it is safe to.
+_OCR_DIGIT = {
+    "0": "0OoDQ", "1": "1IlJ|", "2": "2Z", "3": "3", "4": "4A",
+    "5": "5S", "6": "6G", "7": "7", "8": "8B", "9": "9gq",
+}
+
+
+# The confusion runs both ways: a subdivision letter is read as a digit just as
+# often. "ORCP 71 B" is printed "ORCP 718" in a scanned Oregon table.
+_OCR_LETTER = {
+    "A": "A4", "B": "B8", "D": "D0", "G": "G6", "I": "I1l", "L": "L1",
+    "O": "O0", "S": "S5", "Z": "Z2",
+}
+
+
+def _loose_number(n: str) -> str:
+    """A pattern matching `n` as OCR may have rendered it."""
+    return r"\s?".join(f"[{_OCR_DIGIT.get(ch, ch)}]" for ch in n)
+
+
+def _loose_letter(t: str) -> str:
+    return "".join(f"[{_OCR_LETTER[ch]}]" if ch in _OCR_LETTER else re.escape(ch)
+                   for ch in t)
+
 
 def _verify_patterns(key) -> list:
     """Regexes that would find `key`'s citation in running text."""
     kind = key[0]
     if kind == "wl":
-        return [rf"\b{key[1]}{_GAP}WL{_GAP}{key[2]}\b"]
+        return [rf"\b{_loose_number(key[1])}{_GAP}WL{_GAP}{_loose_number(key[2])}"]
     if kind == "law":
         code = re.escape(key[2]).replace(r"\.", r"\.\s*")
-        return [rf"\b{key[1]}\s+{code}\s*§*\s*{re.escape(key[3])}"]
+        return [rf"\b{_loose_number(key[1])}\s+{code}\s*§*\s*{re.escape(key[3])}"]
     if kind == "rule":
         # a rule number means nothing on its own; it has to be cited AS a rule
         num = re.escape(key[1])
         return [rf"(?:\bRules?\b|\bR\.)(?:\s*[A-Za-z]{{1,5}}\.){{0,3}}\s*{num}"]
+    if kind == "code":
+        code, num, sub = key[1], key[2], key[3]
+        if code.isupper() and len(code) <= 5:            # ORS, ORCP, RCW ...
+            head = re.escape(code)
+        else:                                            # "labcode" -> Lab. Code
+            head = r"[\s.,’']*".join(re.escape(c) for c in code)
+        num_pat = r"\.?\s*".join(_loose_number(part) for part in num.split("."))
+        tail = rf"\s*{_loose_letter(sub)}\b" if sub else ""
+        return [rf"\b{head}[\s.,§]*{num_pat}{tail}"]
     if kind == "cite":
         vol, rep, page = key[1], key[2], key[3]
         # the reporter is stored letters-only ("fsupp3d"); allow the
@@ -582,7 +639,8 @@ def _verify_patterns(key) -> list:
         # the reporter's own closing period sits between it and the page
         # ("98 HARV. L. REV. 1357", "1465 U.N.T.S. 85"), so that gap has to
         # admit punctuation, not only whitespace
-        return [rf"\b{vol}{_GAP}{loose}{sep}{_GAP}{page}\b"]
+        return [rf"(?<![0-9]){_loose_number(vol)}{_GAP}{loose}{sep}{_GAP}"
+                rf"{_loose_number(page)}(?![0-9])"]
     return []
 
 
@@ -596,6 +654,23 @@ def _appears_in(keys, text: str) -> bool:
             except re.error:                 # a pathological key: do not withdraw
                 continue
     return False
+
+
+# OCR splits numbers in the ROW as readily as in the body: a row printed
+# "State v. Brown, 3 10 Or 34 7, 800 P2d 25 9" keys as volume 10, page 34 and
+# matches nothing, so the row is reported as never cited when the body cites it
+# perfectly well. Rejoining the digits gives a second set of identities to try.
+# Confined to the second pass, where the only possible effect is to withdraw a
+# finding -- doing it in the matching layer could manufacture a wrong match.
+_SPLIT_DIGITS_RE = re.compile(r"(?<=\d) (?=\d)")
+
+
+def _tolerant_keys(text: str) -> set:
+    keys = citation_keys(text)
+    rejoined = _SPLIT_DIGITS_RE.sub("", text)
+    if rejoined != text:
+        keys |= citation_keys(rejoined)
+    return keys
 
 
 def second_pass(res: "ReviewResult", full_text: str, region) -> "ReviewResult":
@@ -614,7 +689,7 @@ def second_pass(res: "ReviewResult", full_text: str, region) -> "ReviewResult":
 
     kept_missing = []
     for f in res.missing:
-        if _appears_in(citation_keys(f.cite), table_text):
+        if _appears_in(_tolerant_keys(f.cite), table_text):
             res.withdrawn += 1
         else:
             kept_missing.append(f)
@@ -622,7 +697,7 @@ def second_pass(res: "ReviewResult", full_text: str, region) -> "ReviewResult":
 
     kept_uncited = []
     for f in res.uncited:
-        if _appears_in(citation_keys(f.cite), body_text):
+        if _appears_in(_tolerant_keys(f.cite), body_text):
             res.withdrawn += 1
         else:
             kept_uncited.append(f)

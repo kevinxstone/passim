@@ -221,3 +221,62 @@ def test_the_real_brief_gets_a_readable_title():
     t = document_title(full, "mjma-response.docx")
     assert t != "mjma-response.docx"
     assert "Motion To Dismiss" in t
+
+
+# ---- state statutes, and scanned documents ---------------------------------
+
+@pytest.mark.parametrize("a, b", [
+    ("ORS 475.005", "ORS 475.005(6)"),          # section vs subsection
+    ("ORCP 71 B", "ORCP 71 B(1)(a)"),
+    ("Lab. Code § 3602", "Lab. Code section 3602"),
+])
+def test_state_statutes_have_an_identity_at_all(a, b):
+    """They had none. An ORS citation could never match a table row, so every
+    one was reported missing from a table it was printed in -- in the
+    jurisdiction this tool was built for."""
+    from toa.review import citation_keys
+    assert citation_keys(a) and citation_keys(a) & citation_keys(b)
+
+
+def test_state_statutes_do_not_collide():
+    from toa.review import citation_keys
+    keys = [citation_keys(c) for c in
+            ("ORS 475.005", "ORS 475.992", "ORCP 71 B", "ORCP 71 C", "ORAP 5.45")]
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            assert not (a & b)
+
+
+@pytest.mark.parametrize("finding, scanned_table", [
+    # OCR splits numbers
+    ("State v. McDonnell, 313 Or 478, 837 P2d 941 (1992)",
+     "State v. McDonnell,\n   313 Or 4 78, 837 P2d 94I (1992) ......... 13"),
+    # and reads a subdivision letter as a digit
+    ("ORCP 71 B", "ORCP 718 ................... 2, 8, 13"),
+])
+def test_the_second_pass_sees_through_ocr_damage(finding, scanned_table):
+    """A scan is text the parser cannot match but a reader plainly can. The
+    second pass is the tolerant layer -- it can only withdraw -- so this is
+    where that belongs."""
+    from toa.review import _appears_in, citation_keys
+    assert _appears_in(citation_keys(finding), scanned_table)
+
+
+def test_ocr_tolerance_does_not_match_a_different_authority():
+    """Tolerance that withdraws true findings is worse than none."""
+    from toa.review import _appears_in, citation_keys
+    table = "State v. McDonnell,\n   313 Or 4 78, 837 P2d 94I (1992) ..... 13"
+    for other in ("State v. Other, 999 Or 111, 222 P2d 333 (1990)",
+                  "State v. Near, 313 Or 479, 837 P2d 942 (1992)",
+                  "ORCP 71 C"):
+        assert not _appears_in(citation_keys(other), table)
+
+
+def test_a_row_whose_own_text_is_ocr_damaged_still_matches_the_body():
+    """The damage is in the ROW here, not the body: a row printed
+    "3 10 Or 34 7" keys as volume 10 and matches nothing, so it was reported
+    as never cited while the body cites it perfectly."""
+    from toa.review import _tolerant_keys, _appears_in
+    row = "State v. Brown, 3 10 Or 34 7, 800 P2d 25 9 ( 1990)"
+    body = "reviewed for errors of law. State v. Brown, 310 Or 347, 354-55, 800 P2d 259"
+    assert _appears_in(_tolerant_keys(row), body)

@@ -740,3 +740,37 @@ and dropping the whole segment it appeared in threw away the first real row on
 every page of the table -- reported, of course, as an authority missing from
 the table. Furniture is now removed line by line. And a law section number can
 carry letters and a hyphen ("2000bb-1"), which was being truncated to "2000b".
+
+
+## L27. Two blind spots a user found that the measurement could not (2026-09-08)
+
+The operator opened a scanned Oregon brief and saw *State v. McDonnell* listed
+as missing from a table it was printed in. The corpus measurement said zero
+false findings. Both were true, and the gap between them is the lesson.
+
+**Scanned filings.** The corpus PDFs are digital exports; this one was a scan,
+and OCR damages citations in two ways the parser cannot survive. It splits
+numbers -- "313 Or 4 78", "800 P2d 25 9" -- and it reads letters for digits and
+back: "94I" for 941, and "ORCP 718" for ORCP 71 B. The second pass is the
+tolerant layer, and the only layer where tolerance is safe, because it can only
+withdraw a finding. It now matches numbers through both distortions, in both
+directions, and a row whose OWN text is damaged gets a second set of identities
+from rejoining split digits. That one document went from 13 findings to 2, and
+both survivors are real.
+
+**State statutes had no identity at all.** `citation_keys` knew federal
+reporters, U.S.C., C.F.R. and federal rules. It did not know ORS, ORCP, ORAP,
+UTCR, or any state code. So an Oregon statute could never match a table row:
+every ORS citation in a brief was reported missing from a table it was printed
+in, and every ORS row was filed under "could not be checked". In the
+jurisdiction this tool was built for.
+
+The measurement could not see it because the CHECKER had the same blind spot --
+it read the same three federal forms. A verifier that shares the matcher's
+vocabulary confirms the matcher's opinion of itself. Widening the checker to
+state codes immediately surfaced a real false finding on `or-coa-knox` that had
+been sitting there through every "zero" measurement.
+
+So: an accuracy number is only as wide as the checker's vocabulary, and the
+honest way to describe one is by what it covers. Two independent readers with
+the same gap agree perfectly and both are wrong.

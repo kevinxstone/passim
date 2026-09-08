@@ -222,9 +222,17 @@ text supports. The second check matters more than it looks -- the first
 version rendered a rule citation as a bare `\b4\b` and would have deleted
 every rule finding in the corpus against any stray "4" in a brief.
 
-Zero on this corpus is not zero in general: the pass can only withdraw a
-finding whose citation it can locate as text. PDF input remains the weaker
-path and the review page says so.
+Zero on this corpus is not zero in general, and the limit is the checker's
+vocabulary rather than the corpus size. Until L27 neither the matcher nor the
+checker knew what an ORS citation was, so every Oregon statute was reported
+missing from tables it was printed in while the measurement read zero. Widening
+both surfaced a real false finding that had been there all along. An accuracy
+number is only as wide as what the checker can see.
+
+Scanned filings are handled in the second pass, which is the only layer where
+tolerance is safe. OCR splits numbers ("313 Or 4 78") and swaps letters for
+digits ("ORCP 718" for ORCP 71 B), so the pass matches through both, in both
+directions. PDF input remains the weaker path and the review page says so.
 
 **A PDF can be checked but not built.** Building means writing Word field codes
 into the document; a PDF is a finished page image with nowhere to put them.
