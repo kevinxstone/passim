@@ -1,13 +1,15 @@
 # Railway service config for the TOA web front end.
-# The marker itself is pure Python (eyecite + python-docx), so nixpacks'
-# default Python build is enough -- no Dockerfile, no system packages.
-
-[build]
-builder = "NIXPACKS"
+# The marker is pure Python (eyecite + python-docx), so the default Python
+# build is enough -- no Dockerfile, no system packages.
+#
+# The start command lives in the Procfile, not here: the builder resolves it
+# during the build, and app.py is under web/ rather than at the repo root, so
+# without it the build fails with "No start command detected".
 
 [deploy]
-startCommand = "gunicorn --chdir web app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 --access-logfile - --error-logfile -"
 healthcheckPath = "/health"
 healthcheckTimeout = 60
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 3
+# ONE worker on purpose: a finished document lives in that process's memory
+# until it is downloaded, so a second worker would return 404 half the time.
