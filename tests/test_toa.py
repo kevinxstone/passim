@@ -843,7 +843,7 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
     ma = summary.mark_audit
     assert ma["marked"] + ma["marked_crossrun"] == expected["marks"]
     assert ma["skipped_toa"] == expected["skipped"]
-    assert ma["skipped_unmappable"] == 0
+    assert ma["skipped_unmappable"] == expected.get("unmappable", 0)
     assert ma["toa_heading_found"] is expected.get("heading_found", True)
     assert ma["toa_categories"] == expected["categories"]
 
@@ -956,6 +956,113 @@ def test_end_to_end_sample_brief(tmp_path, stem, flags, expected):
               "no case name at all (7 cases printed). 'rev den' subsequent "
               "history and the triple parallel cite each spawn extra rows"}),
 
+    # --- Oregon Court of Appeals briefs from the State of Oregon Law Library's
+    # brief collection (ContentDM p17027coll8), chosen for the five citation
+    # families a scan of 1,602 Oregon opinions showed the detectors could not
+    # see (L28): OEC, OAR, Or Laws, Or Const in both spellings, US Const in
+    # the no-period style. Six criminal (three OPDS opening briefs, two DOJ
+    # answering briefs, one Const-heavy opening), two land use, two workers'
+    # compensation, one civil. All text-based PDFs; every printed table is
+    # under a TABLE OF AUTHORITIES heading. "unmappable" is the ORAP 5.05 cite
+    # in the certificate of compliance, which pdftotext splits across a
+    # block boundary in three of them -- an extraction artifact, recorded so
+    # it is visible rather than asserted away.
+    ("or-coa-williams", "text",
+     {"authorities": 61,
+      "by_category": {"Cases": 38, "Statutes": 9, "Rules": 9, "Constitutional Provisions": 5},
+      "marks": 158, "crossrun": 6, "skipped": 87, "unmappable": 1,
+      "categories": ["Cases", "Constitutional Provisions", "Statutes", "Rules"],
+      "gaps": "OEC 103(1)/608/608(2)/609 and Or Const, Art I, §§ 11, 12 all "
+              "detected; US Const, Amend V/VI/XIV detected; the two treatise "
+              "rows (Proffatt, Blackstone) are sidecar territory"}),
+
+    ("or-coa-baez", "text",
+     {"authorities": 82,
+      "by_category": {"Cases": 59, "Statutes": 9, "Rules": 10, "Constitutional Provisions": 4},
+      "marks": 170, "crossrun": 18, "skipped": 130, "unmappable": 1,
+      "categories": ["Cases", "Constitutional Provisions", "Statutes", "Rules"],
+      "gaps": "the brief abbreviates 'Sect 3' (Or Const, Art VII (Amended), "
+              "Sect 3), now read; OEC 103/402/403/404(3)/404(4) detected; "
+              "Proffatt and Blackstone treatises are sidecar territory"}),
+
+    ("or-coa-lyons", "text",
+     {"authorities": 34,
+      "by_category": {"Cases": 19, "Statutes": 6, "Rules": 7, "Constitutional Provisions": 2},
+      "marks": 65, "crossrun": 7, "skipped": 46,
+      "categories": ["Cases", "Statutes", "Rules"],
+      "gaps": "a DOJ answering brief; OEC 403/404(2)(b)/404(3) and Or Laws "
+              "2019, ch 635, § 3 detected. US Const, Amend VI and XIV sit "
+              "only in the printed table (the body says 'Sixth Amendment'), "
+              "so under L16 Constitutional Provisions earns no section"}),
+
+    ("or-coa-perrodin", "text",
+     {"authorities": 30,
+      "by_category": {"Cases": 16, "Statutes": 8, "Rules": 4, "Regulations": 1, "Constitutional Provisions": 1},
+      "marks": 59, "crossrun": 4, "skipped": 36,
+      "categories": ["Cases", "Constitutional Provisions", "Statutes", "Regulations", "Rules"],
+      "gaps": "a DOJ answering brief with all five Word categories live; "
+              "OAR 213-012-0020 (sentencing guidelines) under Regulations, "
+              "Or Const, Art I, § 9 from the prose form"}),
+
+    ("or-coa-tate", "text",
+     {"authorities": 42,
+      "by_category": {"Cases": 26, "Statutes": 8, "Rules": 2, "Constitutional Provisions": 6},
+      "marks": 99, "crossrun": 5, "skipped": 74, "unmappable": 1,
+      "categories": ["Cases", "Constitutional Provisions", "Statutes", "Rules"],
+      "gaps": "Or Const, Art I, §§ 9, 12 and Art VII (Amended), § 3 plus US "
+              "Const, Amend IV/V/XIV, all from a body that writes 'Article I, "
+              "section 9' in prose 31 times"}),
+
+    ("or-coa-urban-renewal", "text",
+     {"authorities": 50,
+      "by_category": {"Cases": 25, "Statutes": 19, "Rules": 4, "Constitutional Provisions": 2},
+      "marks": 144, "crossrun": 3, "skipped": 37,
+      "categories": ["Cases", "Constitutional Provisions", "Statutes", "Rules"],
+      "gaps": "a civil opening brief whose printed table uses unicode "
+              "ellipsis leaders and lists a city charter ('Oregon City Charter "
+              "§21(a)') and a division-level OAR ('OAR Chapter 150, Div. 457'), "
+              "neither of which anything detects; Or Const, Art IV, § 1 and "
+              "Art XI, § 2 detected"}),
+
+    ("or-coa-barkers", "text",
+     {"authorities": 34,
+      "by_category": {"Cases": 14, "Statutes": 12, "Rules": 2, "Regulations": 5, "Constitutional Provisions": 1},
+      "marks": 57, "crossrun": 3, "skipped": 47,
+      "categories": ["Cases", "Statutes", "Regulations", "Rules"],
+      "gaps": "land use (LCDC answering brief): five OAR 660-027 rules and "
+              "Or Laws 2014, ch 92 detected. The body cites statutes as a "
+              "range ('ORS 195.137 through 195.145') and rules at division "
+              "level ('OAR c. 660, div. 027'), which the table itemises -- so "
+              "those rows read as uncited. Or Const, Art I, § 20 appears only "
+              "in the table; no section under L16"}),
+
+    ("or-coa-1000friends", "text",
+     {"authorities": 40,
+      "by_category": {"Statutes": 10, "Cases": 19, "Rules": 4, "Regulations": 7},
+      "marks": 101, "crossrun": 4, "skipped": 55,
+      "categories": ["Cases", "Statutes", "Regulations", "Rules"],
+      "gaps": "land use, combined answering and cross-opening brief: seven "
+              "OAR 660 rules detected. The table's 'OAR 660-004-022(3)(c)' is "
+              "the author's typo (a digit short) and its Statewide Planning "
+              "Goals ('Goal 3', 'Goal 14') are not citations anything parses"}),
+
+    ("or-coa-marsh", "text",
+     {"authorities": 56,
+      "by_category": {"Cases": 31, "Statutes": 16, "Rules": 5, "Regulations": 4},
+      "marks": 116, "crossrun": 6, "skipped": 71,
+      "categories": ["Cases", "Statutes", "Regulations", "Rules"],
+      "gaps": "workers' compensation opening brief: OAR 436-060 and 438-006 "
+              "rules detected; 'OAR 436, Division 60' and 'ORS Chapter 656' "
+              "are chapter-level rows nothing parses"}),
+
+    ("or-coa-pena", "text",
+     {"authorities": 20,
+      "by_category": {"Cases": 6, "Statutes": 5, "Rules": 5, "Regulations": 4},
+      "marks": 42, "crossrun": 3, "skipped": 27,
+      "categories": ["Cases", "Statutes", "Regulations", "Rules"],
+      "gaps": "a 19-page workers' compensation reply brief, the shortest "
+              "real filing in the corpus: four OAR 436-030/035 rules detected"}),
+
     # Both sides of one D. Or. case (PCUN v. Noem, 6:25-cv-00699-AA). The
     # opposition is plaintiff-side; the motion to dismiss is written by the
     # U.S. Attorney's office -- the only government-authored brief in the
@@ -1043,7 +1150,7 @@ def test_end_to_end_generalization_baseline(tmp_path, stem, kind, expected):
     assert ma["marked"] + ma["marked_crossrun"] == expected["marks"]
     assert ma["marked_crossrun"] == expected["crossrun"]
     assert ma["skipped_toa"] == expected["skipped"]
-    assert ma["skipped_unmappable"] == 0
+    assert ma["skipped_unmappable"] == expected.get("unmappable", 0)
     assert ma["toa_heading_found"] is expected.get("heading_found", True)
     assert ma["toa_categories"] == expected["categories"]
 
@@ -1622,6 +1729,68 @@ def test_oregon_detector_groups_like_the_federal_detectors():
     a = next(x for x in find_oregon_citations(text) if x.long_cite == "ORS 19.270")
     s, e = a.occurrences[0]
     assert text[e - 1] == ")" and text[s:e] == ")"
+
+
+def test_oregon_evidence_code_admin_rules_session_laws_and_constitution():
+    """The four families a scan of 1,602 Oregon appellate opinions found in
+    one opinion out of every seven or eight (L28), none of which eyecite or
+    the first Oregon detector could see."""
+    from toa.oregon import find_oregon_citations
+    text = ("Under OEC 403 and OEC 404(4), then OEC 803(18a)(b) and OEC 803(18a). "
+            "See OAR 660-004-0040(7), OAR 660-004-0040 and OAR 213-012-0010. "
+            "Repealed by Or Laws 1971, ch 743, § 432; see Or Laws 2020, ch 14, §§ 1, 2 "
+            "and Oregon Laws 1989, chapter 790; Or Laws 2017, ch 529, § 26, codified "
+            "as ORS 1.1. Or Const, Art I, § 9. See Or Const, Art VII (Amended), § 2 and "
+            "Or Const, Art XV, § 10(2), (3). Article I, section 11, of the Oregon "
+            "Constitution; Article I, section 9, protects; Article I, section 12, "
+            "rights. US Const, Amend VI and US Const, Amend XIV; US Const, Art I, § 8. "
+            "Or Const, Art VII (Amended), Sect 3. OECD 2019 is not a cite; nor is OAR 1.")
+    rows = {(a.category_label, a.long_cite): len(a.occurrences)
+            for a in find_oregon_citations(text)}
+    assert rows == {
+        ("Statutes", "ORS 1.1"): 1,
+        # evidence code keeps the full cite, like ORCP: the tables list it so
+        ("Rules", "OEC 403"): 1,
+        ("Rules", "OEC 404(4)"): 1,
+        ("Rules", "OEC 803(18a)(b)"): 1,
+        ("Rules", "OEC 803(18a)"): 1,
+        # administrative rules group by rule number, like C.F.R. by section
+        ("Regulations", "OAR 660-004-0040"): 2,
+        ("Regulations", "OAR 213-012-0010"): 1,
+        # session laws by year, chapter and section; long form canonicalised
+        ("Statutes", "Or Laws 1971, ch 743, § 432"): 1,
+        ("Statutes", "Or Laws 2020, ch 14, §§ 1, 2"): 1,
+        ("Statutes", "Or Laws 1989, ch 790"): 1,
+        ("Statutes", "Or Laws 2017, ch 529, § 26"): 1,
+        # the constitution: both spellings fold into the Style Manual row,
+        # subsections dropped, "(Amended)" kept because it is a different article
+        ("Constitutional Provisions", "Or Const, Art I, § 9"): 2,
+        ("Constitutional Provisions", "Or Const, Art VII (Amended), § 2"): 1,
+        ("Constitutional Provisions", "Or Const, Art XV, § 10"): 1,
+        ("Constitutional Provisions", "Or Const, Art I, § 11"): 1,
+        ("Constitutional Provisions", "Or Const, Art I, § 12"): 1,
+        # "Sect" is how one OPDS brief abbreviates it; the federal constitution
+        # in the same no-period style, one row per amendment
+        ("Constitutional Provisions", "Or Const, Art VII (Amended), § 3"): 1,
+        ("Constitutional Provisions", "US Const, Amend VI"): 1,
+        ("Constitutional Provisions", "US Const, Amend XIV"): 1,
+        ("Constitutional Provisions", "US Const, Art I, § 8"): 1,
+    }
+
+
+def test_bare_article_and_section_is_only_oregons_when_the_brief_says_so():
+    """"Article I, section 8" is Oregon's free-speech clause in an Oregon brief
+    and the commerce clause in a federal one. The prose form is claimed only
+    when the document names the Oregon Constitution somewhere."""
+    from toa.oregon import find_oregon_citations
+    federal = "Article I, section 8, gives Congress the power. See Article I, section 10."
+    assert find_oregon_citations(federal) == []
+    oregon = federal + " The Oregon Constitution is different."
+    assert {a.long_cite for a in find_oregon_citations(oregon)} == {
+        "Or Const, Art I, § 8", "Or Const, Art I, § 10"}
+    # ", of the Oregon Constitution" on the cite itself is always enough
+    explicit = "Article I, section 11, of the Oregon Constitution applies."
+    assert [a.long_cite for a in find_oregon_citations(explicit)] == ["Or Const, Art I, § 11"]
 
 
 def test_oregon_citations_reach_the_pipeline():

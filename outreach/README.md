@@ -58,3 +58,39 @@ setting, and asking for one gets the token throttled.
   heuristic; the raw block stays in the CSV so you can check any row.
 - **Government and pro hac vice counsel** show up in volume. Filter before
   writing to anyone.
+
+## `oregon-opinions/`
+
+Who files briefs in the Oregon appellate courts, from the courts' own opinions.
+Every written opinion of the Oregon Supreme Court and Court of Appeals names the
+lawyers who argued and who were "on the brief", and ORAP 5.35 requires an index
+of authorities in every brief they filed. So the counsel block is a public list
+of proven table-of-authorities filers, ranked by how often they appear.
+
+```bash
+.venv/bin/python outreach/oregon-opinions/or_counsel.py 2024-09-01   # list + download
+.venv/bin/python outreach/oregon-opinions/or_parse.py               # parse + rank
+.venv/bin/python outreach/oregon-opinions/benchmark.py              # detectors over the corpus
+```
+
+- `or_counsel.py` pages CourtListener's free search API for both courts since a
+  date and downloads each opinion PDF, from the Oregon Judicial Department's
+  ContentDM server first (CourtListener's storage bucket rate-limits at four
+  parallel requests; the OJD server sometimes returns an HTML viewer page
+  instead of the PDF, which the script rejects). Everything is cached; re-runs
+  are free.
+- `or_parse.py` parses the counsel block ("X argued the cause for appellant.
+  Also on the brief was Y, and Firm LLP.") into `or_counsel_rows.csv` — one
+  row per attorney per opinion with firm, sector (government / public-defense
+  contractor / private), case type, court, date and URL — and prints the
+  ranking in `or_parse_report.txt`. Firm attribution is whatever the opinion
+  printed; verify against the OSB directory before writing to anyone.
+- `benchmark.py` is not prospecting. It runs the citation detectors over every
+  opinion text and reports category totals, unclaimed "acronym + number"
+  tokens (the raw material for the next detector — see `LEARNINGS.md` L28) and
+  any row that looks like a record cite or docket number.
+
+`pdfs/`, `fulltxt/`, the JSON index and the report are gitignored (241 MB);
+`opinions-index.json` maps each PDF's id back to case name, court, date and
+URL. Ten of these opinions are tracked in `input/or-opinions/` as a test
+fixture.

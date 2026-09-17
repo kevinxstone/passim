@@ -1,0 +1,2906 @@
+                                                        FILED     May 28, 2019 05:14 PM
+                                                        Appellate Court Re co rds
+
+
+
+
+          IN THE COURT OF APPEALS OF THE STATE OF OREGON
+
+
+
+ STATE OF OREGON,                           Marion County Circuit Court
+                                            Case Nos. 16CR37168, 17CR32899
+              Plaintiff-Respondent,
+
+                    v.                      CA A167711 (Control), A167712
+
+ ALBERTO ZENDAJAS BAEZ JR,
+
+              Defendant-Appellant.
+
+
+        APPELLANT’S OPENING BRIEF AND EXCERPT OF RECORD
+
+
+
+                  Appeal from the Judgment of the Circuit Court
+                               for Marion County
+                       Honorable Donald D. Abar, Judge
+
+
+
+
+ERNEST G. LANNET #013248                  ELLEN F. ROSENBLUM #753239
+      Chief Defender                            Attorney General
+      Criminal Appellate Section          BENJAMIN GUTMAN #160599
+MARY M. REESE #862651                           Solicitor General
+      Senior Deputy Public Defender             400 Justice Building
+      Office of Public Defense Services         1162 Court Street NE
+      1175 Court Street NE                      Salem, OR 97301
+      Salem, OR 97301                            benjamin.gutman@doj.state.or.us
+       mary.reese@opds.state.or.us              Phone: (503) 378-4402
+       Phone: (503) 378-3349              Attorneys for Plaintiff-Respondent
+Attorneys for Defendant-Appellant
+
+
+
+
+69283                                                                                     05/19
+                                                                                                                       i
+
+                                      TABLE OF CONTENTS
+
+STATEMENT OF THE CASE ............................................................................1
+
+     Nature of the Proceeding ...............................................................................1
+
+     Nature of the Judgment ..................................................................................2
+
+     Jurisdiction .....................................................................................................3
+
+     Notice of Appeal ............................................................................................4
+
+     Questions Presented .......................................................................................4
+
+     Summary of Argument ..................................................................................4
+
+     Summary of Facts ..........................................................................................7
+
+FIRST ASSIGNMENT OF ERROR ..................................................................27
+
+        The trial court erred when it granted the state’s motion to admit evidence
+        of a prior uncharged assault at trial.
+
+     Preservation of Error ....................................................................................27
+
+     Standard of Review ......................................................................................30
+
+     Argument .....................................................................................................31
+
+        I. Evidence of defendant’s uncharged prior assault of                                in Lane
+        County was not relevant to prove defendant’s “hostile motive”
+        against   ................................................................................................31
+
+        II. The trial court’s error in admitting evidence of the Lane County
+        assault to prove defendant’s “hostile motive” was not harmless in both in
+        case no. 16CR37168 and case no. 17CR32899 and requires remand for a
+        new trial. ...................................................................................................34
+
+        III. In the alternative, defendant requests remand for reconsideration of
+        the trial court’s OEC 403 determination and a new trial, if necessary and
+        appropriate. ...............................................................................................38
+                                                                                                                      ii
+
+        IV. Convicting defendant using propensity evidence violated due
+        process. .....................................................................................................39
+
+SECOND ASSIGNMENT OF ERROR .............................................................40
+
+        The trial court erred when it failed to acquit defendant of the crime of
+        coercion (Count 3) and instead entered a conviction for that crime.
+
+     Preservation of Error ....................................................................................40
+
+     Standard of Review ......................................................................................43
+
+     Argument .....................................................................................................44
+
+THIRD ASSIGNMENT OF ERROR .................................................................50
+
+        The trial court erred when it based its sentence, in part, on the fact that
+        defendant did not plead guilty, but instead exercised his right to trial and
+        to testify on his own behalf.
+
+     Preservation of Error ....................................................................................51
+
+     Argument .....................................................................................................52
+
+FOURTH ASSIGNMENT OF ERROR .............................................................53
+
+        The trial court erred when it instructed the jury that it could return a non-
+        unanimous guilty verdict.
+
+FIFTH ASSIGNMENT OF ERROR ..................................................................53
+
+        The trial court erred when it received the verdict for the crimes of
+        attempted murder, assault in the first degree, unlawful use of a weapon,
+        and assault in the third degree based on that verdict.
+
+     Combined Preservation of Error ..................................................................54
+
+     Combined Argument ....................................................................................54
+
+        I. The Sixth and Fourteenth Amendments require unanimous
+        verdicts......................................................................................................54
+                                                                                                             iii
+
+        II. A violation of the fundamental right to a unanimous jury verdict
+        constitutes structural error and prejudicial error. .....................................58
+
+CONCLUSION ...................................................................................................60
+
+                                  TABLE OF AUTHORITIES
+
+                                                   Cases
+Ailes v. Portland Meadows, Inc.,
+  312 Or 376, 823 P2d 956 (1991) .....................................................................42
+
+Apodaca v. Oregon,
+ 406 US 404, 92 S Ct 1628, 32 L Ed 2d 184 (1972) ................................. 56, 58
+
+Apprendi v. New Jersey,
+ 530 US 466, 120 S Ct 2348, 147 L Ed 2d 435 (2000) ....................................55
+
+Arizona v. Fulminante,
+  499 US 279, 111 S Ct 1246, 113 L Ed 2d 302 (1991) ....................................58
+
+Atkins v. Virginia,
+  536 US 304, 122 S Ct 2242, 153 L Ed 2d 335 (2002) ....................................57
+
+Blakely v. Washington,
+  542 US 296, 124 S Ct 2531, 159 L Ed 2d 403 (2004) ....................................56
+
+Boyd v. United States,
+ 142 US 450, 12 S Ct 292, 35 L Ed 1077 (1892) .............................................37
+
+City of Daytona Beach v. Del Percio,
+  476 So 2d 197 (Fla 1985) ................................................................................52
+
+Duncan v. Louisiana,
+ 391 US 145, 88 S Ct 1444, 20 L Ed 2d 491 (1968) ........................................56
+
+Estelle v. McGuire,
+  502 US 62, 112 S Ct 475, 116 L Ed 2d 385 (1991) ........................................39
+
+Jackson v. Virginia,
+  443 US 307, 99 S Ct 2781, 61 L Ed 2d 560 (1979) ........................................44
+                                                                                                     iv
+
+Josephs v. State,
+  86 So 3d 1270 (Fla Dist Ct App 2012)............................................................52
+
+Lawrence v. Texas,
+  539 US 558, 123 S Ct 2472, 156 L Ed 2d 508 (2003) ....................................57
+
+McDonald v. City of Chicago,
+ 561 US 742, 130 S Ct 3020, 177 L Ed 2d 894 (2010) ............................. 55, 56
+
+Neder v. United States,
+ 527 US 1, 119 S Ct 1827, 144 L Ed 2d 35 (1999). .........................................58
+
+People v. Collins,
+  17 Cal 3d 687, 552 P2d 742, 131 Cal Rptr 782 (1976)...................................59
+
+Ramos v. Lousiana,
+ No. 18-5924, 2019 WL 1231752 (March 18, 2019) ......................................57
+
+Stanford v. Kentucky,
+  492 US 361, 109 S Ct 2969, 106 L Ed 2d 306 (1989) ............................. 57, 58
+
+State ex rel Juv Dept v. Tyree,
+  177 O App. 187, 33 P3d 729 (2001) ...............................................................41
+
+State ex rel Simmons v. Roper,
+  112 SW3d 397 (Mo 2003), aff’d sub nom, Roper v. Simmons,
+  543 US 551, 125 S Ct 1183, 161 L Ed 2d 1 (2005) ........................................57
+
+State v. Baughman,
+  361 Or 386, 393 P3d 1132 (2017) ............................................................ 30, 38
+
+State v. Bivins,
+  191 Or App 460, 83 P3d 379 (2004) ...............................................................49
+
+State v. Blanscet,
+  230 Or App 363, 215 P3d 924 (2009) .............................................................32
+
+State v. Brown,
+  310 Or 347, 800 P2d 259 (1990) .....................................................................42
+                                                                                                       v
+
+State v. Cunningham,
+  320 Or 47, 880 P2d 431 (1994), cert den, 514 US 1005 (1995) .....................43
+
+State v. Davis,
+  290 Or App 244, 414 P3d 887 (2018) .............................................................32
+
+State v. Davis,
+  336 Or 19, 77 P3d 1111 (2003) .......................................................................34
+
+State v. Fitzgibbon,
+  114 Or App 581, 836 P2d 154 (1992) .............................................................52
+
+State v. Gann,
+  254 Or 549, 463 P2d 570 (1969) .....................................................................59
+
+State v. Hagner,
+  284 Or App 711, 395 P3d 58, rev den, 361 Or 800 (2017).............................33
+
+State v. Harris,
+  288 Or 703, 609 P2d 798 (1980) .....................................................................43
+
+State v. Hendricks,
+  273 Or App 1, 359 P3d 294 (2015), rev den, 358 Or 794 (2016) ...... 44, 46, 50
+
+State v. Johnson,
+  110 Or App 362, 822 P2d 153 (1991) .............................................................45
+
+State v. Lutz,
+  306 Or 499, 760 P2d 249 (1988) .....................................................................59
+
+State v. Mazziotti,
+  361 Or 370, 393 P3d 235 (2017) .....................................................................38
+
+State v. McNair,
+  290 Or App 55, 413 P3d 1017 (2018),
+  rev den, 362 Or 860 (2018) ................................................................ 45, 49, 50
+
+State v. Moore,
+  194 Or 232, 241 P2d 455 (1952) ....................................................................43
+                                                                                                        vi
+
+State v. Pedersen,
+  242 Or App 305, 255 P3d 556, rev den, 351 Or 254 (2011)...........................45
+
+State v. Phillips,
+  206 Or App 90, 135 P3d 461, rev den, 341 Or 548 (2006).......... 44, 46, 49, 50
+
+State v. Pinnell,
+  311 Or 98, 806 P2d 110 (1991) ................................................................ 36, 37
+
+State v. Qualey,
+  138 Or App 74, 906 P2d 835 (1995) ........................................................ 52, 53
+
+State v. Reynolds,
+  250 Or App 516, 280 P3d 1046, rev den, 352 Or 666 (2012).........................43
+
+State v. Smith,
+  310 Or 1, 791 P.d 836 (1990) ..........................................................................36
+
+State v. Smith,
+  52 Or App 681, 629 P2d 420 (1981) ...............................................................52
+
+State v. Spears,
+  223 Or App 675, 196 P3d 1037 (2008) ...........................................................41
+
+State v. Tena,
+  362 Or 514, 412 P3d 175 (2018) .............................................................. 32, 33
+
+State v. Turnidge,
+  359 Or 364, 74 P3d 853 (2016) .......................................................................32
+
+State v. Williams,
+  357 Or 1, 346 P3d 455 (2015) .................................................................. 34, 40
+
+Sullivan v. Louisiana,
+  508 US 275, 113 S Ct 2078, 124 L Ed 2d 182 (1993) ....................................59
+
+Timbs v. Indiana,
+  __ US __, 139 S Ct 682, __ L Ed 2d __, (Feb 20, 2019) ................... 55, 56, 57
+
+United States v. Castillo,
+ 140 F3d 874 (10th Cir 1998) ............................................................................37
+                                                                                                                   vii
+
+                             Constitutional Provisions and Statutes
+US Const, Amend VI ..................................................................... 4, 7, 54, 55, 56
+
+US Const, Amend VIII .......................................................................................57
+
+US Const, Amend XIV ...................................................... 4, 7, 39, 44, 54, 55, 56
+
+Or Const, Art VII (Amended), Sect 3 .................................................................34
+
+OEC 103..............................................................................................................34
+
+OEC 402..............................................................................................................31
+
+OEC 403................................................................................. 5, 28, 31, 38, 39, 40
+
+OEC 404................................................................................. 4, 30, 31, 34, 38, 39
+
+ORS 136.210 .......................................................................................................59
+
+ORS 136.445 .......................................................................................................43
+
+ORS 138.035 .........................................................................................................3
+
+ORS 162.285 .........................................................................................................1
+
+ORS 163.160 .........................................................................................................1
+
+ORS 163.175 .........................................................................................................1
+
+ORS 163.187 .........................................................................................................1
+
+ORS 163.275 ............................................................................................ 1, 44, 47
+
+ORS 166.220 .........................................................................................................1
+                                                                                                               viii
+
+                                            Other Authorities
+ORAP 5.45 ................................................................................................... 41, 53
+
+Proffatt,
+  Jury Trial (1877) .............................................................................................59
+
+W. Blackstone,
+ Commentaries on the Laws of England (1769) ...............................................56
+                      APPELLANT’S OPENING BRIEF
+
+
+
+                        STATEMENT OF THE CASE
+
+
+                           Nature of the Proceeding
+
+      This is a criminal appeal in which defendant seeks the reversal of his
+
+convictions in two cases: Marion County Circuit Court Case No. 16CR37168
+
+and Marion County Circuit Court Case No. 17CR32899. In the alternative,
+
+defendant requests resentencing in both cases.
+
+      In case no. 16CR37168, a Marion County grand jury indicted defendant
+
+with three counts of coercion (Counts 1, 3, 4), ORS 163.275; two counts of
+
+fourth-degree assault (Counts 2 and 5), ORS 163.160, and one count of
+
+strangulation (Count 6), ORS 163.187. The state further alleged that the
+
+criminal conduct alleged in each count constituted domestic violence.
+
+Indictment, ER 1-2.
+
+      In case no. 17CR32899, a Marion County grand jury indicted defendant
+
+with four counts of second-degree assault (Counts 1-4), ORS 163.175; one
+
+count of unlawful use of a weapon (Count 5), ORS 166.220, and three counts of
+
+tampering with a witness (Counts 6-8), ORS 162.285. The state further alleged
+
+that the criminal conduct alleged in the first four counts constituted domestic
+
+violence. Indictment, ER 3-5.
+                                                                                      2
+
+                               Nature of the Judgment
+
+        The two cases were consolidated for trial by jury. At trial, the court
+
+  acquitted defendant of one count of coercion (Count 1) in case no. 16CR37168.
+
+  It also acquitted defendant of the charged count of second-degree assault (Count
+
+  2) in case no. 17CR32899, but submitted the lesser-included offense of
+
+  attempted second-degree assault to the jury. The jury found defendant guilty of
+
+  that charge and all the remaining charges in both cases. The trial court
+
+  sentenced defendant to the following terms of imprisonment and post-prison
+
+  supervision (PPS) in the two cases.
+
+Count   Sentence CS       CS       CS     CS    CS     CS    CS     CS       PPS
+
+
+16CR    Disp                                                                 0 mos
+Ct 3    Depart
+7A      60 mos
+
+16CR    365                                                                  0 mos
+Ct 2    days
+misd
+16CR               36                                                        24 mos
+Ct 4               mos
+7A
+16CR               365
+Ct 5               days
+misd
+16CR               365
+Ct 6               days
+misd
+17CR                      Disp
+Ct 1                      Depart                                             0 mos
+9A                        120
+                          mos
+                                                                                    3
+
+17CR                     36                                                24 mos
+Ct 2                     mos
+7A
+17CR                              70                                       36 mos
+Ct 3                              mos
+9A
+17CR                                     70                                36 mos
+Ct 4                                     mos
+9A
+17CR                                           30                          24 mos
+Ct 5                                           mos
+6A
+17CR                                                 30                    24 mos
+Ct 6                                                 mos
+6A
+17CR                                                        25             24 mos
+Ct 7                                                        mos
+6A
+17CR                                                              25  24 mos
+Ct 8                                                              mos
+6A
+
+
+        The total period of incarceration is 466 months and 36 months of PPS.
+
+        The court imposed a single fine of $200 in both cases. In case no.
+
+  16CR37168, the court ordered defendant to pay a total of $12,017.32 in
+
+  restitution. Judgment (16CR37168), ER 44-50; Judgment (17CR32899), ER
+
+  51-60.
+
+                                   Jurisdiction
+
+        This court has jurisdiction pursuant to ORS 138.035.
+                                                                                   4
+
+                                 Notice of Appeal
+
+        The Marion County Circuit Court entered the judgment in both cases on
+
+April 23, 2018. Defendant timely filed notice of appeal in both cases on May 3,
+
+2018.
+
+                               Questions Presented
+
+        1. Was evidence of defendant’s prior uncharged April assault of the
+
+complainant       admissible to prove defendant’s “hostile motive” against
+
+        2. Did that state adduce sufficient evidence to prove two elements of the
+
+crime of coercion as charged in Count 3: (1) that defendant made the
+
+complainant       fear that he would physically injure her if she sought medical
+
+attention; and (2) that defendant intended to keep       from seeking medical
+
+attention?
+
+        3. Did the trial court unlawfully impose its sentence based, in part, on
+
+defendant’s exercise of his constitutional right to trial and to testify?
+
+        4. Does the Due Process Clause of the Fourteenth Amendment to the
+
+United States Constitution fully incorporate the Sixth Amendment guarantee of
+
+a unanimous verdict?
+
+                             Summary of Argument
+
+        1. OEC 404(3) provides that evidence of a defendant’s other crimes,
+
+wrongs or acts is “not admissible to prove the character of a person in order to
+
+show that the person acted in conformity therewith,” but it is admissible to
+                                                                                      5
+
+prove, among other things, motive. But courts must be cautious in admitting
+
+other act evidence that is ostensibly for the purpose of showing “motive,” but
+
+that may, in reality, depend for its relevance on an inference about the
+
+defendant’s character. Evidence of motive that depends on such an inference is
+
+inadmissible propensity evidence.
+
+      In this case, the state sought to adduce defendant’s prior uncharged April
+
+assault of the complainant      in order to establish defendant’s “hostile motive
+
+“against      The trial court admitted the evidence for that reason, as well as
+
+two other reasons. Evidence of the Lane County assault—committed over one
+
+month before the first charged assault—did not establish true motive, that is, “a
+
+cause or reason” for defendant to commit the later charged crimes. Instead, it
+
+established an impermissible character-based theory of motive: defendant has
+
+assaulted     before, therefore he is inclined to assault her, and therefore, it is
+
+more likely that he intentionally committed the charged assaults and other
+
+crimes involving force or the threat of force against        Evidence of the Lane
+
+County assault is thus nothing more than inadmissible propensity evidence.
+
+      The trial court’s error in admitting that evidence for that reason requires
+
+remand for a new trial or, alternatively, remand for reconsideration of its OEC
+
+403 determination and a new trial, if necessary and appropriate.
+
+      2. Defendant assaulted the complainant          in June 2016. Afterwards, he
+
+refused to take her to a doctor for her injuries, told her that she did not need to
+                                                                                     6
+
+see a doctor, and told her to lie about how she received her injuries. That
+
+conduct does not constitute coercion.
+
+      The state did not prove, as it must, that defendant made       fear that he
+
+would physically injure her if she sought medical attention. Defendant did not
+
+physically prevent     from leaving the house and receiving medical care;
+
+indeed, she testified that she had left the house after receiving the injuries. He
+
+did not explicitly or implicitly threaten to beat her if she sought medical care.
+
+And the fact that defendant had assaulted      one month earlier and thus was
+
+capable of beating her does not mean that he would beat her if she sought
+
+medical attention for the June assault.
+
+      The state also did not prove, as it must, that defendant intended to compel
+
+   to refrain from seeking medical attention. Even if the earlier Lane County
+
+assault made     subjectively fear that defendant would assault her if she sought
+
+medical attention, there is no evidence that defendant committed that earlier
+
+assault with the intent to compel     to engage in or refrain from engaging in
+
+any particular conduct in the months to come, including seeking medical
+
+attention after a second assault.
+
+      3. A court must impose a sentence based solely on the facts of the case
+
+and the defendant’s personal history, and not as punishment for proceeding to
+
+trial and failing to admit the crimes charged. Here, the trial court rejected
+
+defendant’s request for an overall sentence of 241-month sentence of
+                                                                                   7
+
+incarceration and instead imposed a total period of incarceration is 466 months
+
+based, in part, on the fact that defendant failed to admit the crimes charged in
+
+his testimony at trial, but instead denied the victim’s allegations and thus “lied.”
+
+Imposing a sentence based on defendant’s exercise of his constitutional right to
+
+trial and to testify is unlawful. Resentencing is required.
+
+      4. The Sixth Amendment requires a unanimous jury. The Due Process
+
+Clause of Fourteenth Amendment incorporates the Sixth Amendment’s
+
+guarantee of a unanimous jury for three reasons: 1) the United States Supreme
+
+Court has rejected the premise that constitutional rights should be interpreted
+
+based on their functional purpose, rather than their historical origins, 2) the
+
+Court has rejected a two-track approach to the incorporation of federal
+
+constitutional rights in the Due Process Clause, and 3) the racist origins and
+
+continued impact of Oregon’s non-unanimous jury require the incorporation of
+
+the federal constitutional unanimous jury verdict.
+
+
+                               Summary of Facts
+
+      In 2016, defendant lived with his parents in a home in Salem. Tr 178-79.
+
+He worked at his family’s restaurants in Eugene and Salem. Tr 888.           began
+
+a romantic relationship with defendant in February, 2016, just after she began
+
+working part-time in the family restaurant in Eugene. Tr 171, 173-78, 181.
+                                                                                    8
+
+They were often together and used meth-amphetamine and drank alcohol
+
+together. Tr 177-81, 548-49.
+
+Uncharged Misconduct in April, 2016
+
+      On April 29, 2016, while         was waitressing at the restaurant, defendant
+
+called her into the back office near closing time. Tr 182-87. Defendant,
+
+aggravated and angry, held a knife to his throat. Tr 186. He then told her that
+
+he wanted to cut off her shirt. Tr 189.       allowed him to do so because “he
+
+was the one that bought it,” and she thought that might calm him down. Tr 189.
+
+It did not. Tr 189. At some point,        tried to leave the office and return to
+
+work. Tr 187-88. But defendant told her not to leave and to sit down, and she
+
+did. Tr 187-88. When       told defendant that she had to use the bathroom, he
+
+told her to urinate in tub for dishes. Tr 188. She did. Tr 188. At some point,
+
+defendant’s father unlocked the door to the back office, which defendant had
+
+earlier locked, and asked both defendant and        if everything was okay. Tr
+
+190. Defendant said that it was, and        said nothing. Tr 190.
+
+      After defendant’s father left,      and defendant remained in the office and
+
+waited for defendant’s father to leave the restaurant. Tr 190-91. After
+
+defendant’s father was gone, they left the office, and       walked toward the
+
+back door to leave. Tr 197. Defendant asked her where she was going, and
+
+said nowhere. Tr 197. She assumed that the back door was locked. Tr 197.
+
+Defendant’s mood was erratic during the entire evening; he varied between
+                                                                                    9
+
+being calm and “okay” and then becoming inexplicably aggravated. Tr 193,
+
+200.
+
+          began cleaning up the restaurant. Tr 191. Defendant asked          to
+
+retrieve something on a shelf that was out of her reach and when she could not
+
+get it, defendant, frustrated, lightly hit her on the head with a Maglite. Tr 19-
+
+922.      on her own initiative, went into the bathroom and tried to drink toilet
+
+bowel cleaner in order to “distract” defendant. Tr 200-01, 550. Defendant put
+
+his finger down her throat to make her vomit. Tr 201, 550.
+
+              made them both an alcoholic drink. Tr 193. When she spilled his
+
+drink, defendant grabbed her arm, which hurt her, and asked her why she was
+
+“wasting things.” Tr 194. He let go when         told him that he was hurting her.
+
+Tr 194. They continued to drink, while       used a carpet sweeper around the
+
+restaurant. Tr 195.     flicked       arms with a towel. Tr 195. At some point,
+
+defendant urinated on       who had to remove her pants. Tr 196-97. At some
+
+point, while      was counting the till, defendant knocked the cash register off its
+
+desk and pushed       onto the desk, which bruised her. Tr 202. When         asked
+
+defendant what he was doing, he told her to pick up the mess. Tr 203-03.
+
+       At some point,      tried to leave by the front door, but defendant locked
+
+it. Tr 198.      continued to clean the restaurant, while defendant flicked her
+
+legs with a towel. Tr 195-97. They both continued to drink alcohol. Tr 199,
+
+202. At some point, defendant urinated on        again. Tr 199. At some point,
+                                                                                  10
+
+he threw a chair at    and hit her in the forehead, causing a gash that would
+
+eventually need 3 stiches. Tr 204-05, 219-20. When defendant asked how
+
+what she was going to say about the gash,      told him that she would say that
+
+she fell. Tr 205.
+
+       After being hit on the head,    went into the back room, found a phone,
+
+dialed 911, said, “I need help,” and hid the phone where defendant would not
+
+see it. Tr 206-07. The time was 1:40 a.m. Tr 411. She then returned to the
+
+front room, where she and defendant sat down, drank alcohol, and talked. Tr
+
+207. Eugene police officer Samuel Stotts arrived about a short time later. Tr
+
+208, 409, 411. Two more officers arrived shortly thereafter. Tr 412. Stotts
+
+knocked on the door, and       after first looking back, went to the front door. Tr
+
+209, 413-14. Defendant rushed into the back room to put on a shirt. Tr 209,
+
+413.
+
+          did not open the door, but told Stotts that the door was locked, that
+
+they did not have a key, and that defendant was looking for it. Tr 210, 415.
+
+She pointed to the gash on her forehead. Tr 210, 213. She did not say anything
+
+else because she did not want defendant to think that she was snitching on her.
+
+Tr 210. Defendant came to the door and told Stotts that he did not know where
+
+the keys were, that all the doors were locked, and that they had no way to get
+
+out. Tr 211, 416. Stotts told defendant that if he did not find the keys, the
+                                                                                    11
+
+officers would force an entry. Tr 212, 416. Defendant went into the back
+
+room, retrieved the keys, and opened the door. Tr 212, 416-17.
+
+      Stotts asked defendant to step outside the restaurant. Tr 213, 417.
+
+spoke to Stotts. Tr 23, 417. When questioned by Stotts,        told him that she
+
+did not want to get defendant into trouble and that she was afraid that defendant
+
+would kill her and her family if she said anything to the officer. Tr 418.
+
+testified that she did not tell Stotts what had happened, because she did not want
+
+to be a snitch and she does not like talking to the police. Tr 214, 606, 618-19.
+
+She had learned in prison that one did not want to be a snitch.1 Tr 569, 607
+
+      According to       she told Stotts that she had gashed her forehead when
+
+she had fallen into a doorframe. Tr 214-15. She also said that defendant had
+
+bruised her arm, when he had grabbed and squeezed it in an attempt to prevent
+
+her from falling. Tr 215.     testified that she would start to tell Stotts about
+
+some of the things that had happened that night, but then she would
+
+“backpedal.” Tr 215. Defendant has told her in the past that persons should not
+
+talk to the police. Tr 218.
+
+      According to Stotts,     said that defendant had locked her in an office
+
+and that defendant had told her to urinate in a tub. Tr 419. When she and Stotts
+
+went to the office, Stotts saw what appeared to be urine in a tub. Tr 419-20.
+
+      1
+                admitted on cross-examination that she has twice reported
+crimes against her involving other persons since she has left prison. Tr 607-08.
+                                                                                   12
+
+said that defendant had become angry when she spilled a soda on him and had
+
+grabbed her arm, but had released her when she complained of pain. Tr 420.
+
+He had also grabbed and squeezed her when he accused her of cheating on him.
+
+Tr 421-22. Stotts observed numerous bruises, scrapes, and bite marks on
+
+arms, legs, and neck. Tr 420, 423-25.       told Stotts that she had cut her head
+
+when she ran into a doorframe, but his examination of the door frame did not
+
+support that claim. Tr 420-21.
+
+       Stott talked to    inside the restaurant for approximately 45 minutes. Tr
+
+427. During that time, defendant became upset and wanted to know what
+
+was saying. Tr 423-25. Stotts had defendant arrested. Tr 217, 422. The state
+
+adduced nine photographs of         injuries on her forehead, torso, arms and
+
+legs. Tr 238-41, 243-46, 254; Exs 1-5, 10-13.
+
+      After defendant was arrested,      went to her parents’ home. Tr 291.
+
+She first told them that a stranger had assaulted her outside the restaurant and
+
+then told them that she had fallen. Tr 219-23. The next day, she told
+
+defendant’s parents that she had fallen and hit her head and that the police
+
+believed that defendant had hit her. Tr 225.      went to defendant’s
+
+arraignment with defendant’s parents and their family friend. Tr 223-24. She
+
+told the family friend that she had tripped and hit her forehead on the
+
+doorframe. Tr 225.       told her ex-boyfriend and his girlfriend that she had
+
+fallen. Tr 226, 233. She told another friend that she had fallen at work. Tr
+                                                                                    13
+
+233. She did not tell an investigator for the state the truth because she was
+
+scared of defendant. Tr 237-38. A month later, she told her physician that the
+
+scar on her forehead caused by a fall at work. Tr 235.
+
+       Defendant was released from jail on May 10 and placed on electronic
+
+monitoring by means of an ankle bracelet. Tr 254-56, 435-38. As a condition
+
+of release, defendant was not allowed to have contact with         Tr 436-38; Ex
+
+104.
+
+       At some point after defendant was released, defendant told        that she
+
+needed to write a letter to the district attorney, making sure that the charges
+
+against him would get dismissed. Tr 261. She wrote a letter, claiming that
+
+defendant had never hurt her and that it was a “big misunderstanding. Tr 261.
+
+       When        testified before the Lane County grand jury, she did not tell
+
+them the truth. Tr 236. She did not want defendant to get in trouble and was
+
+trying to protect him. Tr 236-377. Defendant was charged by information with
+
+assault and coercion. Tr 775; Ex 102. The charges against defendant were later
+
+dismissed on June 13, 2016. Tr 262-63, 775; Ex 102.
+
+Case no. 16CR37168: Count 1 (coercion), Count 2 (fourth-degree assault), and
+Count 3 (coercion)
+
+       After being released from the Lane County jail on May 10, 2016,
+
+defendant called       who picked him up and drove him to Salem. Tr 254-55,
+
+555-56, 559, 774. They spent the next few days together, regularly using
+                                                                                  14
+
+methamphetamine. Tr 256-58, 557. After a few days, defendant became more
+
+easily aggravated and unpredictable. Tr 257, 260.
+
+           and defendant were often together in May and June. During those
+
+months, defendant drank daily and occasionally wanted        to drink with him.
+
+Tr 259. When she refused, he would become angry, aggressive, and threatening
+
+until     drank, sometimes to the point of blacking out. Tr 259, 263-67.
+
+        On Saturday, June 11, defendant and     drank alcohol and went fishing
+
+at ponds north of Salem. Tr 268-69, 561-62.       drank because defendant
+
+“would get mad” if she did not drink with him. Tr 270. Afterwards, they
+
+drove to defendant’s parents’ home in Salem. Tr 256, 270-72. Because         was
+
+very drunk, she remembers nothing more of the evening. Tr 271, 562-63. She
+
+awoke the next morning in bed with defendant. Tr 272-73. Her right eye was
+
+“swollen shut,” and she was in “extreme” pain. Tr 272, 275. She also felt
+
+dizzy and had a bad headache and blurry vision. Tr 275. Defendant told
+
+that she had fallen and hit her head on the bathtub. Tr 274. He said that she
+
+had been “really out of it.” Tr 274. Defendant told her to tell anyone who asked
+
+about her eye that she was in an ATV accident. Tr 278.
+
+        Because     could not legally drive and did not have her car in Salem, she
+
+asked defendant to take her to the hospital. Tr 275-76. He told her that she was
+
+fine. Tr 276. He refused to take her to the hospital because the doctors might
+
+think that he had caused the injury. Tr 276.     repeatedly asked defendant to
+                                                                                 15
+
+take her to the hospital, but he just told her that she did not need to go. Tr 277.
+
+Defendant did not explicitly threaten her, but      “knew what he was capable
+
+of.” Tr 277.
+
+            “[Prosecutor]: And did he ever say, you know, ‘If you go to
+      the hospital, I’m going to beat you’?
+
+               “[      He would threaten me and my family.
+
+            “[Prosecutor]: But that day, on the 12th, did he ever say that
+      to you?
+
+           “[      He just said I didn’t need to go * * * matter how
+      many times I asked.
+
+               “* * * * *.
+
+             “[Prosecutor]: Okay. And did it matter that the defendant
+      didn’t explicitly threaten you?
+
+            “[     I knew what he was capable of and I had – in the
+      back of my head I was like, well, is he really telling me the truth?
+      Because I didn’t remember anything.
+
+            “[Prosecutor]: And when you say you knew what he was
+      capable of, what -- what were you thinking of?
+
+            [          The incident that happened at the restaurant in
+      Eugene.
+
+Tr 277.
+
+      Later that day, defendant’s parents came home and saw her, although she
+
+was wearing a hooded sweatshirt. Tr 278. At some point,          and defendant
+
+went out to buy a pizza. Tr 278-79, 564.
+
+      The next day, Monday, June 13, defendant and          went to Eugene where
+
+the charges against defendant were going to be dismissed. Tr 279. They went
+                                                                                 16
+
+to defendant’s family’s restaurant, where they napped. Tr 279.        was still in
+
+pain. Tr 280. She asked defendant if she could go see her doctor, and
+
+defendant “still said no.” Tr 280. They returned to defendant’s parents’ house
+
+in Salem later that evening, where his parents saw her again, but did “not
+
+realize her injuries.” Tr 280-81.
+
+      The next day, Tuesday, June 14,       and defendant returned to Eugene to
+
+work at the restaurant, where defendant’s father and another waitress saw her.
+
+Tr 281-82.      wore sunglasses to hide her black eye and told defendant’s
+
+father that she had a migraine. Tr 282-83. Her head hurt, and her vision was
+
+blurry. Tr 282. When she and defendant returned to the Salem residence that
+
+night, defendant’s mother saw        black eye, despite defendant’s attempts to
+
+prevent that. Tr 283. His mother asked her what had happened. Tr 284.
+
+replied that she had been injured in an ATV accident. Tr 284.
+
+          testified that she left the house approximately ten times between June
+
+11 and June 16, for “short trips to the store, things of that nature.” Tr 285, 605.
+
+     injury continued to cause dizziness, headaches, and blurred vision for the
+
+next 10 days. Tr 325, 337. On June 20, after the events described below,
+
+went to a doctor, and was diagnosed with a concussion. Tr 325-26. She told
+
+the doctor that she had fallen. Tr 327. On June 22, she told a different doctor
+
+that she had been in an altercation with her ex-boyfriend. Tr 327.
+                                                                                17
+
+Case no. 16CR37168: Count 4 (coercion), Count 5 (fourth-degree assault),
+Count 6 (strangulation)
+
+      On Wednesday, June 15,       went to sleep around 5:00 p.m. Tr 286.
+
+Defendant woke her up in the middle of the night by “dropping” his arm on her
+
+and hitting her in the face. Tr 286-88, 300. He was angry and ordered her to
+
+get undressed and sit the shower. Tr 287-90. She did so, because “he was
+
+already hitting [her].” Tr 287. Defendant took a detachable shower nozzle, hit
+
+her on the head and mouth with it, and sprayed it in her face and mouth so that
+
+she could barely breathe. Tr 288-91. Defendant bit her on her right forearm,
+
+left middle finger, and back. Tr 292. When she screamed, he told her to be
+
+quiet. Tr 292, 297.
+
+      Although defendant was holding       tightly, she managed to “wiggle
+
+away.” Tr 294. She ran naked into the kitchen and down the hallway to
+
+defendant’s parent’s room. Tr 295-97. Defendant’s parents handed        a sheet.
+
+Tr 298. When defendant approached,        asked him if he wanted her to leave
+
+and defendant told her to leave the house. Tr 299.     fearful of defendant,
+
+grabbed her wallet and ran out the door in the sheet. Tr 299. Defendant did not
+
+chase her. Tr 56r5
+
+          hysterical, knocked on the door of the homes of two neighbors and
+
+one of those neighbors called the police. Tr 300-01, 305-07, 631-32, 637, 644-
+
+45. The time was approximately 2:20 a.m. Tr 669.
+                                                                                 18
+
+      When one neighbor asked         how she had received her black eye, she
+
+said that she had been in a quad accident the week before. Tr 633-35. She told
+
+the second neighbor that she had been in an ATV accident and that “he” would
+
+not let her leave. Tr 643, 646.
+
+      When Salem police officer Rachel Wilson and another officer arrived,
+
+Wilson observed injuries that were consistent with being beaten and bitten and
+
+grabbed. Tr 676-83. According to Wilson, when questioned,           made the
+
+following statements.      told Wilson that she had been staying with defendant,
+
+her boyfriend, at a nearby house, and that they had broken up a few weeks
+
+before. Tr 674-76. She said that defendant had awakened her, that he may
+
+have bitten her back to waken her, that he told her to get in to the shower, that
+
+he had sprayed water into her face, so that she couldn’t breathe, that she ran out
+
+of the shower and into defendant’s mother’s room, that she had fallen down
+
+when she was running away, that her parents wrapped her in a sheet, that
+
+defendant’s mother had placed herself between “them,” that        wanted to go
+
+home, that defendant’s mother tried to convince her to stay, and that      ran out
+
+of the house. Tr 649, 684, 688-90, 694.      said that a bite mark on her arm
+
+happened when they were “horsing around.” Tr 695.
+
+      When Wilson asked about           facial injuries,   said that she believes
+
+that she must have been in an ATV accident the previous Saturday when she
+
+was at the coast with defendant, that she did not remember much about it, that
+                                                                                      19
+
+she woke up with bruises, and that she has been having headaches for days. Tr
+
+684-85, 692-95. She said that she wanted to go to a doctor, because she thought
+
+she had broken some bones, but defendant would not let her go because the
+
+doctors would think that he had caused the injury. Tr 693-94. Wilson did not
+
+believe        injuries to be consistent with an ATV accident. Tr 695-96, 728-29,
+
+738-39. When Wilson asked about              more recent facial injuries,    replied
+
+that defendant might have caused those by trying to grab her when she got out
+
+of the shower and ran to his parents’ bedroom. Tr 686.
+
+         Wilson asked      if defendant had physically abused her in the past. Tr
+
+691.         denied that. Tr 691.     also told Wilson that she was afraid to tell
+
+Wilson the truth. Tr 692. When the officer suggested that she get a restraining
+
+order,       responded that it was only a piece of paper. Tr 315-16, 692. When
+
+Wilson suggested a safe house,         said that she was worried about her children
+
+and family as well. Tr 692.
+
+             testified that she did not tell Wilson what had happened because she
+
+did not want to snitch and get defendant in trouble and she did not want
+
+defendant to see that she had complained about him to the police.2 Tr 308-14,
+
+319-20, 619, 649. She lied because she already lied to everyone else and, also,
+
+to protect herself from defendant. Tr 312, 323.
+
+         2
+                    testified that she did not remember what she told the officers.
+Tr 310-14.
+                                                                                   20
+
+          went to the hospital by ambulance. Tr 317, 695-96. At the hospital,
+
+the emergency room nurse observed multiple injuries on           body, some of
+
+which were consistent with being beaten or bitten. Tr 656, 661-64.         at first
+
+told the nurse that she woke up with her injuries and that she did not know how
+
+she got them, but then she said that her ex-boyfriend had awakened her, that he
+
+was angry, that he had forced her to take a bath, that he had bitten her, that she
+
+was scared, and that she had run out of the house wearing a sheet and got help
+
+from a neighbor. Tr 660-61.
+
+      Wilson questioned       again at the hospital. Tr 703. When Wilson
+
+doubted that     had been injured in an ATV incident,       told Wilson that she
+
+had gone fishing with defendant, that they had argued, that she did not
+
+remember anything after that, that she thought that defendant might have
+
+knocked her out, that she woke up with the injuries, that defendant had told her
+
+that she had fallen, and that she wanted to go to the doctor, but that defendant
+
+would not let her go. Tr 704-05. Wilson again asked         about the bite marks.
+
+Tr 705-06.      responded that defendant had repeatedly bitten her while she
+
+was in the shower. Tr 705-06.
+
+      At some point,      told Wilson that she could not be completely honest
+
+with Wilson because the officer could not assure her safety. Tr 706, 708. She
+
+told Wilson that defendant had not injured her. Tr 708.       testified that she
+                                                                                 21
+
+was reluctant to talk to Wilson: she “would say something and then * * *take a
+
+couple steps back and try to cover my tracks.” Tr 321.
+
+      An X-ray showed that her left middle finger was fractured where
+
+defendant had bitten it. Tr 320-21. She suffered pain from defendant’s bites
+
+for few days, the bite mark on her back lasted for weeks, and she could not
+
+comfortably bend her finger for over a month. Tr 329, 347-50. Officers took
+
+photographs of       injuries. Tr 334-51; Exs 14-56.
+
+      Officers arrested defendant for assault and coercion at his home around
+
+5:00 a.m. the next day. Tr 700-01, 706-08, 752-54. Wilson mirandized
+
+defendant and questioned him. Tr 710. Defendant wanted to know what
+
+had said. Tr 710. Defendant claimed that they had been sleeping all day. Tr
+
+711. When Wilson asked him what had happened to             face, defendant
+
+replied, “That’s on her own record.” Tr 711. When Wilson asked him what
+
+that means, defendant replied, “That’s something that happened when I was not
+
+present.” Tr 712. Defendant explained that        had told him she had gone to
+
+Florence with her friends last weekend, that      did not tell him the name of her
+
+friends, and that she had had an ATV accident. Tr 712.
+
+      Defendant was released from jail on June 22, 2016. Tr 763. As a
+
+condition of his release, he was not to contact      Tr 763; Ex 104.
+
+          began messaging defendant on Facebook. Tr 330. Defendant was at
+
+first reluctant to communicate with      but she “kept messaging him.” Tr 330.
+                                                                                22
+
+In fact, she sent defendant a message saying if he did not respond, then she
+
+would tell the police that defendant had contacted her and that “he better wear
+
+warm clothes because the county jail is cold.” Tr 850, 856-57, 901.
+
+Eventually, defendant responded and they made plans to see each other. Tr
+
+329, 351-52.      loved defendant and wanted to be with him. Tr 351-53.
+
+       Around July 3, 2019, they stayed in a hotel room together in Springfield.
+
+Tr 352-53, 571. Later than month, they once again were spending their days
+
+and nights together. Tr 353. Defendant promised that “nothing like that would
+
+ever happen again.” Tr 353. They continued to use methamphetamine
+
+together. Tr 366-70.
+
+      Sometime in July, defendant discussed the Marion County criminal
+
+charges with     who told her that he “needed” those charges to “go away,”
+
+like the Lane County charges. Tr 354-56. While defendant sat beside her,
+
+defendant told a victim’s advocate by telephone that nothing had happened and
+
+that she wanted the charges to be dismissed. Tr 354-55.       also told the
+
+Marion County prosecutor that defendant did not cause her injuries in the hope
+
+that the charges would be dismissed and, on another occasion, that she was
+
+leaving the state, which was not true. Tr 357-58.
+
+      In December, 2016, in response to pressure from defendant,        wrote a
+
+letter to the District Attorney’s office, which defendant approved, in which
+
+claimed that defendant did not cause her injuries, that he had never hurt her, or
+                                                                                 23
+
+threatened her or forced her to do anything that she did not want to do . Tr 358-
+
+60, 572-73; Ex 204.
+
+Case no. 17CR32899: Count 6 (witness-tampering)
+
+       In late 2016, defendant offered    at least $1,000 to “disappear” so that
+
+she would not testify against him regarding the June incident. Tr 487-88, 589,
+
+615.     did not take defendant’s money, because she did not want to leave him
+
+and because she loved him. Tr 589.
+
+Case No. 17CR 7CR Count 1 (second-degree assault), Count 2 (attempted
+second-degree assault), Count 3 (second-degree assault), Count 4 (second-
+degree assault), and Count 5 (unlawful use of a weapon).
+
+       From September through December, 2016,          and defendant lived for
+
+the most part in Salem. Tr 365.      did not have a job, but defendant would
+
+occasionally work at the family restaurant in Salem. Tr 362-63. During that
+
+time, defendant and      had “altercations.” Tr 365.
+
+       In early November, 2016, defendant hit      on the head four or five times
+
+with a cutting board at his parents’ home because he believed that she had hid
+
+his phone and was angry. Tr 459-63. The blows were painful, and because she
+
+had tried to protect her head with her hands, two fingers on her hand were
+
+broken and “mangled.” Tr 463-66, 492-94. Her broken fingers were swollen
+
+and painful, and      later sustained nerve damage. Tr 464, 492-94. When
+
+defendant saw that        head was bleeding, he forced her into the shower, had
+
+her sit down, and ran cold water on her. Tr 465.       did not call the police. Tr
+                                                                                 24
+
+466.     did not go to the doctor or call 9-1-1 because she knew that defendant
+
+would “just tell [her] no.” Tr 465. But, later, on November 15, defendant took
+
+her to Urgent Care. Tr 467, 585.       said that she had been in an ATV
+
+accident. Tr 469, 480. In May, 2017,      had two surgeries to repair the broken
+
+bones in her fingers. Tr 492-94.
+
+       On several occasions, at defendant’s parents’ home in Salem, defendant
+
+would deliberately burn       skin with the heated bowl of a methamphetamine
+
+pipe, leaving scars. Tr 367, 371, 375, 379. On one occasion in November,
+
+defendant burned      in that manner on her back. Tr 376-78. On another
+
+occasion in later December, defendant “choked out”       and while she was
+
+semi-conscious, he burned her face with the pipe in two spots and left a scar.
+
+Tr 371-73. A few days later, he burned her in the same manner on her right arm
+
+and left a scar. Tr 373-75.
+
+       Once, defendant held a small butane torch to the skin of       back for a
+
+short time, but not long enough to leave a mark or scar. Tr 379-82.
+
+       Defendant threatened     with a knife at other times and, a few times, he
+
+superficially cut     skin with a knife in order to intimidate her. Tr 382-88.
+
+Once, in December, defendant punched        and knocked her out. Tr 473. At
+
+another time, in January, he “choked her out” and punched her, giving her a
+
+black eye. Tr 474-75; Exs 57-58.
+                                                                                 25
+
+       On one occasion in mid-January 2017, defendant poured wine on
+
+threatened to light her on fire, told her, “Today is the day that you are going to
+
+die,” and used a knife to inflict numerous superficial cuts and scratches on her
+
+arms and legs and two deeper wounds on her right leg that scarred. Tr 385-89,
+
+543.
+
+       Once, in mid-January, 2017, defendant sawed off some of           hair with
+
+a large knife. Tr 384, 469-72, 478-79. He also “poked her” hands with a metal
+
+file two or three times, leaving scars, and threatened to stab her in the neck. Tr
+
+459, 532, 583-84.
+
+       In early February, 2017,     went to doctor, and a CT scan revealed that
+
+she had a broken cheekbone and nose. Tr 488-89. She did not tell the doctors
+
+how she received her injuries, because defendant had threatened her family in
+
+the past. Tr 476-77, 480-81, 489-91.
+
+       On February 13, 2017, defendant was taken into custody after a bail
+
+hearing. Tr 495, 505. He remained in custody until trial. Tr 912.
+
+       In May, 2017,     disclosed the abuse described above to Officer Wilson.
+
+Tr 528-30, 595, 718-19. She told “the truth about what really happened”
+
+because the prosecutor told her that defendant “didn’t care anymore,” because a
+
+victim’s advocate encouraged her to do so, and because she was in counselling.
+
+Tr 528-29, 595-96. Wilson took photographs of the scars caused by injuries.
+
+Tr 529-45, 720-21; Ex 59-98.
+                                                                                  26
+
+           has received a “domestic violence grant” for lost wages from Crime
+
+Victim’s Compensation Fund. Tr 598, 609, 615-16. But in order to receive that
+
+money, she “need[s] to keep cooperating” with the prosecutor. Tr 598-99, 617.
+
+Case No. 17CR32899: Counts 7-8 (witness-tampering)
+
+           was subpoenaed to appear before the Marion County grand jury on
+
+Feburary 9, 2017, to testify regarding the June incident. Tr 486, 499-500. On
+
+multiple occasions, defendant coached       on how she should falsely testify at
+
+grand jury. Tr 485-87, 499-501. Defendant drove         to the courthouse. Tr
+
+500.       lied before the grand jury.3 Tr 500. Afterwards, defendant picked her
+
+up. Tr 501-05.
+
+       On February 13, 2017, defendant had a bail hearing on the charges
+
+arising out of the June incident. Tr 495.     attended. Tr 495-96. At trial,
+
+testified on direct examination that defendant had driven her to the hearing and
+
+that she had lied at the hearing, stating that she had not seen defendant since
+
+June 16 and that she was not afraid of defendant. Tr 496-97. She lied because
+
+she did not want to be the person who was responsible for returning defendant
+
+to jail. Tr 499, 595.
+
+
+
+
+       3
+             Later, the District Attorney’s office promised   not to charge her
+with perjury in exchange for her cooperation in the prosecution of defendant.
+Tr 553-55, 609-10; Ex 201.
+                                                                                  27
+
+      On cross-examination,         reviewed a transcript of the proceeding on
+
+February 13, 2007, and admitted that she had not testified at that hearing. Tr
+
+590-91. She said that she had actually testified at a hearing on February 22,
+
+2017. Tr 592. At that point, defendant was in custody. Tr 592-93.
+
+testified that she lied at that hearing because she was afraid that defendant
+
+would get out of jail. Tr 593-94.
+
+Defendant’s testimony
+
+      Defendant testified and denied committing any charged crime. Tr 984-
+
+98, 902, 907-17.
+
+                      FIRST ASSIGNMENT OF ERROR
+
+      The trial court erred when it granted the state’s motion to admit evidence
+
+of a prior uncharged assault at trial.
+
+                              Preservation of Error
+
+      On May 8, 2017, in case no. 16CR37168, 4 the state filed a motion to
+
+admit defendant’s uncharged bad acts against the complainant         to prove
+
+defendant’s hostile motive against       to prove their coercive effect on       and
+
+to explain why           reluctant to disclose defendant’s abusive behavior.
+
+Motion to Admit Evidence of Defendant’s Other Crimes, Wrongs, or Acts, ER
+
+
+      4
+            On May 8, the state had not yet filed any charges in case no.
+17CR32899. Tr 53. An information was first filed in that case on May 22,
+2017. Information, TCF.
+                                                                                    28
+
+6-29. The state’s motion describes an assault that defendant committed against
+
+     at defendant’s family’s restaurant in Eugene, in Lane County, in May 2,
+
+2016, over a month before the first of the assaults charged in these two cases on
+
+appeal. Motion, ER 7-8.
+
+       The court held a hearing on the state’s motion on May 17, 2017. Tr 9.
+
+At the hearing on the state’s motion, the court distilled the state’s proffer of
+
+evidence into three categories. Tr 31.
+
+       The first category concerned the Lane County assault in May. Charges
+
+were filed in that case, but were ultimately dropped when        claimed that her
+
+injuries were caused by a fall. Tr 10-15, 31-32, 34, 40.
+
+       The second category concerned defendant’s violations of his release
+
+agreements, which forbade any contact with          Tr 15, 31-32, 34, 40.
+
+       The third category concerned four telephone calls that defendant made to
+
+     while he was in custody pending trial. Tr 20-22, 31-32, 34.
+
+       The court summarized the state’s arguments for the admission of its
+
+proffered evidence: (1) to prove defendant’s hostile motive to commit the
+
+crimes against      Tr 24-25, 28, 32, 40; (2) to show the effect of the other acts
+
+on      including to explain       refusal to disclose abuse, her minimization of
+
+abuse, or her recantations of abuse, Tr 25-28, 32, 41, and (3) to “inform the
+
+nature of the threat necessary to compel or induce”         behavior. Tr 25-28,
+
+32, 41. The state also argued that OEC 403 did not foreclose admission of the
+                                                                               29
+
+other acts evidence because the probative value of the evidence outweighed its
+
+prejudicial impact. Tr 28-29.
+
+      Defendant argued that the proffered evidence constituted only propensity
+
+evidence. Tr 31. Defendant pointed out that one prior uncharged assault does
+
+not constitute a history of violence, Tr 36-37, or show that defendant controlled
+
+     disclosures of abuse. Tr 37-39. He noted that that there was no
+
+“connecting or a causal link” between the Lane County assault and the charged
+
+offenses. Tr 35.
+
+      Defendant also argued that the prejudicial impact of the proffered
+
+evidence—especially of the Lane County assault—would outweigh any
+
+probative value such evidence might have. Tr 35. As part of that argument, he
+
+pointed out that some aspects of the Lane County assault—such as defendant
+
+having     urinate in a bucket or defendant urinating on    —had no probative
+
+value and would only serve to inflame the jury. Tr 35-36.
+
+      The trial court allowed the state’s motion. It ruled that the Lane County
+
+assault was relevant for three reasons. It was relevant to prove defendant’s
+
+“hostile motive.” Tr 43-44. It was relevant “to prove or explain that [    was
+
+compelled or induced to abstain from engaging in behavior which is an element
+
+[of coercion].” Tr 45-46. And it was “relevant to explain why the victim
+
+recants and does not disclose,” in other words, that defendant was “attempting
+                                                                                  30
+
+to temper her testimony or non-appearance or her behavior for the future.” Tr
+
+43, 45-46.
+
+      The court also found that the prejudicial impact of the proffered evidence
+
+did not outweigh its probative value. Tr 41-42, 45, 46-50. The court noted that
+
+it intended to alleviate any prejudice with a limiting instruction. Tr 29-30, 42,
+
+45, 48-50.
+
+      The entirety of the court’s ruling is at ER 30-41.
+
+      Trial testimony concerning the Lane County assault is set forth in the
+
+summary of facts.
+
+      Later, after the close of evidence, the trial court instructed the jury on the
+
+limited admissibility of other act evidence. That instruction is at ER 42-43. It
+
+told the jury that it may consider uncharged acts “to prove defendant’s motive
+
+in committing any charged offenses; or two, to prove the effect that the other
+
+act evidence had on [      or three to prove the element of the charges of
+
+coercion that the defendant compelled or induced [          Tr 1067.
+
+                              Standard of Review
+
+      An appellate court reviews a trial court’s determination of whether
+
+proffered other acts evidence is relevant for a non-propensity purpose under
+
+OEC 404(3) for errors of law. State v. Baughman, 361 Or 386, 406, 393 P3d
+
+1132 (2017). An appellate court reviews a trial court’s determination that the
+                                                                                31
+
+probative value of proffered evidence substantially outweighs the danger of
+
+unfair prejudice under OEC 403 for abuse of discretion. Id.
+
+                                   Argument
+
+      The trial court erred when it admitted evidence of defendant’s prior
+
+uncharged assault of the complainant      in Lane County. That evidence was
+
+not admissible to prove defendant’s “hostile motive” against       because
+
+evidence used in that manner is simply unlawful propensity evidence. The trial
+
+court’s error requires remand for a new trial or, alternatively, remand for
+
+reconsideration of its OEC 403 determination and a new trial, if necessary and
+
+appropriate.
+
+I. Evidence of defendant’s uncharged prior assault of     in Lane County
+    was not relevant to prove defendant’s “hostile motive” against
+      OEC 402 states that “relevant evidence is admissible,” except as
+
+otherwise provided elsewhere in the Oregon Evidence Code, the state or federal
+
+constitutions, or other applicable laws. OEC 404(3) provides that evidence of a
+
+defendant’s other crimes, wrongs or acts “not admissible to prove the character
+
+of a person in order to show that the person acted in conformity therewith,” but
+
+it is admissible to prove, among other things, “motive, opportunity, intent,
+
+preparation, plan, knowledge, identity, or absence of mistake or accident.”
+
+      Evidence of motive tends to show that the defendant acted intentionally,
+
+in the sense that the defendant acted with a conscious objective to cause the
+                                                                                32
+
+result or engage in the conduct so described. State v. Turnidge, 359 Or 364,
+
+437, 74 P3d 853 (2016). It may also show, in the absence of witnesses, that a
+
+criminal act occurred or that defendant was the perpetrator of the act. See State
+
+v. Blanscet, 230 Or App 363, 369, 215 P3d 924 (2009) (the defendant’s motive
+
+to seek revenge makes it more probable that he committed the charged acts).
+
+      But courts must be cautious in admitting other act evidence that is
+
+ostensibly for the purpose of showing “motive,” but that may, in reality, depend
+
+for its relevance on an inference about the defendant’s character. State v.
+
+Davis, 290 Or App 244, 252, 414 P3d 887 (2018). This court explained the
+
+difference as follows:
+
+      “[A] crucial difference between permissible motive-based
+      reasoning and a character-based theory of motive is that the former
+      ‘assume[s] that a motive might exist because any person might
+      possess one under those specific circumstances. The tendency to
+      have such a motive is simply human; it does not derive from a trait
+      of character specific to the person involved in the trial.’ * * *. By
+      contrast, character-based reasoning is ‘based on inferred behavioral
+      disposition or propensities,’ and it relies upon ‘a chain of
+      inferences that employs the evidence to establish that the person
+      (1) is more inclined to act or think in a given way than is typical,
+      and (2) is therefore more likely to have acted or thought that way
+      on a particular occasion.”
+
+Id. at 252-53 (internal citations omitted). True motive evidence establishes “a
+
+cause or reason that moves the will and induces action, an inducement which
+
+leads to or tempts the mind to commit an act.” State v. Tena, 362 Or 514, 521,
+
+412 P3d 175 (2018) (internal quotation marks omitted). For a prior act to be
+                                                                                     33
+
+admissible to prove motive, the state must “show some substantial connecting
+
+link between the two acts, that is, between the other act and the charged act.”
+
+Tena, 362 Or at 522.
+
+      In case no. 16CR37168, defendant was charged with assaulting             on
+
+June 11 and compelling her to remain in his home and not seek medical
+
+attention in the next five days (Counts 1-3) and with coercing        to enter and
+
+remain in a shower and assaulting and strangling        in the shower on June 15
+
+(Counts 4-6). The uncharged Lane County assault, as described by the state in
+
+its motion, occurred over one month earlier and consisted of defendant
+
+requiring     to remain in the office or dining area of his family’s restaurant
+
+close to and after closing time and then of defendant repeatedly assaulting
+
+      Evidence of the Lane County assault did not establish “a cause or reason”
+
+for defendant to commit the later charged crimes.5 In other words, it did not
+
+establish a true motive that “any person might possess one under those specific
+
+circumstances.” Davis, 290 Or App at 252. Instead, it established an
+
+impermissible character-based theory of motive: defendant has assaulted
+
+before, therefore he is inclined to assault her, and therefore, it is more likely that
+5
+       This is not a case like State v. Hagner, 284 Or App 711, 721, 395 P3d 58,
+rev den, 361 Or 800 (2017), where a jury could infer that a defendant’s hostility
+which motivated prior acts against a particular victim persisted until the time of
+the charged assault committed four to seven days later and also motivated that
+crime.
+                                                                                  34
+
+he intentionally committed the later charged assaults and other crimes involving
+
+force or the threat of force against     Evidence of the Lane County assault is
+
+thus nothing more than propensity evidence, and such evidence is inadmissible
+
+under OEC 404(3).6 Because evidence of the Lane County assault was not
+
+admissible under OEC 404(3) to prove defendant’s “hostile motive,” the court
+
+erred when it admitted that evidence for that reason.
+
+II. The trial court’s error in admitting evidence of the Lane County assault
+     to prove defendant’s “hostile motive” was not harmless in both in case
+     no. 16CR37168 and case no. 17CR32899 and requires remand for a
+     new trial.
+
+      Evidentiary error is harmless if there is little likelihood the error affected
+
+the verdict. OEC 103; State v. Davis, 336 Or 19, 32, 77 P3d 1111 (2003)
+
+(setting forth the standard for applying Article VII (Amended), section 3, of the
+
+Oregon Constitution).
+
+      That the jury would return a guilty verdict on each charged offense in
+
+both cases on appeal was not a foregone conclusion. There were no eye-
+
+witnesses to the assaults, acts of coercion, and witness-tampering with which
+
+defendant was charged. Indeed,         was not even an eye-witness to the charged
+
+June 11 assault; she woke up with a black eye and a concussion and eventually
+      6
+              The state did not seek to admit evidence of the Lane County
+assault as propensity evidence under OEC 404(4) and the court did not admit it
+for that reason. The Oregon Supreme Court has suggested that the Due Process
+Clause of the federal constitution would not allow other act evidence to prove
+character and propensity in a non-child sex abuse case. State v. Williams, 357
+Or 1, 17, 346 P3d 455 (2015).
+                                                                                  35
+
+came to blame defendant for causing those injuries. Defendant denied
+
+intentionally committing any of the charged crimes. The trial was thus
+
+essentially a credibility contest between defendant and
+
+            credibility was not unassailable. She has often changed or recanted
+
+her allegations against defendant, she has lied under oath, she decided to tell
+
+“the truth” only after the prosecutor convinced     —who loved defendant—that
+
+defendant no longer cared about her, and she could receive money from the
+
+Crime Victim’s Compensation fund as long as she continued to cooperate with
+
+the prosecutor. That the jury did not find     wholly credible is reflected in its
+
+several non-unanimous verdicts.
+
+      Given the delicate nature of the state’s case, evidence regarding the Lane
+
+County assault likely played a role in the jury’s decision to convict, especially
+
+considering that the state took up a lot of the jury’s time adducing that evidence.
+
+As the summary of facts illustrates, evidence concerning that assault comprises
+
+150 to 200 pages of the trial transcript.    provided more details regarding that
+
+assault than many of the charged assaults. Bizarre aspects of the Lane County
+
+assault, not found in the charged assaults, such as defendant requiring      to
+
+urinate in a tub, cutting off her clothing, and urinating on her, would likely have
+
+further imprinted the Lane County assault on the minds of jurors. Because the
+
+Lane County assault played a prominent role in the state’s evidentiary case, the
+
+jury likely relied on that evidence for the improper “hostile motive” purpose for
+                                                                                    36
+
+which it was admitted: that is, to find that because defendant has assaulted
+
+before, he is a “wife-beater,” and thus more likely to have committed the later
+
+charged assaults and also the charged offenses of coercion and witness-
+
+tampering, which also required proof of force or a threat of force against
+
+The jury’s use of that evidence in that manner is unfairly prejudicial. State v.
+
+Pinnell, 311 Or 98, 105-06, 806 P2d 110 (1991) (bad character evidence is
+
+excluded under the propensity rule, not because it is irrelevant, but because of
+
+the risk of unfair prejudice; it taints the trial like a drop of ink in milk and a jury
+
+hearing such evidence will likely “give more weight to the evidence than it
+
+deserves in assessing guilt of the crime charged”).
+
+      That the jury would unfairly use evidence of the Lane County assault as
+
+unlawful propensity evidence was especially likely given that it was specifically
+
+instructed that it could use that evidence to prove defendant’s “motive in
+
+committing any charged offenses.” See State v. Smith, 310 Or 1, 26, 791 P.d
+
+836 (1990) (jurors are presumed to follow instructions, absent an overwhelming
+
+probability that they would have been unable to do so). As argued above, the
+
+only way that evidence of the Lane County assault could logically constitute
+
+motive evidence is via an impermissible character-based theory of motive.
+
+      Admitting evidence of the Lane County assault—especially one with
+
+such bizarre aspects—is also prejudicial because it raised the risk that the jury
+
+convicted defendant as punishment for that criminal conduct—for which
+                                                                                   37
+
+defendant was never prosecuted based on his alleged manipulation of         —or
+
+that, uncertain of guilt, the jury impermissibly relied on the defendant’s “wife-
+
+beater” personality to tip the scales toward a finding of guilt on the charged
+
+offenses. See Pinnell, 311 Or at 106 (admitting propensity evidence raises the
+
+risk that the jury will convict for crimes other than those charged or because the
+
+accused deserves punishment for his past misdeeds); United States v. Castillo,
+
+140 F3d 874, 882 (10th Cir 1998) (whenever “other acts” evidence is before the
+
+jury, the jury may be tempted to convict for the prior bad act, or what it says
+
+about the defendant’s character, rather than what it says about the likelihood
+
+that the defendant committed the charged crime); Boyd v. United States, 142 US
+
+450, 458, 12 S Ct 292, 35 L Ed 1077 (1892) (“Proof [of other crimes] only
+
+tended to prejudice the defendants with the jurors, to draw their minds away
+
+from the real issue, and to produce the impression that they were wretches
+
+whose lives were of no value to the community, and who were not entitled to
+
+the full benefit of the rules prescribed by law for the trial of human beings.”)
+
+      Because the erroneous admission of evidence of the Lane County assault
+
+to prove hostile motive was prejudicial, this court should reverse all convictions
+
+in case nos. 16CR37168 and 17CR32899 and remand for a new trial.
+
+Defendant acknowledges that evidence of the Lane County assault was
+
+admitted for two other non-propensity reasons that defendant does not
+
+challenge on appeal. But, as argued above, the jury was instructed that it could
+                                                                                 38
+
+use that evidence as propensity evidence in the guise of motive evidence, and
+
+the jury likely used that evidence in a manner that prejudiced defendant. Under
+
+those circumstances, a new trial is required.
+
+III. In the alternative, defendant requests remand for reconsideration of
+     the trial court’s OEC 403 determination and a new trial, if necessary
+     and appropriate.
+      Whenever a party objects to the admission of other act evidence, a trial
+
+court should first determine whether the proffered evidence is relevant for one
+
+or more non-propensity purposes under OEC 404(3) and then determine
+
+whether the probative value of that evidence is substantially outweighed by the
+
+danger of unfair prejudice under OEC 403. Baughman, 361 Or at 404-05. A
+
+court’s error in determining the non-propensity purpose or purposes for which
+
+evidence is admissible necessarily translates into error in conducting OEC 403
+
+balancing, because the trial court will not have properly evaluated the probative
+
+value of the evidence. Baughman, 361 Or at 407 (explaining that an erroneous
+
+determination that evidence was admissible for three non-propensity purposes
+
+significantly affected the trial court’s OEC 403 balancing). Such an error
+
+requires remand so that the trial court can (1) conduct OEC 403 balancing in
+
+light of the permissible uses of the other act evidence and (2) decide whether its
+
+own error should result in a new trial. State v. Mazziotti, 361 Or 370, 376, 393
+
+P3d 235 (2017) (remanding to the trial court “for a determination of the relevant
+
+purposes of other acts evidence that the state proffers under OEC 404(3) or
+                                                                                 39
+
+OEC 404(4), balancing under OEC 403, and a determination of whether a new
+
+trial is necessary or appropriate”).
+
+      In this case, the trial court admitted evidence of the Lane County assault
+
+under OEC 404(3) for three reasons, one of which was to prove defendant’s
+
+“hostile motive” toward         As argued above, admitting that evidence for that
+
+reason was error. That error necessarily translated into an error in the trial
+
+court’s OEC 403 balancing, because the trial court could not have properly
+
+evaluated the probative value of the evidence. Reversal of defendant’s
+
+convictions and remand is accordingly required. On remand, the trial court
+
+should conduct OEC 403 balancing in light of the two remaining permissible
+
+uses of the other act evidence and decide whether its own error in admitting
+
+evidence of the Lane County assault to show defendant’s “hostile motive”
+
+should result in a new trial.
+
+IV. Convicting defendant using propensity evidence violated due process.
+      The United States Supreme Court has expressly reserved the question of
+
+whether an evidentiary rule would violate the Due Process Clause of the
+
+Fourteenth Amendment to the United States Constitution if it permitted the use
+
+of other act evidence to show a defendant’s propensity to commit a charged
+
+crime. Estelle v. McGuire, 502 US 62, 75 n 5, 112 S Ct 475, 116 L Ed 2d 385
+
+(1991). But the Oregon Supreme Court has strongly suggested that the Due
+
+Process Clause would require, as a matter of law and not of balancing, the
+                                                                                    40
+
+exclusion of propensity evidence in non-child-sex-abuse cases. State v.
+
+Williams, 357 Or 1, 17, 346 P3d 455 (2015) (in a non-child-sex-abuse cases, the
+
+court “might be persuaded that due process” * * * not only requires the
+
+application of OEC 403, but also precludes the admission of “other acts”
+
+evidence to prove propensity”). Accordingly, convicting defendant of the
+
+crimes charged in both case no. 16CR37168 and case no. 17CR32899 based on
+
+propensity evidence violated his due process right to a fair trial. Remand for a
+
+new trial is required.
+
+                      SECOND ASSIGNMENT OF ERROR
+
+      The trial court erred when it failed to acquit defendant of the crime of
+
+coercion (Count 3) and instead entered a conviction for that crime.
+
+                             Preservation of Error
+
+      At a pretrial conference, the prosecutor elected the conduct that
+
+constituted the charged crimes of coercion in Count 3: not allowing        to seek
+
+medical attention between June 10 and June 16, 2016. Tr 75-79.
+
+      After the state rested its case at trial, the court on its own reviewed the
+
+evidence in case no. 16CR37168 and ruled that the state has presented sufficient
+
+evidence of each count, with the exception of Count 1. Tr 788-92. It
+
+specifically found that the state presented sufficient evidence of coercion as
+
+alleged in Count 3.
+                                                                                   41
+
+             “[ w]oke up the next morning with black eyes, right eye
+      swollen. ‘Defendant and I were on a couch. Could not feel -- he
+      said I fell and hit his [sic] head. Was in a lot of pain, blurred
+      vision. And I asked about going to the hospital. He said I was
+      fine. He said I didn’t need to go.’
+
+             “ * * * [S]he was told, though, if anybody asked, to say it
+      was an ATV accident. And then it went to Sunday went out and
+      into Monday to Eugene. Went to the restaurant, the pain was
+      worse. And then what I took it as the next, we went into wanted to
+      go to the hospital and -- to see a doctor and he said no. And that --
+      I thought that applied to Count 3.”
+
+Tr 791-92. The court confirmed its finding that the state presented sufficient
+
+evidence on each count but Count 1 the next day. Tr 837.
+
+      Because the court considered and ruled on whether there was sufficient
+
+evidence to sustain a conviction for Count 3, the error claimed here was
+
+preserved even though defendant made no formal motion for acquittal after the
+
+court’s ruling. See State v. Spears, 223 Or App 675, 680-81, 196 P3d 1037
+
+(2008) (concluding that defendant’s argument on appeal was preserved where
+
+the trial court sua sponte raised the issue of the sufficiency of evidence of an
+
+element of a crime); State ex rel Juv Dept v. Tyree, 177 O App. 187, 190, 33
+
+P3d 729 (2001) (“In determining whether an assignment of error is preserved,
+
+the most significant question is whether the trial court had a realistic
+
+opportunity to make the right decision.”).
+
+      If this court should find that defendant did not preserve the claim of error
+
+made here, defendant requests that this court review his claim of error as error
+
+apparent on the face of the record. ORAP 5.45(1).
+                                                                                    42
+
+      For error to be considered apparent, it must satisfy three criteria: (1) it
+
+must be an error of law; (2) it must be “apparent,” that is, the legal point must
+
+be obvious and not reasonably in dispute; and (3) the error must appear “on the
+
+face of the record,” that is, the reviewing court “need not to go outside the
+
+record or choose between competing inferences, and the facts constituting the
+
+error must be irrefutable.” State v. Brown, 310 Or 347, 355, 800 P2d 259
+
+(1990). As argued below, in order to prove coercion as charged here, the state
+
+must, as a matter of law, prove that a defendant intended to compel another
+
+person to refrain from doing something and that the defendant made the victim
+
+fear that he would physically injure that person if he or she did not refrain from
+
+doing that thing. Because, as a matter of law, the state’s evidence, even when
+
+construed in the light most favorable to the state, failed to establish those two
+
+elements in this case, the trial court committed plain error when it failed to
+
+acquit defendant of coercion as alleged in Count 3, but instead entered a
+
+conviction for that crime.
+
+      This court should exercise its discretion to review the error because of the
+
+gravity of the error. Ailes v. Portland Meadows, Inc., 312 Or 376, 382, 823 P2d
+
+956 (1991) (after determining that a claimed error is apparent, an appellant
+
+court then decides whether to exercise its discretion to review the error). The
+
+gravity of an error is substantial when, as here, a defendant is convicted of a
+
+felony based on insufficient evidence. State v. Reynolds, 250 Or App 516, 522,
+                                                                                 43
+
+280 P3d 1046, rev den, 352 Or 666 (2012) (defendants have a strong interest in
+
+having a criminal record accurately reflect the nature and extent of their
+
+conduct). Indeed, it is an error of constitutional magnitude in that it violates a
+
+defendant’s federal constitutional right to due process. Id. at 522-23; see also,
+
+State v. Moore, 194 Or 232, 237, 241 P2d 455 (1952) (“It is elementary that the
+
+constitutional right of an accused person to a fair and impartial trial according
+
+to the law and evidence should not be frittered away or destroyed because of the
+
+neglect of counsel in failing to make a motion for a directed verdict of not
+
+guilty, where there is a total want of evidence to sustain the charge”).
+
+                               Standard of Review
+
+      A court must grant a motion for judgment of acquittal if the evidence
+
+adduced would not support a verdict. ORS 136.445. The sufficiency of the
+
+evidence is a question of law. State v. Harris, 288 Or 703, 723, 609 P2d 798
+
+(1980). This court reviews a challenge to the sufficiency of the evidence solely
+
+to determine whether a rational factfinder, viewing the evidence in the light
+
+most favorable to the state and accepting all reasonable inferences and
+
+credibility choices, could find the elements of the crime beyond a reasonable
+
+doubt. State v. Cunningham, 320 Or 47, 63, 880 P2d 431 (1994), cert den, 514
+
+US 1005 (1995).
+                                                                                    44
+
+        The standard of review is the same under the Due Process Clause of the
+
+Fourteenth Amendment. Jackson v. Virginia, 443 US 307, 319, 99 S Ct 2781,
+
+61 L Ed 2d 560 (1979).
+
+                                    Argument
+
+        The crime of coercion is defined in ORS 163.275(1), which provides, in
+
+part:
+
+               “A person commits the crime of coercion when the person
+        compels or induces another person to engage in conduct from
+        which the other person has a legal right to abstain, * * * , by means
+        of instilling in the other person a fear that, if the other person
+        refrains from the conduct compelled or induced * * *, the actor or
+        another will:
+
+              “(a) Unlawfully cause physical injury to some person[.]”
+
+As charged in this case, coercion has three elements: the accused (1) must
+
+compel another person to do something; (2) that the victim has a legal right not
+
+to do; (3) by making the victim fear that physical injury will result if she does
+
+not do it. State v. Phillips, 206 Or App 90, 95, 135 P3d 461, rev den, 341 Or
+
+548 (2006) (listing those elements). Further, the accused must have the intent
+
+to keep the person in question from engaging in identifiable legally privileged
+
+conduct. State v. Hendricks, 273 Or App 1, 19, 359 P3d 294 (2015), rev den,
+
+358 Or 794 (2016).
+
+        The first element “requires proof that the victim was actually compelled
+
+or induced to abstain from engaging in the conduct in which she had a right to
+                                                                                  45
+
+engage or not to engage.” State v. Johnson, 110 Or App 362, 363, 822 P2d 153
+
+(1991). In other words, the defendant’s actions must cause the victim to “alter
+
+his or her course of conduct – to do something that the victim would not have
+
+done.” Cf., State v. Pedersen, 242 Or App 305, 312, 255 P3d 556, rev den, 351
+
+Or 254 (2011) (noting that the definition of inducement supports that
+
+conclusion and relying on a case that involved compulsion). The “essence of
+
+coercion is fear-induced compliance.” Id. at 313.
+
+      The threat of physical injury may be implied. In State v. McNair, 290 Or
+
+App 55, 413 P3d 1017 (2018), rev den, 362 Or 860 (2018), the defendant
+
+showed up at “the victim’s apartment in the middle of the night, despite a
+
+restraining order and despite the victim repeatedly telling him not to come over;
+
+walked into her apartment without asking; repeatedly hit her in the head;
+
+refused to leave when she said she was going to call the police and told him to
+
+leave; assaulted her in a manner highly suggestive of intent to rape; called her a
+
+bitch and told her that he had her phone when she again said that she was going
+
+to call the police; and ordered her to sit on the couch.” Id. at 59. The victim
+
+testified that reason she sat on the couch and stayed there was because of the
+
+defendant’s aggression. Id. This court held that that evidence was sufficient to
+
+establish an implicit threat of physical violence and thus sustain a conviction for
+
+coercion because “a rational juror could find that [the] defendant compelled the
+                                                                                 46
+
+victim to stay on the couch against her will by instilling fear that he would
+
+physically assault her if she got off the couch.” Id.
+
+      In Phillips, this court found that the state had sufficiently established an
+
+implicit threat of physical violence when it proved that the defendant, “by
+
+locking the door and pushing the [child victim] back down onto a couch when
+
+she objected to a movie, implicitly demanded that she stay on the couch and
+
+watch the movie and, moreover, implicitly threatened to injure her if she did
+
+not.” 206 Or App at 96. It came to the same conclusion regarding the
+
+defendant’s act of preventing a different child victim from leaving his
+
+apartment by grabbing the child “long enough and hard enough to leave a
+
+bruise.” Id. at 97. “A reasonable jury could infer from those facts that all of the
+
+elements of coercion were met: by forcefully grabbing B, defendant made an
+
+implicit threat that she risked physical injury if she tried to leave, and B—a 12–
+
+year–old girl being grabbed by a 25–year–old man—remained out of fear.” Id.
+
+      As for the mens rea element of coercion, simply establishing that the
+
+accused assaulted another person does not establish that he assaulted the other
+
+person with the intent to compel her to engage or refrain from engaging in any
+
+particular conduct. In Hendricks, the state charged the defendant with coercion
+
+committed by seizing and pummeling the victim E in the hallway, as she
+
+attempted to retrieve her study materials from the living room. 273 Or App at
+                                                                                    47
+
+16-18. This court held that that evidence did not establish the requisite mental
+
+state.
+
+         “That record does not permit a legally sufficient, nonspeculative
+         inference that defendant intended to keep E from engaging in
+         identifiable legally privileged conduct. It simply establishes that
+         defendant assaulted E. There is no evidence probative of
+         defendant’s specific intent, if any, in engaging in that assaultive
+         conduct. For example, there is no evidence of what, if anything,
+         defendant said to E; nor is there evidence of some expressive
+         gesture or act that might reasonably be said to imply that defendant
+         assaulted E to compel her to abstain from engaging in any conduct
+         in which she had ‘a legal right to engage.’ ORS 163.275(1).
+         Certainly, nothing in E’s testimony suggests that she perceived or
+         understood defendant’s conduct to be so actuated and calculated.”
+
+Id. at 19. By that same reasoning, evidence of a prior assault would not
+
+establish, by itself, a defendant’s intent to later cause another person from
+
+engaging or refraining from engaging in particular conduct.
+
+         In this case, defendant was charged in Count 3 with coercion committed
+
+by not allowing       to seek medical attention between June 11 and June 16,
+
+2016. The state adduced the following evidence, construed in the light most
+
+favorable to the state.
+
+         Defendant assaulted     on June 11, 2016. She did not remember the
+
+beating. The next morning,        was in extreme pain, felt dizzy, and her right
+
+eye was swollen shut. Defendant told         that she had been “really out of it”
+
+and had fallen and hit her head on the bathtub. Defendant told her to say that
+
+she had been in an ATV accident if anyone asked her about her eye.           could
+                                                                                         48
+
+not legally drive and did not have a car. She repeatedly asked defendant to
+
+drive her to the hospital, and he refused, claiming that she was “fine.”
+
+According to           defendant did not want to take      to the doctor because the
+
+doctors might think that he had caused the injury.
+
+              did not testify that defendant confined her to his parent’s home or
+
+kept her near him against her will. To the contrary, from June 11 to June 16,
+
+    estimates that she left the house approximately ten times for errands and
+
+“things of that nature.” She and defendant also twice went to Eugene. On the
+
+first trip,       again asked to see her doctor, but defendant “still said no.” On the
+
+second trip,         worked at defendant’s family’s restaurant, where she was seen
+
+by defendant’s father and another waitress. Defendant’s parents saw               on
+
+more than one occasion in their home. When asked about her injured eye,
+
+told them that she had been in an ATV accident.
+
+              testified that defendant did not explicit threaten to assault her if she
+
+sought medical attention. He just told her that she did not need to go. But,
+
+testified, she “knew what defendant was capable of,” referring to the April
+
+assault in Eugene.
+
+        That evidence is insufficient to sustain a conviction for coercion for two
+
+reasons. First, there is no evidence that defendant instilled a fear in         that he
+
+would physically injure her if she sought medical attention. Defendant did not
+
+want          to go to the hospital, fearing that the doctors would suspect assault if
+                                                                                    49
+
+she did. And he refused to drive her to the hospital. But at no point from June
+
+12 to June 16 did he physically stop her from going to the hospital; indeed, she
+
+testified that she had left the house at least ten times after sustaining her
+
+injuries. He also did not explicitly threaten her to hurt her if she went to the
+
+hospital. And he did not impliedly threaten her to hurt her as in McNair and
+
+Phillips by engaging in threatening or assaultive behavior whenever             asked
+
+to go or took any steps to go to the hospital.
+
+          testified that she was afraid to go to the hospital because she knew
+
+what defendant was capable of, referring to the assault in Eugene over a month
+
+earlier. But the fact that defendant was capable of beating       does not, in and
+
+of itself, objectively support a reasonable inference that he would beat her if she
+
+sought medical treatment for an assault committed over a month after the first
+
+assault.7 One earlier assault by a man on a woman does not mean that every
+
+decision to engage in or refrain from particular conduct that the woman
+
+thereafter makes is compelled by that assault. That conclusion does not follow
+
+as a matter of reasonable probability from that fact. See State v. Bivins, 191 Or
+
+App 460, 467, 83 P3d 379 (2004) (“If there is an experience of logical
+
+probability that an ultimate fact will follow a stated narrative or historical fact,
+
+
+      7
+            The prior assault may have constituted such evidence if defendant
+had beaten     in that incident because she had sought medical treatment. But
+there was no such evidence.
+                                                                                    50
+
+then the jury is given the opportunity to draw a conclusion because there is a
+
+reasonable probability that the conclusion flows from the proven facts.”) As in
+
+Phillips and McNair, there must be some closer temporal or other link between
+
+assaultive behavior and a woman’s decision to act or not act.
+
+      Second, even if the earlier assault made       subjectively fear that
+
+defendant would assault her if she sought medical attention, there is no
+
+evidence that defendant committed that earlier assault with the intent to compel
+
+   to engage in or refrain from engaging in any particular conduct in the
+
+months to come, including seeking medical attention after a second assault. As
+
+in Hendricks, evidence regarding the defendant’s prior assault “simply
+
+establishes that defendant assaulted [        Tr 273 Or App at 19.
+
+      Because the state did not sufficiently prove that that defendant made
+
+fear that he would physically injure her if she sought medical attention or that
+
+he had the requisite mental state, the trial court erred in failing to acquit
+
+defendant of coercion as charged in Count 3.
+
+                      THIRD ASSIGNMENT OF ERROR
+
+      The trial court erred when it based its sentence, in part, on the fact that
+
+defendant did not plead guilty, but instead exercised his right to trial and to
+
+testify on his own behalf.
+                                                                                    51
+
+                             Preservation of Error
+
+      Defendant filed a sentencing memorandum, in which he recommended a
+
+241-month sentence of incarceration that would serve “societal interests,”
+
+without punishing defendant for exercising his right to a jury trial. Sentencing
+
+Memorandum, TCF. Defendant reiterated his concern that defendant not be
+
+punished for exercising his right to trial and to testify at sentencing. Tr 1153.
+
+      Before imposing sentence on each individual count, the trial court
+
+recounted its three reasons for imposing an overall sentence greater than that
+
+recommended by defendant.
+
+            “[First,] the jury found, [defendant], that – that you lied to
+      them. There is no other way to put it, given the stories between the
+      victim and yourself, that they had to choose, and they did. And so
+      you did lie to the jury.
+
+            “And second, in 33 years either on the bench or involved in
+      criminal law, this is probably one of the most horrific and sadistic
+      domestic violence cases that I’ve heard.
+
+             “And third, sir, I do believe that you need to be -- the public
+      needs to be protected from you. There’s no way -- other way to
+      say it but those three concepts, sir, and -- and what the sentence
+      would be.”
+
+Tr 1153-54.
+
+      After the court imposed sentence, defendant again objected to the court
+
+basing its sentence, in any part, on defendant’s exercise of his right to trial. Tr
+
+1165-66.
+                                                                                   52
+
+                                     Argument
+
+      “A court must impose a sentence based solely on the facts of the case and
+
+the defendant’s personal history, and not as punishment for pleading not guilty
+
+and proceeding to trial.” State v. Qualey, 138 Or App 74, 76, 906 P2d 835
+
+(1995). That rule includes not punishing a defendant for failing to admit the
+
+crimes charged during his testimony. See State v. Fitzgibbon, 114 Or App 581,
+
+587, 836 P2d 154 (1992) (a trial judge may not impose a sentence that is longer
+
+because a defendant “utilized a defense that was inconsistent with owning up to
+
+his misdeeds”); State v. Smith, 52 Or App 681, 684, 629 P2d 420 (1981) (a
+
+court cannot reserved favorable treatment at sentencing for those defendant
+
+“who own up to their misdeeds”; such a policy punishes a defendant who
+
+exercises his right to stand trial). Stated otherwise, a trial court cannot base its
+
+sentence on a defendant’s “untruthfulness” during his testimony.
+
+             “Conflicting evidence inheres in most trials, and to allow
+      imposition of a harsher sentence merely because the trial judge
+      believes the evidence supporting his finding of guilt, would create
+      a catch-22—the defendant may not be punished for his exercise of
+      the right to trial but may be punished for his lack of candor during
+      the trial.”
+
+City of Daytona Beach v. Del Percio, 476 So 2d 197, 205 (Fla 1985); Josephs v.
+
+State, 86 So 3d 1270, 1272 (Fla Dist Ct App 2012) (a court cannot base its
+
+sentence on a defendant’s “blatant lies”).
+                                                                                   53
+
+      In this case, the trial court rejected defendant’s request for an overall
+
+sentence of 241-month sentence of incarceration and instead imposed a total
+
+period of incarceration is 466 months based, in part, on the fact that defendant
+
+failed to admit the crimes charged in his testimony at trial, but instead denied
+
+the victim’s allegations and thus “lied.” Because the court could not lawfully
+
+fashion its overall sentence based—even in part—on defendant’s failure to
+
+admit the crimes charged, resentencing is required. Qualey, 138 Or App at 77
+
+(appellate court remands for resentencing where, “[a]fter reviewing the record
+
+as a whole, we cannot say that the court sentenced defendant solely on the facts
+
+of his case and personal history”).
+
+                    FOURTH ASSIGNMENT OF ERROR
+
+      The trial court erred when it instructed the jury that it could return a non-
+
+unanimous guilty verdict.
+
+                     FIFTH ASSIGNMENT OF ERROR8
+
+      The trial court erred when it received the verdict for the crimes of
+
+attempted murder, assault in the first degree, unlawful use of a weapon, and
+
+assault in the third degree based on that verdict.
+
+
+
+
+      8
+             Defendant combines these assignments of error because they
+present “essentially the same legal question.” ORAP 5.45(6).
+                                                                                   54
+
+                        Combined Preservation of Error
+
+      Defendant requested that the trial court instruct the jury that “all 12 jurors
+
+must agree on [the] verdict. Special Jury Instruction No. 1, Unanimous
+
+Verdict-Felony Case, TCF. The court declined to give that instruction. Tr 815-
+
+16. Instead, the trial court instructed the jury that it could return a non-
+
+unanimous guilty verdict.
+
+      “Ten or more jurors must agree on your verdict. So whether your
+      verdict is not guilty or guilty, at least ten of you must agree on that
+      verdict. If you are divided 9 to 3, for example, you do not have a
+      verdict.”
+
+Tr 1086. Defendant excepted to that instruction. Tr 1100.
+
+      The jury returned both unanimous and non-unanimous guilty verdicts for
+
+the crimes charged. Tr 1118-24. Defendant objected to the “nonunanimous
+
+verdicts.” Tr 1124-25. The court subsequently entered a conviction for those
+
+crimes. Judgments, ER 44-60.
+
+                              Combined Argument
+
+I.   The Sixth and Fourteenth Amendments require unanimous verdicts.
+
+      The trial court instructed the jury that it could reach a non-unanimous
+
+verdict and entered a conviction based on the verdict that it had received after
+
+the jury had been so instructed. In taking each action, the trial court violated
+
+the Sixth and Fourteenth Amendments to the United States Constitution.
+                                                                                   55
+
+      The Sixth Amendment9 requires that “the truth of every accusation * * *
+
+should afterwards be confirmed by the unanimous suffrage of twelve of [the
+
+defendant’s] equals and neighbors[.]” Apprendi v. New Jersey, 530 US 466,
+
+477, 120 S Ct 2348, 147 L Ed 2d 435 (2000) (internal quotations omitted).
+
+      The Due Process Clause of the Fourteenth Amendment10 “incorporates
+
+the protections contained in the Bill of Rights, rendering them applicable to the
+
+States * * * if [the protection] is ‘fundamental to our scheme of ordered liberty,’
+
+or ‘deeply rooted in this Nation’s history and tradition.’” Timbs v. Indiana, __
+
+US __, __, 139 S Ct 682, 687, __ L Ed 2d __, (Feb 20, 2019) (quoting
+
+McDonald v. City of Chicago, 561 US 742, 767, 130 S Ct 3020, 177 L Ed 2d
+
+894 (2010)). An incorporated right is not a “watered-down” version of the
+
+federal right. McDonald, 561 US at 765. Rather, the “same standards” apply:
+
+“if a Bill of Rights protection is incorporated, there is no daylight between the
+
+federal and state conduct it prohibits or requires.” Timbs, __ US at __, 139 S Ct
+
+at 687.
+
+
+
+
+      9
+             The Sixth Amendment states, in relevant part, “In all criminal
+prosecutions, the accused shall enjoy the right to a speedy and public trial, by
+an impartial jury of the State and district wherein the crime shall have been
+committed[.]”
+      10
+              The Fourteenth Amendment provides, in relevant part, “No State
+shall * * * deprive any person of life, liberty, or property, without due process
+of law[.]”
+                                                                                   56
+
+      The Fourteenth Amendment incorporates the Sixth Amendment’s right to
+
+a jury trial because it is “basic in our system of jurisprudence” and “so rooted in
+
+the traditions and conscience of our people as to be ranked as fundamental.”
+
+Duncan v. Louisiana, 391 US 145, 148-49, 88 S Ct 1444, 20 L Ed 2d 491
+
+(1968). The unanimity component of the jury-trial right is as deeply rooted and
+
+fundamental to our system of jurisprudence as the jury-trial right itself. Blakely
+
+v. Washington, 542 US 296, 301, 124 S Ct 2531, 159 L Ed 2d 403 (2004)
+
+(discussing the “longstanding tenet[] of common-law criminal jurisprudence * *
+
+* that the ‘truth of every accusation’ against a defendant ‘should afterwards be
+
+confirmed by the unanimous suffrage of twelve of his equals and neighbours’”)
+
+(quoting 4 W. Blackstone, Commentaries on the Laws of England 343 (1769)).
+
+Because Timbs holds that a federal constitutional right applied in federal court
+
+and a federal constitutional right applied in state court do not differ in their
+
+scope, the Sixth Amendment’s jury-trial right to a unanimous verdict must
+
+apply in state courts.
+
+      The United States Supreme Court upheld Oregon’s use of non-
+
+unanimous verdicts in Apodaca v. Oregon, 406 US 404, 92 S Ct 1628, 32 L Ed
+
+2d 184 (1972) (plurality opinion). As McDonald notes, Apodaca was an
+
+“exception” to the incorporation doctrine that “does not undermine the well-
+
+established rule that incorporated Bill of Rights protections apply identically to
+
+the States and the Federal Government.” McDonald, 561 US at 766 n 14. The
+                                                                                    57
+
+incorporation analysis that Timbs describes abrogates Apodaca, and defendant
+
+anticipates that the Court will explicitly overrule it in Ramos v. Lousiana, No.
+
+18-5924, 2019 WL 1231752 (March 18, 2019).
+
+      Defendant acknowledges that this court does not typically overrule even
+
+the plurality holding of “unusual division” of the United States Supreme Court.
+
+However, due process evolves alongside society. See Lawrence v. Texas, 539
+
+US 558, 578-79, 123 S Ct 2472, 156 L Ed 2d 508 (2003) (“[T]hose who drew
+
+and ratified the Due Process Clause[] * * * knew times can blind us to certain
+
+truths and later generations can see that laws once thought necessary and proper
+
+in fact serve only to oppress.”). State courts have the authority to declare that
+
+changed historical circumstances permit a departure from the Court’s outdated
+
+case law. For example, in State ex rel Simmons v. Roper, 112 SW3d 397 (Mo
+
+2003), aff’d sub nom, Roper v. Simmons, 543 US 551, 125 S Ct 1183, 161 L Ed
+
+2d 1 (2005), the Missouri Supreme Court held that despite the fact that Stanford
+
+v. Kentucky, 492 US 361, 109 S Ct 2969, 106 L Ed 2d 306 (1989) held that a
+
+state could impose the death penalty on juveniles convicted of murder, the
+
+subsequent decision in Atkins v. Virginia, 536 US 304, 122 S Ct 2242, 153 L Ed
+
+2d 335 (2002), which held that executing an intellectually-disabled defendant
+
+would violate the Eighth Amendment, “reaffirmed that decisions as to standards
+
+of decency are to be decided by current standards, not ones of years ago,” and
+
+that a state court “clearly has the authority and the obligation to determine the
+                                                                                  58
+
+case before it based on current * * * standards of decency.” Roper, 112 SW3d
+
+at 406-07 (citations omitted). The United States Supreme Court affirmed the
+
+Missouri court’s abrogation of Stanford, observing that a majority of states had
+
+rejected the imposition of the death penalty on juvenile offenders and that the
+
+national consensus had changed. Roper, 543 US at 574.
+
+      Just as the Missouri Supreme Court held that 24 years of social evolution
+
+compelled it to reach a different conclusion than Stanford, the nearly 50 years
+
+of evolving jurisprudence that have occurred since Apodaca require this court to
+
+hold that due process requires jury unanimity in every felony trial in state court.
+
+That would be especially true now that Oregon now stands alone in permitting
+
+non-unanimous verdicts in felony cases.
+
+II. A violation of the fundamental right to a unanimous jury verdict
+    constitutes structural error and prejudicial error.
+      A limited class of constitutional errors “defy” harmless-error analysis.
+
+See Arizona v. Fulminante, 499 US 279, 306-09, 111 S Ct 1246, 113 L Ed 2d
+
+302 (1991) (discussing examples). Such “structural errors” are so “intrinsically
+
+harmful as to require automatic reversal (i.e., ‘affect substantial rights’) without
+
+regard to their effect on the outcome.” Neder v. United States, 527 US 1, 7, 119
+
+S Ct 1827, 144 L Ed 2d 35 (1999).
+
+      One such “structural right” is the right of proof beyond a reasonable
+
+doubt. Sullivan v. Louisiana, 508 US 275, 281-82, 113 S Ct 2078, 124 L Ed 2d
+                                                                                     59
+
+182 (1993). The right to a jury trial is intertwined with that right and, similarly,
+
+is not susceptible to harmless-error analysis. Id. at 278; State v. Gann, 254 Or
+
+549, 561, 463 P2d 570 (1969) (citing Proffatt, Jury Trial 117 (1877)). A
+
+court’s instruction to the jury that it may find a defendant guilty on less than an
+
+unanimous verdict, receipt of a verdict returned by a jury so instructed, and
+
+entry of conviction based on such a verdict–all errors that occurred it this
+
+case—are thus structural errors and require reversal of a defendant’s conviction.
+
+      If those errors are not structural errors, they are still prejudicial errors. A
+
+criminal defendant is entitled to a verdict after the full participation of all 12
+
+jurors in deliberations. People v. Collins, 17 Cal 3d 687, 694, 552 P2d 742, 131
+
+Cal Rptr 782 (1976); see also ORS 136.210 (“the trial jury shall consist of 12
+
+persons unless the parties consent to a lesser number”). Telling the jury that it
+
+can return a verdict with only 10 votes is likely to discourage full participation
+
+by all 12 jurors: two jurors may decide at any point to stop deliberating because
+
+ten jurors are all that are needed to reach a verdict or because ten other jurors
+
+have already decided the verdict. A defendant is thus deprived of his statutory
+
+and constitutional rights to a 12-person jury. Instructing the jury that it can
+
+return a non-unanimous verdict, receiving a guilty verdict after giving such an
+
+instruction, and entering a conviction based on that verdict are thus prejudicial.
+
+Cf., State v. Lutz, 306 Or 499, 760 P2d 249 (1988) (proceeding with trial
+                                                                                  60
+
+without the defendant’s consent by a jury of fewer than 12 members was
+
+reversible error).
+
+                                CONCLUSION
+
+      For the reasons stated in the first and last two assignments of error,
+
+defendant respectfully asks this court to reverse all judgments of conviction and
+
+remand for a new trial on all charges. In the alternative, for the reasons stated
+
+in the third assignment of error, defendant requests that this court remand for
+
+resentencing.
+
+
+                                        Respectfully submitted,
+
+                                        ERNEST G. LANNET
+                                        CHIEF DEFENDER
+                                        CRIMINAL APPELLATE SECTION
+                                        OFFICE OF PUBLIC DEFENSE SERVICES
+
+                                        ESigned
+                                        ________________________________
+                                        MARY M. REESE OSB #862651
+                                        SENIOR DEPUTY PUBLIC DEFENDER
+                                        Mary.Reese@opds.state.or.us
+
+                                        Attorneys for Defendant-Appellant
+                                        Alberto Zendajas Baez Jr
+                CERTIFICATE OF COMPLIANCE WITH ORAP 5.05
+
+Brief length
+I certify that (1) this brief doe not comply with the word count limitation in ORAP
+5.05, but a motion to file an extended brief has been filed contemporaneously with
+this brief (2) the briefs word count is 14,736 word.
+
+Type size
+I certify that the size of the type in this brief is not smaller than 14 point for both the
+text of the brief and footnotes.
+
+                  NOTICE OF FILING AND PROOF OF SERVICE
+
+        I certify that I directed the original Appellant's Opening Brief to be filed with
+the Appellate Court Administrator, Appellate Courts Records Section, 1163 State
+Street, Salem, Oregon 97301, on May 28, 2019.
+
+       I fmther certify that, upon receipt of the confirmation email stating that the
+document has been accepted by the eFiling system, this Appellant's Opening B1ief
+will be eServed pursuant to ORAP 16.45 (regarding electronic service on registered
+eFilers) on Benjamin Gutman #160599, Solicitor General, attorney for Plaintiff-
+Respondent
+                                           Respectfully submitted,
+
+                                                    ERNEST G. LANNET
+                                                    CHIEF DEFENDER
+                                                    CRIMINAL APPELLATE SECTION
+                                                    OFFICE OF Pl.JBLIC DEFENSE SERVICES
+
+                                                    ESigned
+
+                                                    MARY M. REESE OSB #862651
+                                                    SENIOR DEPUTY PUBLIC DEFENDER
+                                                    Ma1y.Reese@opds.state.or.us
+
+                                                    Attorneys for Defendant-Appellant
+                                                    Albe1to Zendajas Baez Jr
+
+
+
+
+                            Office of Public Defense Services • Appellate Division
+                               1175 Court St. NE • Salem, Oregon 97301-4030
+                              Telephone: (503) 378-3349 • Fax: (503) 378-2 163
+

@@ -247,6 +247,55 @@ def test_state_statutes_do_not_collide():
             assert not (a & b)
 
 
+@pytest.mark.parametrize("a, b", [
+    ("OAR 660-004-0040", "OAR 660-004-0040(7)"),                 # rule vs subsection
+    ("Or Laws 2017, ch 529, § 26", "Oregon Laws 2017, chapter 529, section 26"),
+    ("Or Laws 1989, ch 790", "Or Laws 1989, ch 790"),
+    ("Or Const, Art I, § 9", "Article I, section 9, of the Oregon Constitution"),
+    ("Or Const, Art I, § 9", "Article I, section 9"),             # bare prose form
+    ("Or Const, Art VII (Amended), § 2", "Article VII (Amended), section 2"),
+    ("Or Const, Art VII (Amended), § 3", "Or Const, Art VII (Amended), Sect 3"),
+    ("US Const, Amend VI", "U.S. Const. amend. VI"),                 # both spellings
+    ("US Const, Art I, § 8", "U.S. Const. art. I, § 8"),
+])
+def test_the_other_oregon_families_have_an_identity_too(a, b):
+    """OAR, session laws and the constitution had none (L28): an "Or Const,
+    Art I, § 9" table row could never match the "Article I, section 9" the
+    body actually says, so it was always reported as never cited."""
+    from toa.review import citation_keys, citation_key
+    assert citation_keys(a) and citation_keys(a) & citation_keys(b)
+    assert citation_key(a) is not None
+
+
+def test_the_other_oregon_families_do_not_collide():
+    from toa.review import citation_keys
+    keys = [citation_keys(c) for c in
+            ("OAR 660-004-0040", "OAR 660-004-0045", "Or Laws 2017, ch 529, § 26",
+             "Or Laws 2017, ch 529, § 27", "Or Laws 2017, ch 530", "Or Const, Art I, § 9",
+             "Or Const, Art I, § 11", "Or Const, Art VII, § 2", "Or Const, Art VII (Amended), § 2",
+             "US Const, Amend VI", "US Const, Amend XIV", "US Const, Art I, § 8")]
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            assert not (a & b)
+
+
+@pytest.mark.parametrize("cite, body", [
+    ("Or Const, Art I, § 9", "protected by Article I, section 9, of the Oregon Constitution"),
+    ("Or Const, Art I, § 9", "see Or Const, Art I, § 9 (text)"),
+    ("Or Laws 2017, ch 529, § 26", "amended by Or Laws 2017, ch 529, § 26, effective"),
+    ("OAR 660-004-0040", "under OAR 660-004-0040(7), the county"),
+])
+def test_the_second_pass_can_see_the_other_oregon_families_in_running_text(cite, body):
+    from toa.review import citation_keys, _appears_in
+    assert _appears_in(citation_keys(cite), body)
+
+
+def test_the_second_pass_does_not_confuse_amended_article_vii_with_the_original():
+    from toa.review import citation_keys, _appears_in
+    assert not _appears_in(citation_keys("Or Const, Art VII, § 2"),
+                           "see Or Const, Art VII (Amended), § 2")
+
+
 @pytest.mark.parametrize("finding, scanned_table", [
     # OCR splits numbers
     ("State v. McDonnell, 313 Or 478, 837 P2d 941 (1992)",

@@ -1,0 +1,1525 @@
+                                                            FILED     April 23, 2018 04:32 PM
+                                                            Appellate Court Records
+
+
+
+
+           IN THE COURT OF APPEALS OF THE STATE OF OREGON
+
+
+
+ STATE OF OREGON,                          Linn County Circuit Court
+                                           Case No. 16CR41297
+              Plaintiff-Respondent,
+
+                    v.                     CA A164912
+
+ TIMOTHY ALLEN TATE,
+
+              Defendant-Appellant.
+
+
+          APPELLANT’S OPENING BRIEF AND EXCERPT OF RECORD
+
+
+
+                    Appeal from the Judgment of the Circuit Court
+                                  for Linn County
+                        Honorable Carol R. Bispham, Judge
+
+
+
+
+ERNEST G. LANNET #013248                   ELLEN F. ROSENBLUM #753239
+      Chief Defender                             Attorney General
+      Criminal Appellate Section           BENJAMIN GUTMAN #160599
+KALI MONTAGUE #094482                            Solicitor General
+      Deputy Public Defender                     400 Justice Building
+      Office of Public Defense Services          1162 Court Street NE
+      1175 Court Street NE                       Salem, OR 97301
+      Salem, OR 97301                        benjamin.gutman@doj.state.or.us
+  Kali.Montague@opds.state.or.us             Phone: (503) 378-4402
+  Phone: (503) 378-3349                      Attorneys for Plaintiff-Respondent
+  Attorneys for Defendant-Appellant
+
+
+
+
+67464                                                                                           04/18
+                                                                                                                       i
+
+                                      TABLE OF CONTENTS
+
+STATEMENT OF THE CASE ............................................................................1
+
+     Nature of the Proceeding ...............................................................................1
+
+     Nature of the Judgment ..................................................................................1
+
+     Jurisdiction .....................................................................................................2
+
+     Notice of Appeal ............................................................................................2
+
+     Questions Presented .......................................................................................2
+
+     Summary of Argument ..................................................................................3
+
+     Summary of Facts ..........................................................................................4
+
+ASSIGNMENT OF ERROR ..............................................................................13
+
+        The trial court erred in denying defendant’s motion to suppress
+        evidence.
+
+     Preservation of Error ....................................................................................13
+
+     Standard of Review ......................................................................................17
+
+     Argument .....................................................................................................18
+
+        I.     Defendant’s consent to search was involuntary under Article I,
+               section 9, and the Fourth Amendment because the DHS caseworker’s
+               illegal conduct overcame defendant’s free will at the time of the
+               search, resulting in coercion. .............................................................19
+
+             A. Defendant’s consent to submit to the buccal swab was involuntary
+                under Article I, section 9. ...............................................................19
+
+             B. Defendant’s consent to submit to the buccal swab was involuntary
+                under the Fourth Amendment. .......................................................24
+                                                                                                                  ii
+
+        II. Defendant’s DNA evidence derived from the Article I, section 12,
+            and Fifth Amendment violations. ......................................................25
+
+           A. Defendant’s rights under the Article I, section 12, and the Fifth and
+              Fourteenth Amendments were violated. ........................................25
+
+           B. The DNA evidence derived from the Article I, section 12,
+              violation. .........................................................................................26
+
+           C. Under the Fifth and Fourteenth Amendments, defendant’s DNA
+              evidence should be suppressed under the fruit-of-the-poisonous
+              tree doctrine. ...................................................................................28
+
+        III. Admission of defendant’s DNA evidence was harmful. ...................29
+
+CONCLUSION ...................................................................................................31
+
+                                  TABLE OF AUTHORITIES
+
+                                                    Cases
+Arizona v. Fulminante,
+  499 US 279, 111 S Ct 1246, 113 L Ed 2d 302 (1991) ....................................30
+
+Bram v. United States,
+  168 US 532, 18 S Ct 183, 42 L Ed 568 (1897) ...............................................25
+
+Brown v. Illinois,
+  422 US 590, 95 S Ct 2254, 45 L Ed 2d 416 (1975) ........................... 20, 22, 26
+
+Columbe v. Connecticut,
+ 367 US 568, 81 S Ct 1860, 6 L Ed 2d 1037 (1961) ........................................25
+
+New Jersey v. Portash,
+ 440 US 450, 99 S Ct 1292, 59 L Ed 2d 501 (1979) ........................................28
+
+Schneckloth v. Bustamonte,
+  412 US 218, 93 S Ct 2041, 36 L Ed 2d 854 (1973) ........................................24
+
+State v. Baker,
+  350 Or 641, 260 P3d 476 (2011) .....................................................................19
+                                                                                                       iii
+
+State v. Bonilla,
+  358 Or 475, 366 P3d 331 (2015) .............................................................. 19, 20
+
+State v. Cook,
+  264 Or App 453, 332 P3d 365 (2014) .............................................................29
+
+State v. Cowdrey,
+  290 Or App 415, __ P3d __ (2018) .................................................................20
+
+State v. Davis,
+  336 Or 19, 77 P3d 111(2003) ..........................................................................29
+
+State v. Ford,
+  220 Or App 247, 185 P3d 550 (2008) .............................................................20
+
+State v. Gibson,
+  338 Or 560, 113 P3d 423, cert den, 546 US 1044 (2005) ................................4
+
+State v. Hitchcock,
+  224 Or App 77, 197 P3d 33 (2008) .................................................................20
+
+State v. Jarnagin,
+  351 Or 703, 277 P3d 535 (2012) .............................................................. 25, 26
+
+State v. Kennedy,
+  290 Or 493, 624 P2d 99 (1981) .......................................................................20
+
+State v. Koch,
+  267 Or App 322, 341 P3d 112 (2014) ...................................................... 18, 27
+
+State v. Magana,
+  265 Or App 416, 335 P3d 318 (2014) .............................................................22
+
+State v. Powell,
+  242 Or App 645, 256 P3d 185 (2011), rev’d on other grounds by
+  352 Or 210, 282 P3d 845 (2012) .....................................................................26
+
+State v. Ruiz-Piza,
+  262 Or App 563, 325 P3d 802 (2014) .............................................................25
+                                                                                                                   iv
+
+State v. Ry/Guinto,
+  211 Or App 298, 154 P3d 724 (2007) ...................................................... 17, 24
+
+State v. Wolfe,
+  295 Or 567, 669 P2d 320 (1983) .....................................................................20
+
+United States v. Patane,
+ 542 US 630, 124 S Ct 2620, 159 L Ed 2d 667 (2004) ....................................28
+
+                             Constitutional Provisions and Statutes
+US Const, Amend IV ....................................................................... 13, 18, 19, 24
+
+US Const, Amend V .......................................................... 2, 4, 13, 18, 25, 26, 28
+
+US Const, Amend XIV .......................................................................... 25, 26, 28
+
+Or Const, Art I, § 9 .......................................................................... 13, 18, 19, 24
+
+Or Const, Art I, § 12 .............................................. 2, 4, 13, 18, 23, 25, 26, 27, 29
+
+Or Const, Art VII (Amended), § 3 ......................................................................29
+
+Former ORS 138.222 (2017),
+ repealed by 2017 Or Laws Ch 529, §28............................................................2
+
+ORS 136.425 .................................................................................... 13, 17, 25, 26
+
+ORS 137.700 .........................................................................................................1
+
+ORS 144.103 .........................................................................................................1
+
+ORS 163.375 .........................................................................................................1
+
+ORS 163.405 .........................................................................................................1
+
+ORS 163.427 .........................................................................................................1
+
+ORS 475.860 .........................................................................................................1
+                     APPELLANT’S OPENING BRIEF
+
+
+
+                        STATEMENT OF THE CASE
+
+
+                           Nature of the Proceeding
+
+      In this criminal appeal, defendant challenges the trial court’s denial of his
+
+motion to suppress and seeks reversal of his convictions of first-degree sexual
+
+abuse, ORS 163.427 (Count 2); first-degree rape, ORS 163.375 (Count 3); and
+
+first-degree sodomy, ORS 163.405 (Count 4). A grand jury indicted defendant
+
+on the aforementioned charges as well as unlawful delivery of marijuana to a
+
+minor, ORS 475.860 (Count 1). Indictment, ER-1-2.
+
+
+                           Nature of the Judgment
+
+      Defendant waived jury, and the court found defendant guilty as charged.
+
+      On Count 1, the court categorized defendant as an 8-I grid-block on the
+
+Oregon Felony Sentencing Guidelines and sentenced him to 16 months in
+
+prison with 36 months of post-prison supervision (PPS). On the remaining
+
+counts, the court imposed sentences under ORS 137.700 and ORS 144.103(1):
+
+Count 2, 75 months in prison with 10 years of PPS, less time served; Count 3,
+
+100 months in prison with 20 years of PPS, less time served; and Count 4, 100
+
+months in prison sentence with 20 years of PPS, less time served. The
+                                                                                   2
+
+sentences run concurrent to each other, so defendant’s total term of
+
+incarceration is 100 months in prison. Judgment, ER-17-23.
+
+
+                                  Jurisdiction
+
+      This court has jurisdiction. Former ORS 138.222 (2017), repealed by
+
+2017 Or Laws Ch 529, §28 (applies to judgments entered on or after January 1,
+
+2018).
+
+
+                               Notice of Appeal
+
+      Defendant filed a notice of appeal on May 18, 2017, from the judgment
+
+entered in Linn County Circuit Court on May 5, 2017.
+
+
+                             Questions Presented
+
+1.    Does a defendant voluntarily consent to a buccal swab (a search) when
+
+the defendant agrees to the search, but before the search is conducted, a DHS
+
+caseworker led the defendant to believe that his son “was on the line” if he did
+
+not submit to the search by threatening him regarding custody of his newborn
+
+son and telling him to be honest with the detectives regarding the criminal
+
+investigation?
+
+2.    If not, does the buccal swab derive from the Article I, section 12, or Fifth
+
+Amendment violation under the above-described circumstances?
+                                                                                    3
+
+                            Summary of Argument
+
+1.      Defendant did not voluntarily consent to submit to the buccal swab.
+
+Defendant initially agreed to submit to the swab. But prior to the search, a DHS
+
+caseworker violated defendant’s rights by leading him to believe that that he
+
+might lose custody of his newborn son if he did not cooperate with the
+
+investigation. The trial court suppressed defendant’s statements, but did not
+
+suppress the DNA swab that occurred immediately after the unlawfully
+
+obtained statements. The trial court erred because it relied on the circumstances
+
+surrounding defendant’s decision to agree to the search and not the
+
+circumstances surrounding defendant’s decision to submit to the search. When
+
+considering the circumstances surrounding the search, defendant’s consent was
+
+involuntary because the caseworker’s illegal conduct overcame defendant’s free
+
+will.
+
+2.      Alternatively, if defendant’s consent to submit to a buccal swab was
+
+voluntary, the results of the search should have still been suppressed because it
+
+derived from the earlier violation. That is, the nature of the violation was
+
+flagrant vis-a-vis a coercive interrogation. The detective who ultimately took
+
+the sample recognized the circumstances had changed and had become more
+
+compelling and that defendant’s demeanor had changed, but did nothing to
+
+ameliorate the coercion. Although he reminded defendant generally of
+
+“Miranda,” it was insufficient to purge the taint from the unlawful interrogation
+                                                                                      4
+
+that included a threats to defendant being able to see and parent his newborn
+
+son.
+
+       Defendant remained in custody during the entire encounter, and there
+
+was no significant temporal break or intervening event that may have dissipated
+
+the taint of the earlier violation. Further, the officers used some of the
+
+unlawfully obtained statements in obtaining defendant’s consent. Therefore,
+
+the DNA evidence derived from the violation of defendant’s Article I, section
+
+12, and Fifth Amendment rights.
+
+
+                                Summary of Facts1
+
+       In January 2017,        met defendant through her pregnant cousin
+
+who was defendant’s girlfriend.         was a few days shy of her 18th birthday.
+
+Tr 198.          had told    that she could purchase marijuana from defendant,
+
+so         had reached out to defendant through Facebook messenger prior to the
+
+incident for that purpose. Tr 202.
+
+       On January 17, defendant sent        a text message at 8:30 a.m., asking if
+
+she was up.         replied that she was at school. Tr 201. Defendant said that
+
+was a “bummer” because he “was gonna say let’s smoke.” Tr 279. Defendant
+
+suggested that        skip class and that he would pick her up at a church near her
+
+       1
+               Because the factfinder found defendant guilty, he summarizes the
+facts in the light most favorable to the state, as required by this court. State v.
+Gibson, 338 Or 560, 562, 113 P3d 423, cert den, 546 US 1044 (2005).
+                                                                                  5
+
+school. Tr 279.        agreed, and defendant picked her up and drove her to his
+
+house. Tr 203-05, 279.
+
+           thought she was there to purchase marijuana from defendant and that
+
+he had had taken her to his home so she could try it before buying it. Tr 278.
+
+The two entered defendant’s den, and defendant handed her a lighter and a pipe
+
+packed with marijuana. Tr 207. The two chatted about their relationships, and
+
+    smoked the marijuana. Tr 207-08. Defendant talked, but did not actually
+
+smoke any. Tr 208.         has a lot of experience smoking marijuana, but the
+
+marijuana that she used at defendant’s house made her unusually high and
+
+paranoid. Tr 212-13.
+
+           told defendant that she needed to return to school. Tr 213.
+
+Defendant said, “Okay, well let me just grab something out of my room first.”
+
+Tr 213.      followed defendant to his bedroom. Tr 213.
+
+           was highly intoxicated and rested on defendant’s bed. Tr 215.
+
+scrolled through her phone to pass the time, and when she looked up, she saw
+
+defendant sitting on the bed staring at her. Tr 216. Defendant asked, “Am I
+
+attractive? Do you find me attractive?” Tr 216.       did not answer at first, but
+
+eventually said no. Tr 216. Defendant touched          breasts with his hands
+
+and was “fondling” her. Tr 216-17.        sat up and tried to get out. Tr 218.
+
+She said, “I’m not okay with this, like you’re with       Like      is my
+                                                                                 6
+
+family, I’ve known her since I was seven years old, like this isn’t okay.” Tr
+
+218.
+
+           “blinked and [her] pants were off.” Tr 218. Defendant threw her on
+
+the bed and approached       from behind. Tr 219. Defendant hit
+
+buttocks twice. Tr 219. With       face down on her stomach, defendant
+
+inserted his penis into her vagina. Tr 220. At some point, defendant held
+
+wrists. Tr 242. Defendant had sex with       and ejaculated inside of her. Tr
+
+220.      rolled over to leave, and defendant grabbed her hair and forced her to
+
+perform oral sex on him. Tr 222. Defendant ejaculated in          mouth, which
+
+she spit out on the floor. Tr 223. Defendant sighed and said, “That wasn’t
+
+supposed to happen.” Tr 223. Defendant mentioned that he loved           and left
+
+his room. Tr 224.
+
+           got dressed and followed defendant to his car. Tr 224. Defendant
+
+had        cell phone. Tr 225.      provided defendant with her passcode, and
+
+defendant deleted his contact information and messages from her phone. Tr
+
+225.
+
+       Later that day,    went to the hospital for a six-hour sexual assault
+
+evaluation. Tr 230-31. Two stains were found on           pants. Tr 195. One
+
+stain was sperm and the other was sperm and semen. Tr 195.            underwear,
+
+vagina, and mouth did not contain any sperm or semen. Tr 190.            urine
+                                                                                  7
+
+tested positive for marijuana and doxylamine, which is a sedative often found
+
+in over-the-counter medication like Nyquil. Tr 180.
+
+      At the end of the examination, an officer asked       to recount what had
+
+happened with defendant.        was too tired and did not want to discuss the
+
+matter at that time. A few days later she went to the police station and officially
+
+reported the incident to that officer. Tr 272-303.
+
+Evidence Obtained During the Interrogations
+
+      Nearly six months after the incident, Morgan Fitzgerald, a caseworker for
+
+the Department of Human Services (DHS), arranged a meeting with defendant
+
+at her office. She knew that the sheriff’s office had been looking for defendant,
+
+so she notified a detective about the upcoming meeting with defendant. Tr 27.
+
+      On the morning of the meeting, Detectives Michael Rossiter and Beth
+
+Miller arrived before defendant and waited in one of the meeting rooms. Tr 9,
+
+112. Fitzgerald greeted defendant at the front door and escorted him back to the
+
+meeting room. Tr 9, 112. Defendant did not know in advance that the
+
+detectives would be there to question him. Tr 10, 33.
+
+      The detectives “were standing there” and Fitzgerald “introduced them to
+
+him, and explained to him that [she] still needed to talk to him, but that
+
+Detective Rossiter was looking for him as well, if he would be willing to talk to
+
+him. And then at that point Detective Rossiter introduced himself.” Tr 28. The
+
+four of them entered the room together.
+                                                                                   8
+
+        Prior to providing Miranda warnings, Rossiter questioned defendant
+
+about       “and his relationship.” Tr 10. Defendant said that he did not have a
+
+relationship with her. Tr 10. Defendant admitted that he had “cheated – the
+
+one time.” Defendant also said that he “had been smoking marijuana, but [
+
+had not.” Tr 14. Defendant told the officers that he had picked         up at a
+
+church and drove her to his uncle’s house and that he thought        was 18 years
+
+old. Tr 15-16.
+
+        Rossiter turned on a video camera to record the interview with defendant.
+
+Rossiter provided Miranda warnings and went over what they had just
+
+discussed. Tr 10-16. Rossiter asked defendant to describe his interactions with
+
+        Defendant said that he brought     to his uncle’s house, that he smoked
+
+marijuana outside, and that they discussed his relationship with         Tr 17.
+
+Defendant and        became intimate, but did not engage in intercourse.
+
+Defendant said that his conscience set in and he realized that he could not cheat
+
+on his pregnant girlfriend. Tr 17. Defendant said that        became upset when
+
+defendant rebuffed her advances. Tr 18.
+
+        Rossiter told defendant that     had gone to the hospital after their
+
+encounter and received a sexual-assault examination. Tr 20. Rossiter told
+
+defendant that       said he had forced himself onto her, that he had pulled down
+
+her pants, bent her over, had sex with her, and ejaculated in her vagina. Tr 20.
+
+Rossiter asked defendant if he would find defendant’s DNA in her, and
+                                                                                   9
+
+defendant said, “Not from what I know of.” Tr 20. Rossiter asked defendant
+
+if he would “submit a DNA sample for comparison,” and defendant said,
+
+“Sure.” Tr 20. Rossiter told defendant that Fitzgerald “will have stuff [to talk
+
+about] on the DHS side. But that’s what she wants to talk to you about.
+
+You’ve been accused of this. Now, you know, you’ve got a kiddo at home.
+
+There is some concern.” Tr 21. Rossiter said, “And this isn’t the first one I’ve
+
+had like this. The first contact I’ve had where somebody said that you forced
+
+them to do something after smoking marijuana with you. And the other is Kari
+
+Youngstrom.” Tr 22. Defendant said, “I don’t even know her,” and the
+
+recording ended. Tr 22.
+
+      While the recording was off, Fitzgerald explained her “role in safety
+
+planning for children.” Tr 30. Defendant asked what was going to happen to
+
+his son, and Fitzgerald said there were “different avenues that [they] could
+
+take.” Tr 30. Fitzgerald said she had worked with parents accused of worse
+
+crimes than defendant and that she was still able to create safety plans for them.
+
+Tr 30. She explained what safety plans look like, what psychosexual analyses
+
+are, and that even if he had committed a crime, that it did not mean that he
+
+would never be able to parent. Tr 30.
+
+      Fitzgerald also told defendant that adult protective services might be
+
+involved because defendant had talked about living with his mother who runs
+
+an adult foster care home out of her house. Tr 30. She said adult protective
+                                                                                        10
+
+services would determine whether defendant was safe to be in that facility.
+
+Tr 30.
+
+         Defendant was upset and teary eyed. Tr 31. His voice shook and he
+
+looked at the ground and table. Tr 31. Defendant said that he did not want to
+
+“lose his son,” that he was “not a bad dad,” and “that he still wanted to parent.”
+
+Tr 31. Fitzgerald said that it is still a possibility, but that he had to be truthful
+
+so she could make the appropriate safety plan. Tr 31.
+
+         Defendant said that      was 18 at the time of their contact, and Detective
+
+Miller started to say something about her medical records indicating otherwise,
+
+but said they would talk about that once Rossiter returned. Tr 32. Fitzgerald
+
+reiterated that defendant had to be honest when Rossiter returned. Tr 32.
+
+         After talking to Fitzgerald, defendant felt pressured and that his son “was
+
+on the line.” Tr 38, 61, 87. Defendant was frightened about losing his son. Tr
+
+87.
+
+         Within ten minutes of leaving, Rossiter returned to the room and noticed
+
+that “things had changed it seemed.” Tr 23, 31. Defendant’s demeanor and
+
+physical appearance had changed. Tr 24. Rossiter explained, “When I left he –
+
+he was calm, he seemed to have normal color to his pallor. When I showed
+
+back up, he was a little bit more red-faced and looked like he may have either
+
+started to cry or had been crying just before I walked in.” Tr 24. Rossiter
+
+“looked around and said, ‘Okay, something’s changed. What’s up?’” Tr 25.
+                                                                                 11
+
+Fitzgerald said they had “talked a little bit while” Rossiter was out. Tr 25.
+
+Rossiter said, “Okay. Hang on a second.” Tr 25. He turned the camera back to
+
+record the interrogation. Tr 25.
+
+      Once the recording was turned back on, Rossiter said,
+
+             “I read you Miranda and all those things apply. It’s 9:22 in
+      the morning. And before I left, you told me that you would give
+      me consent to, you know, collect a sample of your DNA. And
+      while I was gone, some things were presented to you that this
+      report actually comes from prior to her 18th birthday. Are we
+      talking about the same incident?”
+
+Tr 34-35. Defendant said yes and explained that he had said that he had “hung
+
+out with [     twice. The first time [they] just hung out and then the second
+
+time is when things happened.” Tr 35. Defendant said the first time was before
+
+her 18th birthday and the second visit was after. Tr 35. Rossiter asked if there
+
+would be any reason for defendant’s DNA to be on her from their first contact,
+
+and defendant said no. Tr 35. Detective Miller asked:
+
+             “So you did not ejaculate in her mouth, and so there’s not
+      going to – when they did the SAFE kit at the hospital at 17, and
+      she is saying this [is] about you, and this has happened, when they
+      take the swabs of her vaginal area and in her mouth and wherever
+      they did everything, that’s going to be in the kit that we get to send
+      off. So your DNA will not be anywhere --.”
+
+Tr 35. Defendant said, “Not from what I know of, yes.” Tr 35. Defendant said
+
+that they kissed, but they did not “French kiss.” Tr 36. Rossiter said, “Okay.
+
+Say ‘ah’ please” and swabbed the insides of defendant’s cheeks. Tr 36.
+                                                                                   12
+
+      The officers and Fitzgerald continued with the interrogation. State’s
+
+Exhibit 1, 13-45. About fifteen minutes after that interrogation ended,
+
+defendant asked to speak to Rossiter alone, and he interrogated defendant for
+
+about 10 minutes. Id. at 45-55.
+
+      For purposes of the appeal, defendant divides the interrogations into four
+
+parts: (1) the initial interrogation with the detectives and Fitzgerald, (2) the
+
+unrecorded interrogation with just Miller and Fitzgerald, (3) the interrogation
+
+with the detectives and Fitzgerald after Rossiter returned to take defendant’s
+
+buccal swab, and (4) Rossiter’s brief interrogation of defendant alone. The trial
+
+court suppressed defendant’s statements in the second, third, and fourth parts of
+
+the interrogation.
+
+      During the third interrogation, after the search, defendant said that he felt
+
+like his son “was on the line” and expressed fear that he was going to lose his
+
+son. State’s Exhibit 1 at 14 (Detective Miller saying, “So don’t lie to us now
+
+because your baby is on the line, right?” Defendant responded, “Yeah.”); Id. at
+
+37 (defendant saying his “son’s on the line”).
+
+      During the fourth interrogation, Rossiter told defendant that he did not
+
+appreciate Fitzgerald saying “she works with the absolute scum of the earth,”
+
+and defendant agreed and felt disrespected by that remark. Id. at 52. Defendant
+
+said he “just didn’t like how she said she was going to rip [his] fatherhood away
+
+from [him]” and Rossiter said he understood that. Id.
+                                                                                 13
+
+      The police sent in defendant’s DNA sample to the Oregon State Police
+
+Crime Laboratory to be compared to the sperm and semen stains found on
+
+      pants. Tr 192. Defendant’s DNA matched the DNA from those stains.
+
+Tr 195.
+
+
+                           ASSIGNMENT OF ERROR
+
+      The trial court erred in denying defendant’s motion to suppress evidence.
+
+
+                             Preservation of Error
+
+      Before trial, defendant moved to suppress the statements and any
+
+evidence that derived from his interview with Rossiter, Miller, and Fitzgerald
+
+“on the basis it was not freely and voluntarily given.” Motion to Suppress, ER-
+
+3-6. Defendant cited, inter alia, ORS 136.425, Article I, sections 9 and 12, of
+
+the Oregon Constitution, and the Fourth and Fifth Amendments to the United
+
+States Constitution. Id.
+
+      The state responded in writing and conceded that some of defendant’s
+
+statements were involuntary. State’s Response, ER-7-11. The state
+
+acknowledged that the DHS caseworker had “urg[ed] defendant to be honest
+
+because [the caseworker] had to decide upon a safety plan for defendant’s son”
+
+and that defendant felt “pressured” and “may have been influenced or induced
+
+by whatever ‘threat’ he heard in [the caseworker’s] words.” ER-9. The state
+
+urged, however, that the court deny the motion to suppress with regard to the
+                                                                                  14
+
+DNA sample and “what defendant said during the interview from the
+
+beginning until” the point where defendant “voiced, late in the interview, that
+
+he was feeling pressured, because that is evidence that defendant at that point
+
+was being influenced or induced to speak.” ER-10.
+
+      Rossiter, Fitzgerald, and defendant testified at the suppression hearing.
+
+After the parties reiterated their arguments, the trial court took the matter under
+
+advisement.
+
+      In a written opinion, the court granted defendant’s motion in large part,
+
+finding that defendant’s statements were involuntarily made at the point that
+
+Rossiter turned off the recording to retrieve the swabs and gloves to take the
+
+buccal swab. Specifically, the court found:
+
+             “Detective Rossiter, Detective Miller, and the Department of
+      Human Services (DHS) worker Ms. Fitzgerald were present. A
+      recording device was activated soon after the parties entered the
+      interview room at the DHS Office. * * * Defendant did not know
+      that the Detectives would also be at the interview on the morning
+      of July 5, 2016[,] until he arrived. The Defendant met with the two
+      Detectives and he, along with Ms. Fitzgerald, all voluntarily
+      entered the interview room. The Defendant voluntarily spoke with
+      the Detectives and with Ms. Fitzgerald. Detective Rossiter
+      informed the Defendant that the interview as being recorded and
+      informed him of his Miranda rights. Defendant acknowledged that
+      he understood his rights. * * *
+
+              “* * * * *
+
+             “The issue arises beginning on page 10 line eleven [of
+      State’s Exhibit 1, a transcript of the interview] when Detective
+      Rossiter is getting ready to leave the interview room and go out to
+      his vehicle to get some swabs to get a DNA sample.
+                                                                          15
+
+       “There is a mention of the Defendant’s newborn son and the
+young mother of the son. The Detective, referring to the Detective
+leaving the room to get gloves and swabs, tells the Defendant that
+while he is out[,] the recording will be off and that Detective
+Miller will not be asking the Defendant any question during that
+time. He also lets the Defendant know that Ms. Fitzgerald may be
+talking with him because of concerns about the Kiddo at home
+with a young mother.
+
+       “The recording device is turned off. * * * I note that the
+Defendant is conversational, is making statements in his defense
+and is denying that he has committed any sexual crime. The
+Defendant had agreed to allow his cheek to be swabbed in order to
+obtain a DNA sample. He did not sound stressed or upset. The
+recording is turned off while Detective Rossiter leaves the room.
+
+      “[Break]
+
+        “While Detective Rossiter is out of the room, Ms. Fitzgerald
+testified that she explained her role as a safety planner for children.
+At this point the Defendant ask[s] what was going to happen to his
+son. Ms. Fitzgerald told him that there were different avenues that
+they could take. She testified that as a DHS worker she worked
+with ‘people who were accused of way worse crimes than him and
+we were still able to make safety plans for them.’ She testified that
+she explained there were in-home safety plans and what that would
+look like.
+
+       “She mentioned psycho-sexual evaluations. She explained
+to him if he did commit the crimes, ‘that didn’t mean that he would
+never be able to parent * * *.’ She also testified that she told him
+that adult protective services might get involved because there was
+‘talk that he lived with his mother who ran an adult foster care
+home and that adult protective services would have to look into
+that to see if he was safe to be around that care facility.’
+
+       “Ms. Fitzgerald continued to testify that he (the defendant)
+was upset when she was talking to him; he was looking down at
+the table. He was teary eyed. His voice was shaking. She said she
+                                                                              16
+
+      could not give an exact quote but he said, ‘he didn’t want to lose
+      his guns,[2] he wasn’t a bad dad. He still wanted to parent.’
+
+            “She testified that she explained that was still a possibility
+      but he had to be truthful so [she could] make an appropriate safety
+      plan.
+
+            “During her testimony she also testified that she told the
+      Defendant that ‘he just needed to be honest when Detective
+      Rossiter came back.’
+
+            “She testified that he did not ask to leave; he didn’t say that
+      he didn’t want to talk. She did not tell him what might happen if
+      he did not co-operate.
+
+            “* * * * *
+
+             “Defendant also testified and said she told him that if he
+      didn’t answer truthfully she would take his baby away from him
+      and he would never see his baby. He informed the court that these
+      things were said by DHS while Detective Miller and Detective
+      Rossiter were in the room. Defendant informed the court that he
+      would not have talked if DHS hadn’t threatened him.
+
+             “Defendant was not credible when he testified that Detective
+      Rossiter was in the room when Ms. Fitzgerald made these
+      statements to the Defendant. Defendant was not credible when he
+      said he would not have talked if DHS had not threatened him.
+      However, it was clear that he was upset by what Ms. Fitzgerald
+      said to him. He had become ‘teary eyed and his voice was
+      shaking.’
+
+             “However, after the conversation he felt that his son ‘was on
+      the line,’ he would later [say] in the interview he was feeling
+      pressured in the interview. He was credible about being
+      concerned, frightened about losing his son after his conversation
+      with Ms. Fitzgerald.
+
+
+
+      2
+            The transcript of Fitzgerald’s testimony makes no mention of
+defendant saying he did not want to lose his guns.
+                                                                                17
+
+             “Detective Rossiter, when he returned to the room said he
+      had noticed a change. Detective Rossiter reminded the Defendant
+      that he had read him his Miranda and all those things apply. He
+      reminded him that he had ‘told me that you would give me
+      consent, to you know, collect a sample of your DNA.’”
+
+Opinion, ER-15.
+
+      The court ruled that defendant’s consent to submit the buccal swab was
+
+voluntary because defendant had given consent prior to any coercive activity,
+
+although the search occurred after the coercive conduct:
+
+           “Defendant allowed Detective Rossiter to take the DNA
+      sample exactly as he had agreed prior to the conversation with the
+      DHS worker.
+
+            “ORS 136.425(1) is clear that “A confession or admission of
+      a defendant . . . cannot be given in evidence … when it was made
+      under the influence of fear produced by threats. The Defendant’s
+      demeanor was changed after Ms. Fitzgerald ‘explained’ things to
+      Defendant. Later during the interview he stated he was feeling
+      pressure.
+
+             “I find that the statements and admissions made by
+      defendant from page 11, line 11 thereon, must be suppressed. On
+      the information about the consent to the DNA swabs and the taking
+      of the samples will be allowed and what occurred ----
+                                                         prior to Ms.
+      Fitzgerald explaining things to him in the interview room on July
+      5, 2016 will be allowed.”
+
+Opinion, ER-15 (ellipses and emphasis in original).
+
+
+                              Standard of Review
+
+      “For purposes of Oregon constitutional analysis, whether consent to a
+
+search was voluntary is a conclusion of law rather than a question of fact.”
+
+State v. Ry/Guinto, 211 Or App 298, 300, 154 P3d 724 (2007). Under the
+                                                                                 18
+
+Fourth Amendment, “[v]oluntariness is a question of fact to be determined
+
+from all the circumstances.” Id. at 309. This court will reverse a finding of
+
+voluntariness when “it is unsupported by the record or clearly erroneous.” Id.
+
+      This court reviews a trial court’s determination as to whether physical
+
+evidence derived from a constitutional violation for legal error. State v. Koch,
+
+267 Or App 322, 323, 341 P3d 112 (2014).
+
+
+                                   Argument
+
+      The trial court found that defendant’s statements prior to and following
+
+the buccal swab were involuntary. The court suppressed the statements that
+
+resulted from that coercion, but did not suppress the physical evidence that
+
+resulted from the search, defendant’s DNA evidence. The court erred for two
+
+reasons, (1) defendant’s consent was involuntary under Article I, section 9, and
+
+the Fourth Amendment because the illegal conduct overcame defendant’s free
+
+will and resulted in coercion and (2) even if defendant’s consent was voluntary,
+
+it derived from the Article I, section 12, and Fifth Amendment violations and
+
+should have been suppressed.
+                                                                                19
+
+I.    Defendant’s consent to search was involuntary under Article I,
+      section 9, and the Fourth Amendment because the DHS caseworker’s
+      illegal conduct overcame defendant’s free will at the time of the
+      search, resulting in coercion.
+
+      A.     Defendant’s consent to submit to the buccal swab was
+             involuntary under Article I, section 9.
+      Article I, section 9, of the Oregon Constitution3 guards against
+
+unreasonable searches and seizures. Warrantless searches are per se
+
+unreasonable, subject to a few exceptions. State v. Baker, 350 Or 641, 647, 260
+
+P3d 476 (2011). A consent search is a well-established exception to the warrant
+
+requirement. State v. Bonilla, 358 Or 475, 480, 366 P3d 331 (2015). Consent
+
+is an exception, not because it excuses the failure to obtain a warrant, “but
+
+because consent relinquishes a person’s privacy interest in property so that there
+
+is no unlawful intrusion under Article I, section 9.” Id. “When the state relies
+
+on consent, it must prove by a preponderance of the evidence that ‘someone
+
+having the authority to do so’ voluntarily gave the police consent to search the
+
+defendant’s property and that any limitations on the scope of the consent were
+
+complied with.” Id. (citation omitted).
+
+
+      3
+             Article I, section 9, provides in relevant part:
+
+             “No law shall violate the right of the people to be secure in
+      their persons, houses, papers, and effects, against unreasonable
+      search, or seizure; and no warrant shall issue but upon probable
+      cause, supported by oath, or affirmation, and particularly
+      describing the place to be searched, and the person or thing to be
+      seized.”
+                                                                                      20
+
+      Voluntary consent includes not only the ability to initially refuse
+
+consent, but also the ability to revoke it or limit its scope at any time. State v.
+
+Cowdrey, 290 Or App 415, 423, __ P3d __ (2018); see also State v. Ford, 220
+
+Or App 247, 251, 185 P3d 550 (2008) (noting that an officer may only search a
+
+person’s property pursuant to a person’s consent until that person has ‘expressly
+
+revoked that consent’). “[T]he proper test for determining the validity of
+
+consent to a search is to examine the totality of the facts and circumstances to
+
+see whether the consent was given by defendant’s free will or was the result of
+
+coercion, express or implied.” Bonilla, 358 Or at 489 (quoting State v.
+
+Kennedy, 290 Or 493, 502, 624 P2d 99 (1981) (emphasis in Bonilla; internal
+
+quotation marks omitted)). The facts considered include facts and
+
+circumstances that may not be known by the officers at the time of search. Id.
+
+at 490.
+
+      A constitutional violation can negate a defendant’s consent to a search
+
+and render the consent involuntary. State v. Hitchcock, 224 Or App 77, 87, 197
+
+P3d 33 (2008) (citation omitted). In determining whether illegal conduct
+
+affected a defendant’s consent to search, this court considers the factors set out
+
+in Brown v. Illinois, 422 US 590, 603-04, 95 S Ct 2254, 45 L Ed 2d 416 (1975).
+
+State v. Wolfe, 295 Or 567, 572, 669 P2d 320 (1983) (“Although Brown
+
+examines the exploitation of an illegality, we find that these factors are also in
+                                                                                 21
+
+the present case to determine voluntariness.”). Those nonexclusive factors
+
+include:
+
+               Temporal proximity of the illegal action and subsequent
+                consent and discovery of evidence;
+
+               Presence of intervening circumstances; and
+
+               Purpose and flagrancy of the misconduct
+
+Id. at 572.
+
+      Here, the trial court considered the facts at the time of defendant’s initial
+
+consent, but did not appear to take into account the circumstances that
+
+immediately preceded the search. Specifically, the court concluded that
+
+defendant’s consent was voluntary based on what had occurred before the DHS
+
+caseworker turned the interview coercive: “Defendant allowed Detective
+
+Rossiter to take the DNA sample exactly as he had agreed prior to the
+
+conversation with the DHS worker.” ER-15. The court’s ruling is based on the
+
+information known to Rossiter at the time of the search rather than the
+
+circumstances surrounding defendant. Although Rossiter acknowledged that
+
+the circumstances had changed when he left the room, he did not know the
+
+degree to which Fitzgerald had improperly induced defendant until later in the
+
+interview. Although Rossiter was unaware of all of that information
+
+immediately preceding his search, that does not make defendant’s consent more
+
+voluntary. The inquiry is from defendant’s perspective and includes
+                                                                                   22
+
+information—including Fitzgerald’s threats and pressure—that may be
+
+unknown to the officer at the time of the search.
+
+      Thus, the facts present at the time of the search—including that
+
+Fitzgerald violating defendant’s constitutional rights—establishes that
+
+defendant’s free will was overborne at the time of the search and that he did not
+
+voluntarily consent.
+
+      Specifically, the Brown factors indicate that the constitutional violation
+
+affected defendant’s consent to search. First, the temporal proximity of the
+
+illegal action and subsequent consent was very close in time. Although
+
+defendant initially agreed to submit to the search, he did not actually submit to
+
+the search until after the caseworker’s coercive conduct, which informed
+
+defendant’s ultimate decision to submit.
+
+      There was no significant break in time or other significant intervening
+
+events between the illegality and Rossiter’s administration of the buccal swab.
+
+Rather, as the trial court correctly ruled in suppressing defendant’s statements,
+
+Rossiter’s ephemeral Miranda reminder was insufficient to purge the taint of
+
+Fitzgerald’s unlawful interrogation of defendant. Moreover, as the trial court
+
+found in suppressing defendant’s statements, defendant felt coerced and
+
+pressured to talk at that point. Specifically, defendant felt his baby “was on the
+
+line” and that his son would be taken away from him. See State v. Magana, 265
+
+Or App 416, 422, 335 P3d 318 (2014) (noting that this court considers, inter
+                                                                                   23
+
+alia, “whether the person who gives consent is the subject of an
+
+investigation; and whether the atmosphere surrounding the consent [was]
+
+antagonistic or oppressive,” in evaluating whether consent to search was
+
+voluntary). He had just been reminded—at least two times—that he needed to
+
+be “honest” and “truthful” with the detective, which also implies that he must
+
+cooperate with the investigation and buccal swab. That pressure significantly
+
+affected defendant’s ability to decide whether he should submit to a DNA
+
+sample, as he had already agreed, or if he should revoke his consent or limit the
+
+scope in some other way. A perfunctory reminder that Miranda “still applies”
+
+does not purge that taint and allow defendant a meaningful opportunity to
+
+reflect on his best course of action after and during the Article I, section 12,
+
+violation.
+
+      Finally, the purpose and flagrancy of the constitutional violation was
+
+significant. This is not a situation in which the police merely failed to
+
+recognize that the circumstances were compelling, indeed, Rossiter recognized
+
+that it was compelling and that something significant had happened while the
+
+recording device was off and he out of the room. Instead of taking measures to
+
+ameliorate that change and ensure that defendant could give voluntarily
+
+consent, Rossiter briefly mentioned Miranda and then continued to violate
+
+defendant’s Article I, section 12, rights by proceeding with the interrogation.
+                                                                                   24
+
+      Therefore, the totality of the circumstances surrounding the search was
+
+coercive, and defendant’s consent was involuntary. The trial court erred by
+
+denying defendant’s motion to suppress his DNA sample.
+
+      B.      Defendant’s consent to submit to the buccal swab was
+              involuntary under the Fourth Amendment.
+      Like Article I, section 9, the Fourth Amendment to the United States
+
+Constitution also guards against unreasonable searches and seizures, and
+
+warrantless searches are per se unreasonable subject to a few exceptions.
+
+Schneckloth v. Bustamonte, 412 US 218, 219, 93 S Ct 2041, 36 L Ed 2d 854
+
+(1973). One such exception is when a defendant voluntarily consents to a
+
+search. Id.
+
+      This court uses the same test for voluntariness under the Fourth
+
+Amendment as it does for Article I, section 9. Ry/Guinto, 211 Or App at 309
+
+(explaining that the federal test described in Schneckloth “is essentially the
+
+same as the test under the Oregon Constitution, and requires the state to prove
+
+that ‘the consent was in fact voluntarily given, and not the result of duress or
+
+coercion, express or implied”). Consequently, defendant relies on his argument
+
+above to support his Fourth Amendment challenge to the voluntariness of his
+
+consent to search.
+                                                                                   25
+
+II.   Defendant’s DNA evidence derived from the Article I, section 12,
+      and Fifth Amendment violations.
+      If this court disagrees with defendant’s argument that his consent to
+
+search was involuntary, the DNA evidence should still be suppressed because it
+
+derived from the Article I, section 12, violation. When government officials
+
+violate Article I, section 12, by subjecting a person to unlawful interrogation,
+
+the person’s statements in response to the interrogation must be suppressed as
+
+well as any evidence, including physical evidence, that derives from that
+
+violation. State v. Jarnagin, 351 Or 703, 717, 277 P3d 535 (2012).
+
+      A.     Defendant’s rights under the Article I, section 12, and the Fifth
+             and Fourteenth Amendments were violated.
+      Defendant’s Article I, section 12, rights were violated. Although the trial
+
+court based its conclusion on ORS 136.425(1), the analysis under that statute is
+
+identical to Article I, section 12’s and the Fifth and Fourteenth Amendment’s
+
+analyses in this context. State v. Ruiz-Piza, 262 Or App 563, 572-73, 325 P3d
+
+802 (2014); see also Columbe v. Connecticut, 367 US 568, 602, 81 S Ct 1860, 6
+
+L Ed 2d 1037 (1961) (holding that when a suspect has voluntarily willed to
+
+confess, the statement may be used against him; if his will has been overborne
+
+and his capacity for self-determination were critically impaired, the use of his
+
+confession offends due process and may not be used); Bram v. United States,
+
+168 US 532, 542-43, 18 S Ct 183, 42 L Ed 568 (1897) (holding that a
+
+confession is not admissible under the Fifth Amendment unless it is free and
+                                                                                  26
+
+voluntary, that is, not extracted by threats or violence nor obtained by any
+
+direct or implied promise or influence). That is, if defendant’s statements are
+
+involuntary under ORS 136.425(1), then they are also involuntary under Article
+
+I, section 12, and the Fifth and Fourteenth Amendments. Accordingly, a
+
+violation of ORS 136.425(1) amounts to a constitutional violation and requires
+
+a trial court to suppress the person’s coerced statements and any derivative
+
+physical evidence. See State v. Powell, 242 Or App 645, 658, 256 P3d 185
+
+(2011), rev’d on other grounds by 352 Or 210, 230 n 8, 282 P3d 845 (2012) (so
+
+observing, but not expressly deciding the issue).
+
+      B.      The DNA evidence derived from the Article I, section 12,
+              violation.
+      This court looks to the totality of the circumstances to determine whether
+
+challenged evidence derived from an earlier Article I, section 12, violation.
+
+Jarnagin, 351 Or at 717. That fact-intensive inquiry includes consideration of
+
+the following factors, which are similar to the Brown factors considered above:
+
+            the nature of the violation;
+
+            whether the suspect remained in custody before making any
+             later statements or consenting to the search;
+
+            the amount of time between the violation and later-
+             discovered evidence;
+
+            the intervening events that may have dissipated the taint of
+             the earlier violation; and
+
+            the use that the state made of the unlawfully obtained
+             statements.
+                                                                                  27
+
+Id.; see also Koch, 267 Or App at 332-36 (applying Jarangin factors to
+
+consent search that derived from an earlier, unlawful, interrogation). Here, all
+
+of those factors support the conclusion that the evidence derived from the
+
+Article I, section 12, violation.
+
+      The nature of the violation here, as explained above, was flagrant.
+
+Fitzgerald improperly induced defendant to speak by threatening custody of his
+
+newborn son, and Rossiter, recognizing that something had happened while he
+
+was out of the room, did nothing of significance to remove the taint of what had
+
+just occurred.
+
+      Defendant was in custody and in the officers’ and DHS caseworker’s
+
+control throughout the encounter. As described above, there was no significant
+
+temporal break between the violation and the discovery of the evidence, indeed,
+
+the violation occurred immediately preceding and following the search.
+
+      Rossiter’s reminder to defendant that he had earlier read defendant his
+
+Miranda rights was insufficient to dissipate the taint that resulted from
+
+Frizgerald’s flagrant violation of defendant’s rights. A brief mention of
+
+“Miranda” without even restating the rights or otherwise assessing defendant’s
+
+capacity to give voluntary consent is insufficient to remove the taint from the
+
+ongoing violation.
+                                                                                 28
+
+      The officers used defendant’s involuntary statements to induce
+
+defendant to provide the DNA sample. The use that was made of the unwarned
+
+statements is that just before Rossiter returned to the room, the DHS caseworker
+
+reminded defendant twice that he needed to cooperate with Rossiter so that she
+
+could set in place a safety plan, i.e., so that defendant could see his son.
+
+Moreover, defendant had admitted to having contacted           twice, once prior to
+
+her 18th birthday and once afterward, and he denied that they had had sexual
+
+intercourse. The officers played on those statements to induce defendant to
+
+provide a sample by repeatedly asking him if his DNA would be found inside of
+
+    on the day in question, and then suggesting that he should have nothing to
+
+fear by providing the sample.
+
+      Therefore, because defendant’s unlawfully obtained statements were
+
+intrinsically intertwined with the DNA swab, that evidence derived from the
+
+violation and should have been suppressed.
+
+      C.     Under the Fifth and Fourteenth Amendments, defendant’s
+             DNA evidence should be suppressed under the fruit-of-the-
+             poisonous tree doctrine.
+      The DNA evidence must also be suppressed under the Fifth and
+
+Fourteenth Amendments. New Jersey v. Portash, 440 US 450, 458-59, 99 S Ct
+
+1292, 59 L Ed 2d 501 (1979); see also United States v. Patane, 542 US 630,
+
+641-42, 124 S Ct 2620, 159 L Ed 2d 667 (2004) (plurality opinion) (describing
+                                                                                  29
+
+the difference between coerced and involuntary statements and mere
+
+Miranda violations). Defendant relies on his Article I, section 12, analysis to
+
+establish that the DNA evidence was the fruit of the poisonous tree of the
+
+unlawfully obtained statements and must be suppressed.
+
+III.   Admission of defendant’s DNA evidence was harmful.4
+       This court will reverse evidentiary error unless there is “little likelihood
+
+that the error affected the verdict.” State v. Davis, 336 Or 19, 32, 77 P3d
+
+111(2003); see also Or Const, Art VII (Amended), § 3 (if “the judgment of the
+
+court appealed from was such as should have been rendered in the case, such
+
+judgment shall be affirmed notwithstanding any error committed during the
+
+trial”). This court reviews evidentiary error “to determine ‘the possible
+
+influence of the error on the verdict rendered, not whether this court, sitting as
+
+factfinder, would regard the evidence of guilt as substantial and compelling.’”
+
+State v. Cook, 264 Or App 453, 454, 332 P3d 365 (2014) (quoting Davis, 336
+
+Or at 32).
+
+       Here, the DNA evidence provided credibility to           version of the
+
+events. The state’s expert agreed, in response to the prosecutor’s question, that
+
+“the stain show[ed] [defendant’s] DNA.” Tr 197. The prosecutor relied on that
+
+
+
+       4
+              Defendant acknowledges that the error assigned on appeal would
+not affect the verdict in Count 1, unlawful delivery of marijuana to a minor, and
+he does not challenge that conviction on direct appeal.
+                                                                                    30
+
+evidence in arguing that the court (sitting as trier of fact) should find
+
+defendant guilty. During its opening remarks, the state emphasized that “there
+
+were two stains of semen” on          pants and that, because of defendant’s
+
+buccal swab, the crime laboratory compared the semen to defendant’s DNA and
+
+found a “match.” Tr 104. The prosecutor again emphasized that the sperm
+
+found on         pants was defendant’s during closing arguments. Tr 337.
+
+      Therefore, because the DNA evidence allowed for the state to establish
+
+that the sperm and semen belonged to defendant, and the state did not have
+
+evidence of defendant’s DNA in any other way, the error in admitting
+
+defendant’s DNA evidence likely affected the verdict.
+
+      Before a court can hold a federal constitutional error harmless, the state
+
+must show, beyond a reasonable doubt, that the defendant’s statements did not
+
+contribute to the defendant’s conviction. Arizona v. Fulminante, 499 US 279,
+
+310-12, 111 S Ct 1246, 113 L Ed 2d 302 (1991). For the same reasons as
+
+above, the state is unable to establish that the error did not affect the verdict
+
+beyond a reasonable doubt. Thus, the error was not harmless under the federal
+
+standard.
+                                                                                  31
+
+                               CONCLUSION
+
+      For the above-stated reasons, defendant respectfully requests that this
+
+court reverse the trial court’s denial of his motion to suppress and remand for
+
+further proceedings.
+
+
+                                       Respectfully submitted,
+
+                                       ERNEST G. LANNET
+                                       CHIEF DEFENDER
+                                       CRIMINAL APPELLATE SECTION
+                                       OFFICE OF PUBLIC DEFENSE SERVICES
+
+                                       ESigned
+                                       ________________________________
+                                       KALI MONTAGUE OSB #094482
+                                       DEPUTY PUBLIC DEFENDER
+                                       Kali.Montague@opds.state.or.us
+
+                                       Attorneys for Defendant-Appellant
+                                       Timothy Allen Tate
+                CERTIFICATE OF COMPLIANCE WITH ORAP 5.05
+
+Brief length
+I certify that this brief complies with the word-count limitation in ORAP 5.05, which
+word-count is 7,153 words.
+
+Type size
+I certify that the size of the type in this brief is not smaller than 14 point for both the
+text of the brief and footnotes.
+
+                  NOTICE OF FILING AND PROOF OF SERVICE
+
+        I certify that I directed the original Appellant's Opening Brief to be filed with
+the Appellate Court Administrator, Appellate Courts Records Section, 1163 State
+Street, Salem, Oregon 97301, on April 23, 2018.
+
+       I further certify that, upon receipt of the confirmation email stating that the
+document has been accepted by the eFiling system, this Appellant's Opening Brief
+will be eServed pursuant to ORAP 16.45 (regarding electronic service on registered
+eFilers) on Benjamin Gutman #160599, Solicitor General, attorney for Plaintiff-
+Respondent.
+
+                                                    Respectfully submitted,
+
+                                                    ERNEST G. LANNET
+                                                    CHIEF DEFENDER
+                                                    CRIMINAL APPELLATE SECTION
+                                                    OFFICE OF PUBLIC DEFENSE SERVICES
+
+                                                    ESigned
+                                                    ________________________________
+                                                    KALI MONTAGUE OSB #094482
+                                                    DEPUTY PUBLIC DEFENDER
+                                                    Kali.Montague@opds.state.or.us
+
+                                                    Attorneys for Defendant-Appellant
+                                                    Timothy Allen Tate
+
+
+
+
+                            Office of Public Defense Services • Appellate Division
+                               1175 Court St. NE • Salem, Oregon 97301-4030
+                              Telephone: (503) 378-3349 • Fax: (503) 378-2163
+

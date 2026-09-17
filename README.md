@@ -24,7 +24,10 @@ the table with page numbers, dot leaders, and automatic *passim*.
    **constitutional** provisions (`U.S. Const. amend. V`), **rules**
    (`Fed. R. Civ. P. 25(d)`, `Fed. Rules Civ. Proc. 12(b)(6)`), U.S.C. and C.F.R.
    written **without a section symbol** (`8 U.S.C. 1252(b)(4)(B)`, Solicitor
-   General style), **Oregon** statutes and rules (`ORS 164.205(2)`, `ORCP 21 A(8)`),
+   General style), **Oregon** statutes, rules, evidence code, administrative rules, session laws
+   and both constitutions in Style Manual form (`ORS 164.205(2)`, `ORCP 21 A(8)`,
+   `OEC 803(18a)(b)`, `OAR 660-004-0040(7)`, `Or Laws 2017, ch 529, § 26`,
+   `Or Const, Art I, § 9` / `Article I, section 9`, `US Const, Amend VI`),
    **California** codes and regulations (`Lab. Code § 3600`, `8 CCR § 3205`), and
    **sentencing guidelines** (`USSG §2D1.1`). Freeform authorities (books,
    dictionaries, settlements) are supplied via a manual-add sidecar (`--additional`).

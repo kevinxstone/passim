@@ -774,3 +774,59 @@ been sitting there through every "zero" measurement.
 So: an accuracy number is only as wide as the checker's vocabulary, and the
 honest way to describe one is by what it covers. Two independent readers with
 the same gap agree perfectly and both are wrong.
+
+
+## L28. A corpus with no ground truth still found five citation families (2026-09-15)
+
+The 1,602 Oregon appellate opinions pulled for prospecting
+(`outreach/oregon-opinions/`) have no table of authorities, so they cannot score
+anything. They can be grepped. Counting "acronym + number" tokens across the full
+text and subtracting what the detectors claimed left, in order of how many
+opinions carried them: **OEC** (228 opinions, 3,889 cites), **Or Laws** (288 /
+1,001), **OAR** (201 / 1,645), **Or Const** (69 in the `Or Const, Art I, § 9`
+form — and 977 more in the prose form `Article I, section 9`, which is how
+Oregon lawyers actually write it). None of them was detected. One Oregon brief
+in seven cites the evidence code; one in eight cites an administrative rule.
+
+`toa/oregon.py` now reads all of them, plus **US Const, Amend VI** — the federal
+constitution in the same no-period style, which every criminal brief tables and
+`constitution.py`'s Bluebook regex (`U.S. Const. amend. VI`) never saw. The
+briefs, not the opinions, settled the conventions: OEC keeps the full cite
+because the tables list `OEC 803(18a)(b)`; OAR groups by rule number because the
+tables list `OAR 660-004-0040` for a body that cites `(7)`; a session law is one
+row per year/chapter/section; `Art VII (Amended)` is a different article from
+`Art VII` and keeps its tag. The bare prose form is claimed only when the
+document names the Oregon Constitution somewhere, because `Article I, section 8`
+is the commerce clause in a brief that never mentions Oregon.
+
+Three things worth keeping from how it went:
+
+- **The checker had the same blind spot again** (as in L27). `citation_keys`
+  gained identities for OAR, session laws and both constitutions at the same
+  time as the detector, or every one of those table rows would have read as
+  "never cited" while the detector was marking them in the body. The accuracy
+  guard's independent reader in `test_review_accuracy.py` was widened in its
+  own words, not by importing the production patterns.
+- **Ground truth came from the brief collection, not the opinions.** The State
+  of Oregon Law Library's ContentDM collection holds 41,824 Court of Appeals
+  briefs with printed tables; ten of them (2018–2022, text-based, chosen for
+  OEC/OAR density) are now in `input/` and pinned in both accuracy tests. All
+  ten review with zero false findings on the first run. What they DID show is
+  the next set of limits, all reviewer-side: a body that cites a statute range
+  (`ORS 195.137 through 195.145`) or a rule division (`OAR c. 660, div. 027`)
+  where the table itemises, city charters, Statewide Planning Goals, and an
+  author's own typo in a table row.
+- **The opinions earn a fixture of their own, for the opposite property.** Ten
+  of them are under `input/or-opinions/`, pinned for not crashing on dense
+  Oregon text and for never tabling a record reference or docket number. The
+  one thing they table that a brief never would is their own `Cite as 340 Or
+  App 80 (2025)` running header, which is left alone.
+
+`outreach/oregon-opinions/benchmark.py` runs the detectors over the whole corpus
+and lists unclaimed tokens. After this change: 37,174 rows, no crashes, no
+record-cite rows; and the next candidates are already visible in its report —
+**SB/HB** bill numbers (`SB 1049`, 111 and 96 opinions; legislative history),
+**RPC** (Oregon Rules of Professional Conduct, 19 bar-discipline opinions),
+**FRE / FRCP** written without periods, and **PCC** (Portland City Code). None
+is detected today.
+

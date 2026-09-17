@@ -95,7 +95,13 @@ WORD_DOCS = ["mjma-response", "kent-sample"]
 # interleaves, and some citations simply do not survive. Held to a looser
 # standard, deliberately and visibly.
 PDF_DOCS = ["or-coa-knox", "clear-reply", "sg-urias", "dor-pcun-opp",
-            "brief", "ca-kuciemba", "ca5-criminal"]
+            "brief", "ca-kuciemba", "ca5-criminal",
+            # ten Oregon Court of Appeals briefs (L28): the printed tables
+            # carry OEC, OAR, Or Laws, Or Const and US Const rows, which the
+            # checker could not key at all before the same change
+            "or-coa-williams", "or-coa-baez", "or-coa-lyons", "or-coa-perrodin",
+            "or-coa-tate", "or-coa-urban-renewal", "or-coa-barkers",
+            "or-coa-1000friends", "or-coa-marsh", "or-coa-pena"]
 
 
 @pytest.mark.parametrize("stem", WORD_DOCS)
@@ -120,6 +126,10 @@ PDF_CEILING = {
     "or-coa-knox": (0, 0), "clear-reply": (0, 0), "sg-urias": (0, 0),
     "dor-pcun-opp": (0, 0), "brief": (0, 0), "ca-kuciemba": (0, 0),
     "ca5-criminal": (0, 0),
+    "or-coa-williams": (0, 0), "or-coa-baez": (0, 0), "or-coa-lyons": (0, 0),
+    "or-coa-perrodin": (0, 0), "or-coa-tate": (0, 0), "or-coa-urban-renewal": (0, 0),
+    "or-coa-barkers": (0, 0), "or-coa-1000friends": (0, 0), "or-coa-marsh": (0, 0),
+    "or-coa-pena": (0, 0),
 }
 
 
@@ -197,6 +207,16 @@ def _text_contains(keys, haystack: str) -> bool:
             pat = rf"{head}[\s.,§]*{num}" + (rf"\s*{_loose(k[3])}" if k[3] else "")
         elif k[0] == "rule":
             pat = rf"(?:Rules?|R\.)[^.]{{0,24}}{re.escape(k[1])}"
+        elif k[0] == "sess":                      # Or Laws 2017, ch 529, § 26
+            pat = (rf"Or(?:egon)?\s+Laws\s+{_loose(k[1])},?\s*ch(?:apter)?\.?\s*{_loose(k[2])}"
+                   + (rf"[^;.]{{0,6}}(?:§|sec)[^0-9]{{0,8}}{_loose(k[3])}\b" if k[3] else ""))
+        elif k[0] == "const" and k[1] == "or":    # Or Const, Art I, § 9 / Article I, section 9
+            amended = r"\s*\(Amended\)" if k[3] else ""
+            pat = (rf"(?:Or(?:egon)?\s+Const(?:itution)?,?\s+Art(?:icle)?\.?|Article)\s+{k[2]}{amended}"
+                   rf",?\s*(?:§|sect?(?:ion)?\.?)\s*{_loose(k[4])}\b")
+        elif k[0] == "const":                     # US Const, Amend VI / U.S. Const. amend. VI
+            pat = (rf"U\.?S\.?\s+Const\.?,?\s+{k[2]}\.?\s+{k[3]}\b"
+                   + (rf",?\s*(?:§|sect?(?:ion)?\.?)\s*{_loose(k[4])}\b" if k[4] else ""))
         else:
             rep = r"[\s.,'’&]*".join(re.escape(c) for c in k[2])
             pat = rf"{_loose(k[1])}\s*{rep}[\s.,'’&]*\s*{_loose(k[3])}"

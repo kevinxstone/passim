@@ -67,6 +67,21 @@ _NAMED_CODE_KEY = re.compile(
 _RULE_KEY = re.compile(
     r"\b(?:Fed\.?\s*R\.?\s*(?:Civ|Crim|App|Evid)\.?\s*P\.?|F\.?R\.?C\.?P\.?)\s*"
     r"(\d+(?:\.\d+)?(?:\([a-z0-9]+\))*)", re.I)
+# The three Oregon families the opinion scan surfaced (L28), each with a
+# shape the code key above cannot hold: a hyphenated rule number, a
+# year/chapter/section triple, and an article/section pair that is written
+# two ways ("Or Const, Art I, § 9" in a table, "Article I, section 9" in
+# prose). Without these a table row for any of them could never be matched.
+_OAR_KEY = re.compile(r"\bOAR\s*(\d{3}-\d{3}-\d{4})", re.I)
+_SESSION_KEY = re.compile(
+    r"\bOr(?:egon)?\s+Laws\s+(\d{4}),\s*ch(?:apter)?\.?\s+(\d+)"
+    r"(?:,?\s*(?:§+|sections?)\s*(\d+[a-z]?))?", re.I)
+_USCONST_KEY = re.compile(
+    r"\bU\.?S\.?\s+Const\.?,?\s+(amend|art)\.?\s+([IVXL]+)"
+    r"(?:,?\s*(?:§|sect?(?:ion)?\.?)\s*(\d+[a-z]?))?", re.I)
+_ORCONST_KEY = re.compile(
+    r"(?:\bOr(?:egon)?\s+Const(?:itution)?,?\s+Art(?:icle)?\.?|\bArticle)\s+"
+    r"([IVXL]+)(\s*\(Amended\))?,?\s*(?:§|sect?(?:ion)?\.?)\s*(\d+[a-z]?)", re.I)
 
 
 def citation_keys(text: str) -> set:
@@ -97,6 +112,16 @@ def citation_keys(text: str) -> set:
     for m in _NAMED_CODE_KEY.finditer(t):
         keys.add(("code", re.sub(r"[^a-z]", "", m.group(1).lower()),
                   m.group(2), ""))
+    for m in _OAR_KEY.finditer(t):
+        keys.add(("code", "OAR", m.group(1), ""))
+    for m in _SESSION_KEY.finditer(t):
+        keys.add(("sess", m.group(1), m.group(2), m.group(3) or ""))
+    for m in _ORCONST_KEY.finditer(t):
+        keys.add(("const", "or", m.group(1).upper(),
+                  "amended" if m.group(2) else "", m.group(3).lower()))
+    for m in _USCONST_KEY.finditer(t):
+        keys.add(("const", "us", m.group(1).lower(), m.group(2).upper(),
+                  (m.group(3) or "").lower()))
     for m in _REPORTER_KEY.finditer(t):
         keys.add(("cite", m.group(1),
                   re.sub(r"[^a-z0-9]", "", m.group(2).lower()), m.group(3)))
@@ -129,6 +154,16 @@ def citation_key(text: str):
     if (m := _REPORTER_KEY.search(t)):
         return ("cite", m.group(1), re.sub(r"[^a-z0-9]", "", m.group(2).lower()),
                 m.group(3))
+    if (m := _OAR_KEY.search(t)):
+        return ("code", "OAR", m.group(1), "")
+    if (m := _SESSION_KEY.search(t)):
+        return ("sess", m.group(1), m.group(2), m.group(3) or "")
+    if (m := _ORCONST_KEY.search(t)):
+        return ("const", "or", m.group(1).upper(),
+                "amended" if m.group(2) else "", m.group(3).lower())
+    if (m := _USCONST_KEY.search(t)):
+        return ("const", "us", m.group(1).lower(), m.group(2).upper(),
+                (m.group(3) or "").lower())
     return None
 
 
@@ -630,6 +665,20 @@ def _verify_patterns(key) -> list:
         num_pat = r"\.?\s*".join(_loose_number(part) for part in num.split("."))
         tail = rf"\s*{_loose_letter(sub)}\b" if sub else ""
         return [rf"\b{head}[\s.,§]*{num_pat}{tail}"]
+    if kind == "sess":
+        year, ch, sec = key[1], key[2], key[3]
+        tail = rf",?\s*(?:§+|sections?)\s*{_loose_number(sec)}\b" if sec else ""
+        return [rf"\bOr(?:egon)?\s+Laws\s+{_loose_number(year)},\s*ch(?:apter)?\.?"
+                rf"\s+{_loose_number(ch)}{tail}"]
+    if kind == "const" and key[1] == "us":
+        what, num, sec = key[2], key[3], key[4]
+        tail = rf",?\s*(?:§|sect?(?:ion)?\.?)\s*{sec}\b" if sec else ""
+        return [rf"\bU\.?S\.?\s+Const\.?,?\s+{what}\.?\s+{num}\b{tail}"]
+    if kind == "const":
+        art, amended, sec = key[2], key[3], key[4]
+        am = r"\s*\(Amended\)" if amended else r"(?!\s*\(Amended\))"
+        return [rf"(?:\bOr(?:egon)?\s+Const(?:itution)?,?\s+Art(?:icle)?\.?|\bArticle)"
+                rf"\s+{art}{am},?\s*(?:§|sect?(?:ion)?\.?)\s*{sec}\b"]
     if kind == "cite":
         vol, rep, page = key[1], key[2], key[3]
         # the reporter is stored letters-only ("fsupp3d"); allow the

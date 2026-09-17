@@ -1,0 +1,2085 @@
+                                                FILED   October 10, 2018 12:25 PM
+                                                Appellate Court Records
+
+
+
+     IN THE COURT OF APPEALS OF THE STATE OF OREGON
+
+            BARKERS FIVE, LLC and SANDY BAKER,
+                        Petitioners,
+
+                                 v.
+
+LAND CONSERVATION AND DEVELOPMENT COMMISSION, METRO,
+      CLACKAMAS COUNTY, and MULTNOMAH COUNTY,
+                     Respondents.
+
+               Court of Appeals No. A167937 (Control)
+
+  Land Conservation and Development Commission No. 18ACK001894
+  _________________________________________________________
+
+                 METROPOLITAN LAND GROUP,
+                         Petitioner,
+
+                                 v.
+
+LAND CONSERVATION AND DEVELOPMENT COMMISSION, METRO,
+      CLACKAMAS COUNTY, and MULTNOMAH COUNTY,
+                     Respondents.
+
+                   Court of Appeals No. A167956
+
+    Land Conservation and Development Commission - 18ACK001894
+  __________________________________________________________
+
+ SPRINGVILLE INVESTORS, LLC, an Oregon limited liability company;
+ BURNHAM FARMS, LLC, an Oregon limited liability company; DAVID
+   BLUMENKRON, an individual; KATHERINE BLUMENKRON, an
+         individual; and ROBERT ZAHLER, an individual,
+                           Petitioners,
+
+                                 v.
+
+  LAND CONSERVATION AND DEVELOPMENT COMMISSION,
+  METRO, CLACKAMAS COUNTY, and MULTNOMAH COUNTY,
+                    Respondents.
+
+
+                                                                 October 2018
+                 Court of Appeals No. A167957
+
+ Land Conservation and Development Commission No. 18ACK001894
+  ______________________________________________________
+
+    LANPHERE CONSTRUCTION AND DEVELOPMENT, LLC,
+                     Petitioner,
+
+                               v.
+
+ LAND CONSERVATION AND DEVELOPMENT COMMISSION,
+ METRO, CLACKAMAS COUNTY, and MULTNOMAH COUNTY,
+                   Respondents.
+
+                 Court of Appeals No. A167991
+
+ Land Conservation and Development Commission No. 18ACK001894
+
+                          A167937
+ __________________________________________________________
+
+        EXPEDITED PROCEEDING UNDER ORS 197.651
+ __________________________________________________________
+
+ __________________________________________________________
+
+ANSWERING BRIEF OF RESPONDENT MULTNOMAH COUNTY
+ __________________________________________________________
+
+ __________________________________________________________
+
+                    APPEAL FROM THE
+ LAND CONSERVATION AND DEVELOPMENT COMMISSION,
+ COMPLIANCE ACKNOWLEDGMENT ORDER 18-ACK-001894
+ __________________________________________________________
+
+                  (Counsel listed on next page)
+Michael C Robinson, OSB 910909      Patrick M Ebbett, OSB 970513
+Sara Kobak, OSB 023495              Denise G. Fjordbeck, OSB 822578
+K.C. Safley, OSB 145043             DOJ Appellate Division
+Schwabe Williamson & Wyatt, PC      1162 Court St NE
+1211 SW 5th Ave., Ste. 1900         Salem OR 97301
+Portland, OR 97204                  (503) 378-4402
+(503) 222-9981                      patrick.m.ebbett@doj.state.or.us
+mrobinson@schwabe.com               denise.fjordbeck@doj.state.or.us
+skobak@ schwabe.com                 Attorneys for Respondent
+ksafley@ schwabe.com                Land Conservation and
+Attorneys for Petitioner            Development Commission
+Metropolitan Land Group
+
+
+Jeff Bachrach, OSB No. 844029       Roger A. Alfred, OSB 935009
+The Pittock Block, Ste 320          Office of Metro Attorney
+921 SW Washington St                600 NE Grand Ave
+Portland, OR 97205                  Portland, OR 97232
+Phone: 503-295-7797                 (503) 797-1532
+Email: jeffb@bachrachlaw.com        roger.alfred@oregonmetro.gov
+Attorneys for Petitioner Lanphere   Attorneys for Respondent Metro
+Construction and Development, LLC
+
+
+Christopher James, OSB 741513       Nathan Boderman, OSB 073311
+The James Law Group LLC             Clackamas County Counsel
+121 SW Morrison St., Ste. 910       2051 Kaen Rd
+Portland, OR 97204                  Oregon City, OR 97045
+Email: cjames@jameslawgroup.com     (503)655-8364
+Attorneys for petitioners David     nboderman@co.clackamas.or.us
+Blumenkron; Katherine Blumenkron;   Attorneys for Respondent
+Burnham Farms, LLC; Springville     Clackamas County
+Investors, LLC; and Robert Zahler
+Wendie L. Kellington, OSB 832589         Jed Tomkins, OSB 065290
+Kellington Law Group PC                  Office of the Multnomah County Attorney
+PO Box 159                               501 SE Hawthorne Blvd., Ste. 500
+Lake Oswego, OR 97034                    Portland, OR 97214
+Phone: 503-686-0069                      (503) 988-3138
+Email: wk@wkellington.com                jed.tomkins@multco.us
+                                         Attorneys for Respondent
+Matthew D Lowe, OSB 003093               Multnomah County
+Jordan Ramis PC
+2 Centerpointe Dr., 6th Fl.
+Lake Oswego, OR 97035
+Phone: 503-598-7070
+Email: matt.lowe@jordanramis.com
+Attorneys for Petitioners Barkers Five
+LLC and Sandy Baker
+                                                                                                                  i
+                                    TABLE OF CONTENTS
+
+
+I.     ADOPTION OF BRIEFS & PARTY REFERENCES .........................1
+II.    STATEMENT OF THE CASE ...............................................................1
+       A.  General Acceptance of Petitioners’ Statement of the Case .............1
+       B.       Distillation of Questions Answered in this Brief .............................1
+       C.       Summary of Multnomah County’s Arguments................................2
+       D.       Supplemental Summary of Material Facts .......................................4
+                1.       Barkers Five I ........................................................................4
+                2.       HB 4078 (2014) .....................................................................7
+                3.       LCDC’s Remand Order .........................................................7
+                4.       Metro’s Actions on Remand ..................................................8
+                5.       Multnomah County’s Actions on Remand ............................9
+                6.       Clackamas County’s Actions on Remand ...........................10
+                7.       LCDC’s 2018 Order.............................................................10
+III.   COMBINED ANSWER TO BARKERS’ AND SPRINGVILLE’S
+       SECOND ASSIGNMENTS OF ERROR RELATING TO
+       MULTNOMAH COUNTY DECLINING TO ADMIT
+       ADDITIONAL EVIDENCE INTO THE RECORD ...........................10
+       A.       Combined Concise Answer ............................................................10
+       B.       Preservation of Error ......................................................................11
+       C.       Standard of Review ........................................................................11
+       D.       Argument ........................................................................................12
+                1.       Summary of Petitioners’ Arguments ...................................12
+                2.       Summary of LCDC’s Rulings .............................................13
+                3.       LCDC’s Ruling Is Correct ...................................................14
+IV.    ANSWER TO BARKERS’ THIRD ASSIGNMENT OF ERROR
+       RELATING TO CONSIDERATION OF THE FACTORS FOR
+       AREA 9D .................................................................................................18
+       A.       Concise Answer .............................................................................18
+       B.       Preservation of Error ......................................................................19
+       C.       Standard of Review ........................................................................19
+       D.       Argument ........................................................................................19
+                                                                                                ii
+                 1.       Summary of Petitioners’ Arguments ...................................19
+                 2.       Summary of LCDC’s Ruling ...............................................20
+                 3.       Barkers’ Arguments are Precluded Under the Law of the
+                          Case or Waiver Doctrines ....................................................20
+                          a)  The Doctrines Generally............................................20
+                          b)  Application of the Law of the Case or Waiver
+                              Doctrines to this Assignment of Error.......................24
+                 4.       LCDC’s Ruling on the Merits is Correct .............................26
+V.      ANSWER TO MLG’S SECOND ASSIGNMENT OF ERROR
+        RELATING TO CONSIDERATION OF THE FACTORS FOR
+        AREA 9B .................................................................................................28
+        A.  Concise Answer .............................................................................28
+        B.       Preservation of Error ......................................................................28
+        C.       Standard of Review ........................................................................28
+        D.       Argument ........................................................................................29
+                 1.       Summary of Petitioners’ Arguments ...................................29
+                 2.       Summary of LCDC’s Rulings .............................................30
+                 3.       LCDC’s Ruling Is Correct ...................................................30
+VI.     COMBINED ANSWER TO SPRINGVILLE’S FIRST AND
+        FOURTH ASSIGNMENTS OF ERROR RELATING TO
+        CONSIDERATION OF THE FACTORS FOR AREA 9B ................34
+        A.       Combined Concise Answer ............................................................34
+        B.       Preservation of Error ......................................................................35
+        C.       Standard of Review ........................................................................35
+        D.       Argument ........................................................................................35
+                 1.       Summary of Springville’s Arguments .................................35
+                 2.       Summary of LCDC’s Ruling ...............................................36
+                 3.       LCDC’s Ruling Is Correct ...................................................37
+VII. CONCLUSION .......................................................................................41
+                                                                                                                   iii
+
+                                    TABLE OF AUTHORITIES
+
+Cases
+
+Barkers Five, LLC v. Land Conservation & Dev. Comm'n, 261 Or App 259, 323
+  P3d 368 (2014)……………………………………………………. .. 2, 3, 4, 5,
+  7, 8, 9, 11, 12, 19, 20, 24, 25, 26, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39
+Gunderson, LLC v. City of Portland, 243 Or App 612, 259 P3d 1007 (2011) ..12
+Hatley v. Umatilla County, 256 Or App 91, 301 P3d 920 (2013) ............... 22, 23
+Hayes Oyster Co. v. Dulcich, 199 Or App 43, 110 P3d 615, rev den, 339 Or
+  544, 125 P3d 750 (2005). ...............................................................................21
+Kentner v. Gulf Ins. Co, 298 Or 69, 689 P2d 955 (1984) ............................ 22, 26
+Lahmann v. Grand Aerie of Fraternal Order of Eagles, 202 Or App 123, 121
+  P3d 671 (2005)................................................................................................21
+Migis v. Autozone, Inc., 282 Or App 774, 387 P3d 381 (2016) ............ 33, 36, 40
+Rains v. Stayton Builders Mart, Inc., 289 Or App 672, 410 P3d 336 (2018) ....22
+State ex rel. Orbanco Real Estate Services Co. v. Allen, 301 Or 104, 720 P2d
+  365 (1986) ................................................................................................ 21, 24
+State v. Langley, 331 Or 430, 16 P3d 489 (2000) ..............................................21
+Tomlinson v. Metropolitan Pediatrics, LLC, 275 Or App 658, 366 P3d 370
+  (2015) ................................................................................................. 25, 33, 37
+Statutes
+
+ORS 183.482(8)(c)..............................................................................................16
+ORS 195.137 ............................................................................................ 5, 23, 24
+ORS 195.144 .........................................................................................................7
+ORS 195.145 .........................................................................................................5
+ORS 197.040 .........................................................................................................1
+ORS 197.137 .......................................................................................................24
+ORS 197.145 ................................................................................................ 23, 24
+ORS 197.628 .......................................................................................................16
+ORS 197.650 .......................................................................................................16
+ORS 197.651(10)(a)......................................................................... 11, 19, 28, 35
+ORS 197.651(b) …………………………………………………………. 11, 35
+ORS 197.651(c) ..................................................................................................11
+ORS 197.747 .......................................................................................................16
+Other Authorities
+
+Or Const, Art I, §20 ..............................................................................................1
+                                                                                                                    iv
+
+Rules
+
+OAR c. 660, div. 027 ......................................................................................5, 24
+OAR 660-027 ......................................................................................................23
+OAR 660-027-0005(2) ............................................................................. 8, 15, 16
+OAR 660-027-0040 ............................................................................................16
+OAR 660-027-0040(2) ....................................................................... 8, 12, 13, 14
+OAR 660-027-0040(10) ............................................................................... 14, 15
+OAR 660-027-0050 ............................................................................................17
+OAR 660-027-0060 ............................................................................................17
+OAR 660-027-0080 ................................................................................. 8, 16, 17
+OAR 660-027-0080(2) ………………………………………………………. 16
+OAR 660-027-0080(4) ………………………………………………… 16, 17
+ORAP 5.77 ............................................................................................................1
+                                                                             1
+
+
+I.    ADOPTION OF BRIEFS & PARTY REFERENCES
+
+      Pursuant to ORAP 5.77, in response to all assignments of error not
+
+addressed herein, Respondent Multnomah County adopts, in their entirety, the
+
+Answering Briefs filed in this case by LCDC, Metro, and Clackamas County.
+
+      Generally stated, Respondents’ briefs address the following issues:
+            Multnomah County: Adequacy of evidentiary record; rural reserve
+             designations of Area 9D and 9B.
+            Metro: Regional standards (“amount of land” and “best achieves”).
+            LCDC: ORS 197.040; Or Const, Art I, §20; “safe harbor” rule.
+
+      In this brief, Petitioners are referred to as follows:
+            “Barkers” refers to Petitioners Barkers Five, LLC and Sandy Baker;
+            “MLG” refers to Petitioner Metropolitan Land Group; and
+            “Springville” refers to Petitioners Springville Investors, LLC;
+             Burnham Farms, LLC; David Blumenkron; Katherine Blumenkron;
+             and Robert Zahler.
+
+II.   STATEMENT OF THE CASE
+
+      A.      General Acceptance of Petitioners’ Statement of the Case
+
+      Multnomah County accepts Petitioners’ statements of the case as
+
+supplemented herein.
+
+      B.      Distillation of Questions Answered in this Brief
+
+      (1) Did LCDC err in approving the reserve designations even though
+
+Multnomah County declined to admit evidence into the record relating to the
+
+2014 UGR and HB 4078 (and the new North Bethany development)? [Barkers’,
+
+Springville’s, (and MLG’s) Second Assignments of Error].
+                                                                                   2
+
+      (2) Should LCDC have found that the findings do not reflect consideration
+
+of all of the land in Area 9D, particularly lower-elevation land such as Barkers’
+
+land? [Barkers’ Third Assignment of Error].
+
+      (3) Did the remand order in Barkers Five I require reconsideration of all
+
+reserve designations in Multnomah County or did it require reconsideration only
+
+to the extent necessary to address the effect of the Area 9D error on other reserves
+
+in the county? [MLG’s Second Assignments of Error].
+
+      (4) Should the rural reserve designation of Area 9B be reconsidered on the
+
+basis of misidentification of its boundary, failure to distinguish that land from the
+
+land in Areas 9A and 9C, or the substitution of political considerations for proper
+
+application of the factors? [Springville’s First and Fourth Assignments of Error].
+
+      C.     Summary of Multnomah County’s Arguments
+
+      Section III of this brief sets forth the combined answer to Barkers’ and
+
+Springville’s second assignments of errors asserting that, by declining to admit
+
+evidence relating to the 2014 UGR and HB 4078 into “the County’s record,”
+
+Multnomah County rendered findings on the “amount of land” standard for which
+
+there was no evidence in the record. Petitioners are incorrect. There is no such
+
+thing as “the County’s record.” There is only one record in this matter and one
+
+set of findings - the record and findings jointly presented by the local
+
+governments to LCDC for approval. The record presented to LCDC includes all
+
+of the evidence about which Petitioners complain and the findings rely upon and
+                                                                                  3
+
+address all such evidence. Multnomah County had no obligation to conduct the
+
+additional evidentiary proceedings asserted by Petitioners.
+
+      Section IV of this brief sets forth the answer to Barkers’ Third Assignment
+
+of Error asserting that, in addition to addressing the differences between the
+
+northern and southern portions of Area 9D as required in Barkers Five I,
+
+Multnomah County should have addressed differences between higher-elevation
+
+and lower-elevation lands, such as Barkers’ land. This argument may be denied
+
+as precluded under the law of the case or waiver doctrines on the basis that the
+
+findings reflect complete consideration of all of the land in Area 9D, including
+
+Barkers’ lower-elevation land.
+
+      Section V of this brief sets forth the answer to MLG’s Second Assignment
+
+of Error asserting that, in Barkers Five I, the court ordered reconsideration of all
+
+designations in Multnomah County, including Area 9B in which MLG’s property
+
+is located, but Multnomah County failed to conduct such reconsideration. MLG
+
+is incorrect. The remand order did not require reconsideration of all designations
+
+in the county, but, instead, required review for any resultant consequences of the
+
+Area 9D error on other reserves in the county. The local governments conducted
+
+such review, found no effect on other reserves in the county, and, therefore,
+
+properly declined to reconsider the rural reserve designation of Area 9B.
+
+      Lastly, Section VI of this brief sets forth the combined answer to
+
+Springville’s First and Fourth Assignments of Error asserting that Multnomah
+                                                                                4
+
+County erred in failing to reconsider the rural reserve designation of Area 9B.
+
+Springville is incorrect. Springville’s “wrong boundary” argument pertains to an
+
+urban reserve analysis, but is immaterial to the rural reserve analysis presented
+
+to LCDC for approval. In addition, as determined in Barkers Five I and recapped
+
+here, even though Area 9B was assessed as rural reserve together with Areas 9A
+
+and 9C, the findings reflect complete consideration of all of the land in Areas
+
+9A-9C, including the land in Area 9B. Lastly, the County declined to admit
+
+additional evidence into the record because the existing record is sufficient, not
+
+for political reasons.
+
+      D.     Supplemental Summary of Material Facts
+
+      Multnomah County corrects, limits, and supplements Petitioners’
+
+summary of material facts as follows.
+
+             1.     Barkers Five I
+
+      As noted by Petitioners, this matter is a continuation of the matter
+
+previously reviewed by this court in Barkers Five I in which the court reviewed
+
+LCDC Compliance Acknowledgment Order 12-ACK-001819 (2012 Order)
+
+affirming the designation of urban and rural reserves in Washington, Multnomah
+
+and Clackamas Counties. Barkers Five I at 264 (introduction); see e.g., MLG Br
+
+25-28 (relating the present appeal to Barkers Five I).
+                                                                                 5
+
+      In addition to establishing the framework for designating urban and rural
+
+reserves under ORS 195.137 through 195.145 and OAR c. 660, div. 027, the court
+
+rendered two holdings particularly relevant to the issues addressed in this brief.
+
+      First, the court rejected Springville’s and MLG’s arguments that the rural
+
+reserve designation of Area 9B is “unlawful in substance” and “not supported by
+
+substantial evidence.” Barkers Five I at 363. This holding is relevant because
+
+Springville and MLG seek to revive these arguments in the present appeal. MLG
+
+Br 50 (Second Assignment of Error); Springville Br 11, 37 (First and Fourth
+
+Assignments of Error)
+
+      Second, the court remanded the rural reserve designation of Area 9D for
+
+lack of “meaningful explanation” and ordered review for any resultant
+
+consequences of that error on other reserves in the county:
+
+             “LCDC's order is unlawful in substance to the extent that it
+      concluded that Multnomah County's ‘consideration’ of the factors
+      pertaining to the rural reserve designation of Area 9D was legally
+      sufficient. On remand, LCDC must determine the effect of that error
+      on the designations of reserves in Multnomah County in its
+      entirety.”
+
+Barkers Five I at 364.
+
+      The court described the Area 9D error as limited specifically to the failure
+
+to meaningfully explain why a rural reserve designation was appropriate for all
+
+of the land in Area 9D despite differences between the northern and southern
+
+portions of that Area:
+                                                                                  6
+
+             “However, [the findings do] not meaningfully explain why
+      consideration of the pertinent factors yields a designation of all of
+      the land in Area 9D - including Barkers’ property - as rural reserve.
+      That is so, because, as noted above, the application of the factors to
+      Study Area 6 [, now Area 9D,] often yielded different results as to
+      the land in the area that is south of Skyline Boulevard - including
+      Barkers’ property.”
+
+Id. at 346 (emphasis added).
+
+      Further, the court provided three instructions relevant to the resolution of
+
+the Area 9D error. First, the required explanation “need not be elaborate;” instead
+
+the explanation must acknowledge the dissimilarities and explain why,
+
+nonetheless, a rural reserve designation is suitable for all of the land in Area 9D.
+
+Id.
+
+      Second, Multnomah County is not required to justify the designation of
+
+particular parcels; instead, the County is obligated to meaningfully explain why
+
+its consideration and application of the factors yield a rural reserve designation
+
+for all of the land in Area 9D. Id.
+
+      Lastly, where the evidence supports the designation of an area as either
+
+urban reserve or rural reserve, the local government may choose either
+
+designation and need not demonstrate that it has chosen the designation that
+
+“better suits” the area. Id. at 309 - 311.
+
+      The foregoing holding and instructions are relevant because Barkers’ seeks
+
+to revive its challenges to the rural reserve designation of Area 9D in the present
+
+appeal. Barkers Br 39 (Third Assignment of Error).
+                                                                                 7
+
+             2.    HB 4078 (2014)
+
+      In response to Barkers Five I, the legislature passed and the governor
+
+signed HB 4078 (2014). App 1-5 (Or Laws 2014, ch 92 (HB 4078)).
+
+      This bill, primarily codified at ORS 195.144, affirmed Metro’s 2011
+
+addition of 2,015 acres to the UGB in Washington County and resolved the error
+
+identified in Barkers Five I with respect to Washington County by designating
+
+the urban and rural reserves therein. App 3 (HB 4078, §§ 3, 4, designating
+
+Washington County reserves and establishing UGB expansion, respectively); See
+
+Rec,1 Part A, 344 (Metro Ord 17-1405, Findings, 2,015-acre UGB expansion).
+
+      The map changes enacted by HB 4078 resulted in the net reduction of
+
+3,210 acres of urban reserves below the amount remaining after Metro’s 2011
+
+UGB expansion, leaving 23.031 acres of urban reserves in the Metro region. Rec,
+
+Part A, 345 (Metro Ord 17-1405, Findings).
+
+             3.    LCDC’s Remand Order
+
+      On March 16, 2015, LCDC responded to Barkers Five I by issuing
+
+Remand Order 14-ACK-001867 (Remand Order). Rec, Part A, 3810-3812.
+
+Through the Order, LCDC reaffirmed its 2012 Order except to the extent of
+
+errors identified in Barkers Five I and remanded those errors to the local
+
+governments. Id. at 3811-3812.
+
+
+1
+ Due to the difficulty of locating records in Petitioners’ Joint Excerpt of Record,
+Respondents cite to LCDC’s “Corrected” record (August 1, 2018). Of note, pdf
+page numbers are provided when different from the record page number.
+                                                                                8
+
+             4.    Metro’s Actions on Remand
+
+      On November 12, 2015, Metro adopted the 2014 Urban Growth Report.
+
+Rec, Part A, 5 (2018 Order, para 17, summarizing procedural history).
+
+      On April 13, 2017, through Ordinance 17-1397, Metro adopted findings,
+
+reasons, and conclusions of law pertaining to satisfaction of the “amount of land”
+
+standard in OAR 660-027-0040(2) and the “best achieves” standard in OAR 660-
+
+027-0005(2). Rec, Part A, 524 (Ord. 17-1397).
+
+      In the proceedings on adoption of Ordinance 17-1397, Metro admitted
+
+additional evidence into the record, including evidence relating to the impacts of
+
+HB 4078 as well as the findings set forth in “2014 UGR,” the most recent Urban
+
+Growth Report completed in 2014 and adopted by Metro through Ordinance 15-
+
+1361 (2015) (2014 UGR). See Rec, Part A, 2041-2042. (index of additional
+
+evidence).
+
+      On June 15, 2017, through Ordinance 17-1405, Metro compiled the joint
+
+findings, reasons, and conclusions of law of Metro, Multnomah County, and
+
+Clackamas County pertaining to the designations of reserves for purposes of
+
+submittal to LCDC pursuant to OAR 660-027-0080. Rec, Part A, 325-419 (Ord
+
+17-1405). In relevant part, the findings address satisfaction of the “amount of
+
+land” and “best achieves” standards, the impacts of the 2014 UGR and HB 4078
+
+on application of those standards, the error in Area 9D identified in Barkers Five
+
+I, and the effect of that error on the designations of reserves in Multnomah
+                                                                                9
+
+County in its entirety. Rec, Part A, 343-352 (Metro Ord 17-1405, Findings,
+
+addressing the “amount of land” and “best achieves” standard and impacts of the
+
+2014 UGR and HB 4078), 407-415 (Metro Ord 17-1405, Findings, addressing
+
+the Area 9D error and its effects on other designations).
+
+             5.    Multnomah County’s Actions on Remand
+
+      On June 1, 2017, through Ordinance 1246, Multnomah County adopted
+
+supplemental findings pertaining to the error in Area 9D identified in Barkers
+
+Five I and the effect of that error on the designations of reserves in Multnomah
+
+County in its entirety. Rec, Part A, 2313-2315, 2439-2457. (Ord. 1246, Supp
+
+Findings).
+
+       In addition, through Ordinance 1246, Multnomah County adopted the
+
+findings set forth in Metro Ord 17-1397, supra, and Clackamas County Ord 06-
+
+2017, infra. Rec, Part A, 2315 (Mult Ord 1246, Sections 4 and 5, respectively).
+
+      In the proceedings on adoption of Ordinance 1246, Multnomah County
+
+declined to admit further evidence into the record for the reason that:
+
+                    “the existing record is sufficient for purposes of
+             responding to the specific issues identified by the court [in
+             Barkers Five I]. Accordingly, in order to respond to the
+             specific issues identified by the court, there is no need to re-
+             open the evidentiary record in this matter.”
+
+Rec, Part A, 2313-2314 (Ord 1246, Finding g.i).
+                                                                                 10
+
+             6.    Clackamas County’s Actions on Remand
+
+       On May 23, 2017, through Ordinance 06-2017, Clackamas County
+
+adopted supplemental findings pertaining to the urban reserve designation of the
+
+Stafford area. Rec, Part A, 2459-2534 (Ord 06-2017).
+
+             7.    LCDC’s 2018 Order
+
+       LCDC reviewed the local governments’ joint submittal, Metro Ord 17-
+
+1405, considered and rejected all objections thereto, and affirmed all reserve
+
+designations in Multnomah and Clackamas Counties (2018 Order). Rec, Part A,
+
+1-62 (LCDC Compliance Acknowledgment Order 18-ACK-001894 (2018)).
+
+III.   COMBINED ANSWER TO BARKERS’ AND SPRINGVILLE’S
+       SECOND ASSIGNMENTS OF ERROR RELATING TO
+       MULTNOMAH COUNTY DECLINING TO ADMIT ADDITIONAL
+       EVIDENCE INTO THE RECORD
+
+       A.    Combined Concise Answer
+
+       LCDC concluded correctly that Multnomah County did not err when it
+
+declined to admit additional evidence into “the County’s record” relating to the
+
+impacts of the 2014 UGR and HB 4078. Rec, Part A, 44-45 (2018 Order). There
+
+is no such thing as “the County’s record.” There is only one record in this matter
+
+and one set of findings - the record and findings jointly presented by the local
+
+governments to LCDC for approval. The record presented to LCDC includes all
+
+of the evidence about which Petitioners complain and the findings rely upon and
+
+address all such evidence. Multnomah County had no obligation to conduct the
+
+additional evidentiary proceedings asserted by Petitioners.
+                                                                                11
+
+      B.     Preservation of Error
+
+      Petitioners’ arguments are preserved. Rec, Part A, 44-45, 54 (2018 Order,
+
+LCDC’s responses to each, respectively).
+
+      C.     Standard of Review
+
+      As stated by Petitioners, with respect to the present assignments of error,
+
+the court reviews the 2018 Order for whether it is “[u]nlawful in substance” due
+
+to the absence of substantial evidence alleged by Petitioners. ORS
+
+197.651(10)(a). The other standards in the statute do not apply here because there
+
+is no constitutional challenge and LCDC did not engage in any fact-finding. See
+
+ORS 197.651(b) and (c).
+
+      In Barkers Five I, the court explained the “unlawful in substance” standard
+
+of review:
+
+             “To the extent that the parties contend that the order on review
+      is unlawful in substance because LCDC misapplied its standard of
+      review for substantial evidence, our role is not to review Metro and
+      the counties’ submittal for evidentiary support. Instead, we
+      determine whether LCDC understood and applied the substantial
+      evidence standard correctly. In that regard, where LCDC properly
+      articulates the substantial evidence standard of review, we will
+      affirm unless the evidence is ‘so at odds’ with LCDC's evaluation
+      that we can infer that LCDC ‘misunderstood or misapplied’ the
+      proper standard.”
+
+Barkers Five I at 348 (internal citations omitted).
+
+      The court has indicated that, in the addition to the “so at odds” standard,
+
+the court may reverse where there is an absence of evidence (i.e., Petitioners’
+
+argument here). Gunderson v. City of Portland, 243 Or App 612, 636, 259 P3d
+                                                                                12
+
+1007 (2011) (in the context of an appeal from LUBA, the court will “affirm
+
+unless there is no evidence” or the evidence is “so at odds” with LUBA’s
+                  --
+evaluation” (emphasis added)).
+
+      Here, Petitioners do not assert that LCDC failed to “properly articulate[]
+
+the standard of review.” See Rec, Part A, 21-22, 24-27 (2018 Order, articulating
+
+LCDC’s standard of review in terms nearly identical to those previously affirmed
+
+by this court (Barkers Five I at 348-350)).
+
+      Accordingly, with respect to these assignments of error, the court “will
+
+affirm [the 2018 Order] unless [there is no evidence or] the evidence is ‘so at
+
+odds’ with LCDC’s evaluation that we can infer that LCDC ‘misunderstood or
+
+misapplied’ the proper standard. Barkers Five I at 349-350.
+
+      D.     Argument
+
+             1.        Summary of Petitioners’ Arguments
+
+      Petitioners, here Barkers and Springville, assign error to LCDC’s approval
+
+of the urban and rural reserve designations even though Multnomah County
+
+declined to admit additional evidence into the record relating to the 2014 UGR
+
+and HB 4078 during the proceedings culminating in adoption of Ord. 1246.
+
+Barkers Br 32; Springville Br 27.
+
+      Petitioners assert that, by not admitting this additional evidence, the
+
+County’s findings on the “amount of land” standard in OAR 660-027-0040(2)
+
+lacked an adequate factual base. That is, by not admitting this additional evidence
+                                                                                13
+
+into the record, Multnomah County could not properly evaluate the impacts of
+
+the 2014 UGR and HB 4078. Barkers Br 32; Springville Br 27, 29.
+
+       Lastly, Springville appears to incorporate arguments from its First and
+
+Fourth Assignments of Error to assert that the County should have re-opened the
+
+record in order to rectify deficient consideration of Area 9B. Springville Br 26-
+
+29. In response to this assertion, Multnomah County relies on its answers to
+
+Springville’s First and Fourth Assignments of Error set forth in Section VI of this
+
+brief (i.e., this court affirmed the designation of Area 9B; the findings are
+
+sufficient).
+
+               2.   Summary of LCDC’s Rulings
+
+       In rejecting Petitioners’ objections, LCDC explained that evidence relating
+
+to the 2014 UGR and HB 4078 and pertaining to the “amount of land” and “best
+
+achieves” standards is not material to Multnomah County’s proceedings on the
+
+rural reserve designation of Area 9D:
+
+             “Multnomah County did not err by not re-opening the record
+       to add the most recent UGR in its application, evaluation,
+       weighing, and balancing of the rural reserve factors to lands in
+       Area 9D. Metro designates urban reserves and it therefore bears the
+       burden of demonstrating compliance with [the “amount of land
+       standard,] OAR 660-027-0040(2). Determination of the need under
+       the rule is a regionwide – not county-specific – exercise. The Court
+       of Appeals upheld the Commission’s approval of the adopted
+       region-wide need for urban reserves. Barker’s Five, 261 Or App at
+       288, 363. The Commission rejects this objection because
+       Multnomah County is not required to consider compliance with
+       the amount of urban reserves under OAR 660-027-0040(2) in the
+       designation of rural reserves.”
+                                                                                  14
+
+Rec, Part A, 44 (2018 Order, addressing 2014 UGR evidence), 44-45 (2018
+
+Order, addressing HB 4078 evidence), 54 (incorporating these rulings).
+
+      Of note, Barkers disputes LCDC’s identification of Metro as the entity
+
+responsible for demonstrating compliance with the “amount of land” standard;
+
+Barkers argues that the counties share in the responsibility. Barkers Br 36-37.
+
+      Both perspectives are correct to some extent. For instance, with respect to
+
+the “amount of land” standard “Metro shall specify the particular number of years
+
+for which urban reserves are intended to provide a supply of land…”). OAR 660-
+
+027-0040(2) (emphasis added). However, the local governments must also jointly
+
+adopt findings that establish satisfaction of the “best achieves” and “amount of
+
+land” standards. OAR 660-027-0040(10).
+
+      In any event, the characterization of these roles is not material to LCDC’s
+
+essential ruling. LCDC’s main point was not that the County had no obligation
+
+with respect to the “amount of land” and “best achieves” standard. Instead,
+
+LCDC’s main point is that, because the fact-finding conducted by Multnomah
+
+County was limited to resolving the Area 9D error and its effects, the County did
+
+not err in declining to admit evidence immaterial to such fact-finding.
+
+             3.     LCDC’s Ruling Is Correct
+
+      LCDC’s ruling is correct and reflects the proper application of the relevant
+
+legal principles.
+                                                                                   15
+
+       In contrast, Petitioners’ fundamental premises are incorrect. For instance,
+
+there are not three or four separate records in this matter; there is one record.
+
+Similarly, local governments need not each conduct fact-finding with respect to
+
+each and every standard of approval, but, instead, may coordinate in the adoption
+
+of a single, joint set of findings.
+
+       The administrative rules set the stage for the present analysis. As just
+
+noted, once Metro and the counties coordinate their application of the reserve
+
+factors, they are obligated to adopt a single, joint set of findings that, in relevant
+
+part, establish satisfaction with both the “best achieves” and the “amount of land”
+
+standards:
+
+              “Metro and those counties that lie partially within Metro with
+       which Metro enters into an agreement shall adopt a single, joint set
+       of findings of fact, statements of reasons and conclusions explaining
+       why areas were chosen as urban or rural reserves, how these
+       designations achieve the objective stated in OAR 660-027-0005(2),
+       and the factual and policy basis for the estimated land supply
+       determined under section (2) of this rule.”
+
+OAR 660-027-0040(10).
+
+       Next, Metro and the Counties must submit their adopted plans, policies,
+
+and regulations implementing the reserve designations to LCDC for review (joint
+
+submittal), and this joint submittal must include the single, joint set of findings
+
+described above:
+
+             “(2) After designation of urban and rural reserves, Metro and
+       applicable counties shall jointly and concurrently submit their
+       adopted or amended plans, policies and land use regulations
+       implementing the designations to the Commission for review and
+                                                                                 16
+
+      action in the manner provided for periodic review under ORS
+      197.628 to 197.650.”
+
+            “(4) The joint and concurrent submittal to the Commission
+      shall include findings of fact and conclusions of law that
+      demonstrate that the adopted or amended plans, policies and other
+      implementing measures to designate urban and rural reserves
+      comply with this division, the applicable statewide planning goals,
+      and other applicable administrative rules…”
+
+OAR 660-027-0080(2) and (4).
+
+      Lastly, LCDC reviews “the submittal” (i.e., the entire package as opposed
+
+to specific, distinct acts by a local government) for compliance with all applicable
+
+legal principles, including compliance with the Goal 2 requirement for an
+
+adequate factual base, with respect to which LCDC considers the record “viewed
+
+as a whole” [i.e., one record], as well as compliance with the “best achieves” and
+
+“amount of land” standards:
+
+             “The Commission shall review the submittal for:
+
+      “(a) Compliance with the applicable statewide planning goals.
+      Under ORS 197.747 “compliance with the goals” means the
+      submittal on the whole conforms with the purposes of the goals and
+      any failure to meet individual goal requirements is technical or
+      minor in nature. To determine compliance with the Goal 2
+      requirement for an adequate factual base, the Commission shall
+      consider whether the submittal is supported by substantial evidence.
+      Under ORS 183.482(8)(c), substantial evidence exists to support a
+      finding of fact when the record, viewed as a whole, would permit a
+      reasonable person to make that finding;
+
+      (b) Compliance with applicable administrative rules, including but
+      not limited to the objective provided in OAR 660-027-0005(2) and
+      the urban and rural reserve designation standards provided in
+      OAR 660-027-0040; and
+                                                                                 17
+
+       (c) Consideration of the factors in OAR 660-027-0050 or 660-027-
+       0060, whichever are applicable.
+
+OAR 660-027-0080(4) (emphasis added).
+
+       Thus, because LCDC reviews the “joint and concurrent submittal” of the
+
+local governments, rather than the separate acts of each entity in isolation, there
+
+is only one record in this matter, not three or four separate records (i.e., no such
+
+thing as a “Multnomah County record”).
+
+       Similarly, because LCDC reviews the “single, joint set of findings,” rather
+
+than separate findings of each local government in isolation, the local
+
+governments need not each conduct fact-finding with respect to each and every
+
+standard of approval, but, instead, may coordinate in the adoption of a single,
+
+joint set of findings.
+
+       As such, by arguing that Multnomah County should have admitted into the
+
+record the same evidence that Metro admitted, Petitioners establish that the
+
+record actually does contain all of the evidence about which Petitioners complain.
+
+Barkers Br 34 (“Metro opened its record and included the 2014 UGR;” “Metro
+
+opened its record to include evidence of [HB 4078]”); Springville Br 30 (“In
+
+contrast, Metro re-opened the evidentiary record in its proceedings on remand”);
+
+See Rec, Part A, 2041-2042 (index of additional evidence admitted in the record
+
+by Metro in proceedings on Ord. 17-1397 addressing the “best achieves” and
+
+“amount of land” standards as well as the 2014 UGR and HB 4078).
+                                                                              18
+
+      Indeed, the local governments completed all of the required steps to
+
+achieve an adequate factual base and sufficient findings: (1) all of the evidence
+
+about which Petitioners complain was admitted into the record during the
+
+proceedings culminating in adoption of Ord 17-1397; (2) in reliance on that
+
+evidence, Metro prepared findings demonstrating satisfaction of the “amount of
+
+land” and “best achieves” standards; (3) Multnomah County and Clackamas
+
+County each adopted Metro’s findings; and (4) the three local governments
+
+jointly submitted those findings to LCDC for approval. See Rec, Part A, 2315
+
+(Mult Ord 1246, Section 3, adopting the findings set forth in Metro Ord. 17-
+
+1397); see Rec, Part A, 2460 (Clack Ord 06-2017, Section 3, adopting the
+
+findings set forth in Metro Ord. 17-1397); see Rec, Part A, 3 (2018 LCDC Order,
+
+stating that LCDC fully considered “Metro Ordinance No. 17-1405, the July 24,
+
+2017 joint and concurrent submittal of Clackamas County, Multnomah County,
+
+and Metro (remand submittal)” compiling all local government findings).
+
+      For the foregoing reasons, Barkers’ and Springville’s Second Assignments
+
+of Error may be denied.
+
+IV.   ANSWER TO BARKERS’ THIRD ASSIGNMENT OF ERROR
+      RELATING TO CONSIDERATION OF THE FACTORS FOR
+      AREA 9D
+
+      A.    Concise Answer
+
+      This assignment of error may be denied as precluded under the law of the
+
+case or waiver doctrines because this court previously reviewed the designation
+                                                                                 19
+
+of Area 9D and did not find the error Barkers now asserts. In addition, LCDC
+
+concluded correctly that Multnomah County satisfied its obligation on remand to
+
+meaningfully explain why a rural reserve designation is appropriate for all of the
+
+land in Area 9D. Rec, Part A, 47 (2018 Order).
+
+      B.     Preservation of Error
+
+      Barkers’ arguments are preserved. Rec, Part A, 47 (2018 Order, LCDC’s
+
+response to Barkers’ objection).
+
+      C.     Standard of Review
+
+      Respondent agrees that, with respect to this assignment of error, the court
+
+reviews the 2018 Order for whether it is “unlawful in substance” as follows and
+
+as more fully set forth in Section III.C of this brief:
+
+              “[The court] will affirm [the 2018 Order] unless the evidence
+      is ‘so at odds’ with LCDC’s evaluation that [the court] can infer that
+      LCDC ‘misunderstood or misapplied’ the proper standard.”
+
+Barkers Five I at 349-350; ORS 197.651(10)(a).
+
+      D.     Argument
+
+             1.     Summary of Petitioners’ Arguments
+
+      Barkers assigns error to LCDC’s approval of the rural reserve designation
+
+of Area 9D on the basis that Multnomah County failed to meaningfully explain
+
+why a rural reserve designation is appropriate for all of land in the southern
+
+portion of Area 9D despite differences between higher-elevation and lower-
+
+elevation land in that area. Barkers Br 39-40. In contrast to higher-elevation land,
+
+Barkers asserts that the lower-elevation land, including Barkers’ property,
+                                                                              20
+
+consists of “poorer quality scrublands that have no water rights and are not in
+
+agricultural production.” Barkers Br 40.
+
+             2.    Summary of LCDC’s Ruling
+
+      In rejecting Barkers’ objection, LCDC noted that Multnomah County’s
+
+obligation on remand was limited to explaining the rural reserve designation of
+
+Area 9D in light of the differences between the northern and southern parts of
+
+that Area and concluded that the County had completed this obligation:
+
+             “The Commission’s remand required the county to explain
+      why its consideration of the factors yielded a rural reserve
+      designation for all of the land in Area 9D, since the characteristics
+      of the southern portion of the area is [sic] different from those in
+      the north. The county completed this explanation and an
+      explanation of why it chose to designate all of Area 9D, including
+      the southern portion of the area, which contains the objector’s
+      property, rural reserve.”
+
+Rec, Part A, 47 (emphasis added).
+
+             3.    Barkers’ Arguments are Precluded Under the Law of the
+                   Case or Waiver Doctrines
+
+                   a)     The Doctrines Generally
+
+      Because Barkers raised, or could have raised, the present argument that its
+
+land is different from other land in Area 9D in Barkers Five I, the court may
+
+reject this argument as precluded under the law of the case or waiver doctrines.2
+
+
+
+
+2
+  In its Written Correspondence to LCDC, Multnomah County noted that the
+issues on remand were narrow and it was now too late to perpetuate arguments
+that the court had rejected. Rec, Part A, 130-131, 136.
+                                                                               21
+
+      The law of the case doctrine precludes reconsideration of a point of law
+
+decided at an earlier stage of the same case:
+
+             “[W]hen a ruling or decision has been once made in a
+      particular case by an appellate court, while it may be overruled in
+      other cases, it is binding and conclusive both upon the inferior court
+      in any further steps or proceedings in the same litigation and upon
+      the appellate court itself in any subsequent appeal or other
+      proceeding for review.”
+
+State v. Langley, 331 Or 430, 437, 16 P3d 489 (2000) (internal citations omitted).
+
+      The doctrine is one of “judicial economy” and should be invoked “to
+
+preclude parties from revisiting issues that already have been fully considered by
+
+an appellate court in the same proceeding.” Hayes Oyster Co. v. Dulcich, 199 Or
+
+App. 43, 53, 110 P3d 615, rev den, 339 Or 544, 125 P3d 750 (2005).
+
+      Further, to invoke the doctrine, the facts and legal issues must be the same
+
+as in the earlier appellate determination. State ex rel. Orbanco Real Estate
+
+Services Co. v. Allen, 301 Or 104, 110, 720 P2d 365 (1986).
+
+      However, the doctrine is also one of “judicial discretion” such that the
+
+court may waive “a rigid application of the rule” when confronted with a
+
+“persuasive new argument, particularly one involving new information or a new
+
+development in the law.” Lahmann v. Grand Aerie of Fraternal Order of Eagles,
+
+202 Or App 123, 129, 121 P3d 671 (2005).
+
+      The waiver doctrine is quite similar to the law of the case doctrine, but
+
+precludes reconsideration of arguments not raised at an earlier stage of the case:
+                                                                                  22
+
+             “It is the general rule that a contention not raised on the
+      original hearing will not be considered on a petition for rehearing.
+      One of the reasons for the rule is to prevent a party from appealing
+      in a piecemeal manner. The rule also keeps a party from shifting its
+      position. The basic purposes are to promote the finality of appellate
+      courts’ decisions and to conserve judicial time.”
+
+Kentner v. Gulf Ins. Co, 298 Or 69, 73-74, 689 P2d 955 (1984) (internal citations
+
+omitted; emphasis added).
+
+      Although Kentner is framed in reference to a petition for rehearing, this
+
+court has noted the application of the doctrine to earlier appeals in the same case:
+
+             “[the] ‘waiver rule’ [] bars litigation of issues that a party
+      could have raised in an earlier appeal in the case…[and,] like the law
+      of the case doctrine, ‘serve judicial economy by forcing parties to
+      raise issues whose resolution might spare the court and parties later
+      rounds of remands and appeals.’”
+
+Rains v. Stayton Builders Mart, Inc., 289 Or App 672, 681, 410 P3d 336 (2018)
+
+(internal citations omitted).
+
+      In final note, this court ruled that the “‘law of the case’ waiver doctrine”
+
+does not apply to “legislative land use decisions.” Hatley v. Umatilla County, 256
+
+Or App 91, 112, 301 P3d 920 (2013). Although the present appeal concerns
+
+legislative land use decisions, Hatley should not obstruct the application of the
+
+doctrines to this case because the general form of legislation contemplated in
+
+Hatley is quite different from the special form of legislation at issue in this case.
+
+      In Hatley, the court determined that application of the doctrines to
+
+legislative land use decisions does not promote the principle of finality upon
+
+which the doctrines are founded because, generally, legislative authority is broad
+                                                                                23
+
+and unbounded and because, generally, the issues on remand of legislative acts
+
+do not necessarily narrow - i.e., on remand, a legislative body may take any
+
+number of actions, including no action or adoption of entirely “new pieces of
+
+legislation” rather than amendment or re-adoption of prior legislation). Hatley,
+
+256 Or App at 110-112.
+
+      However, the legislative acts at issue in the present appeal do not share the
+
+characteristics of the general legislation contemplated in Hatley. Most
+
+importantly, here, Metro and the counties could only legislate reserves in
+
+compliance with a series of legal standards, none of which allow for a local
+
+government to simply advance its own legislative priorities. See ORS 195.137-
+
+197.145, OAR 660-027 (framework for, and constraints on, the designation of
+
+reserves).
+
+      Further, here, the issues did narrow on remand and the ordinances on
+
+remand were not “new pieces of legislation,” but, instead, continued the prior
+
+ordinances as supplemented by new ordinances. Rec, Part A, 2314, 2315 (Mult
+
+Ord 1246, §§ 1 and 3, continuing prior ordinances, supplementing findings); Rec,
+
+Part A, 326 (Metro Ord 17-1405, Section 1, readopting prior reserve ordinance);
+
+Rec, Part A, 2460 (Clack Ord 06-2017, Section 1, continuing prior ordinance).
+
+      Thus, here, application of the doctrines would promote the principle of
+
+finality and judicial economy by not reconsidering previously approved
+
+designations and by preventing parties “from appealing in a piecemeal manner.”
+                                                                                24
+
+                   b)     Application of the Law of the Case or Waiver
+                          Doctrines to this Assignment of Error
+
+      The law of the case or waiver doctrines may be applied to deny this
+
+assignment of error because the present appeal is a continuation of the
+
+proceedings in Barkers Five I and Barkers raised, or could have raised, the same
+
+arguments in that prior proceeding.
+
+      The present appeal is a continuation of the Barkers Five I proceedings
+
+because the facts and legal issues applicable to this assignment of error are the
+
+same as those in Barkers Five I. See, supra, Orbanco Real Estate Svcs, 301 Or at
+
+110. The legal standards applicable to this assignment of error, ORS 197.137-
+
+145 and OAR 660, div 027, are the same as those applied in Barkers Five I.
+
+      Similarly, with respect to facts, Barkers relies only on “the evidence in the
+
+record” and has explained that such evidence has not changed since Barkers Five
+
+I. Barkers Br 40 (relying on the record evidence), 7 (“Multnomah County kept
+
+its record closed during the remand proceedings”).
+
+      With respect to the second prong of the doctrines, this assignment raises
+
+the same arguments that Barkers raised, or could have raised, in Barkers Five I,
+
+but no such arguments were sustained by the court.
+                                                                                  25
+
+      In Barkers Five I, Barkers argued at length that its land is not like any other
+
+land in Area 9D. App 6-12, Barkers Five I, Barkers Br 22-27 (Excerpt from First
+
+Assignment of Error).3
+
+      Although the court agreed that an error existed with respect to Multnomah
+
+County’s consideration of Area 9D, the only error identified by the court
+
+pertained to differences between the northern and southern portions of the Area,
+
+not to differences between higher-elevation and lower-elevation land, and not to
+
+differences between Barkers’ land and other land in Area 9D:
+
+              “[the submittal] does not meaningfully explain why
+      consideration of the pertinent factors yields a designation of all of
+      the land in Area 9D - including Barkers' property - as rural reserve.
+      That is so, because, as noted above, the application of the factors to
+      Study Area 6 often yielded different results as to the land in the area
+      that is south of Skyline Boulevard - including Barkers' property.”
+
+Id. at 346; see Section II.D.1 of this brief (Statement of Material Facts, further
+
+explaining the court’s analysis of the Area 9D error).
+
+      Thus, depending on how this court views Barkers’ arguments in Barkers
+
+Five I, Barkers either did, or could have, raised the present argument that Barkers’
+
+land is different from other land in Area 9D. That is, if the court agrees that the
+
+present argument mirrors Barkers’ argument in Barkers Five I, then the court
+
+
+
+
+3
+ See Tomlinson v. Metropolitan Pediatrics, LLC, 275 Or App 658, 673 n 7, 366
+P3d 370 (2015) (reviewing briefs from prior case to determine whether issue was
+addressed by the court).
+                                                                                26
+
+should reject this assignment of error as precluded under the law of the case
+
+doctrine.
+
+      Alternatively, if the court finds that the present argument differs from that
+
+reviewed by the court in Barkers Five I, the court should reject this assignment
+
+of error as precluded under the waiver doctrine because Barkers could have, but
+
+did not, raise the present argument in those prior proceedings. Kentner, supra,
+
+298 Or at 74 (“One of the reasons for the rule is to prevent a party from appealing
+
+in a piecemeal manner.”).
+
+             4.    LCDC’s Ruling on the Merits is Correct
+
+      Although the court may deny this assignment of error pursuant to the
+
+foregoing doctrines, the court may also deny this assignment of error on the basis
+
+that LCDC ruled correctly that the County completed its explanation of “why it
+
+chose to designate all of Area 9D…” Rec, Part A, 47 (2018 Order).
+
+      LCDC’s ruling is correct because, while the supplemental findings are
+
+framed in terms of resolving the north-south discrepancy identified by the court
+
+in Barkers Five I, complete consideration of all of the land in Area 9D, including
+
+Barkers’ land, is evident in the findings. That is, the findings address broad
+
+swaths of land when appropriate, but also address distinctions in subareas when
+
+necessary, including subareas encompassing Barkers’ land.
+
+      For instance, the findings note that the existence of large blocks of land
+
+throughout Area 9D promotes the sustainability of farm and forest operations,
+                                                                                 27
+
+but that there are road infrastructure limitations, particularly along Germantown
+
+Road, a crossroad near Barkers’ property. Rec, Part A, 410 (Metro Ord 17-1405,
+
+Findings, citing to record evidence now appearing at Rec, Part A, 2448 (large
+
+blocks), 2449 (road infrastructure, including Germantown Road)).
+
+      Similarly, the findings note that buffers between resource uses and non-
+
+resource uses exist throughout Area 9D and specifically identify the east-west
+
+lower Abbey Creek drainage near Barkers’ land as one such buffer. Rec, Part A,
+
+410 (Metro Ord 17-1405, Findings).
+
+      In final example, the findings reflect a broad determination of “low risk”
+
+of urbanization for the northern portion of Area 9D, but changes that rating to
+
+“high risk” specifically for the lower-elevation land in the southern portion of
+
+Area 9D that lies between the County boundary to the west and the mid-slope
+
+line to the east, including Barkers’ land. Rec, Part A, 412 (Metro Ord 17-1405,
+
+Findings, the record citation in support of this finding is erroneously omitted but,
+
+in context, clearly derives from the evidence now appearing at Rec, Part A, 2450,
+
+which in turn cross-references the evidence at Rec, Part A 2447-2448, stating the
+
+same).
+
+      Thus, even if Barkers’ arguments are not precluded under the law of the
+
+case or waiver doctrines, these arguments may be denied because LCDC
+
+concluded correctly that the County’s consideration of all of the land in Area 9D,
+
+including Barkers’ land, is complete.
+                                                                               28
+
+V.    ANSWER TO MLG’S SECOND ASSIGNMENT OF ERROR
+      RELATING TO CONSIDERATION OF THE FACTORS FOR
+      AREA 9B
+
+      A.     Concise Answer
+
+      LCDC concluded correctly that, in Barkers Five I, the court did not order
+
+reconsideration of all reserve designations in the county, including Area 9B in
+
+which MLG’s property is located. Instead, the court ordered a review for any
+
+resultant consequence of the Area 9D error on the other reserves in the county.
+
+The local governments conducted such review and, because no such effect was
+
+found, no further reconsideration of designations was required.
+
+      B.     Preservation of Error
+
+      MLG’s arguments are preserved. Rec, Part A, 48 (2018 Order, LCDC’s
+
+response to MLG’s objections).
+
+      C.     Standard of Review
+
+      Respondent agrees that, with respect to this assignment of error, the court
+
+reviews the 2018 Order for whether it is “unlawful in substance” as follows and
+
+as more fully set forth in Section III.C of this brief:
+
+              “[The court] will affirm [the 2018 Order] unless the evidence
+      is ‘so at odds’ with LCDC’s evaluation that [the court] can infer that
+      LCDC ‘misunderstood or misapplied’ the proper standard.”
+
+Barkers Five I at 349-350; ORS 197.651(10)(a).
+                                                                                29
+
+      D.    Argument
+
+            1.     Summary of Petitioners’ Arguments
+
+      Through this assignment of error, MLG advances two main arguments.
+
+First, asserts that, on remand, Metro and Multnomah County were required to
+
+reconsider the designations of all of the land in the County, not just Area 9D.
+
+MLG Br 50. This assertion derives from MLG’s interpretation of the court’s
+
+order in Barkers Five I requiring review of the effect of the Area 9D error on of
+
+the “designations of reserves in Multnomah County in their entirety.” MLG Br
+
+51-52; see Barkers Five I at 364. In MLG’s view, through this order, the court
+
+intended reconsideration of all designation in the county because the “improper
+
+analysis” leading to the error in Area 9D was applied to “land in all areas,
+
+including MLG’s property.” MLG Br 53.
+
+      Second, MLG asserts that the foregoing error (i.e., failure to reconsider all
+
+land) resulted in the specific error of failure “to reconsider the improper
+
+designation of MLG’s property as rural reserves.” In support of this assertion,
+
+MLG asserts that it “presented substantial evidence that its property was not
+
+properly designated as rural reserves” and that “Multnomah County refused to
+
+consider such evidence on remand.” MLG Br 52.
+
+      Of note, it is unclear whether MLG advances a third argument that
+
+reconsideration of all designations was necessitated by the impact HB 4078.
+
+MLG Br 51. To the extent this is asserted here, this argument may be denied for
+                                                                               30
+
+the reasons set forth in Metro’s response to Barkers’ First Assignment of Error
+
+(i.e., impacts of HB 4078 did not require reconsideration of all reserves outside
+
+Washington County).
+
+             2.    Summary of LCDC’s Rulings
+
+      In rejecting MLG’s objections, LCDC disagreed with MLG’s
+
+interpretation that the order in Barkers Five I required reconsideration of all
+
+reserves in Multnomah County and explained that the court previously rejected
+
+MLG’s substantial evidence challenge:
+
+             “Neither the [Barkers Five I] decision nor Remand Order 14-
+      ACK-001867 instructed Multnomah County to explain why the
+      entirety of Area 9B received a rural reserves designation, or, indeed,
+      to reconsider the area at all, and the county did not elect to do so.
+      The court previously considered and rejected MLG’s substantial
+      evidence challenge to Area 9B. Barker’s Five, 261 Or App at 363.
+      Finally, the county is not required to analyze individual properties
+      regarding suitability for reserves designation. Barker’s Five I, 261
+      Or App at 346. For these reasons, the Commission rejects this
+      objection.”
+
+Rec, Part A, 48 (2018 Order).
+
+             3.    LCDC’s Ruling is Correct
+
+      LCDC determined correctly that the court’s order in Barkers Five I did not
+
+require reconsideration of all reserves in Multnomah County, but instead required
+
+review for any resultant consequences (i.e., “effect”) of the Area 9D error on
+
+other designations in the county.
+
+      The court’s order provides:
+                                                                                  31
+
+              “Second, LCDC’s order is unlawful in substance to the extent
+      that it concluded that Multnomah County's ‘consideration’ of the
+      factors pertaining to the rural reserve designation of Area 9D was
+      legally sufficient. On remand, LCDC must determine the effect of
+      that error on the designations of reserves in Multnomah County in
+      its entirety.”
+
+Barkers Five I at 364 (emphasis added).
+
+      Three particular points highlight the propriety of LCDC’s interpretation.
+
+First, the court’s use of the term “effect” indicates that the court is referring to
+
+review for resultant consequences of the Area 9D error, not for the existence of
+
+the same error in all other Areas. This is because the term “effect” means
+
+“something that follows immediately from an antecedent” or “a resultant
+
+condition.” Webster's Third New Int'l Dictionary 724 (unabridged ed 2002).
+
+Therefore, because the “effect” of an error is different from the error itself, the
+
+court did not order a review for the existence of the error in all other Areas in the
+
+county as MLG asserts.
+
+      Second, the context in which the court’s order arises resolves any
+
+remaining ambiguity. Relevant context includes the fact that, like Barkers with
+
+respect to Area 9D, MLG challenged the rural reserve designation of Area 9B in
+
+Barkers Five I as unlawful in substance due to misapplication of the substantial
+
+evidence standard. However, unlike the court’s affirmance of Barkers’ objection,
+
+this court readily “rejected” MLG’s objection “without discussion.” Barkers Five
+
+I at 363. As such, it seems unlikely that the court would reject a challenge to the
+
+designation of Area 9B as rural reserve, but, nevertheless, intend for the County
+                                                                                  32
+
+to reconsider that designation, as well as all other designations in the county,
+
+through an order primarily concerning Area 9D.
+
+      Lastly, there was good reason for the court to order a review for resultant
+
+consequences. Because the designation of reserves must be coordinated in
+
+satisfaction of the “best achieves” and “amount of land” standards, a change in
+
+the designation of Area 9D might prompt a need for a change in one or more
+
+additional designations. In this instance, the local governments found no effect
+
+on any other reserve in the county, but this potentiality explains the court’s order.
+
+See Rec, Part A, 2445-2446 (Metro Ord 17-1405, Findings, no effect of Area 9D
+
+error on other reserves).
+
+      As for MLG’s second argument (i.e., failure to reconsider Area 9B),
+
+because that argument relies on MLG’s erroneous interpretation of the order in
+
+Barkers Five I, the court need not reach this second argument, but instead may
+
+deny this assignment of error in its entirety.
+
+      In addition, the court may deny this argument as precluded under the law
+
+of the case or waiver doctrines on the same bases as those set forth in Sections
+
+IV.D.3 and VI.D.3 of this brief - in Barkers Five I, this court rejected MLG’s
+
+challenge to the Area 9B designation and MLG has waived any related arguments
+
+that it could have raised at that time because the facts and legal principles remain
+
+the same. See Rec, Part A, 48 (2018 Order, citing Barkers Five I, 261 Or App at
+
+363, rejecting MLG’s substantial evidence challenge); App 13-19, Barkers Five
+                                                                               33
+
+I, MLG Br 18, 20-24 (Second Assignment of Error); Rec, Part A, 235 (MLG’s
+
+2017 Objection submitted to LCDC, establishing that the law and facts applicable
+
+to the present argument are the same as those in Barkers Five I, “As discussed at
+
+length in our prior written testimony to date including our earlier objection
+
+submittal dated July 14, 2010, MLG's property differs markedly from other
+
+properties …” (emphasis added))..4
+
+      Importantly, for two reasons, MLG’s assertion of a failure by Multnomah
+
+County to re-open the record does not indicate a change in facts that would
+
+obstruct the application of the law of the case or waiver doctrines to this
+
+argument.
+
+      First, MLG’s assertion is not sufficiently developed for review because
+
+MLG does not identify the evidence that should have been admitted. MLG Br 51
+
+(vaguely identifying evidence “relating to reserve designations.”); Migis v.
+
+Autozone, Inc., 282 Or App 774, 785 n 5, 387 P3d 381 (2016) (it is not the court’s
+
+“proper function to make or develop a party’s argument when that party has not
+
+endeavored to do so itself.”).
+
+      Second, even if MLG had raised a reviewable argument, Multnomah
+
+County did not err in declining to admit additional evidence on remand. Before
+
+LCDC, objections to Multnomah County’s closed record pertained to evidence
+
+
+
+4
+ See Tomlinson, supra, 275 Or App at 673 n 7 (reviewing briefs from prior
+case to determine whether issue was addressed by the court).
+                                                                                 34
+
+relating to only three topics: 2014 UGR; HB 4078; and new urban development
+
+in North Bethany, an area adjacent to Area 9B and near Area 9D.
+
+      For the reasons set forth in Section III of this brief, Multnomah County did
+
+not err in declining to admit evidence pertaining to the 2014 UGR and HB 4078
+
+into the record.
+
+      Similarly, as set forth in the 2018 Order, the County did not err in declining
+
+to admit evidence pertaining to the North Bethany development because the
+
+record already contained substantial evidence of the plans for that development
+
+such that the County presumed its existence. Rec, Part A, 43 (2018 Order); see
+
+Rec, Part A, 131-132, (Multnomah County’s written correspondence to LCDC
+
+citing such evidence, which now appears at Rec, Part F5d, 23604 (pdf 240); Part
+
+F5b, 21590-21603 (pdf 1031-1044); Part F5c 22190-22196 (pdf 240-246).
+
+      Thus, LCDC was correct in rejecting MLG’s interpretation of the order in
+
+Barkers Five I and in rejecting MLG’s demand for reconsideration of Area 9B,
+
+Accordingly, this assignment of error may be denied.
+
+VI.   COMBINED ANSWER TO SPRINGVILLE’S FIRST AND
+      FOURTH ASSIGNMENTS OF ERROR RELATING TO
+      CONSIDERATION OF THE FACTORS FOR AREA 9B
+
+      A.     Combined Concise Answer
+
+      LCDC was correct in rejecting Springville’s’ arguments as already
+
+resolved by this court in Barkers Five I and as failing to establish that Multnomah
+
+County was required to reconsider the rural reserve designation of Area 9B.
+                                                                                35
+
+Springville’s “wrong boundary” arguments pertain to urban reserve factors and
+
+are immaterial to the rural reserve designation at issue here. In addition, as
+
+determined in Barkers Five I and recapped here, a rural reserve designation is
+
+appropriate for all of the land in Area 9B. Lastly, the County declined to re-open
+
+the evidentiary record because additional evidence was not necessary, not for
+
+political reasons.
+
+       B.     Preservation of Error
+
+       Springville’s arguments are preserved. Rec, Part A, 53-54 (2018 Order,
+
+LCDC’s response to Springville’s objections).
+
+       C.     Standard of Review
+
+       Respondent agrees that, with respect to this assignment of error, the court
+
+reviews the 2018 Order for whether it is “unconstitutional”, ORS 197.651(b), as
+
+well as whether it is “unlawful in substance” as follows and as more fully set
+
+forth in Section III.C of this brief:
+
+               “[The court] will affirm [the 2018 Order] unless the evidence
+       is ‘so at odds’ with LCDC’s evaluation that [the court] can infer that
+       LCDC ‘misunderstood or misapplied’ the proper standard.”
+
+Barkers Five I at 349-350; ORS 197.651(10)(a).
+
+       D.     Argument
+
+              1.     Summary of Springville’s Arguments
+
+       Springville challenges the rural reserve designation of Area 9B on several
+
+grounds: LCDC’s review was deficient because it failed to properly distinguish
+
+Area 9B from a larger area formerly referred to as Area 7b; the findings lump
+                                                                                36
+
+Area 9B with Areas 9A and 9C, but fail to address differences between Area 9B
+
+and the other Areas; and the designation of Area 9B derives from political
+
+considerations rather than proper consideration of the factors. Springville Br 14-
+
+19 (Area 9B v. Area 7b), 19-25 (Area 9B v. Areas 9A / 9C), 39 (political
+
+considerations).
+
+      In addition, Springville refers to the designation of Area 9B as “irrational”
+
+and “arbitrary and capricious.” Springville Br 39. To the extent this raises a
+
+constitutional challenge, such challenge may be denied as not sufficiently
+
+developed for review and for the reasons set forth in Multnomah County’s
+
+exceptions and written correspondence submitted to LCDC. Migis, supra, 282 Or
+
+App at 785 n 5 (court will not develop party’s argument); Rec, Part A, 125-126
+
+(Exceptions), 138-151 (Written Correspondence) (no violation of equal
+
+protection or substantive or procedural due process); see also Rec, Part A, 52-53
+
+(2018 Order, LCDC finding constitutional issues beyond its jurisdiction).
+
+             2.    Summary of LCDC’s Ruling
+
+      LCDC rejected Springville’s arguments on the bases that the court had
+
+already rejected the arguments and that reconsideration of Area 9B was not
+
+required on remand:
+
+            “The Court of Appeals upheld Commission’s decision on this
+      reserve area. The court also rejected contentions that the Multnomah
+      County rural reserves designation process was affected by
+      “impermissible political or financial influence.” Barker’s Five I, 261
+      Or App at 347 n 49. Remand Order 14-ACK-001867 did not instruct
+      Multnomah County to reassess the rural reserve designation of Area
+                                                                                37
+
+      9B, and the county declined objector’s request to do so. The objector
+      has cited no requirement for the county to do so. For the foregoing
+      reasons, the Commission rejects these objections.”
+
+Rec, Part A, 54 (2018 Order).
+
+             3.    LCDC’s Ruling Is Correct
+
+      LCDC’s rejection of Springville’s objection was correct on several
+
+grounds.
+
+      First, as further explained in Section III.D.3 of this brief, the court may
+
+deny Springville’s arguments as precluded under the law of the case or waiver
+
+doctrines because this court rejected these same arguments in Barkers Five I. In
+
+that case, Springville challenged LCDC’s approval of the rural reserve
+
+designation of Area 9B as unlawful in substance, asserted that Area 9B is
+
+different from other Areas such that a rural reserve designation is not appropriate
+
+for the land in Area 9B, and asserted that the designation derives from political
+
+considerations rather than proper consideration of the factors. App 20-25,
+
+Barkers Five I, Springville Br 22, 26-29 (introducing Springville’s third
+
+assignment of error), 27-29 (challenging application of the factors), 29 (asserting
+
+the decision was politically-based).5
+
+      The court flatly denied Springville’s arguments:
+
+            “We have considered and reject without discussion MLG's
+      second assignment of error and Springville's third assignment of
+
+5
+  See Tomlinson, supra, 275 Or App at 673 n 7 (reviewing briefs from prior case
+to determine whether issue was addressed by the court).
+                                                                               38
+
+      error, contending that LCDC misapplied its substantial evidence
+      standard of review.”
+
+Barkers Five I at 363.
+
+      Importantly, the facts and legal issues have not changed since Barkers Five
+
+I - indeed, Springville’s contention is that each of the errors (i.e., LCDC’s
+
+deficient review, deficient application of the factors to the land in Area 9B,
+
+improper political interference) date back to the 2012 Order and are now
+
+perpetuated through the 2018 Order. See e.g., Springville Br 14, 17 (LCDC’s
+
+2012 error continued in 2018), 19-24 (challenging findings that have not changed
+
+since 2012), 39 (original political interference perpetuated on remand).
+
+      Consequently, all of the present arguments either were, or could have been
+
+raised, in Barkers Five I and therefore are now precluded under the law of the
+
+case or waiver doctrines. For instance, even if Springville did not present its
+
+arguments in Barkers Five I in terms of its “misidentification of boundaries”
+
+arguments here, it could have. Similarly, even though Springville now comprises
+
+additional parties as compared to Barkers Five I, all of the present parties did
+
+appear in the proceedings on the 2012 Order and, therefore, could have appeared
+
+in Barkers Five I. Thus, application of the doctrines to preclude the present
+
+arguments is proper.
+
+      Second, even if reviewable, and even if true, a failure to properly
+
+distinguish Area 9B from Area 7b would not be reversible error because the
+
+distinction between them is relevant only to an urban reserve analysis, but not to
+                                                                               39
+
+the rural reserve designation submitted to LCDC for review. This is because the
+
+rural reserve analysis presented to LCDC applies to Areas 9A-9C, which
+
+comprise the entirety of the area formerly known as Area 7 and there is no
+
+assertion here of misidentification of that boundary. Rec, Part A, 400 (Metro Ord
+
+17-1405, Findings, citing “MultCo Rec 3004-3015” in which the rural reserve
+
+factors are applied to the entirety of Area 7 (i.e., Areas 9A-9C); this evidence
+
+now appears at Rec, Part F5d, 23594-23599, pdf 230-235).
+
+      Third, even if reviewable, and as recognized by the court in Barkers Five
+
+I when it rejected the challenges to the rural reserve designation of Area 9B,
+
+LCDC was correct in approving that designation even though Area 9B was
+
+assessed together with Areas 9A and 9C. See Rec Part A, 400-401 (Metro Ord
+
+17-1405, Findings, rural reserve designation of Areas 9A-9C). In brief recap,
+
+although the findings encompass a large area, consideration of all of the land in
+
+that area, including land in Area 9B, is evident.
+
+      For example, the findings commence with a reference to “MultCo Rec.
+
+3004-3015” which, in relevant part, refers to the application of the rural reserve
+
+factors to Areas 9A - 9C (then known as Area 7). Rec, Part A, 400 (Metro Ord
+
+17-1405, Findings, citing to record evidence now found at Rec, Part F5d, 23594-
+
+23599, pdf 230-235). Each page of that referenced analysis includes broad
+
+findings covering large areas as well as specific consideration of smaller areas,
+
+including the land in Area 9B, referred to variously therein as lower Springville
+                                                                               40
+
+Road, Springville Road below the mid-slope line, an “L” shaped block, and
+
+Abbey Creek areas. Rec, Part F5d, 23594-23599, pdf 230-235.
+
+      In addition, the findings themselves specifically refer to the land in Area
+
+9B. Rec, Part A, 400 (Metro Ord 17-1405, Findings, “the west edge of area 9B
+
+defines a boundary;” “Limiting topographic features include slopes that range
+
+from 10% in the majority of area 9B”).
+
+      Fourth, and lastly, even if reviewable, Springville’s assertions of improper
+
+political interference would not establish a basis for reversal and remand. As a
+
+preliminary matter, this argument is not sufficiently developed for review. See
+
+Springville Br 39 (stating vaguely that the County’s decision on remand to
+
+preclude reexamination of Area 9B was political); Migis, supra, 282 Or App at
+
+785 n 5 (court will not develop party’s argument).
+
+      In any event, Springville is simply incorrect. Springville’s theory is that
+
+the County declined to re-open the record in order to “prevent consideration of
+
+any facts or circumstances that might indicate [the County’s] prior decision was
+
+in error” is simply incorrect. Springville Br 38.
+
+      However, the prior decision was not in error - this court affirmed that
+
+designation.
+
+      Moreover, the County has fully explained that it declined to re-open the
+
+record simply because no additional evidence was needed in order to comply with
+
+the remand order. Rec, Part A, 2313-2314 (Mult Ord 1246, Finding g.i., existing
+                                                                                  41
+
+record is sufficient to resolve the Area 9D error); Section III of this brief (County
+
+not required to admit evidence relating to 2014 UGR and HB 4078); Section
+
+V.D.3 of this brief (County not required to admit evidence relating to new North
+
+Bethany development).
+
+      For the foregoing reasons, these assignments of error may be denied.
+
+VII. CONCLUSION
+
+      For the foregoing reasons, Multnomah County respectfully requests that
+
+the court reject all assignments of error raised in the present appeal and affirm
+
+the 2018 Order.
+
+      Dated this 10th day of October, 2018.
+
+                     Respectfully submitted,
+                              JENNY M. MADKOUR, COUNTY ATTORNEY
+                              FOR MULTNOMAH COUNTY, OREGON
+
+                              /s/ Jed Tomkins
+
+                              Jed Tomkins, OSB No. 065290
+                              Senior Assistant County Attorney
+                              Office of the Multnomah County Attorney
+                              501 SE Hawthorne Blvd., Suite 500
+                              Portland, OR 97214
+                              (503) 988-3138
+                              jed.tomkins@multco.us
+                              Attorneys for Respondent Multnomah County
+                                                                                     43
+
+   COMBINED CERTIFICATE OF COMPLIANCE WITH BRIEF
+ LENGTH AND TYPE SIZE REQUIREMENTS, AND CERTIFICATES
+                OF FILING AND SERVICE
+
+                                    Brief Length
+
+I certify that this brief complies with the word-count limitation in ORAP 5.05,
+which word count is 9,527.
+
+                                      Type Size
+
+I certify that the size of the type in this brief is not smaller than 14 point for
+both the text of the brief and footnotes.
+
+                                        Filing
+
+I certify that I filed this brief with the Appellate Court Administrator on this
+date.
+
+                                       Service
+
+I certify that service of a copy of this brief will be accomplished on the
+following participants in this case, who are registered users of the appellate
+courts’ eFiling system, by the appellate courts’ eFiling system at the
+participant’s email address as recorded this date on the appellate eFiling system:
+
+ Michael C Robinson, OSB 910909                  Patrick M Ebbett, OSB 970513
+ Sara Kobak, OSB 023495                          Denise G. Fjordbeck, OSB 822578
+ K.C. Safley, OSB 145043                         DOJ Appellate Di vision
+ Schwabe Williamson & Wyatt, PC                  1162 Court St NE
+ 1211 SW 5th Ave., Ste. 1900                     Salem OR 97301
+ Portland, OR 97204                              (503) 378-4402
+ (503) 222-9981                                  patrick.m.ebbett@doj.state.or.us
+ mrobinson@schwabe.com                           denise.fjordbeck@doj.state.or.us
+ skobak@ schwabe.com                             Attorneys for Respondent
+ ksafley@ schwabe.com                            Land Conservation and
+ Attorneys for Petitioner                        Development Commission
+ Metropolitan Land Group
+                                                                              44
+Jeff Bachrach, OSB No. 844029                Roger A. Alfred, OSB 935009
+The Pittock Block, Ste 320                   Office of Metro Attorney
+921 SW Washington St                         600 NE Grand Ave
+Portland, OR 97205                           Portland, OR 97232
+Phone: 503-295-7797                          (503) 797-1532
+Email: jeffb@bachrachlaw.com                 roger.alfred@oregonmetro.gov
+Attorneys for Petitioner Lanphere            Attorneys for Respondent Metro
+Construction and Development, LLC
+Christopher James, OSB 741513                Nathan Boderman, OSB 073311
+The James Law Group LLC                      Clackamas County Counsel
+121 SW Morrison St., Ste. 910                2051 Kaen Rd
+Portland, OR 97204                           Oregon City, OR 97045
+Email: cjames@jameslawgroup.com              (503)655-8364
+Attorneys for petitioners David              nboderman@co.clackamas.or.us
+Blumenkron; Katherine Blumenkron;            Attorneys for Respondent
+Burnham Farms, LLC; Springville              Clackamas County
+Investors, LLC; and Robert Zahler
+Wendie L. Kellington, OSB 832589             Jed Tomkins, OSB 065290
+Kellington Law Group PC                      Office of the Multnomah County Attorney
+PO Box 159                                   501 SE Hawthorne Blvd., Ste. 500
+Lake Oswego, OR 97034                        Portland, OR 97214
+Phone: 503-686-0069                          (503) 988-3138
+Email: wk@wkellington.com                    jed.tomkins@multco.us
+                                             Attorneys for Respondent
+Matthew D Lowe, OSB 003093                   Multnomah County
+Jordan Ramis PC
+2 Centerpointe Dr., 6th Fl.
+Lake Oswego, OR 97035
+Phone: 503-598-7070
+Email: matt.lowe@jordanramis.com
+Attorneys for Petitioners Barkers Five
+LLC and Sandy Baker
+
+     Dated this 10th day of October, 2018.
+
+                           s/ Jed Tomkins
+                           Jed Tomkins, OSB No. 065290
+                           Senior Assistant County Attorney
+                               Attorneys for Respondent Multnomah County
+

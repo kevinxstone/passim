@@ -1,0 +1,1148 @@
+                                                      FILED December 20, 2019 10 09 AM
+                                                      Appella te Court Records
+
+
+
+
+       IN THE COURT OF APPEALS OF THE STATE OF OREGON
+                        _______________
+
+STATE OF OREGON,                        Lane County Circuit
+                                        Court No. 17CR03010
+      Plaintiff-Respondent,
+
+            v.
+
+LACY MARIE LYONS,                       CA A167796
+
+      Defendant-Appellant.
+                              _______________
+
+                   RESPONDENT’S ANSWERING BRIEF
+                          _______________
+
+                 Appeal from the Judgment of the Circuit Court
+                               for Lane County
+                  Honorable SUZANNE B. CHANTI, Judge
+
+
+
+
+ERNEST LANNET #013248                   ELLEN F. ROSENBLUM #753239
+Chief Defender                          Attorney General
+Office of Public Defense Services       BENJAMIN GUTMAN #160599
+MORGEN E. DANIELS #075739               Solicitor General
+Deputy Public Defender                  PHILIP THOENNES #154355
+ 1175 Court St. NE                      Assistant Attorney General
+ Salem, Oregon 97301                     1162 Court St. NE
+ Telephone: (503) 378-3349               Salem, Oregon 97301-4096
+ Email:                                  Telephone: (503) 378-4402
+morgen.e.daniels@opds.state.or.us        Email:
+                                        philip.thoennes@doj.state.or.us
+Attorneys for Defendant-Appellant
+                                        Attorneys for Plaintiff-Respondent
+
+                                                                                12/19
+                                       TABLE OF CONTENTS
+
+STATEMENT OF THE CASE ........................................................................... 1
+         Summary of Argument ...............................................................................1
+ANSWER TO FIRST ASSIGNMENT OF ERROR........................................... 2
+               The trial court did not abuse its discretion in excluding the
+         evidence of the victim’s racist and threatening phone call to a
+         church. ........................................................................................................2
+         A.       Preservation......................................................................................2
+         B.       Standard of Review ..........................................................................2
+ARGUMENT....................................................................................................... 3
+         A.       Factual and Procedural Background ................................................3
+                  1.        Defendant shot and killed the victim. ................................... 3
+                  2.        Defendant testified that the victim was racist and
+                            violent and that she shot the victim in self-defense.............. 6
+                  3.        Before trial, defendant sought to introduce evidence
+                            of the victim’s character and prior conduct. ......................... 7
+         B.       OEC 403.........................................................................................11
+         C.       The trial court acted within its discretion in excluding
+                  evidence of the victim’s racist and threatening behavior
+                  towards the church. ........................................................................14
+         D.       Any error in excluding the evidence was harmless. ......................18
+ANSWER TO SECOND ASSIGNMENT OF ERROR.................................... 20
+                The trial court did not err in instructing the jury that it could
+         return a nonunanimous verdict on the charge of second-degree
+         assault and the lesser-included offense of first-degree
+         manslaughter.............................................................................................20
+         A.       Preservation....................................................................................20
+         B.       Standard of Review ........................................................................20
+ARGUMENT..................................................................................................... 20
+CONCLUSION.................................................................................................. 23
+
+
+
+
+                                                            i
+                                TABLE OF AUTHORITIES
+
+                                            Cases Cited
+Apodaca v. Oregon,
+     406 US 404, 92 S Ct 1628, 32 L Ed 2d 184 (1972) .......................... 21, 22
+Macy v. Blatchford,
+     330 Or 444, 8 P3d 204 (2000)..................................................................13
+Old Chief v. United States,
+     519 US 172, 117 S Ct 644, 136 L Ed 2d 574 (1997) ...............................13
+Ramos v. Louisiana,
+     18-5924, 2019 WL 1231752 (March 18, 2019) .......................................22
+State v. Baughman,
+       361 Or 386, 393 P3d 1132 (2017)..................................................... 13, 17
+State v. Bowen,
+       215 Or App 199, 168 P3d 1208 (2007),
+       adh’d to as modified on recons, 220 Or App 380,
+       rev den, 345 Or 415 (2008),
+       cert den, 558 US 815 (2009) ....................................................................21
+State v. Brown,
+       310 Or 347, 800 P2d 259 (1990)..............................................................20
+State v. Davis,
+       336 Or 19, 77 P3d 1111 (2013)................................................................18
+State v. Gann,
+       254 Or 549, 463 P2d 570 (1969)..............................................................21
+State v. Knight,
+       343 Or 469, 173 P3d 1210 (2007)............................................................13
+State v. Langley,
+       363 Or 482, 424 P3d 688 (2018)................................................................3
+State v. Lawson,
+       352 Or 724, 291 P3d 673 (2012)..............................................................12
+State v. Mayfield,
+       302 Or 631, 733 P2d 438 (1987)....................................................... 11, 13
+State v. Sewell,
+       257 Or App 462, 307 P3d 464,
+       rev den, 354 Or 389 (2013) ............................................................... 12, 17
+
+                                                   ii
+State v. Weltch,
+       297 Or App 409, 439 P3d 1047 (2019) ....................................................22
+
+                             Constitutional & Statutory Provisions
+Former ORS 163.115(1) (2017) ...........................................................................7
+OEC 403............................................................................................. 2, 11, 12, 13
+OEC 404(2)(b) ................................................................................................9, 10
+OEC 404(3).........................................................................................................10
+Or Laws 2019, ch 635, § 3....................................................................................7
+ORS 161.219(1), (3) ...........................................................................................15
+ORS 163.095.........................................................................................................7
+ORS 163.115.........................................................................................................7
+ORS 163.135(1) ..................................................................................................15
+ORS 163.175.........................................................................................................7
+US Const, Amend VI ................................................................................... 21, 22
+US Const, Amend XIV .......................................................................................21
+
+
+
+
+                                                         iii
+                   RESPONDENT’S ANSWERING BRIEF
+                          _______________
+
+                         STATEMENT OF THE CASE
+
+      Respondent, the State of Oregon, accepts defendant’s statement of the
+
+case, except to the extent that the facts are supplemented or clarified in the
+
+argument below.
+
+Summary of Argument
+
+      Defendant shot and killed the victim. The state charged her with one
+
+count of murder and one count of second-degree assault. At trial, defendant did
+
+not dispute that she killed the victim but raised defenses of extreme emotional
+
+disturbance (EED) and self-defense. In support of those defenses defendant
+
+sought to introduce evidence of the victim’s racist and violent behavior, both
+
+towards defendant and towards other people. The trial court allowed some of
+
+the proffered evidence but excluded evidence of a phone message that the
+
+victim left with a local church concerning the church’s assistance of Syrian
+
+refugees. The trail court concluded that, although that evidence may be
+
+relevant, its probative value was substantially outweighed by the danger for
+
+unfair prejudice. The trial court also instructed the jury that it could reach a
+
+nonunanimous verdict on the charge of second-degree assault and the lesser-
+
+included offense of first-degree manslaughter. The jury found defendant guilty
+
+of murder and guilty of second-degree assault.
+                                         2
+
+      Defendant advances two claims of error on appeal, neither of which
+
+require reversal. First, defendant argues that the trial court abused its discretion
+
+in excluding evidence of the victim’s racist and threatening phone call to a
+
+church. To the contrary, the trial court acted within its discretion in concluding
+
+that the danger for unfair prejudice outweighed probative value of the evidence.
+
+But even assuming that the court abused its discretion in reaching the
+
+conclusion that it did, this court should affirm because the error was harmless.
+
+Second, defendant argues that the trial court erred in instructing the jury that it
+
+could reach a nonunanimous verdict on the charge of second-degree assault and
+
+the lesser-included offense of first-degree manslaughter. Defendant’s
+
+nonunanimous jury argument is foreclosed by case law from this court, the
+
+Oregon Supreme Court, and the Supreme Court of the United States and this
+
+court should reject it.
+
+      This court should affirm the trial court’s judgment.
+
+              ANSWER TO FIRST ASSIGNMENT OF ERROR
+
+      The trial court did not abuse its discretion in excluding the evidence of
+
+the victim’s racist and threatening phone call to a church.
+
+A.    Preservation
+
+      Defendant preserved her first claim of error.
+
+B.    Standard of Review
+
+      This court reviews a trial court’s OEC 403 ruling for abuse of discretion.
+                                          3
+
+State v. Langley, 363 Or 482, 515, 424 P3d 688 (2018).
+
+                                  ARGUMENT
+
+      Defendant argues that the trial court abused its discretion in excluding
+
+evidence of the victim’s racist and threatening behavior towards a church. But,
+
+to the contrary, the trial court acted within its discretion in excluding that
+
+evidence after considering its probative value, in light of defendant’s EED and
+
+self-defense arguments, versus the danger of unfair prejudice and potential to
+
+mislead the jury should the evidence be admitted. More specifically, the trial
+
+court acted within its discretion in concluding that the evidence was minimally
+
+relevant to defendant’s EED and self-defense arguments but carried a
+
+significant risk of unfair prejudice to the state and a potential to mislead or
+
+confuse the jury. But, even if the trial court abused its discretion in excluding
+
+the evidence, this court should conclude that the error was harmless.
+
+A.    Factual and Procedural Background
+
+      The pertinent historical and procedural facts are undisputed.
+
+      1.     Defendant shot and killed the victim.
+
+      Defendant and the victim met in May 2016. (Tr 881–82). In late 2016
+
+and early 2017, they lived in a vehicle in Alton Baker Park in Eugene. (Tr
+
+345). Defendant purchased a handgun in October 2016. (Tr 361). Defendant
+
+kept the handgun for self-protection. (Tr 527).
+                                        4
+
+              knew the victim from her outreach work with homeless people in
+
+the park. (Tr 367). She interacted with the victim five or six times. (Tr 367).
+
+        saw the victim at a downtown warming center the night before he was
+
+killed. (Tr 368).         thought that the victim seemed concerned, worried,
+
+and a little bit scared. (Tr 368). The victim was scared that defendant was
+
+going to come to the warming center. (Tr 368). He seemed fearful of
+
+defendant. (Tr 369). A few days prior, at the park, the victim told           that
+
+defendant had explained what she would do to the victim if he ever tried to
+
+leave her. (Tr 370). Defendant told the victim that she would shoot him with
+
+the gun, claim it was self-defense, and claim that he abused her. (Tr 370). The
+
+victim was “downright scared.” (Tr 370). When             called the police after
+
+reading on Facebook that the victim was dead. (Tr 371).
+
+                lived in a pop-up tent trailer about 5 feet away from
+
+defendant’s and the victim’s vehicle. (Tr 346). She would hear defendant and
+
+the victim fighting “all the time.” (Tr 346). Around 2:00 a.m. on January 14,
+
+she heard defendant and the victim arguing. (Tr 348). The argument slowly
+
+escalated and the victim sounded very emotional. (Tr 348).              could not
+
+hear defendant very well because defendant was speaking quietly. (Tr 348).
+
+          did, however, hear defendant say, “Give me one good reason I
+
+shouldn’t shoot you.” (Tr 348). The victim told defendant to calm down and
+
+tried to explain why defendant should not shoot him. (Tr 349).             then
+                                        5
+
+heard a gunshot, after which the victim exclaimed, “Oh my God, I can’t feel my
+
+legs.” (Tr 349).            heard defendant pull the victim back into the car and
+
+tell him to “shut up.” (Tr 350).            then heard defendant walk away. (Tr
+
+350).
+
+        Defendant walked to a nearby restaurant. (Tr 377). She ordered a coffee,
+
+used the restroom, and left. (Tr 377). The restaurant employee could not
+
+remember whether defendant asked to use the phone. (Tr 378). Defendant then
+
+walked to Starbucks. (Tr 380). She again ordered a coffee and used the
+
+restroom. (Tr 381). Defendant did not appear noticeably upset, nor did she ask
+
+to use the phone. (Tr 381). She went outside, called 9-1-1 on her cell phone,
+
+and told the operator that she had just killed someone. (Tr 400–01; Ex 2 (9-1-1
+
+recording)). A couple of police officers arrived at the Starbucks a short time
+
+later and arrested defendant. (Tr 383). The officers found the gun in
+
+defendant’s purse. (Tr 411).
+
+        At the park, law enforcement and medical personnel found the victim’s
+
+body inside the vehicle. (Tr 455). He had been shot once in the back. (Tr
+
+465). The victim was wearing a down vest. (Tr 463). There was a ring of
+
+melted material around the bullet hole in the vest, indicating that the shot was
+
+fired while the gun was contacting the vest. (Tr 465–66). The victim had a
+
+lipstick mark on his forehead. (Tr 468).
+                                         6
+
+      2.     Defendant testified that the victim was racist and violent and
+             that she shot the victim in self-defense.
+
+      At trial, defendant testified that the victim started exhibiting violent and
+
+threatening behavior in the summer of 2016, after the victim got into a
+
+confrontation with his coworkers at a construction company in Washington.
+
+(Tr 894). The victim’s behavior began escalating from that time and he started
+
+threatening other people. (Tr 905). After learning that defendant had a son
+
+who is black, the victim started calling defendant racist and degrading names.
+
+(Tr 906). The victim also boasted about hurting people in the Middle East
+
+when he worked as a civilian contractor for the military. (Tr 907). Defendant
+
+believed the victim when he told her about his past violent conduct. (Tr 918).
+
+      By the time defendant and the victim were living in the park, the victim
+
+was using drugs and could not keep a job. (Tr 912). He would force defendant
+
+to have sexual intercourse. (Tr 913). He also started looking through
+
+defendant’s social media accounts, email, and phone. (Tr 916). During an
+
+incident in which the victim called defendant’s son a “nigger,” defendant hit the
+
+victim in the face with the handgun. (Tr 914). The victim apologized and
+
+things improved a short time. (Tr 920). But the victim started using
+
+methamphetamine and the fights resumed. (Tr 921). Things began to
+
+deteriorate. (Tr 922). The victim would listen to songs by a white supremacist
+
+band to “amp him up,” and he would talk about a race war. (Tr 923).
+                                        7
+
+Defendant believed that the victim was obsessed with the idea of a race war and
+
+with “femicide.” (Tr 925). Defendant feared that the victim would use
+
+violence against her. (Tr 926). On the night of the shooting, defendant and the
+
+victim argued for many hours. (Tr 929). Defendant pulled out her gun and
+
+tried to intimidate the victim. (Tr 935). This made the victim mad and he
+
+continued to yell at defendant. (Tr 935). Defendant “thought he was gonna cut
+
+me up,” so she shot him. (Tr 938).
+
+      3.    Before trial, defendant sought to introduce evidence of the
+            victim’s character and prior conduct.
+
+      Based on the foregoing, the state charged defendant with one count of
+
+murder, in violation of former ORS 163.115(1) (2017),1 and one count of
+
+second-degree assault, in violation of ORS 163.175. (ER-1–2 (amended
+
+indictment)).
+
+      Before trial, defendant filed notice of her intent to rely on claims of EED
+
+and self-defense. (TCF). Defendant also filed a motion in limine to admit
+
+evidence of the victim’s character and his conduct. (ER-12–13). Specifically,
+
+defendant sought to admit three voicemails that the victim left with his former
+
+
+      1
+               The legislature recently amended ORS chapter 163 and, among
+other things, amended ORS 163.115 to define the crime of “murder in the
+second degree.” See Or Laws 2019, ch 635, § 3 (establishing crime of “murder
+in the first degree”); Id. § 4 (amending ORS 163.115). At the time the state
+charged defendant in this case, ORS 163.115 defined the crime of “murder” and
+ORS 163.095 defined the crime of “aggravated murder.”
+                                         8
+
+employer, in which he engaged in epithet- and expletive-laden rants about his
+
+former coworkers. She also sought to admit evidence relating to defendant’s
+
+conviction for intimidation, based on his conduct in calling a local Catholic
+
+church and leaving threatening voicemails relating to the church’s assistance of
+
+Syrian refugees. The state argued in response that the evidence defendant
+
+sought to admit should be excluded, because there was no evidence that
+
+defendant knew about those things and thus they could not have affected her
+
+state of mind at the time of the shooting. (ER-14–16 (state’s response to
+
+defendant’s motion in limine)).
+
+      In a pretrial hearing on defendant’s motion in limine, defendant explained
+
+that the victim’s voicemails to his former employer demonstrated the victim’s
+
+“racial animus” and hatred for people that he believed were minorities. (Tr
+
+206). Defendant also argued that the circumstances surrounding the victim’s
+
+conviction for intimidation likewise demonstrated his ongoing racial animus
+
+and his willingness to act on that animus. (Tr 207). The trial court denied
+
+defendant’s motion in limine, explaining that defendant was free to raise the
+
+issue again during trial. (Tr 210–11).
+
+      During trial, the state moved to exclude evidence of the victim’s
+
+character and prior conduct, arguing that such evidence was not admissible
+
+because defendant did not know about the incidents and thus they could not
+
+have affected her state of mind at the time of the killing. The state also argued
+                                        9
+
+that the evidence was minimally relevant to her defenses, was unduly
+
+prejudicial, and would confuse the jury. (ER-17–20 (state’s motion)).
+
+      After the state rested, defendant again asked the court to consider
+
+admitting evidence of the victim’s character and prior conduct. (Tr 821–25).
+
+Specifically, defendant asked the court to admit “reports and an audio recording
+
+from the Springfield Police Department relating to an arrest and subsequent
+
+conviction for racial intimidation which [the victim] received.” Defendant
+
+explained that the church voicemail would reveal the victim’s “rather extreme
+
+dissatisfaction with the resettlement of Syrian refugees and his threatening and
+
+intimidating nature in these phone calls.” (Tr 821). Defendant also asked the
+
+court to admit voicemails that the victim left with his former employer,
+
+explaining that defendant was present when the victim left those voicemails and
+
+remembered the victim making those calls. (Tr 824). The trial court asked
+
+defendant to explain why the evidence relating to the church voicemail,
+
+specifically, was admissible. (Tr 826). Defendant explained that the evidence
+
+was relevant because it supported her argument that she was afraid of the
+
+victim, which in turn supported her defenses of EED and self-defense.2 (Tr
+
+
+
+      2
+              Much of the colloquy between the trial court and defendant
+focused on the specific rule of evidence that would permit the admission of
+specific instances of the victim’s past conduct, as opposed to opinion or
+reputation testimony about the victim’s character. Defendant first argued that
+argued that the evidence was admissible under OEC 404(2)(b), as evidence of
+                                                                Footnote continued…
+                                         10
+
+826). The trial court explained its view of the “danger” in admitting such
+
+evidence:
+
+               The danger is that the jury is gonna think, well, why is all
+       this stuff coming in? It’s got marginal relevance to her saying
+       that, I was really distressed about all of this stuff. And when I
+       say marginal, I mean the actual extrinsic evidence. I don’t
+       know what these [Springfield] police officers are gonna testify
+       to. I don’t know why you need two officers to testify about all
+       of it other than if you just need the date of when the call was
+       made, you can get that in maybe. Maybe.
+
+              But in any event, the danger here is that it’s gonna
+       confuse the jury about what they’re looking for. And are they
+       gonna be, now, just naturally weighing, well maybe this guy
+       deserved it. Maybe he should be killed because he’s a bad
+       actor. He’s not a very good guy. He’s hateful toward all these
+       groups. That’s the significant danger given the way that this
+       evidence has so far developed.
+
+(Tr 831–32).
+
+       During an offer of proof, defendant played the voicemails that the victim
+
+left with his former employer. Defendant also testified as part of the offer of
+
+proof, explaining that the victim constantly made violent threats against her and
+
+other people. (Tr 844). She felt scared and intimidated. (Tr 845). Defendant
+
+believed that the victim was capable of carrying out his threats. (Tr 846).
+
+
+(…continued)
+the victim’s character. (Tr 827). The trial court countered that OEC 404(2)(b)
+allows the admission of character evidence in the form of opinion or reputation,
+but not in the form of specific instances of conduct. (Tr 827–28). Defendant
+then argued that the victim’s prior bad acts were admissible under OEC 404(3).
+(Tr 830). The trial court noted that OEC 404(3) only permits evidence of prior
+bad acts for a non-propensity purpose. (Tr 830–31).
+                                       11
+
+Defendant also testified that she heard the victim make the phone call to the
+
+Catholic church. (Tr 850). She also remembered the victim being arrested, but
+
+did not know why exactly he was arrested. (Tr 851).
+
+      After hearing arguments from the parties, the court admitted the
+
+voicemails that the victim left with his former employer but excluded the
+
+evidence relating to the victim’s conviction for intimidation, concluding that the
+
+probative value of that evidence was substantially outweighed by the danger of
+
+unfair prejudice. (Tr 875–76). As explained further below, the trial court did
+
+not abuse its discretion in excluding that evidence under OEC 403.
+
+B.    OEC 403
+
+      OEC 403 provides that relevant evidence “may be excluded if its
+
+probative value is substantially outweighed by the danger of unfair prejudice,
+
+confusion of the issues, or misleading the jury, or by considerations of undue
+
+delay or needless presentation of cumulative evidence.” In State v. Mayfield,
+
+302 Or 631, 733 P2d 438 (1987), the Oregon Supreme Court described the
+
+process that a trial court should employ when assessing whether to admit or
+
+exclude otherwise relevant evidence under OEC 403:
+
+      [T]he judge should engage in four steps. First, the trial judge
+      should assess the proponent’s need for the uncharged
+      misconduct evidence. In other words, the judge should analyze
+      the quantum of probative value of the evidence and consider the
+      weight or strength of the evidence. In the second step the trial
+      judge must determine how prejudicial the evidence is, to what
+      extent the evidence may distract the jury from the central
+                                        12
+
+      question whether the defendant committed the charged crime.
+      The third step is the judicial process of balancing the
+      prosecution’s [or defendant’s] need for the evidence against the
+      countervailing prejudicial danger of unfair prejudice, and the
+      fourth step is for the judge to make his or her ruling to admit all
+      the proponent’s evidence, to exclude all the proponent’s
+      evidence or to admit only part of the evidence.
+
+Id. at 645. Or, put more simply, there are two sides to the OEC 403 scale: The
+
+probative value of the proffered evidence and the risk that the evidence is
+
+unfairly prejudicial, confusing, misleading, or cumulative. The trial court must
+
+consider each aspect of the proffered evidence and decide which one
+
+predominates.
+
+      The “quantum of probative value” refers to the “measure of
+
+persuasiveness that attaches to a piece of evidence.” State v. Lawson/James,
+
+352 Or 724, 757, 291 P3d 673 (2012). “Put another way, it is the strength of
+
+the relationship between the proffered evidence and the proposition sought to be
+
+proved.” State v. Sewell, 257 Or App 462, 469, 307 P3d 464, rev den, 354 Or
+
+389 (2013) (citations and internal quotation marks omitted). On the other hand,
+
+“[t]he critical inquiry in determining whether evidence is unfairly prejudicial is
+
+whether the evidence improperly appeals to the preferences of the trier of fact
+
+for reasons that are unrelated to the power of the evidence to establish a
+
+material fact.” Sewell, 257 Or App at 469 (citations and internal quotation
+
+marks omitted). Evidence of prior bad acts, in particular, has the capacity “‘to
+
+lure the factfinder into declaring guilt on a ground different from proof specific
+                                        13
+
+to the offense charged.’” State v. Baughman, 361 Or 386, 402–03, 393 P3d
+
+1132 (2017) (quoting Old Chief v. United States, 519 US 172, 180, 117 S Ct
+
+644, 136 L Ed 2d 574 (1997)).
+
+      This court will reverse a trial court’s OEC 403 ruling when the record
+
+indicates that “the trial judge did not engage in a weighing process at all.” State
+
+v. Knight, 343 Or 469, 483, 173 P3d 1210 (2007). This court will also reverse
+
+an OEC 403 ruling if a trial court incorrectly views the challenged evidence as
+
+irrelevant or fails to consider whether the challenged evidence was “unfairly
+
+prejudicial.” See Macy v. Blatchford, 330 Or 444, 455, 8 P3d 204 (2000)
+
+(noting that the trial court’s OEC 403 ruling applied the wrong legal standard
+
+and holding that, under the correct standard, the excluded evidence was
+
+admissible). Finally, this court will reverse a trial court’s OEC 403 ruling when
+
+the record reveals that, although the trial court balanced the probative value of
+
+the evidence against the danger of unfair prejudice, the trial court abused its
+
+discretion in admitting or excluding the proffered evidence. See Mayfield, 302
+
+Or at 646–47 (holding that the trial court abused its discretion in admitting the
+
+evidence because each of the four factors led to a conclusion that the challenged
+
+evidence was inadmissible).
+
+      Here, defendant does not argue that the trial court failed to engage in the
+
+required balancing or applied an incorrect legal standard. Rather, defendant
+
+contends that the court abused its discretion “in balancing the probative value of
+                                        14
+
+the disputed evidence against its potential unfair prejudice.” (App Br 29–30).
+
+Or, in other words, the trial court struck the wrong balance. To the contrary, the
+
+trial court acted within its discretion in weighing the probative value of the
+
+proffered evidence against the danger of unfair prejudice and concluding that
+
+the latter outweighed the former.
+
+C.    The trial court acted within its discretion in excluding evidence of the
+      victim’s racist and threatening behavior towards the church.
+
+      In ruling on defendant’s motion to admit evidence of the victim’s racist
+
+and threatening behavior towards the church, the trial court properly considered
+
+and weighed the probative value of that evidence against the danger of unfair
+
+prejudice. Specifically, the court explained:
+
+             With respect to * * * the call to the Catholic church. I
+      am not going to allow that in for a couple of reasons. One is
+      that I don’t have the specific information of what was said.
+      [Defendant] doesn’t know exactly what call was made. It’s
+      contrary to what she told the detective. * * * [S]he doesn’t have
+      any Syrian heritage. * * * [I]t’s definitely not directed toward
+      her, and I think it would—the prejudicial effect would outweigh
+      in the ways that I was concerned about the first piece that I
+      allowed in [(i.e., the employer voicemails)] and * * * again,
+      she’s not as clear that she was right there. She heard what it
+      was.
+
+             It gets into [the victim] being arrested for this, and all of
+      those other kind of collateral issues that would then open the
+      State to have to go do a bunch of other things. Perhaps, I can
+      imagine that would get the jury, again, off track, and it would
+      add to the jury’s consideration: this is really just a bad guy; we
+      don’t like this guy. And because I’m gonna let the first one in,
+      I’m not gonna let the second one in. I think she can use the first
+      one as her exhibit of this is how he was all the time, and they’ll
+                                        15
+
+      have the tone of voice, and all of the things that, [defense
+      counsel], you were relying on there.
+
+             So the part about the officers aren’t gonna testify about
+      the tape in the tape recording about whatever threat [the victim]
+      made to the Catholic church about housing Syrian refugees is
+      not gonna be allowed. Of course, [defendant] can testify about
+      what she wants to say about it if she knows about it, and she
+      knew about it before all of the discovery in this case. I’m just
+      not gonna allow the tape itself in.
+
+(Tr 875–76).
+
+      The trial court acted within its discretion in weighing the probative value
+
+of the proffered evidence against the danger for unfair prejudice. First, the
+
+evidence had minimal probative value in light of defendant’s theories at trial.
+
+Defendant did not dispute that she shot and killed the victim, but instead raised
+
+the defenses of EED and self-defense. To show that she committed a homicide
+
+under the influence of an emotional disturbance, defendant had to show that she
+
+in fact acted under the influence of such a disturbance and that there was “a
+
+reasonable explanation for the disturbance[,]” as “determined from the
+
+standpoint of an ordinary person in the actor’s situation under the circumstances
+
+that the actor reasonably believed them to be.” ORS 163.135(1). To show that
+
+she acted in self-defense, defendant had to show that reasonably believed that
+
+the victim was “[c]omitting or attempting to commit a felony involving the use
+
+or threatened imminent use of physical force against [her]” or was “[u]sing or
+
+about to use unlawful deadly physical force against [her].” ORS 161.219(1),
+
+(3). The church-intimidation evidence carried little probative weight in
+                                         16
+
+establishing that defendant was acting under the influence of an EED at the time
+
+she shot the victim, that any such emotional disturbance had a reasonable
+
+explanation, or that defendant reasonably believed that the victim was
+
+committing a felony involving the use or threatened imminent use of physical
+
+force or was using deadly physical force against her at the time of the shooting.
+
+      To reiterate, defendant sought to introduce evidence of a past phone call
+
+that the victim made to a third party—that she may or may not have heard—in
+
+which the victim engaged in a racist diatribe against that third party for its
+
+actions in assisting Syrian refugees. Defendant was not the victim of that
+
+crime, nor is there any indication that defendant is of Syrian heritage. Further,
+
+other evidence established that defendant was already well aware of the
+
+victim’s racist views, as exhibited by his choice of music, his reaction to
+
+learning that defendant’s son is black, and the voicemails that the victim left for
+
+his former employer. Defendant needed to prove two propositions: that her
+
+EED was reasonable and that she reasonably believed that the victim was about
+
+to use deadly physical force against her. At best, the evidence helps to establish
+
+that defendant knew that the victim was willing to act on his racist beliefs by
+
+engaging in threatening behavior. But that knowledge does little to prove that
+
+defendant was actually under the influence of an EED at the time of the
+
+shooting or that she reasonably believed that defendant was about to use
+
+unlawful deadly force against her. The evidence of the victim’s phone call to
+                                         17
+
+the church, therefore, does little to establish the likelihood of the propositions
+
+that defendant was required to prove. See Sewell, 257 Or App at 469 (the
+
+probative value of evidence is the strength of the relationship between the
+
+evidence and the propositions sought to be proved).
+
+      On the other hand, evidence of the victim’s racist conduct carries a strong
+
+potential to “improperly appea[l] to the preferences of the trier of fact for
+
+reasons that are unrelated to the power of the evidence to establish a material
+
+fact.” Id. At bottom, defendant sought to introduce evidence of the victim’s
+
+prior racist conduct to help establish the proposition that he was an angry,
+
+violent man willing to act on his fantasies of a “race war” and “femicide.” But
+
+such evidence has the potential to “lure the factfinder into declaring guilt on a
+
+ground different from proof specific to the offense charged.” Baughman, 361
+
+Or at 402–03 (quotation marks omitted). Or, to put it another way, faced with
+
+enough evidence of the victim’s unpalatable worldview, the jury may think that
+
+defendant was justified in killing the victim because he was a mean, racist man
+
+who said and did extremely offensive things. That, of course, was not the
+
+question before the jury, and such evidence carries the real potential of
+
+distracting the jury from focusing on whether defendant met her burdens to
+
+establish EED and self-defense. Finally, the trial court correctly noted that the
+
+church voicemail was essentially cumulative of the workplace voicemails. That
+
+is, the voicemails that the victim left with his former employer would show the
+                                         18
+
+jury the victim’s use of language, his tone, and his willingness to call and berate
+
+a third party. The church voicemail would add little to what the workplace
+
+voicemails already showed, except for further emphasizing to the jury that the
+
+victim was an unsavory person.
+
+      In sum, the trial court acted within its discretion in weighing the
+
+probative value of the proffered evidence against the danger for unfair prejudice
+
+and concluding that the latter outweighed the former. But, even assuming that
+
+the trial court abused its discretion in reaching that conclusion, the error was
+
+harmless.
+
+D.    Any error in excluding the evidence was harmless.
+
+      Even assuming that the trial court abused its discretion in concluding that
+
+the evidence of the victim’s call to the church was more prejudicial than
+
+probative, the error was harmless. In conducting a harmlessness analysis, this
+
+court analyzes the entire record “in light of the error at issue” to determine
+
+“whether there was little likelihood that the error affected the jury’s verdict.”
+
+State v. Davis, 336 Or 19, 32, 77 P3d 1111 (2013). Defendant argues that the
+
+excluded evidence was “qualitatively different than the other evidence of [the
+
+victim’s] character and conduct that was admitted[,]” because the excluded
+
+evidence would have included testimony of law enforcement officers and proof
+
+of a criminal conviction. Defendant is correct insofar as the excluded evidence
+
+concerned a different historical occurrence and was therefore necessarily
+                                         19
+
+“different” from the evidence of the victim’s phone calls to his former employer
+
+and his conduct directed at defendant. But it does not follow that “different”
+
+evidence is likely to affect the jury’s verdict, especially where the fundamental
+
+tenor of the evidence is the same. That is, defendant sought to introduce the
+
+church voicemail to show that the victim was racist and was willing to act on
+
+those beliefs. But defendant could already establish those facts through the
+
+employer voicemails and her testimony about the victim’s views of defendant’s
+
+son and other minorities. Further, in excluding the evidence of the victim’s
+
+conviction for intimidation, the trial court was careful to note that defendant
+
+was free to testify about her knowledge of the victim’s phone call to the church
+
+and his conviction for intimidation. Thus, defendant had every opportunity to
+
+tell the jury about that incident.3 And, to the extent that the recording itself
+
+would have added some amount of gravitas to her testimony, the jury could
+
+already hear the tenor and content of the victim’s voicemails to his former
+
+employer and fully understand that the victim was willing to act on his racist
+
+views by making inflammatory, threatening phone calls. The absence of the
+
+
+
+
+      3
+              Defendant testified that she heard the phone call that the victim
+made to the church. (Tr 861). Asked how the call affected her, defendant
+explained that “it was just an everyday reminder. It was a reminder of all the
+threats [the victim] made to everyone I knew, to all the threats he made to
+people of different races. It’s just something I lived with every day.” (Tr 861).
+                                          20
+
+church voicemail itself thus had little likelihood of affecting the jury’s
+
+resolution of defendant’s EED and self-defense arguments.
+
+                ANSWER TO SECOND ASSIGNMENT OF ERROR
+
+      The trial court did not err in instructing the jury that it could return a
+
+nonunanimous verdict on the charge of second-degree assault and the lesser-
+
+included offense of first-degree manslaughter.
+
+A.    Preservation
+
+      Defendant preserved her second claim of error.
+
+B.    Standard of Review
+
+      Because defendant preserved her second assignment of error, the state
+
+agrees that this court reviews the propriety of the trial court’s nonunanimous
+
+jury instruction for legal error. (App Br 34 (citing State v. Brown, 310 Or 347,
+
+800 P2d 259 (1990)).
+
+                                   ARGUMENT
+
+      Defendant asked the trial court to instruct the jury that it must
+
+unanimously agree to find defendant guilty of second-degree assault and the
+
+lesser-included offense of first-degree manslaughter. The trial court declined to
+
+provide that instruction, instead instructing the jury that at least 10 of its
+
+members must agree to find defendant guilty of second-degree assault and the
+
+lesser-included offense of first-degree manslaughter (if the jury found that
+
+defendant met her burden of showing an EED). (Tr 177). The jury
+                                        21
+
+unanimously found defendant guilty of murder. (Tr 1154). The trial court
+
+confirmed that at least 10 members of the jury found defendant guilty of
+
+second-degree assault and first-degree manslaughter. (Tr 1154).
+
+      Defendant argues that the trial court erred when it instructed the jury that
+
+it could return a nonunanimous verdict on the charge of second-degree assault
+
+and the lesser-included offense of first-degree manslaughter. Specifically, she
+
+argues that the Sixth Amendment to the United States Constitution, made
+
+applicable to the States via the Fourteenth Amendment, requires a unanimous
+
+jury to convict someone of a felony crime. (App Br 34–36). Defendant
+
+acknowledges that the Supreme Court of the United States reached a different
+
+conclusion in Apodaca v. Oregon, 406 US 404, 406, 92 S Ct 1628, 32 L Ed 2d
+
+184 (1972), but contends that this court is free to disregard that decision
+
+because later decisions have called its reasoning into question and therefore
+
+undermined its precedential value.
+
+      Defendant’s claim of error is foreclosed by case law from the Supreme
+
+Court of the United States, the Oregon Supreme Court, and this court. See, e.g.,
+
+Apodaca, 406 US at 406; State v. Gann, 254 Or 549, 551–56, 463 P2d 570
+
+(1969) (rejecting argument that Sixth Amendment requires unanimous jury
+
+verdicts in state criminal trials); State v. Bowen, 215 Or App 199, 202, 168 P3d
+
+1208 (2007), adh’d to as modified on recons, 220 Or App 380, rev den, 345 Or
+
+415 (2008), cert den, 558 US 815 (2009) (rejecting defendant’s argument that
+                                         22
+
+the Sixth Amendment required a criminal court to instruct the jury that its
+
+verdict must be unanimous); State v. Weltch, 297 Or App 409, 410, 439 P3d
+
+1047 (2019) (per curiam) (rejecting the defendant’s challenges to jury
+
+instruction and acceptance of nonunanimous verdict as “foreclosed by our case
+
+law”).
+
+         The Supreme Court recently granted a writ of certiorari in Ramos v.
+
+Louisiana, 18-5924, 2019 WL 1231752, at *1 (March 18, 2019), and it is
+
+possible that the Court will revisit its decision in Apodaca. While the state
+
+recognizes that possibility, its response to defendant’s argument at this time
+
+relies solely on current case law. Should the Court decide Ramos in a way that
+
+calls current law into question, the state will seek leave to file additional
+
+briefing addressing the import of that decision to this case—including raising
+
+any plain, invited, structural, or harmless error arguments. Until then, though,
+
+this court should rely on current law and reject defendant’s second assignment
+
+of error.
+
+/////
+
+/////
+
+/////
+
+/////
+
+/////
+
+/////
+                                         23
+
+                                 CONCLUSION
+
+      The trial court did not abuse its discretion in excluding evidence relating
+
+to the victim’s racist and threatening behavior towards a church and, even if the
+
+trial court abused its discretion in excluding that evidence, the error was
+
+harmless. The trial court correctly instructed the jury that at least 10 of its
+
+members must find defendant guilty of second-degree assault and the lesser-
+
+included offense of first-degree manslaughter.
+
+      This court should affirm the trial court’s judgment.
+
+                                         Respectfully submitted,
+
+                                         ELLEN F. ROSENBLUM
+                                         Attorney General
+                                         BENJAMIN GUTMAN
+                                         Solicitor General
+
+
+                                        /s/ Philip Thoennes
+                                        _________________________________
+                                        PHILIP THOENNES #154355
+                                        Assistant Attorney General
+                                        philip.thoennes@doj.state.or.us
+
+                                         Attorneys for Plaintiff-Respondent
+                                         State of Oregon
+                   NOTICE OF FILING AND PROOF OF SERVICE
+
+        I certify that on December 20, 2019, I directed the original Respondent’s
+
+Answering Brief to be electronically filed with the Appellate Court
+
+Administrator, Appellate Records Section, and electronically served upon
+
+Ernest Lannet and Morgen E. Daniels, attorneys for appellant, by using the
+
+court's electronic filing system.
+
+         CERTIFICATE OF COMPLIANCE WITH ORAP 5.05(1)(d)
+
+        I certify that (1) this brief complies with the word-count limitation in
+
+ORAP 5.05(1)(b) and (2) the word-count of this brief (as described in ORAP
+
+5.05(1)(a)) is 5,582 words. I further certify that the size of the type in this brief
+
+is not smaller than 14 point for both the text of the brief and footnotes as
+
+required by ORAP 5.05(3)(b).
+
+                                         /s/ Philip Thoennes
+                                         _________________________________
+                                         PHILIP THOENNES #154355
+                                         Assistant Attorney General
+                                         philip.thoennes@doj.state.or.us
+
+                                         Attorney for Plaintiff-Respondent
+                                         State of Oregon
+PT4:bes/10005108
+

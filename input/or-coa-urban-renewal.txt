@@ -1,0 +1,2060 @@
+                                               FILED      May 1, 2019 12:38 PM
+                                               Appella te Court Records
+
+
+
+
+    IN THE COURT OF APPEALS OF THE STATE OF OREGON
+
+
+URBAN RENEWAL COMMISSION OF THE CITY OF OREGON CITY,
+                 Plaintiff-Respondent
+                   Cross-Appellant,
+
+                                 v.
+
+                     JOHN F. WILLIAMS, JR.,
+                       Defendant-Appellant
+                        Cross-Respondent,
+
+                                and
+
+                       THOMAS J. O’BRIEN,
+                           Defendant,
+
+                                and
+
+CITY OF OREGON CITY, a municipal corporation of the State of Oregon,
+                   Defendant-Respondent
+                     Cross-Respondent.
+
+
+URBAN RENEWAL COMMISSION OF THE CITY OF OREGON CITY,
+                 Plaintiff-Respondent
+                  Cross-Respondent,
+
+                                 v.
+
+                     JOHN F. WILLIAMS, JR.,
+                       Defendant-Appellant
+                        Cross-Respondent,
+
+                                and
+
+                       THOMAS J. O’BRIEN,
+                           Defendant,
+                                     and
+
+  CITY OF OREGON CITY, a municipal corporation of the State of Oregon,
+                     Defendant-Respondent
+                        Cross-Appellant.
+
+
+            Clackamas County Circuit Court Case No. 16CV42887
+                   Court of Appeals Case No. A167583
+
+                   Appeal from the Judgment of the Circuit
+                        Court for Clackamas County
+                   The Honorable Michael C. Wetzel, Judge
+
+
+                   APPELLANT’S OPENING BRIEF
+              AND EXCERPT OF RECORD (CORRECTED)
+
+
+Jesse A. Buss, OSB No. 122919        William K. Kabeiseman, OSB No. 944920
+Willamette Law Group                 Bateman Seidel, P.C.
+411 5th Street                       888 SW Fifth Ave., Ste. 1250
+Oregon City OR 97045-2224            Portland OR 97204
+503-656-4884                         503-972-9968
+jessebuss@gmail.com                  billkab@batemanseidel.com
+Attorney for John F. Williams, Jr.   Of Attorneys for Oregon City
+
+                                     Gabriel M. Weaver, OSB No.
+                                     Ball Janik LLP
+                                     101 SW Main St., Ste. 1100
+                                     Portland OR 97204
+                                     503-944-6141
+                                     gweaver@balljanik.com
+                                     Of Attorneys for Urban Renewal
+                                     Commission
+                                  TABLE OF CONTENTS
+
+I.    STATEMENT OF THE CASE................................................................1
+
+A.    Nature of the Action and Relief Sought.................................................1
+B.    Nature of the Judgment Sought to be Reviewed...................................1
+C.    Statutory Basis of Appellate Jurisdiction..............................................1
+D.    Effective Date for Appellate Purposes....................................................1
+E.    Questions Presented on Appeal...............................................................2
+
+      1.      Section 59E of the Oregon City Charter and ORS Chapter 457 both
+              relate to Oregon City’s urban renewal program. Is it impossible to
+              comply with both laws at the same time, or can they operate
+              concurrently?
+
+      2.      If it is impossible to concurrently comply with § 59E and ORS
+              Chapter 457, does ORS Chapter 457 preempt § 59E, or instead
+              does Oregon City’s home-rule authority to enact § 59E preempt the
+              conflicting provisions of ORS Chapter 457?
+
+      3.      If any of the provisions of § 59E is preempted by ORS Chapter
+              457, is that provision severable?
+
+F.    Summary of Arguments..........................................................................2
+G.    Summary of Facts....................................................................................3
+H.    Significant Motions..................................................................................4
+
+II.   ASSIGNMENTS OF ERROR................................................................5
+
+A.    FIRST ASSIGNMENT OF ERROR.....................................................5
+
+      1.      Assignment of Error......................................................................5
+
+           The trial court erred in granting the URC’s motion for summary
+           judgment based on its finding that § 59E of the Oregon City Charter
+           and ORS Chapter 457 conflict with each other. In fact, it is possible to
+           comply with both laws at the same time.
+
+      2.      Preservation of Error....................................................................5
+      3.      Standard of Review........................................................................5
+     4.       Argument........................................................................................6
+
+          a. For preemption to apply in the civil context, it must be
+             “impossible” to comply with both laws at the same time................7
+
+          b. The legislative framework for urban renewal in Oregon................8
+
+          c. Section 59E of the Oregon City Charter........................................10
+
+          d. It is not “impossible” to comply with § 59E and ORS Chapter 457
+             at the same time.............................................................................11
+
+                    i.       Under ORS 457.420(1), local use of tax increment
+                             financing (TIF) is completely optional, so § 59E(a) does
+                             not conflict with the statute...........................................12
+
+                    ii.      The use of urban renewal agencies’ non-TIF powers
+                             under ORS Chapter 457 is not compulsory, so § 59E(b)
+                             and (c) do not conflict with ORS Chapter 457..............16
+
+B.   SECOND ASSIGNMENT OF ERROR..............................................23
+
+     1.       Assignment of Error....................................................................23
+
+          The trial court erred in granting the URC’s motion for summary
+          judgment based on the erroneous finding that ORS Chapter 457
+          preempts § 59E of the Oregon City Charter.
+
+     2.       Preservation of Error..................................................................23
+     3.       Standard of Review......................................................................23
+     4.       Argument......................................................................................24
+
+     a.       The rules governing civil preemption............................................24
+
+     b.       Section 59E deals with “the structure and procedures of a local
+              agency” and the provisions of ORS Chapter 457 are not “justified
+              by a need to safeguard the interests of persons or entities affected
+              by the procedures of local government.”.......................................25
+       c. ORS Chapter 457 is not “clearly intended” to preempt the field
+          governing urban renewal....................................................................34
+
+C.     THIRD ASSIGNMENT OF ERROR...................................................39
+
+       1.      Assignment of Error....................................................................39
+
+            The trial court erred in failing to consider whether the subsections of
+            § 59E of the Oregon City Charter are severable.
+
+       2.      Preservation of Error..................................................................39
+       3.      Standard of Review......................................................................39
+       4.      Argument......................................................................................39
+
+III.   CONCLUSION.......................................................................................42
+                                    TABLE OF AUTHORITIES
+
+                                              Reported Cases
+
+Advocates for Eff. Reg. v. City of Eugene, 176 Or App 370 (2001)…….....40, 41
+
+Branch v. Albee, 71 Or 188 (1914)……………………………………….........28
+
+D.S. Parklane Dev., Inc. v. Metro, 165 Or App 1 (2000)………………...........40
+
+Eden Gate, Inc. v. D&L Excavating & Trucking, Inc., 178 Or App 610, 622
+     (2002).............................................................................................6, 23, 39
+
+Fullerton v. Lamm, 177 Or 655 (1946)…………………………………..........40
+
+Heinig v. City of Milwaukie, 231 Or 473 (1962)…………………………..17, 28
+
+Housing Auth. Of Lane County v. Bd. Of Comm’rs, 35 Or App 785 (1978),
+     rev. den. 285 Or 73 (1979)………………………………………...........37
+
+La Grande/Astoria v. PERB, 281 Or 137 (1978)……….7, 17, 25, 28, 29, 34, 35
+
+Lane County v. Heintz Const. Co., 228 Or 152 (1961)…………………..........40
+
+McGee v. Civil Service Bd. Of City of Portland, 211 Or App 149 (2007)….....29
+
+Mitchem v. Rice, 142 Or App 214, 219, adhered to on recon 143 Or App 546
+      (1996).............................................................................................6, 24, 39
+
+Mountain Fir Lumber Co., Inc. v. Temple Distrib. Co., 70 Or App 192
+     (1984)........................................................................................................5
+
+Nw. Natural Gas Co. v. City of Gresham, 359 Or 309 (2016)……...7, 35, 36, 38
+
+Pavlicek v. S.I.A.C., 235 Or 490 (1963).............................................................40
+
+Rogue Valley Sewer Servs. v. City of Phoenix, 357 Or 437 (2015)………7, 8, 35
+
+Umrein v. Topaz, 61 Or App 601 (1983)…………………………………........37
+Thunderbird Mobile Club v. City of Wilsonville, 234 Or App 457 (2010), rev.
+     den., 348 Or 524 (2010)............................................................................8
+
+                                        Oregon Constitution
+
+Article IV, §1(5)…………………………………………………………...24, 29
+Article IX, §1(c)………………………………………….8, 9, 10, 14, 26, 27, 31
+Article XI, §2………………………………………………………17, 24, 28, 29
+
+                                     Oregon Revised Statutes
+
+ORS 174.040…………………………………………………………………..41
+ORS 221.450…………………………………………………………………..35
+ORS Chapter 457…………………………………………………………passim
+ORS 457.025………………………………………………………………..…36
+ORS 457.035………………………………………………13, 28, 29, 30, 37, 38
+ORS 457.055…………………………………………………………………..30
+ORS 457.075…………………………………………………………………..31
+ORS 457.085…………………………………………………………..10, 17, 30
+ORS 457.095………………………………………………13, 14, 16, 17, 20, 30
+ORS 457.130…………………………………………………………………..37
+ORS 457.170..........................................................................................18, 19, 20
+ORS 457.220…………………………………………………………..14, 20, 30
+ORS 457.420……………………………………………………………..passim
+ORS 457.455.…………………………………………………………….........31
+ORS 457.470………………………………………………………………......32
+
+                                  Oregon Administrative Rules
+
+OAR Chapter 150, Div. 457.………..………………………………….……...32
+
+                                        Oregon City Charter
+
+§21(a)…………………………………………………………………………..32
+§59………………………………………………………………………...passim
+§59E………………..……………………………………………………...passim
+
+                                                 Other
+ORCP 47C………………………………………………………………………5
+                                                                                1
+
+     PETITIONER’S OPENING BRIEF AND EXCERPT OF RECORD
+
+
+                       I. STATEMENT OF THE CASE
+
+A.    Nature of the Action and Relief Sought
+
+      This is an action brought under ORS 28.010 et seq. (Uniform Declaratory
+
+Judgments Act) regarding the constitutionality of Oregon City Charter § 59E,
+
+which is related to Oregon City’s urban renewal program. ER-1. Defendant-
+
+Appellant John F. Williams, Jr. (“Mr. Williams”) seeks reversal or remand of
+
+the trial court’s decision finding that § 59E is preempted by ORS Chapter 457
+
+(Urban Renewal).
+
+B.    Nature of the Judgment Sought to be Reviewed.
+
+      Mr. Williams appeals from a General Declaratory Judgment of Judge
+
+Michael C. Wetzel, Clackamas County Circuit Court, issued under ORS 28.010
+
+et seq. ER-209. Specifically, Mr. Williams appeals from those portions of the
+
+judgment finding that § 59E of the Oregon City Charter is unenforceable
+
+because it is preempted by ORS Chapter 457. See ER-170 - 73 (Opinion Letter).
+
+C.    Statutory Basis of Appellate Jurisdiction
+
+      ORS 19.205(1).
+
+D.    Effective Date for Appellate Purposes
+
+      The trial court’s judgment was entered on March 20, 2018. Mr. Williams’
+
+Notice of Appeal was timely filed on April 19, 2018.
+                                                                                2
+
+E.   Questions Presented on Appeal
+
+     1.    Section 59E of the Oregon City Charter and ORS Chapter 457 both
+
+           relate to Oregon City’s urban renewal program. Is it impossible to
+
+           comply with both laws at the same time, or can they operate
+
+           concurrently?
+
+     2.    If it is impossible to concurrently comply with § 59E and ORS
+
+           Chapter 457, does ORS Chapter 457 preempt § 59E, or instead
+
+           does Oregon City’s home-rule authority to enact § 59E preempt the
+
+           conflicting provisions of ORS Chapter 457?
+
+     3.    If any of the provisions of § 59E is preempted by ORS Chapter
+
+           457, is that provision severable?
+
+F.   Summary of Arguments
+
+     Section 59E of the Oregon City Charter does not conflict with ORS
+
+Chapter 457 because it is not “impossible” to comply with both laws
+
+simultaneously. The preemption analysis should end there. However, even if
+
+there is a conflict, ORS Chapter 457 does not preempt § 59E because Oregon
+
+City has home-rule authority to enact charter amendments like § 59E, and
+
+because the Oregon legislature did not “unambiguously” intend ORS Chapter
+
+457 to preempt the field of law governing urban renewal.
+                                                                                 3
+
+G.    Summary of Facts
+
+      This case is part of a larger dispute between the parties regarding Mr.
+
+Williams’ ballot measure initiative, Measure 3-514, relating to Oregon City’s
+
+urban renewal program. ER-3 - 6. That larger dispute has generated three
+
+separate circuit court cases: two pre-election cases (16CV01310 1 and
+
+16CV28200 2) and one post-election case (16CV72887). This appeal concerns
+
+only the post-election case, which was filed by the Oregon City Urban Renewal
+
+Commission (“URC”) after Measure 3-514 was adopted by the voters in
+
+November 2016. ER-6.
+
+      Once adopted by the voters, Measure 3-514 became § 59E of the Oregon
+
+City Charter. ER-91. Section 59E of the Oregon City Charter did not exist
+
+before the November 2016 election. ER-90. Generally, its purpose is to curtail
+
+Oregon City’s urban renewal program. Id. In full, § 59E states as follows:
+
+      After June 30, 2016, the City of Oregon City, the Urban
+      Renewal Agency of the City of Oregon City, or any agency
+      created in whole or in part by the city, whether acting alone or
+      in concert with other persons, entities or agencies:
+
+
+
+
+1
+  Mr. Williams brought Case No. 16CV01310 against the City in a successful
+effort to force the City to place the measure on the ballot. The substantive
+decision of the trial court in that case was not appealed by any party, although
+Mr. Williams’ entitlement to attorney fees is now on appeal in a related case.
+2
+  Mr. Williams brought Case No. 16CV28200 as a successful challenge to the
+City’s ballot measure explanatory statement. No party appealed the trial court’s
+decision in that case.
+                                                                                4
+
+      (a) Shall not finance, or authorize the financing of, any urban
+          renewal plan or project, in whole or in part, with tax
+          increment financing revenues.
+
+      (b) Shall not borrow or spend, or authorize the borrowing or
+          spending of, money to buy land or property for the purpose
+          of urban renewal, or the development of property not owned
+          by the city.
+
+      (c) Shall use any and all existing tax increment revenues solely
+          for the purpose of retiring existing Urban Renewal Agency
+          debt.”
+
+      After Measure 3-514 was passed by the voters, the URC brought suit
+
+against Mr. Williams and the City of Oregon City (“the City”) to invalidate §
+
+59E on constitutional grounds. ER-1. Although the City was named as a
+
+defendant along with Mr. Williams, the City was and is in full agreement with
+
+the URC’s litigation position. ER-138 - 39. As a result, Mr. Williams is the only
+
+party defending the validity of § 59E and the will of the voters.
+
+      As relevant to this appeal, the URC and the City argued, and the trial
+
+court agreed, that § 59E is preempted by ORS Chapter 457, which also relates
+
+to urban renewal. ER-170 -73. Mr. Williams now appeals that ruling.
+
+H.    Significant Motions
+
+      On September 19, 2018, the City and the URC filed a Motion to
+
+Consolidate this appeal with Case No. A166328. Mr. Williams opposed that
+
+motion. The motion was denied on December 19, 2018.
+                                                                               5
+
+                     II.    ASSIGNMENTS OF ERROR
+
+A.     FIRST ASSIGNMENT OF ERROR.
+
+      1.     Assignment of Error.
+
+      The trial court erred in granting the URC’s motion for summary
+
+judgment based on its finding that § 59E of the Oregon City Charter and ORS
+
+Chapter 457 conflict with each other. ER-170 -73. In fact, it is possible to
+
+comply with both laws at the same time.
+
+      2.     Preservation of Error.
+
+      There is no dispute regarding preservation of error on this issue. Mr.
+
+Williams preserved this issue in many places, including in his brief on summary
+
+judgment before the trial court:
+
+      “Section 59(E) and ORS Chapter 457 do not conflict; rather, §
+      59(E) and ORS Chapter 457 can operate concurrently.”
+
+ER-107.
+
+      3.     Standard of Review.
+
+      The Court reviews the trial court’s rulings on summary judgment to
+
+determine whether there is no genuine issue as to any material fact and whether
+
+the moving party is entitled to prevail as a matter of law. Bagley v. Mt.
+
+Bachelor, Inc., 356 Or 543, 545 (2014) (citing ORCP 47 C); see also Mountain
+
+Fir Lumber Co., Inc. v. Temple Distrib. Co., 70 Or App 192, 198 (1984) (“The
+
+purpose of summary judgment is to eliminate unnecessary trials when no
+                                                                                  6
+
+question of material fact exists and when the moving party is entitled to
+
+judgment as a matter of law.”).
+
+      In an appeal arising from cross-motions for summary judgment, the
+
+granting of one motion and the denial of the other are both reviewable. Eden
+
+Gate, Inc. v. D&L Excavating & Trucking, Inc., 178 Or App 610, 622 (2002).
+
+As the facts in this case are undisputed, this Court reviews for errors of law.
+
+Mitchem v. Rice, 142 Or App 214, 219, adhered to on recon 143 Or App 546
+
+(1996).
+
+      4.     Argument.
+
+      The trial court erred in finding that ORS Chapter 457 and § 59E of the
+
+Oregon City Charter are in conflict. ER-170 - 73, 209 - 12. The two laws do not
+
+conflict because it is not “impossible” to comply with both laws concurrently.
+
+      Both ORS Chapter 457 and §59E relate to Oregon City’s urban renewal
+
+program: ORS Chapter 457 authorizes (but does not require) cities to
+
+implement urban renewal programs, and § 59E contains certain policy
+
+limitations for Oregon City’s individual urban renewal program. Under ORS
+
+Chapter 457, whether to enact a municipal urban renewal is entirely up to each
+
+individual city. And even if a city does elect to implement an urban renewal
+
+program, the content of the urban renewal plan and the powers of the urban
+
+renewal agency are completely within the control of the local governing body
+                                                                                   7
+
+(in Oregon City, that is the City Commission). In any event, the City
+
+Commission has the power to amend the urban renewal plan in a manner
+
+consistent with both ORS Chapter 457 and § 59E. Therefore, the trial court’s
+
+finding that it is “impossible” to comply with both laws is erroneous and should
+
+be reversed. 3
+
+      a. For preemption to apply in the civil context, it must be “impossible”
+         to comply with both laws at the same time.
+
+      The first step in analyzing whether a local law is incompatible with a
+
+state law is to inquire whether the local law and the state law are, in fact, in
+
+conflict with each other. Nw. Natural Gas Co. v. City of Gresham, 359 Or 309,
+
+336 (2016) (citing La Grande/Astoria v. PERB, 281 Or 137, 148-149 (1978)).
+
+In the civil context, there is a presumption that related municipal and state laws
+
+are not in conflict and can operate concurrently. See Rogue Valley Sewer Servs.
+
+v. City of Phoenix, 357 Or 437, 454 (2015) (discussing “presumption against
+
+preemption”); see also Nw. Natural Gas Co., 359 Or at 336 (“It is reasonable to
+
+interpret local enactments, if possible, to be intended to function consistently
+
+with state laws, and equally reasonable to assume that the legislature does not
+
+mean to displace local civil or administrative regulation of local conditions by
+
+
+3
+  This First Assignment of Error deals exclusively with the question of whether
+it is “impossible” to comply with both § 59E and ORS Chapter 457, because
+that is a potentially dispositive issue. The issue of preemption in the event of an
+actual conflict between those two laws is dealt with in the Second Assignment
+of Error.
+                                                                                    8
+
+statewide law unless that intention is apparent.”). Only when it is shown that it
+
+is “impossible” to follow both the local law and the related state law does the
+
+question of preemption arise at all. Rogue Valley Sewer Servs., 357 Or at 455
+
+(“[A] local law is preempted only to the extent that it ‘cannot operate
+
+concurrently’ with state law, i.e., the operation of local law makes it impossible
+
+to comply with a state statute.”) (citing Thunderbird Mobile Club v. City of
+
+Wilsonville, 234 Or App 457 (2010), rev. den., 348 Or 524 (2010)) (underlining
+
+added). Therefore, if it is not “impossible” to comply with both the local law
+
+and the state law, then that is the end of the preemption analysis. Id.
+
+      Before embarking on an analysis regarding why ORS Chapter 457 does
+
+not conflict with § 59E of the Oregon City Charter, it will be helpful to review
+
+the legal framework governing urban renewal in Oregon, and to set forth the
+
+provisions of § 59E.
+
+
+      b. The legislative framework for urban renewal in Oregon.
+
+      The legislative framework for urban renewal in Oregon has three parts:
+
+(1) the Oregon Constitution, (2) ORS Chapter 457, and (3) local legislation.
+
+      Article IX, §1(c) of the Oregon Constitution authorizes the Oregon
+
+Legislature to pass legislation enabling cities and counties to elect (or not) to
+
+use tax increment financing (TIF) as part of their urban renewal plans:
+
+      “The Legislative Assembly may provide that the ad valorem
+      taxes levied by any taxing unit, in which is located all or part of
+                                                                                 9
+
+      an area included in a redevelopment or urban renewal project,
+      may be divided so that the taxes levied against any increase in
+      the assessed value, as defined by law, of property in such area
+      obtaining after the effective date of the ordinance or resolution
+      approving the redevelopment or urban renewal plan for such
+      area, shall be used to pay any indebtedness incurred for the
+      redevelopment or urban renewal project. The legislature may
+      enact such laws as may be necessary to carry out the purposes
+      of this section.”
+
+Or. Const. Art. IX, §1(c) (emphasis added). As shown by the bolded text above,
+
+the grant of authority is permissive, not compulsory. That is, under the first use
+
+of “may” in §1(c), the Oregon Legislature could choose not to pass enabling
+
+TIF legislation. Further, if the Oregon Legislature does pass enabling TIF
+
+legislation then, under the second use of “may” in §1(c), local governments
+
+could choose whether or not to use TIF. In simplified form, then, §1(c)
+
+essentially states that “the Oregon Legislature may pass legislation enabling
+
+local governments to elect, in their discretion, whether to use TIF to pay
+
+indebtedness incurred for their urban renewal projects.”
+
+      Pursuant to Article IX, §1(c) of the Oregon Constitution, the Oregon
+
+Legislature adopted ORS 457.420(1), which authorizes local governments to
+
+use TIF if they so elect. ORS 457.420(1) reads as follows:
+
+      “Any urban renewal plan may contain a provision that the ad
+      valorem taxes, if any, levied by a taxing district in which all or
+      a portion of an urban renewal area is located, shall be divided as
+      provided in section 1c, Article IX of the Oregon Constitution,
+      and ORS 457.420 to 457.460. Ad valorem taxes shall not be
+                                                                                 10
+
+      divided if there is no provision in the urban renewal plan
+      for the division.”
+
+ORS 457.420(1) (emphasis added). As shown by the bolded text, and consistent
+
+with Article IX, §1(c) of the Oregon Constitution, ORS 457.420(1) is elective in
+
+nature because it does not purport to require local governments to use TIF as
+
+part of their urban renewal programs (i.e. to divide ad valorem taxes pursuant to
+
+Article IX, §1(c) of the Oregon Constitution). Instead, the statutory scheme
+
+explicitly acknowledges that municipalities ultimately get to decide which
+
+powers to delegate to their urban renewal agencies. ORS 457.085(6) (“No urban
+
+renewal plan shall be carried out until the plan has been approved by the
+
+governing body of each municipality pursuant to ORS 457.095 and 457.105.”);
+
+see also ORS 457.085(5) (recognizing that municipalities have the right to
+
+accept, reject, or modify a proposed urban renewal plan before adopting it);
+
+ORS 457.085(2)(h). Accordingly, ORS 457 cannot operate on its own. Rather,
+
+the statutory scheme requires additional municipal legislation to activate an
+
+urban renewal agency and to elect, via an urban renewal plan, which powers the
+
+agency will exercise.
+
+      c. Section 59E of the Oregon City Charter.
+
+      Section 59E of the Oregon City Charter, adopted by the voters via ballot
+
+initiative in November 2016, has three distinct provisions, as follows:
+
+subsection (a) prohibits the use of tax increment financing (TIF) to finance
+                                                                                  11
+
+urban renewal projects; subsection (b) prohibits purchases related to urban
+
+renewal; and subsection (c) directs that existing TIF revenue be used to retire
+
+existing urban renewal agency debt. The full text of § 59E reads as follows:
+
+      After June 30, 2016, the City of Oregon City, the Urban
+      Renewal Agency of the City of Oregon City, or any agency
+      created in whole or in part by the city, whether acting alone or
+      in concert with other persons, entities or agencies:
+
+        (a) Shall not finance, or authorize the financing of, any urban
+            renewal plan or project, in whole or in part, with tax
+            increment financing revenues.
+
+        (b) Shall not borrow or spend, or authorize the borrowing or
+            spending of, money to buy land or property for the purpose
+            of urban renewal, or the development of property not
+            owned by the city.
+
+        (c) Shall use any and all existing tax increment revenues
+            solely for the purpose or retiring existing Urban Renewal
+            Agency debt.4
+
+      d. It is not “impossible” to comply with § 59E and ORS Chapter 457 at
+         the same time.
+
+      The trial court found that each subsection of § 59E is in conflict with
+
+ORS 457 and that the entirety of § 59E must therefore yield to ORS Chapter
+
+457. ER-170 - 73. That finding was in error. None of the subsections of § 59(E)
+
+
+
+4
+  Before Measure 3-514 (which became § 59E) was approved by Oregon City
+voters in November 2016, § 59 of the Oregon City Charter (sections A - D)
+dealt exclusively with restrictions on urban renewal agency bonded
+indebtedness. ER-90.
+                                                                                  12
+
+and ORS Chapter 457 conflict; rather, all of § 59E and ORS Chapter 457 can
+
+operate concurrently.
+
+      i.     Under ORS 457.420(1), local use of tax increment financing (TIF)
+             is completely optional, so § 59E(a) does not conflict with the
+             statute.
+
+      Despite the trial court’s ruling to the contrary, because cities are not
+
+required to use tax increment financing (TIF), § 59E’s prohibition on the use of
+
+TIF does not conflict with ORS Chapter 457.
+
+      As outlined above, § 59E has three distinct subsections. The first
+
+subsection is § 59E(a), which calls for the elimination of tax increment
+
+financing from Oregon City’s urban renewal program:
+
+      After June 30, 2016, the City of Oregon City, the Urban
+      Renewal Agency of the City of Oregon City, or any agency
+      created in whole or in part by the city, whether acting alone or
+      in concert with other persons, entities or agencies:
+
+      (a) Shall not finance, or authorize the financing of, any urban
+          renewal plan or project, in whole or in part, with tax
+          increment financing revenues.
+
+The trial court found that subsection (a) conflicts with the urban renewal plan
+
+itself and with ORS 457.420:
+
+      “I do, however, find that Section 59E cannot operate
+      concurrently with ORS chapter 457.420 and accordingly
+      section 59E is preempted by state law. Subsection 59E(a)
+      directs the City and the [URC] to ‘not finance, or authorize the
+      financing of, any urban renewal project, in whole or in part,
+      with tax increment financing revenues.’ However, that
+      provision is directly contrary to section 1101 B of the Plan,
+                                                                                   13
+
+      which provides for the Plan to be financed by tax increment
+      financing, and ORS 457.420, which authorizes tax increment
+      financing in a plan.”
+
+ER-172. The trial court’s conclusion is erroneous for several reasons.
+
+      First, it is irrelevant whether the Oregon City Charter (specifically, §
+
+59E) is “directly contrary” to the existing urban renewal plan because the
+
+Charter is superior to the urban renewal plan. Pursuant to ORS 457.095, to
+
+become effective any urban renewal plan must be adopted by a municipality’s
+
+governing body via ordinance. That is what occurred in Oregon City. Therefore,
+
+Oregon City’s urban renewal plan only exists because of the ordinance power
+
+of the Oregon City Commission, and that ordinance power derives from the
+
+Charter. Similarly, under ORS 457.035(1), an urban renewal agency is a
+
+municipal entity. Id. (“In each municipality [] there hereby is created a public
+
+body corporate and politic to be known as the ‘urban renewal agency’ of the
+
+municipality.”). Accordingly, as a municipal entity, the urban renewal agency
+
+and the urban renewal plan are subject to the municipal Charter, in addition to
+
+ORS Chapter 457.
+
+      Secondly, and more importantly, although the trial court correctly stated
+
+that ORS 457.420 “authorizes” the use of TIF, the trial court failed to recognize
+
+that the use of TIF is expressly nonmandatory:
+
+      Any urban renewal plan may contain a provision that the ad
+      volorem taxes, if any, levied by a taxing district in which all or
+                                                                                    14
+
+      a portion of an urban area is located, shall be divided as
+      provided in section 1c, Article IX of the Oregon Constitution,
+      and ORS 457.420 to 457.460. Ad valorem taxes shall not be
+      divided if there is no provision in the urban renewal plan
+      for the division.
+
+ORS 457.420(1) (emphasis added). Under that statute, TIF is optional. That is,
+
+it is entirely up to a city whether or not TIF will be included in an urban
+
+renewal plan. 5 Therefore, there is no conflict between ORS 457.420, which
+
+authorizes the use of TIF if it is elected by a city, and § 59E(a), which sets an
+
+Oregon City policy not to elect to use TIF. For the same reason, it is not
+
+“impossible” to comply with both laws at the same time.
+
+      A simple amendment to Oregon City’s urban renewal plan, which is fully
+
+within the Oregon City Commission’s power to effectuate (see ORS 457.220(2)
+
+and ORS 457.095, stating that urban renewal plans may be amended by
+
+ordinance of the municipal governing body), would bring the plan into
+
+compliance with § 59E(a)’s directive to eliminate the use of TIF in Oregon
+
+City. In its Corrected Opinion, the trial court agreed with Mr. Williams’ that §
+
+59E, even if it does nothing else, directs the City to act consistently with its
+
+
+5
+ It is worth nothing that, if an urban renewal agency significantly exceeds the
+authority it is given under an approved urban renewal plan, the members of the
+urban renewal agency will be held personally liable to the taxpayers for any
+funds spent outside of that authority. See Umrein v. Nelson, 70 Or App 104,
+107-108 (1984) (so holding). Therefore, if an urban renewal plan does not
+contain a provision for the use of TIF, then the members of the urban renewal
+agency will be personally liable for their use of any unauthorized TIF funds.
+                                                                                      15
+
+provisions: “I construe section 59E consistent with Plaintiffs’ counsel’s position
+
+that section 59E at a minimum directs the City to take actions to implement
+
+section 59E[.]” ER-173. However, the trial court then erroneously concluded
+
+that “Based on the discussion above, whatever action the City took would
+
+necessarily be inconsistent with ORS chapter 457 and thus preempted.” Id. That
+
+conclusion was erroneous because Oregon City’s urban renewal plan can be
+
+brought into compliance with § 59E(a) simply by amending the plan pursuant to
+
+ordinance, as set forth under ORS Chapter 457. There simply is no conflict
+
+between the Charter and the statute; municipalities clearly have the authority to
+
+exclude TIF from their urban renewal plans, either in the first instance or by
+
+amendment.
+
+      In light of the above discussion, it is clear that § 59E(a) does not conflict
+
+with ORS Chapter 457. Instead, the two can operate concurrently, and the City
+
+can comply with both laws. The logic of the argument can be summarized as
+
+follows: whereas § 59E(a), at a minimum, directs the City to act in accordance
+
+with its provisions; whereas the City has unilateral authority to amend the urban
+
+renewal plan; and whereas ORS 457.420(1) states that “[a]d valorem taxes shall
+
+not be divided if there is no provision in the urban renewal plan for the
+
+division” (i.e. use of TIF is optional), then it can be concluded that the City can
+
+comply with § 59E(a) by following the statutory procedures set forth in ORS
+                                                                                16
+
+Chapter 457 to amend the urban renewal plan to exclude the future use of TIF
+
+under ORS 457.420(1). By doing so, the City would be acting consistently with
+
+the terms of both § 59E(a) and the provisions of ORS Chapter 457. In other
+
+words, the City could comply with both laws at the same time. Therefore, the
+
+laws do not conflict, and § 59E(a) is not preempted.
+
+      Because the inclusion of TIF in an urban renewal plan is entirely optional
+
+under ORS 457.420(1), § 59E(a)’s prohibition on the use of TIF as part of
+
+Oregon City’s urban renewal program does not conflict with the statute. The
+
+Oregon City Commission simply needs to exercise its authority to amend the
+
+urban renewal plan to eliminate the use of TIF. Complying with both the local
+
+law and the state law is therefore not “impossible.” The trial court erred in
+
+finding otherwise.
+
+      ii.    The use of urban renewal agencies’ non-TIF powers under ORS
+             Chapter 457 is not compulsory, so § 59E(b) and (c) do not conflict
+             with ORS Chapter 457.
+
+      As a general matter, ORS Chapter 457 and § 59E do not conflict because
+
+Chapter 457, by its express terms, is entirely deferential to cities’ local
+
+decisions regarding urban renewal. For example, pursuant to ORS 457.095, a
+
+city has the discretion to approve or reject a proposed urban renewal plan;
+
+adopting an urban renewal plan is not compulsory. ORS 457.095 (a
+
+municipality “may,” but need not, approve an urban renewal plan). Further,
+                                                                                    17
+
+urban renewal plans that are adopted must be consistent with local law. See,
+
+e.g., ORS 457.095(3) (requiring that urban renewal plans “conform to the
+
+comprehensive plan and economic development plan” of the municipality as a
+
+whole); ORS 457.095(7) (requiring cities to agree that proposed urban renewal
+
+plans are “feasible” before the plans can become effective). Accordingly, if a
+
+municipality is not inclined to adopt an urban renewal plan for any reason, the
+
+statute does not compel it to do so.6 Also, if a city finds that an urban renewal
+
+plan is not consistent with local law governing economic development, or that a
+
+plan is not “feasible,” the city may not adopt the plan in the first place. Id.
+
+      Yet another example is ORS 457.085(5), which acknowledges cities’
+
+rights to unilaterally amend, reject, or modify recommendations regarding
+
+proposed urban renewal plans: “Any written recommendations of the governing
+
+body of each taxing district shall be accepted, rejected or modified by the
+
+governing body of the municipality in adopting the plan.” (Emphasis added).
+
+Nothing in that statute gives any other entity (including the urban renewal
+
+agency itself) the authority to accept, reject, or modify proposed plan
+
+
+
+6
+  In fact, if a statute did purport to compel the activation of a municipal urban
+renewal agency or the adoption of an urban renewal plan, that statute would
+unconstitutionally infringe on cities’ home-rule authority. See La
+Grande/Astoria, 281 Or 137, 145-46 (1978) (citing Heinig v. City of Milwaukie,
+231 Or 473, 479) (“a state law requiring a city to establish a civil service
+system, administered by a prescribed city commission” was unconstitutional
+under Article XI, §2 of the Oregon Constitution.).
+                                                                                     18
+
+provisions. The control lies solely with the city itself. Accordingly, as a whole,
+
+ORS Chapter 457 is deferential to cities’ local needs and laws.
+
+      Even the specific statute governing the available urban renewal agency
+
+powers, ORS 457.170, makes it clear that while the statutory scheme under
+
+ORS 457 authorizes cities to give their urban renewal agencies certain powers,
+
+cities are not compelled to do so. Instead, which statutory powers an urban
+
+renewal agency will actually exercise is governed by the terms of the
+
+municipality’s urban renewal plan. If an urban renewal plan does not call for
+
+the use of an enumerated power, then that power does not apply. For example:
+
+      • ORS 457.170(2) gives urban renewal agencies the power “To
+        acquire real property, by condemnation if necessary, when needed
+        to carry out the plan.” (Emphasis added).
+
+      • ORS 457.170(5) provides the power “To install, construct or
+        reconstruct streets, utilities and site improvements in accordance
+        with the urban renewal plan.” (Emphasis added).
+
+      • ORS 457.170(6) addresses the power “To carry out plans for a
+        program of the voluntary repair and rehabilitation of buildings or
+        other improvements in an urban renewal area in accordance with
+        the urban renewal plan[.]” (Emphasis added).
+
+      • ORS 457.170(7) provides the power “To assist in relocating
+        persons living in, and property situated in, the urban renewal area
+        in accordance with the approved urban renewal plan.” (Emphasis
+        added).
+
+      • ORS 457.170(8) allows for the power “To dispose of, including by
+        sale or lease, any property or part thereof acquired in the urban
+        renewal area in accordance with the approved urban renewal
+        plan.” (Emphasis added).
+                                                                                 19
+
+
+       • ORS 457.170(9) similarly describes powers that are available “in
+         accordance with … carrying out urban renewal plans.”
+         (Emphasis added).
+
+       • And finally, ORS 457.170(10) generally allows urban renewal
+         agencies the power “To accomplish a combination of the things
+         listed in this section to carry out an urban renewal plan.”
+         (Emphasis added).
+
+In short, the urban renewal plan controls. Therefore, if an urban renewal plan
+
+specifically provides that a power will not be exercised, then that power cannot
+
+be exercised “in accordance with the approved urban renewal plan” under ORS
+
+457.170. This eliminates any potential conflict between § 59E(b) and (c) and
+
+ORS Chapter 457.
+
+       The urban renewal powers prohibited by § 59E(b) include the borrowing
+
+or spending of money for the purpose of buying land or property for urban
+
+renewal. The trial court found that this prohibition conflicted with ORS Chapter
+
+457:
+
+       “Subsection 59E(b) prohibits the City and the [URC] from
+       borrowing or spending money for the purpose of buying land or
+       property for the purpose of urban renewal. Again, that provision
+       is directly contrary to section 700 G of the Plan, which directs
+       the purchase or property; 1101 A, which authorizes borrowing
+       money to accomplish the Plan; ORS 457.170, which authorizes
+       URAs to acquire property; and ORS 457.190, which authorizes
+       URAs to borrow money.”
+
+ER-172. However, the trial court’s conclusion was in error.
+                                                                                   20
+
+      First, as described above (in the discussion regarding § 59E(a)), any
+
+conflicts between the urban renewal plan and the Charter must be resolved in
+
+favor of the Charter because the Charter is the source of the City Commission’s
+
+authority to pass ordinances, including ordinances approving and amending
+
+urban renewal plans. Also, in any event, the City Commission can always
+
+amend the urban renewal plan to bring it into compliance with § 59E(b). See
+
+ORS 457.220(2) and ORS 457.095 (providing that urban renewal plans may be
+
+amended by ordinance of the municipal governing body). Second, while ORS
+
+457.170(3) provides for the power to acquire property, that power may only be
+
+exercised “when needed to carry out the [urban renewal] plan.” Id. If that plan
+
+specifically provides that the URC may not acquire property (as required by §
+
+59E(b)), then there is no conflict between the Charter and the statute. See also
+
+ORS 457.180(7) (providing that an urban renewal agency may engage in
+
+community development-related “land acquisition” activities only if
+
+“specifically delegated to it by the governing body of the municipality.”). And,
+
+finally, while ORS 457.190(1) authorizes urban renewal agencies to borrow
+
+money, that may only be done “for the purposes of undertaking and carrying
+
+out urban renewal projects.” Id. As extensively discussed above, urban renewal
+
+projects may only be undertaken if they are consistent with the urban renewal
+
+plan. So, once again, if a power or project is inconsistent with the express terms
+                                                                                     21
+
+of the urban renewal plan, then an urban renewal agency may not exercise or
+
+undertake that power or project. Because the City Commission has the sole
+
+authority to amend Oregon City’s urban renewal plan, it can easily amend the
+
+urban renewal plan in a way that complies with ORS Chapter 457 and § 59E(b),
+
+without conflict between the two laws.
+
+      The same is true of § 59E(c), which directs the City to use all existing
+
+TIF revenues solely for the purpose of paying off urban renewal debt. Again,
+
+the trial court erroneously found that § 59E(c) conflicts with the statutory
+
+scheme:
+
+      “Subsection 59E(c) directs the City and the [URC] to use all
+      existing tax increment revenues solely for the purpose of paying
+      off urban renewal debt. This mandate is contrary to section
+      1101 A of the Plan, which directs the use of funds received by
+      the [URC] to pay or repay costs, expenses, advances and
+      indebtedness incurred in carrying out the urban renewal
+      projects, and ORS 457.190, which authorizes URAs to expend
+      funds to carry out urban renewal projects.”
+
+ER-172. As explained in several places above, the relevant question is not
+
+whether the urban renewal plan and the Charter conflict; in any event, the City
+
+Commission can follow the statutory procedure to amend the urban renewal
+
+plan. Instead, the question is whether the statute and the Charter conflict. Here,
+
+the trial court cited ORS 457.190 as conflicting with § 59E(c). But that statute
+
+only generally authorizes the borrowing of money for use in carrying out urban
+
+renewal projects. It does not deal specifically with TIF revenues, which has its
+                                                                                   22
+
+own special set of statutes, namely ORS 457.420 to 457.460. And as discussed
+
+above regarding §59E(a), the use of TIF is expressly called out by ORS
+
+457.420(1) as completely discretionary. Id. (“Ad valorem taxes shall not be
+
+divided if there is no provision in the urban renewal plan for the division.”).
+
+Because the statute cited by the trial court has nothing to say about the use of
+
+TIF revenues, it cannot conflict with § 59E(c), which deals exclusively with the
+
+use of TIF revenues. Therefore, there is no conflict between ORS Chapter 457
+
+and § 59E(c), and it is not “impossible” to comply with both laws
+
+simultaneously.
+
+      To summarize: there are no conflicts between state law and any of the
+
+subsections of § 59E. With regard to § 59E(a), ORS 457.420(1) makes it clear
+
+that urban renewal plans “may” provide for the use of TIF to generate revenue,
+
+but that urban renewal agencies do not have TIF powers unless there is
+
+affirmative enabling language in the urban renewal plan. Id. Therefore, the City
+
+can comply with § 59E(a) (restricting the use of TIF) by amending the urban
+
+renewal plan to remove the TIF-enabling provision(s). Because that amendment
+
+can be easily accomplished by following the procedures of ORS Chapter 457,
+
+there is no conflict between § 59E(a) and ORS Chapter 457. The same is true of
+
+compliance with § 59E(b) and (c).
+                                                                                    23
+
+      Because it is fairly simple to comply with both § 59E and ORS Chapter
+
+457 (and it is certainly not “impossible” to do so), there is no conflict between
+
+the laws. The Court’s preemption analysis should end here, and the Court
+
+should reverse the trial court’s contrary decision.
+
+B.    SECOND ASSIGNMENT OF ERROR.
+
+      1.     Assignment of Error.
+
+      The trial court erred in granting the URC’s motion for summary
+
+judgment based on the erroneous finding that ORS Chapter 457 preempts § 59E
+
+of the Oregon City Charter.
+
+      2.     Preservation of Error.
+
+      There is no dispute regarding preservation of error on this issue. Mr.
+
+Williams preserved this issue in many places, including in his brief on summary
+
+judgment before the trial court:
+
+      “[I]f the Court finds that §59(E) does conflict with ORS
+      Chapter 457, then §59(E) controls[.]”
+
+ER-108.
+
+      3.     Standard of Review.
+
+      In an appeal arising from cross-motions for summary judgment, the
+
+granting of one motion and the denial of the other are both reviewable. Eden
+
+Gate, Inc. v. D&L Excavating & Trucking, Inc., 178 Or App 610, 622 (2002).
+
+As the facts in this case are undisputed, this Court reviews for errors of law.
+                                                                                    24
+
+Mitchem v. Rice, 142 Or App 214, 219, adhered to on recon 143 Or App 546
+
+(1996).
+
+      4.     Argument.
+
+      As explained above in the First Assignment of Error, § 59E does not
+
+conflict with ORS Chapter 457, and can thus operate concurrently with it.
+
+However, if the Court agrees with the trial court that § 59E does conflict with
+
+ORS Chapter 457, then §59E controls, as explained below.
+
+      The trial court erred in finding that ORS Chapter 457 controls over § 59E
+
+in the event of a conflict. ER-170 - 73. First, the trial court applied the incorrect
+
+preemption standard under La Grande/Astoria. Id. Second, even if the trial
+
+court applied the correct preemption standard, its conclusion is erroneous. Id.
+
+      The framework for analyzing preemption in civil cases (assuming there is
+
+an actual conflict between a local law and a state law) is set forth below,
+
+followed by an analysis of the facts of this case.
+
+      a.     The rules governing civil preemption.
+
+      Pursuant to La Grande/Astoria, the following principles apply to resolve
+
+a civil law conflict between a state law and a local law:
+
+      “When a statute is addressed to a concern of the state with the
+      structure and procedures of local agencies, the statute impinges
+      on the powers reserved by [Article IV, §1(5), and Article XI,
+      §2, of the Oregon Constitution] to the citizens of local
+      communities. Such a state concern must be justified by a need
+                                                                                     25
+
+      to safeguard the interests of persons or entities affected by the
+      procedures of local government.
+
+      “Conversely, a general law addressed primarily to substantive
+      social, economic, or other regulatory objectives of the state
+      prevails over contrary policies preferred by some local
+      governments if it is clearly intended to do so, unless the law is
+      shown to be irreconcilable with the local community’s freedom
+      to choose its own political form. In that case, such a state law
+      must yield in those particulars necessary to preserve that
+      freedom of local organization.”
+
+281 Or at 156 (emphasis added). Accordingly, the framework establishes two
+
+separate standards: one standard applies to laws affecting “the structure and
+
+procedures of local agencies,” and a separate standard applies to “general laws
+
+addressed primarily to substantive social, economic, or other regulatory
+
+objectives of the state.” Id. (emphasis added). As explained below, the trial
+
+court erred in finding that the latter “substantive” standard applies. And even if
+
+the lower “substantive” standard does apply here, the trial court misapplied that
+
+standard.
+
+      b.     Section 59E deals with “the structure and procedures of a local
+             agency” and the provisions of ORS Chapter 457 are not “justified
+             by a need to safeguard the interests of persons or entities affected
+             by the procedures of local government.”
+
+      As explained above, under La Grande/Astoria, if a statute concerns “the
+
+structure and procedures of local agencies,” then to supersede a conflicting
+
+local law the statute must be “justified by a need to safeguard the interests of
+
+persons or entities affected by the procedures of local government.” 281 Or at
+                                                                                   26
+
+156 (emphasis added). A statute concerns “the structure and procedures of local
+
+agencies” if it concerns “citizens’ interests in responsible government, in
+
+elections, in official accountability, in the procedures or policy planning and
+
+decision, taxing and borrowing, and the like.” Id. at 147 (emphasis added).
+
+While the urban renewal statutes concern “the structure and procedures of local
+
+agencies” in a variety of ways, perhaps the most obvious is in the “taxing and
+
+borrowing” context.
+
+      If the subject matter of “taxing and borrowing” qualifies a statute under
+
+La Grande/Astoria’s heightened scrutiny standard, then it is hard to imagine a
+
+statutory scheme that is more qualified than is ORS Chapter 457. That is due to
+
+Tax Increment Financing (TIF), which is both heavy on “taxing” and heavy on
+
+“borrowing.” As discussed elsewhere in this brief, one of the main features of
+
+ORS Chapter 457 is TIF. See ORS 457.420 - 460 (TIF provisions). However,
+
+the trial court did not address this reality in its Opinion Letter. ER-170 - 73.
+
+Instead, the trial court found that the heightened standard under La
+
+Grande/Astoria does not apply because the drafters and voters that enacted
+
+Article IX, § 1(c) of the Oregon Constitution “did not view legislative
+
+enactment of an urban renewal scheme and tax increment financing as
+
+inconsistent with home rule, otherwise they would have dealt with it
+
+specifically.” ER-171. But that just begs the question; nothing in Article IX, §
+                                                                                   27
+
+1(c) says anything about potential home-rule conflicts because that provision
+
+merely authorizes the elective use of TIF. The problem is not that the Oregon
+
+Constitution or the statutory scheme under ORS Chapter 457 requires the local
+
+use of urban renewal or TIF specifically; they do not require those things.
+
+Instead, the problem is in the way in which the trial court has interpreted the
+
+Oregon Constitution and the statutory scheme to require those things. ER-171.
+
+The trial court’s logic is tautological: (1) heightened home-rule scrutiny does
+
+not apply because the drafters and voters who enacted Article IX, § 1(c) did not
+
+address home-rule conflicts, and (2) there are no home-rule conflicts because
+
+the drafters and voters who enacted Article IX, § 1(c) did not address them. Id.
+
+That logic is circular and lacks any foundational premise.
+
+      In declining to apply heightened home-rule scrutiny under La
+
+Grande/Astoria, the trial court also relied on the fact that urban renewal
+
+agencies “do not exercise any power unless and until the governing body elects
+
+to authorize the URA to exercise its statutory power and the governing city
+
+body adopts the proposed plan.” ER-171. The trial court concluded:
+
+      “Under these circumstances, the home rule concerns relating to
+      legislative interference with self-governance are not implicated.
+      Accordingly I conclude the heightened standard set forth in La
+      Grande/Astoria relating to home rule does not apply.”
+
+Id. What the trial court failed to recognize is that the impact of its decision does
+
+implicate the home-rule concerns relating to legislative interference with self
+                                                                                    28
+
+governance. That is because the effect of the trial court’s decision was to
+
+prevent § 59E from having any force or effect, even though § 59E is
+
+specifically addressed to “taxing and borrowing” matters that qualify under the
+
+“structure and procedures of local agencies” La Grande/Astoria standard. The
+
+trial court simply did not undertake any of that analysis.
+
+       Additionally, because ORS 457.035 purports to “create” urban renewal
+
+agencies within every city and county in Oregon, that statute concerns “the
+
+structure and procedures of local agencies” and is therefore subject to the
+
+“need” standard. A state statute that undertakes to create an agency, board, or
+
+commission within a municipality is “an attempt to amend, by indirection the
+
+charter of the [city.]” La Grande/Astoria, 281 Or at 152, citing Branch v. Albee,
+
+71 Or 188, 201 (1914) (invalidating a statute that impinged on local home-rule
+
+authority by creating a “board of police pension and relief” within every city).
+
+Such a statute “displace[s] the authority of the politically accountable local
+
+officials” and infringes on cities’ home-rule rights under Article XI, §2, of the
+
+Oregon Constitution. Id.; see also Heinig v. City of Milwaukie, 231 Or 473
+
+(1962) (finding that a statute creating a municipal civil service commission
+
+within every city in Oregon impinged on the City of Milwaukie’s home-rule
+
+rights under Article XI, §2, of the Oregon Constitution). Under La
+
+Grande/Astoria, such statutes concern “the structure and procedures of local
+                                                                                 29
+
+agencies,” and thus must be justified under the “need” standard for preemption.
+
+See 281 Or at 151-157.
+
+      Like the statutes in Branch and Heinig, ORS 457.035(1) creates a local
+
+agency within every city in Oregon:
+
+             “In each municipality, as defined in ORS 457.010,
+             there hereby is created a public body corporate and
+             politic to be known as the “urban renewal agency” of
+             the municipality.”
+
+(Emphasis added). Accordingly, under Branch, Heinig, and La Grande/Astoria,
+
+ORS 457.035 is an “attempt to amend, by indirection the charter” of Oregon
+
+City. See McGee v. Civil Service Bd. Of City of Portland, 211 Or App 149, 155-
+
+161 (2007) (“Heinig correctly concluded that a state law requiring a city to
+
+create a civil service commission violated Article XI, section 2.”). That attempt
+
+infringes on Oregon City’s home-rule rights under Article IV, §1(5), and Article
+
+XI, §2, of the Oregon Constitution, and therefore ORS 457.035(1) must satisfy
+
+the “need” standard under La Grande/Astoria in order to preempt the Oregon
+
+City Charter. As explained below, the URC cannot demonstrate such a need in
+
+this case.
+
+      Any argument that there is a state “need” to create urban renewal
+
+agencies within every city in Oregon is undermined by the fact that the urban
+
+renewal statutes themselves do not require cities to use their urban renewal
+
+agencies unless the city itself declares a “need” to give its urban renewal agency
+                                                                                     30
+
+powers. ORS 457.035(1) (providing that an urban renewal agency has no
+
+authority “until or unless” the municipality declares “that there is a need for an
+
+urban renewal agency to function in the municipality.”) (emphasis added); see
+
+also id. (providing that an urban renewal agency has no authority “until or
+
+unless” the municipality declares “that blighted areas exist in the municipality”
+
+and elects to exercise statutory urban renewal powers). 7 In other words, ORS
+
+Chapter 457 itself acknowledges that local interests prevail over state interests
+
+when it comes to whether and how to use a city’s urban renewal agency.
+
+Indeed, ORS Chapter 457 allows cities not to exercise any urban renewal
+
+powers at all.
+
+      In addition to ORS 457.035, other portions of ORS Chapter 457 also
+
+make clear that local interests dominate the statewide urban renewal scheme.
+
+For example: (1) under ORS 457.055, only the local governing body can
+
+transfer urban renewal powers; (2) under ORS 457.085(5), only the local
+
+governing body has the authority to accept, reject, and modify an urban renewal
+
+plan; (3) under ORS 457.095 and 457.220, the local governing body “may”
+
+
+7
+ Under ORS 457.035(1), a city’s declared “need” to activate its urban renewal
+agency must be made via ordinance. Because the authority for a city’s
+governing body to pass ordinances derives from the city’s charter, the authority
+for a city’s governing body to pass the ordinance contemplated by ORS
+457.035(1) depends completely on the city’s charter. By thus yoking ORS
+457.035(1) to the authority granted by a city’s charter, the statute is
+subordinating itself to local interests.
+                                                                                    31
+
+approve or amend an urban renewal plan in its discretion, which approval must
+
+be by ordinance (the authority to pass which, of course, derives from the city
+
+charter); (4) under ORS 457.420 to 457.455, it is local property taxes within the
+
+urban renewal plan area that are divided to provide financing for an urban
+
+renewal plan; (5) under ORS 457.075, it is the local governing body of the
+
+municipality that may terminate the urban renewal agency, pursuant to the
+
+ordinance power derived from the city charter; and (6) critically, and also under
+
+ORS 457.075, once the local governing body terminates its urban renewal
+
+agency, the municipality “shall be substituted for the [urban renewal agency]”
+
+for purposes of any litigation, contracts, and any other obligations of the urban
+
+renewal agency.
+
+      Further, even where ORS Chapter 457 invokes a state interest or
+
+authority, those interests or authorities subordinate themselves to local interests.
+
+For example, ORS 457.420(1) invokes Article IX, §1(c), of the Oregon
+
+Constitution, which authorizes the division of ad valorem taxes, but the terms of
+
+§1(c) itself are expressly permissive and deferential to local governments. Or.
+
+Const. Art. IX, §1(c) (allowing the state legislature to authorize local
+
+governments to elect to use TIF in “all or part of an area included in a
+
+redevelopment or urban renewal project,” in a plan area created by local
+
+“ordinance or resolution approving the redevelopment or urban renewal plan for
+                                                                                  32
+
+such area.”). Similarly, ORS 457.470(11) authorizes the Oregon Department of
+
+Revenue to adopt rules regarding the division of taxes, but even these rules,
+
+codified at OAR chapter 150, division 457, only address the exclusively local
+
+division of local property taxes. Finally, ORS Chapter 457 itself creates no state
+
+urban renewal agency; nor does it empower any existing state agency to oversee
+
+local urban renewal agencies regarding such matters as maximizing the public
+
+interest and efficiency or minimizing mismanagement and corruption. Those
+
+matters are therefore strictly matters and interests of local concern.
+
+
+      In addition to ORS Chapter 457 itself, the actual implementation of
+
+Oregon City’s urban renewal plan makes it clear that local interests dominate
+
+the urban renewal scheme. For example, Oregon City’s urban renewal agency,
+
+the URC, is effectively a component of Oregon City government. Firstly, the
+
+URC is actually managed by the City Manager of Oregon City. ER-104
+
+(adopted URC bylaws, which declare that “[t]he City Manager of Oregon City
+
+will be the executive director for the Urban Renewal Agency.”). The City
+
+Manager of Oregon City is a position created directly by §21 of the Oregon
+
+City Charter. §21(a) (“The city manager shall be the administrative head of the
+
+government of the city.”). Further, the Charter requires that the City Manager
+
+“shall devote his entire time to the dis-charge of his official duties.” Id.
+
+Accordingly, reading §21(a) and the URC’s bylaws together, acting as the
+                                                                                   33
+
+URC’s executive director is considered to be one of the City Manager’s
+
+“official duties.” That arrangement belies any claim that the URC is
+
+independent of the municipality or otherwise not subject to the Oregon City
+
+Charter.
+
+
+      Also, in Oregon City the URC’s budget is not distinct from the City’s
+
+budget. A recent “Comprehensive Annual Financial Report” of the City of
+
+Oregon City describes the urban renewal budget as a “blended component unit”
+
+of the City budget. ER-128. That document describes “blended component
+
+units,” including the URC, as “legally part of the City” and “in substance, part
+
+of the primary government’s operations.” Id. It also describes the City of
+
+Oregon City as “financially accountable” for the City’s blended unit
+
+components, including the URC. 8 Id.
+
+
+      As explained above, ORS Chapter 457 does not preempt local law
+
+because ORS Chapter 457 is not “justified by a need to safeguard the interests
+
+of persons or entities affected by the procedures of local government.” Rather,
+
+because the statutory scheme itself centers around local interests and is
+
+
+8
+  Many other, and perhaps all, Oregon cities also self-describe their urban
+renewal agencies as “component units” of their respective city governments.
+See ER-130 - 37 (cover pages of financial reports from Gladstone, Woodburn,
+La Grande, Eugene, Coquille, Monmouth, Newport, and Molalla, describing
+those cities’ urban renewal agencies as “component units” of their respective
+cities.).
+                                                                                  34
+
+explicitly deferential to local judgment of the “need” for urban renewal powers,
+
+any conflict between ORS Chapter and the Oregon City Charter must be
+
+resolved in favor of the Charter.
+
+
+      c. ORS Chapter 457 is not “clearly intended” to preempt the field
+         governing urban renewal.
+
+      As explained above, under the La Grande/Astoria framework there are
+
+two separate standards governing preemption: one standard applies to laws
+
+affecting “the structure and procedures of local agencies,” and a separate
+
+standard applies to “general laws addressed primarily to substantive social,
+
+economic, or other regulatory objectives of the state.” 281 Or at 156. The
+
+previous section discussed that ORS Chapter 457 is subject to the former
+
+standard, and why it fails under that standard. However, in the event the Court
+
+agrees with the trial court and finds that ORS Chapter 457 is subject to the latter
+
+standard, this section explains why ORS Chapter 457 also fails under that
+
+standard.
+
+
+      Under La Grande/Astoria, “a general law addressed primarily to
+
+substantive social, economic, or other regulatory objectives of the state prevails
+
+over contrary policies preferred by some local governments if it is clearly
+
+intended to do so, unless the law is shown to be irreconcilable with the local
+
+community’s freedom to choose its own political form. In that case, such a state
+                                                                                  35
+
+law must yield in those particulars necessary to preserve that freedom of local
+
+organization.” 281 Or at 156 (emphasis added). The Oregon Supreme Court’s
+
+most recent statement of the La Grande/Astoria analytical framework for
+
+preemption is contained in Nw. Natural Gas Co. v. City of Gresham, 359 Or
+
+309 (2016):
+
+
+              “’It is reasonable to interpret local enactments, if
+              possible, to be intended to function consistently with
+              state laws, and equally reasonable to assume that the
+              legislature does not mean to displace local civil or
+              administrative regulation of local conditions by
+              statewide law unless that intention is apparent.’
+
+              “La Grande/Astoria, 281 Or. at 148–49, 576 P.2d
+              1204. As for the latter determination, a statute will
+              displace a local ordinance only “where the text,
+              context, and legislative history of the statute
+              ‘unambiguously expresses an intention to preclude
+              local governments from regulating’ in the same area
+              as that governed by the statute.” Rogue Valley Sewer
+              Services, 357 Or. at 450–51, 353 P.3d 581 (quoting
+              Gunderson, LLC v. City of Portland, 352 Or. 648,
+              663, 290 P.3d 803 (2012) (emphasis in Rogue Valley
+              Sewer Services )).”
+
+Id., at 336. In Nw. Natural Gas Co., utility companies argued that ORS 221.450
+
+(governing privilege taxes on certain utilities) preempted the City of Gresham’s
+
+local code. Id. at 335-346. The Court found that the statute was “framed in
+
+terms of an authorization rather than a restriction. We conclude that that
+
+authorization is not an unambiguous expression of an intent to ‘preclude local
+
+governments from regulating in the same area as that governed by the statute.’”
+                                                                                     36
+
+Id. at 339. The same is true of ORS Chapter 457; that is, it contains an
+
+authorization instead of a mandate.
+
+
+      Applying the above analysis to ORC Chapter 457, it is manifest that the
+
+urban renewal statutes are not intended to “preclude local governments from
+
+regulating in the same area.” That is, ORS 457.025 makes it clear that local
+
+governments are free to legislate regarding urban renewal:
+
+
+             457.025 Powers supplemental to other laws. The
+             powers conferred by this chapter are in addition and
+             supplemental to the powers conferred by any other
+             law.
+
+In light of this provision and the myriad other ways that ORS Chapter 457
+
+defers to local judgment (explained in detail in the previous section), it is not
+
+possible to seriously claim that the legislature “unambiguously” expressed an
+
+intention to prohibit local governments from passing laws pertaining to urban
+
+renewal. Just as in Nw. Natural Gas Co., the difficulty with the URC’s
+
+preemption argument “is that it is premised on an assumption that [the statute]
+
+acts as a general limitation on a city’s authority, rather than a grant of limited
+
+authority.” 359 Or at 344. However, as clearly shown by ORS 457.025 and the
+
+rest of ORS Chapter 457, “[t]he statute is an authorization, not a restriction[.]”
+
+359 Or at 344. That should be the end of the inquiry.
+                                                                                   37
+
+      Based on the La Grande/Astoria framework, this case is easily
+
+distinguishable from Umrein v. Topaz, 61 Or App 601 (1983), which the trial
+
+court cites as supporting the idea of URC independence from the Oregon City
+
+Charter. ER-171. In Umrein, the court mentioned that urban renewal agencies
+
+are “separate entities” from their enabling municipalities. 61 Or App at 603.
+
+However, neither Umrein nor any of the cases it cites includes any analysis
+
+based on the La Grande/Astoria framework (which was new at that time),
+
+apparently because no party made the argument. Id. (“It is enough for present
+
+purposes to note that neither party contends that the charter provision applies to
+
+actions of the Beaverton Urban Renewal Agency (BURA), as distinguished
+
+from actions of the city.”). Instead, the statements in Umrein and Housing Auth.
+
+of Lane County regarding the supposed legal distinction between cities and their
+
+urban renewal agencies are casual references to ORS 457.035 (formerly ORS
+
+457.130), which declares that a city’s urban renewal agency is “public body
+
+corporate and politic.” 35 Or App at 787. Those cases contain no analysis or
+
+scrutiny applied to the statute; instead, the statute is simply accepted at face
+
+value because it was not at issue. As explained throughout this brief, however,
+
+in this case Mr. Williams does contend that Oregon City’s charter applies, and
+
+the La Grande/Astoria framework is crucial to the analysis of that claim.
+                                                                                   38
+
+      Because ORS Chapter 457 purports to create urban renewal agencies
+
+within every city in Oregon, but only purports to empower those agencies to the
+
+extent cities enact enabling ordinances (which derive their authority from city
+
+charters), it is clear that the declaration in ORS 457.035 that urban renewal
+
+agencies are “public bodies corporate and politic” is irrelevant to the question
+
+of whether the Oregon City Charter applies to the URC. As explained
+
+throughout this brief, in fact and application urban renewal agencies are
+
+inextricably bound up with their enabling municipalities, and therefore are not
+
+immune from application of their cities’ charters. By analogy, while cities and
+
+counties throughout the state are independent from one another, they are all
+
+subject to the limitations of their ultimate source of authority, namely: the
+
+Oregon Constitution. By the same token, even if urban renewal agencies are
+
+separate from their enabling municipalities for some purposes, that separateness
+
+does not mean that the legislature has “unambiguously expresse[d] an intention”
+
+to exclude urban renewal agencies from the requirements of local city charters.
+
+Nw. Natural Gas Co., 359 Or at 336.
+
+      In summary, ORS Chapter 457 does not preempt §59(E) of the Oregon
+
+City Charter. The trial court erred in finding otherwise and this Court should
+
+therefore reverse.
+                                                                                       39
+
+C.    THIRD ASSIGNMENT OF ERROR.
+
+      1.     Assignment of Error.
+
+      The trial court erred in failing to consider whether the subsections of §
+
+59E of the Oregon City Charter are severable.
+
+      2.     Preservation of Error.
+
+      Mr. Williams preserved this issue at ER-177, among other places:
+
+      “[U]nder well-established severability doctrine, the provisions
+      of § 59E are severable from one another.”
+
+      3.     Standard of Review.
+
+      In an appeal arising from cross-motions for summary judgment, the
+
+granting of one motion and the denial of the other are both reviewable. Eden
+
+Gate, Inc. v. D&L Excavating & Trucking, Inc., 178 Or App 610, 622 (2002).
+
+As the facts in this case are undisputed, this Court reviews for errors of law.
+
+Mitchem v. Rice, 142 Or App 214, 219, adhered to on recon 143 Or App 546
+
+(1996).
+
+      4.     Argument.
+
+      Because the trial court found each subsection of § 59E to be preempted, it
+
+did not reach the question of the severability of those subsections. ER-209.
+
+While Mr. Williams maintains that the entirety of § 59E is not preempted by
+
+state law, if this Court finds that a portion (but not all) of §59E is preempted, it
+                                                                                     40
+
+should undertake a severability analysis or remand to the trial court for an initial
+
+determination regarding severability.
+
+      Under well-established severability doctrine, the provisions of § 59E are
+
+severable from one another. Because § 59E’s subsections are independent of
+
+each other, preemption of one subsection does not affect the validity of the
+
+other subsections.
+
+       "Severability" is a concept that pertains to the application and
+
+interpretation of statutes and that relates to whether and when the nonoffending
+
+provisions of a statute can be given effect notwithstanding the invalidity of a
+
+particular provision. D.S. Parklane Development, Inc. v. Metro, 165 Or App 1,
+
+16 (2000) (citing Pavlicek v. S.I.A.C., 235 Or. 490 (1963)). The same principle
+
+applies to local laws. Id. (citing Lane County v. Heintz Const. Co. et al., 228 Or.
+
+152 (1961)). Whether an invalid provision is severable from the enactment of
+
+which it is a part is a question of legislative intent. Advocates for Eff. Reg. v.
+
+City of Eugene, 176 Or App 370, 376 (2001) (citing Fullerton v. Lamm, 177 Or
+
+655, 697 (1946)).
+
+      The severability analysis differs depending on whether or not there is an
+
+explicit severability clause in the challenged law itself. See id. If there is an
+
+explicit severability clause, then the court should construe the clause in a
+
+manner that best reflects the intentions of the voters or the legislative entity that
+                                                                                    41
+
+enacted it. Id. If there is no express severability clause, the law provides a
+
+presumption of severability, which may be overcome only if (1) the enactment
+
+provides that the remaining parts shall not remain in effect; (2) the remaining
+
+parts are so dependent on the invalid part that the remaining parts would not
+
+have been enacted without the invalid part; or (3) the remaining parts, standing
+
+alone, are incomplete and incapable of being executed in accordance with
+
+legislative intent. ORS 174.040; see Advocates for Eff. Reg., 176 Or App at 376
+
+(describing ORS 174.040).
+
+      In this case, there is no applicable explicit severability clause.
+
+Accordingly, the severability analysis under ORS 174.040 applies and § 59E’s
+
+subsections are presumed to be severable. Also, none of the exceptions to
+
+severability apply to § 59E. First, there is no applicable non-severability
+
+provision under ORS 174.040(1). Second, it is not “apparent that the remaining
+
+parts [of § 59E] would not have been enacted” by the voters if § 59E did not
+
+contain all three subsections (a, b, and c). ORS 174.040(2). Certainly there is
+
+nothing in § 59E itself that suggests as much, and neither is there anything in
+
+the legislative history that would support such a finding. Finally, it is not the
+
+case that § 59E’s subsections, “standing alone, are incomplete and incapable of
+
+being executed in accordance with the legislative intent.” ORS 174.040(3).
+
+Instead, each subsection is independent and fully capable of being executed
+                                                                                    42
+
+without regard to the other subsections, in harmony with the legislative intent of
+
+limiting Oregon City’s urban renewal activities. ER-173 (citing Williams’
+
+statement in favor of Measure 3-514 in the Voters’ Pamphlet: “It’s time to end
+
+the biggest ‘fee’ of all, TIF, ‘Tax Increment Financing.’ Returns of million
+
+dollars to public services, its time to dump TIF and put tax dollars back where
+
+they belong.”); see also Voters’ Pamphlet (Oregon General Election, November
+
+8, 2016), Measure 3-514, Explanatory Statement and Arguments in Favor.
+
+      Because § 59E’s subsections are severable, if the Court finds that a
+
+portion (but not all) of § 59E is preempted by state law, then the Court should
+
+sever the preempted portion(s) while declaring the non-preempted portion(s)
+
+valid and enforceable.
+
+                             III.     CONCLUSION
+
+      For the above-stated reasons, the trial court erred in finding that §59E is
+
+preempted by ORS Chapter 457. This Court should therefore reverse or
+
+remand the trial court’s decision and declare that § 59E is valid and
+
+enforceable.
+
+
+               Respectfully submitted this: March 21, 2019.
+
+
+                                          s/ Jesse A. Buss
+                                    Jesse A. Buss, OSB No. 122919
+                                    Attorney for Appellant John F. Williams, Jr.
+                                                                                     43
+
+         CERTIFICATE OF COMPLIANCE WITH BRIEF LENGTH
+                 AND TYPE SIZE REQUIREMENTS
+
+Brief Length
+
+I certify that (1) this brief complies with the word-count limitation in ORAP
+5.05(1)(b)(ii)(a), and (2) the word-count of this brief (as described in ORAP
+5.05(1)(a)) is 9,968.
+
+Type Size
+
+I certify that the size of the type in this brief is not smaller than 14 point for
+both the text of the brief and the footnotes as required by ORAP 5.05(4)(f).
+
+      DATED this 21st day of March 2019.
+
+
+                                           /s/ Jesse A. Buss
+                                         Jesse A. Buss, OSB No. 122919
+                                         Attorney for John F. Williams, Jr.
+                                                                                 44
+
+
+                           CERTIFICATE OF SERVICE
+
+     I certify that I served a copy of this Opening Brief on the 21st day of
+March 2019 via electronic filing to the following:
+
+      William K. Kabeiseman, OSB No. 944920
+      Bateman Seidel, P.C.
+      888 SW Fifth Ave., Ste. 1250
+      Portland OR 97204
+      503-972-9968
+      billkab@batemanseidel.com
+      Of Attorneys for Oregon City
+
+      Gabriel M. Weaver, OSB No.
+      Ball Janik LLP
+      101 SW Main St., Ste. 1100
+      Portland OR 97204
+      503-944-6141
+      gweaver@balljanik.com
+      Of Attorneys for Urban Renewal Commission
+
+                            CERTIFICATE OF FILING
+
+     I further certify that on the 21st day of March 2019 I filed the original
+Opening Brief via electronic filing with:
+
+      ATTN: Records Section
+      Appellate Court Administrator
+      Supreme Court Building
+      1163 State Street
+      Salem OR 97301-2563
+
+      DATED this 21st day March 2019.
+
+
+                                         /s/ Jesse A. Buss
+                                       Jesse A. Buss, OSB No. 122919
+                                       Attorney for John F. Williams, Jr.
+

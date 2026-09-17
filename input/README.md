@@ -1,7 +1,8 @@
 # Test corpus
 
-Thirteen documents. Most are public filings or publicly published samples, fetched from
-the sources below. PDFs and their `pdftotext -layout` extractions are tracked; the
+Twenty-three briefs, plus ten Oregon appellate opinions under `or-opinions/` that
+serve a different purpose (see "Oregon opinions" below). Most are public filings or
+publicly published samples, fetched from the sources below. PDFs and their `pdftotext -layout` extractions are tracked; the
 `.docx` the tool actually marks is rebuilt from the `.txt` at run time via
 `toa/build_demo_docx.py` and is gitignored — except the three authored Word files
 (`kent-sample.docx`, `mjma-response.docx`, `mjma-response-notoa.docx`), which are
@@ -80,7 +81,7 @@ The two reference briefs are near-duplicates as *test inputs*: same court, same 
 same practice area, same posture, both rebuilt from PDF, and between them an
 all-federal reporter set (`U.S.`, `F.2d/3d/4th`, `F. Supp.`–`F. Supp. 3d`, `WL`) with
 no state reporters, state codes, parallel cites, law reviews, legislative history,
-sentencing guidelines or appellate rules. These nine widen that.
+sentencing guidelines or appellate rules. These nineteen widen that.
 
 Their pinned numbers are **characterization values — current behaviour, not correct
 behaviour**. Each documents real gaps against its own printed TOA.
@@ -94,9 +95,9 @@ behaviour**. Each documents real gaps against its own printed TOA.
 
 ### Oregon
 
-The client files in Oregon, so the corpus carries Oregon weight deliberately — five
+The client files in Oregon, so the corpus carries Oregon weight deliberately — fifteen
 documents beyond the two D. Or. reference briefs, covering both the federal district
-court and the state appellate courts.
+court and the state appellate courts, plus the ten opinions under `or-opinions/`.
 
 Oregon citation style **drops the periods** in reporter abbreviations: `316 Or 499,
 853 P2d 798 (1993)`, `113 Or App 216`, and even `443 US 307, 99 S Ct 2781, 61 L Ed 2d
@@ -110,6 +111,18 @@ split, so eyecite returns nothing for them; `toa/oregon.py` now recovers ORS
 dropped, as `statute.py` does for `§ 1229a`; the rules keep the full cite, as
 `rules.py` does, because the printed tables list `ORCP 21 A(8)` as the entry.
 
+A scan of 1,602 Oregon appellate opinions (`outreach/oregon-opinions/`, L28) then
+showed five more families the detector could not see, each in one opinion out of
+every seven or eight: **OEC** (`OEC 803(18a)(b)`, Rules, full cite kept like ORCP),
+**OAR** (`OAR 660-004-0040(7)`, Regulations, grouped by rule number like C.F.R.),
+**Or Laws** (`Or Laws 2017, ch 529, § 26`, Statutes, by year/chapter/section),
+**Or Const** (`Or Const, Art I, § 9` and the far more common prose form `Article I,
+section 9[, of the Oregon Constitution]`, both folded into the Style Manual row;
+`Art VII (Amended)` kept distinct), and **US Const** in the same no-period style
+(`US Const, Amend VI`). `toa/review.py` gained matching identities so a table row in
+any of those forms can be found in the body. The ten Court of Appeals briefs below
+were chosen to carry them.
+
 | Stem | Document | Source | Why it's here |
 |---|---|---|---|
 | `or-sample-civil` | Sample acceptable appellant's opening brief, civil (Aug. 2015) | `courts.oregon.gov/courts/appellate/samples/` | Official OJD sample, so it is what Oregon practitioners are told to imitate. Oregon reporter style, `ORS 19.010(1)`, `ORS 30.265(1)`, `ORCP 21 A(8)` — all now detected. Its printed table nests under an `INDEX` heading rather than standing alone. |
@@ -117,6 +130,53 @@ dropped, as `statute.py` does for `§ 1229a`; the rules keep the full cite, as
 | `or-coa-knox` | *Knox v. GenX Clothing*, No. A130874 — Oregon Court of Appeals opening brief | State of Oregon Digital Collection, `cdm17027.contentdm.oclc.org` collection `p17027coll8` | A real, **scanned-then-OCR'd** brief — the only one in the corpus. OCR noise between entries, `A/co` for `Alco`, a triple parallel cite (`188 Or 434, 214 P2d 993, 216 P2d 269`), `rev den` subsequent history, and three dot-leader styles in one table (solid, spaced, none). Its real lesson is the **wrapped entry**: party name on its own line, cite on the next, which is the standard Oregon appellate format and defeats backward snapping — 14 of its 17 rows come out as bare reporter cites with no case name. See the note below. |
 | `dor-pcun-opp` | *PCUN v. Noem*, No. 6:25-cv-00699-AA (D. Or.) Dkt. 63 — plaintiffs' opposition to MTD | `innovationlawlab.org` | Same firm as the reference briefs but a different case and subject matter (First Amendment / RFRA rather than detention), so it tests the same house style against a different authority set. |
 | `dor-pcun-mtd` | *PCUN v. Noem* Dkt. 51 — defendants' motion to dismiss | same | Written by the **U.S. Attorney's office for the District of Oregon** — the only government-authored brief in the corpus, and the only place a defence-side citation habit is exercised. Pairs with `dor-pcun-opp` as both sides of one case. |
+
+#### Ten Oregon Court of Appeals briefs (L28)
+
+All from the State of Oregon Law Library's Court of Appeals brief collection
+(`cdm17027.contentdm.oclc.org`, collection `p17027coll8`; download by item id as
+shown at the end of this file). All are text-based e-filed PDFs, 2018–2022, each with
+a printed table under a `TABLE OF AUTHORITIES` heading. Every one reviews with **zero
+false findings** and is pinned in both the generalization and the review-accuracy
+tests. Six are criminal, because that is what the Oregon appellate docket is; the
+other four were picked for OAR density.
+
+| Stem | Item | Document | Why it's here |
+|---|---|---|---|
+| `or-coa-williams` | 124673 | *State v. Williams*, A168472 — OPDS opening brief (2022) | `OEC 103(1)`, `608`, `608(2)`, `609`; `Or Const, Art I, §§ 11, 12` from prose; `US Const, Amend V/VI/XIV`; two treatise rows (Proffatt, Blackstone) that stay sidecar territory. One unmappable mark: the `ORAP 5.05` cite in the certificate of compliance, split across a block boundary by pdftotext. |
+| `or-coa-baez` | 124881 | *State v. Baez*, A167711 — OPDS opening brief (2021), 70 pp. | The longest brief in the corpus. Abbreviates `Or Const, Art VII (Amended), Sect 3`, which is why the detector reads `Sect`. Five OEC rules. Same unmappable certificate cite. |
+| `or-coa-lyons` | 124899 | *State v. Lyons*, A167796 — DOJ answering brief (2021) | Respondent-side house style. `OEC 404(2)(b)`, `Or Laws 2019, ch 635, § 3`. The table lists `US Const, Amend VI` and `XIV` but the body only ever says "Sixth Amendment", so Constitutional Provisions earns no section (L16). |
+| `or-coa-perrodin` | 124637 | *State v. Perrodin*, A169186 — DOJ answering brief (2021) | All five Word categories live in one 21-page brief: `OAR 213-012-0020` (sentencing guidelines) under Regulations, `Or Const, Art I, § 9` from prose. |
+| `or-coa-tate` | 34108 | *State v. Tate*, A164912 — opening brief (2021) | Writes `Article I, section 9` in prose 31 times; six constitutional rows including `US Const, Amend IV/V/XIV`. |
+| `or-coa-urban-renewal` | 124869 | *Urban Renewal Comm. of Oregon City v. …*, A167583 — opening brief (2022) | The only civil brief. Its table uses unicode-ellipsis leaders and lists a city charter (`Oregon City Charter §21(a)`) and a division-level `OAR Chapter 150, Div. 457`, neither of which anything parses; 13 missing / 14 page findings, none false. |
+| `or-coa-barkers` | 36951 | *Barkers Five, LLC v. LCDC*, A167937 — answering brief (2019) | Land use. Five `OAR 660-027` rules and `Or Laws 2014, ch 92`. The body cites statutes as a range (`ORS 195.137 through 195.145`) and rules by division (`OAR c. 660, div. 027`) where the table itemises them, so six rows read as uncited — a reviewer limit, not a detector one. |
+| `or-coa-1000friends` | 35982 | *1000 Friends of Oregon v. Jackson County*, A166360 — combined answering and cross-opening brief (2018) | Land use, 70 OAR occurrences. The table's `OAR 660-004-022(3)(c)` is the author's typo (a digit short) and its Statewide Planning Goals (`Goal 3`, `Goal 14`) are not citations. |
+| `or-coa-marsh` | 33318 | *Marsh v. SAIF*, A164403 — opening brief (2019) | Workers' compensation. `OAR 436-060` and `438-006` rules; chapter-level rows (`OAR 436, Division 60`, `ORS Chapter 656`) that nothing parses. |
+| `or-coa-pena` | 34363 | *Pena v. Travelers Insurance Co.*, A164924 — reply brief (2018) | The shortest real filing in the corpus (19 pp.) and the only reply brief. Four `OAR 436-030/035` rules. |
+
+### Oregon opinions (`or-opinions/`, `tests/test_oregon_opinions.py`)
+
+Ten published opinions of the Oregon Supreme Court and Court of Appeals, 2024–2026,
+drawn from the 1,602-opinion corpus under `outreach/oregon-opinions/`. **An opinion is
+not a brief**: it has no table of authorities, so there is no ground truth and these
+are not accuracy tests. They are the opposite check. An opinion is denser with
+citations than any brief (23 rows per opinion across the corpus), it is full of things
+that look like citations and are not — record references, `A123456` docket numbers,
+`Cite as 373 Or 555 (2025)` running headers — and it uses every Oregon family in one
+document. The fixture pins that dense Oregon text marks without crashing or leaving
+marks unmappable, that the no-table path behaves (fields at the top, review reports no
+table and stops), and that no record reference or docket number becomes an authority.
+
+Two Supreme Court opinions (one criminal, one civil), eight Court of Appeals: two
+criminal, two civil, two agency (land use; DHS licensing), one workers' compensation,
+one parole. Chosen for OEC, OAR, Or Laws and Or Const density; pinned counts are
+characterization values. PDFs and `pdftotext -layout` extractions are tracked like
+the rest of the corpus.
+
+The one artifact an opinion has that a brief never will: the `Cite as 340 Or App 80
+(2025)` running header on every page is the opinion's own citation, and eyecite
+tables it as a case. It is left alone — no brief carries a "Cite as" header — and the
+fixture records it rather than asserting it away.
 
 #### Wrapped printed-TOA entries are the standard Oregon format
 

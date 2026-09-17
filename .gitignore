@@ -47,3 +47,13 @@ outreach/*.csv
 
 # playwright scratch
 .playwright-mcp/
+
+# Oregon appellate opinion PDFs pulled for prospecting (165MB, regenerable via outreach/oregon-opinions/or_counsel.py)
+outreach/oregon-opinions/pdfs/
+outreach/oregon-opinions/txt/
+outreach/oregon-opinions/*.json
+outreach/oregon-opinions/fulltxt/
+outreach/oregon-opinions/benchmark-report.md
+# what the Oregon opinion pull collects is not shared, same as leads.csv
+outreach/oregon-opinions/or_counsel_rows.csv
+outreach/oregon-opinions/or_parse_report.txt

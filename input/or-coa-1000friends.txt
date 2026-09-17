@@ -1,0 +1,1689 @@
+                                                      December 23, 2017 04:39 PM
+
+
+
+
+     IN THE COURT OF APPEALS OF THE STATE OF OREGON
+
+OR SOLAR 7, LLC,
+
+            Petitioner/Cross-Respondent,
+
+     v.                                      LUBA No. 2017-066
+
+JACKSON COUNTY,                              CA No. A166360
+
+            Respondent,
+
+     and
+
+1000 FRIENDS OF OREGON,
+
+            Respondent/Cross-Petitioner.
+
+
+
+   COMBINED RESPONSE BRIEF AND CROSS-OPENING BRIEF
+          OF RESPONDENT/CROSS-PETITIONER
+
+
+
+Meriel L. Darzen, OSB #113645        Joel C. Benton, OSB #110727
+1000 Friends of Oregon               Jackson County Counsel
+155 NW Irving Avenue                 10 S Oakdale Ave., Room 214
+Bend, OR 97703                       Medford, OR 97501
+Tel.: (541) 797-6761                 Tel.: (541) 774-6160
+meriel@friends.org                   bentonjc@jacksoncounty.org
+Attorney for Respondent/Cross-       Attorney for Respondent Jackson
+Petitioner 1000 Friends of Oregon    County
+
+
+
+
+                                                        December 2017
+                                                      Cont. on next page
+Damien R. Hall, OSB #083465           Josh Newton, OSB #983087
+Ball Janik                            Ellen H. Grover, OSB #991978
+101 SW Main St., Ste. 1100            Benjamin C. Seiken, OSB #124505
+Portland, OR 97204                    Karnopp Petersen LLP
+Tel: (503) 228-2525                   360 SW Bond Street, Suite 400
+dhall@balljanik.com                   Bend, OR 97702
+Attorney for Amicus Curaie Oregon     Tel.: (541) 382-3011
+Solar Energy Industries Association   jn@karnopp.com
+                                      Attorneys for Petitioner/Cross-
+                                      Respondent OR Solar 7, LLC
+                                                                                                                    i
+
+                                          RESPONDING BRIEF
+
+                                              Table of Contents
+
+I.      STATEMENT OF THE CASE ................................................................... 1
+      A. Nature of the Case and Relief Sought ..................................................... 1
+      B. Nature of the Decision to Be Reviewed.................................................. 1
+      C. Statutory Basis of Appellate Jurisdiction................................................ 1
+      D. Effective Date for the Purposes of Appeal.............................................. 1
+      E. Questions Presented on Appeal............................................................... 1
+      F. Summary of Argument............................................................................ 2
+      G. Statement of Material Facts .................................................................... 4
+
+II.      RESPONSE TO FIRST ASSIGNMENT OF ERROR................................ 9
+           LUBA correctly found that a “locational attractor” that justifies a
+      reasons exception for a “rural industrial use” cannot be located on urban land.
+      A. Standard of Review ................................................................................. 9
+      B. Issue Preservation ................................................................................... 9
+      C. LUBA’s Holding..................................................................................... 9
+      D. Argument ................................................................................................ 9
+         1. Textual analysis of OAR 660-004-0022(3)(c) supports LUBA’s
+             interpretation. ..................................................................................... 10
+         2. Contextual analysis of the provision and related regulatory framework
+             support LUBA’s interpretation. ......................................................... 13
+
+III.      RESPONSE TO SECOND ASSIGNMENT OF ERROR ....................... 17
+           LUBA is correct in its holding that Statewide Planning Goal 13 does not
+      establish a requirement for counties to develop renewable energy facilities.
+      A. Standard of Review ............................................................................... 17
+      B. Issue Preservation ................................................................................. 17
+      C. LUBA’s Holding................................................................................... 18
+      D. Argument .............................................................................................. 18
+
+IV.      RESPONSE TO THIRD ASSIGNMENT OF ERROR ........................... 21
+          LUBA did not err in reversing the decision because it is unlawful and a
+      remand could not cure the deficiencies in the decision.
+      A. Standard of Review ............................................................................... 21
+      B. Issue Preservation ................................................................................. 22
+      C. LUBA’s Holding................................................................................... 22
+      D. Argument .............................................................................................. 22
+      E. The Consistency of LUBA’s Decision with Federal Law .................... 25
+V.       CONCLUSION.......................................................................................... 27
+
+
+ OPENING BRIEF OF CROSS-PETITIONER 1000 FRIENDS OR OREGON
+
+                                              Table of Contents
+
+I.      STATEMENT OF THE CASE ................................................................. 28
+      A. Nature of the Case and Relief Sought ................................................... 28
+      B. Nature of the Decision to Be Reviewed................................................ 28
+      C. Statutory Basis of Appellate Jurisdiction and Standing........................ 28
+      D. Effective Date for the Purposes of Appeal............................................ 28
+      E. Questions Presented on Appeal............................................................. 29
+      F. Summary of Argument.......................................................................... 29
+      G. Statement of Material Facts .................................................................. 29
+
+II.     ARGUMENT............................................................................................. 29
+      A. First Assignment of Error ..................................................................... 29
+      LUBA erred in determining that the proposed solar array is a rural industrial
+      use for the purposes of OAR 660-04-0022(3)(c).
+      B. Preservation of Error ............................................................................. 30
+      C. Standard of Review ............................................................................... 30
+      D. LUBA Holding...................................................................................... 31
+      E. Argument .............................................................................................. 31
+
+III.      CONCLUSION ........................................................................................ 35
+                                     TABLE OF AUTHORITIES
+
+Cases
+1000 Friends of Oregon v. Land Conservation and Dev. Comm., 305 Or 384,
+   752 P2d 271 (1988) ....................................................................................... 15
+Angius v. Washington County, 35 Or LUBA 462 (1999) .................................. 23
+Barnard Perkins Corp. v. City of Rivergrove, 34 Or LUBA 660 (1998) .......... 19
+Bellikka v. Green, 306 Or 630, 762 P2d 997 (1988) ......................................... 11
+Pendergrass v. Fagan, 218 Or App 533, 180 P3d 110, rev den, 344 Or 670
+   (2008)............................................................................................................. 12
+PGE v. Bureau of Labor and Industries, 317 Or 606, 859 P2d 1143 (1993) .... 10
+Rockbridge Capital v. City of Eugene, 288 Or App 320, n3, 405 P3d 185
+   (2017)............................................................................................................. 23
+Sanders v. Oregon Pacific States Ins. Co, 110 Or App 179, 821 P2d 1119
+   (1991), aff’d, 314 Or 521, 840 P2d 97 (1992) ............................................... 12
+Setniker v. ODOT, 66 Or LUBA 54 (2012)....................................................... 19
+State v. Gaines, 346 Or 160, 206 P3d 1042 (2009) ........................................... 10
+State v. Hogevoll, 348 Or 104, 228 P3d 569 (2010).......................................... 10
+State v. Ofodrinwa, 353 Or 507, 300 P3d 154 (2013) ....................................... 14
+Still v. Marion County, 42 Or App 115, 600 P2d 433 (1979)............................ 15
+Ty v. McFetridge, 342 Or 61, 149 P3d 1111 (2006).......................................... 10
+VinCEP v. Yamhill County, 215 Or App 414, 171 P3d 368 (2007) .................. 32
+Willamette Oaks v. City of Eugene, 248 Or App 212, 273 P3d 219 (2012) ...... 23
+ZRZ Realty v. Beneficial Fire and Casualty Ins., 349 Or 117, 241 P3d 710
+   (2010)............................................................................................................. 12
+
+Statutes
+ORS 197.015...................................................................................................... 33
+ORS 197.722(1)................................................................................................. 33
+ORS 197.732............................................................................................ 6, 15, 23
+ORS 197.732(c)(B)............................................................................................ 26
+ORS 197.763(1)................................................................................................. 30
+ORS 197.835...................................................................................................... 30
+ORS 197.850(9)(a) ...................................................................... 9, 17, 21, 28, 30
+ORS 215.243...................................................................................................... 15
+
+
+Other Authorities
+18 CFR § 388.113.............................................................................................. 26
+Rules
+OAR 660-004-0020 ............................................................................................. 6
+OAR 660-004-0022 ................................................................. 6, 7, 20, 22, 23, 35
+OAR 660-004-0022(1) and (3) .......................................................................... 24
+OAR 660-004-0022(1)(a) ........................................................................ 1, 18, 20
+OAR 660-004-0022(1)(A) ................................................................................. 24
+OAR 660-004-0022(1)(a)(B)............................................................................. 24
+OAR 660-004-0022(3)..................................................... 8, 10, 13, 29, 30, 32, 35
+OAR 660-004-0022(3)(a) .................................................................................. 24
+OAR 660-004-022(3)(c) ...................................................................................... 8
+OAR 660-005-0000(14)..................................................................................... 15
+OAR 660-009-0005(3)................................................................................. 32, 35
+OAR 660-010-0071 ........................................................................................... 22
+OAR 660-015-0000(13)............................................................................... 18, 19
+OAR 660-033-0130(38)................................................................................. 4, 20
+OAR 660-033-0130(38)(e) .................................................................................. 2
+OAR 660-033-0130(38)(f)................................................................................... 5
+OAR Chapter 660 Part 4................................................................................ 6, 32
+
+
+Statewide Planning Goals
+Goal 3............................................................................................... 2, 3, 6, 19, 22
+Goal 9........................................................................................................... 33, 35
+Goal 13....................................................................... 3, 6, 7, 8, 18, 19, 20, 21, 22
+Goal 14............................................................................................................... 16
+                                                                                     1
+           RESPONDING BRIEF OF 1000 FRIENDS OF OREGON
+
+                      I. STATEMENT OF THE CASE
+
+A. NATURE OF THE CASE AND RELIEF SOUGHT
+
+       Petitioner OR Solar 7 LLC’s (“Petitioner”) description is accepted.
+
+LUBA’s opinion should be affirmed, as to the Petition.
+
+B. NATURE OF THE DECISION TO BE REVIEWED
+
+      Petitioner’s description is accepted.
+
+C. STATUTORY BASIS OF APPELLATE JURISDICTION
+
+      Petitioner’s description is accepted.
+
+D. EFFECTIVE DATE FOR THE PURPOSES OF APPEAL
+
+      Petitioner’s description is accepted.
+
+E. QUESTIONS PRESENTED ON APPEAL
+
+      Respondent 1000 Friends of Oregon (“Respondent”) does not dispute
+
+that the questions listed by Petitioner are the questions it raises on appeal. The
+
+questions presented in the Corrected Opening Brief are:
+
+      1.     Did LUBA err in concluding that Ordinance 2017-9 cannot be
+
+justified based on a “reasons” exception to statewide Planning Goal 3 pursuant
+
+to OAR 660-004-0022(3)(c)?
+
+      2.     Did LUBA err in concluding that Ordinance 2017-9 cannot be
+
+justified based on a “reasons” exception to Statewide Planning Goal 3 pursuant
+
+to OAR 660-004-0022(1)(a)?
+                                                                                      2
+
+       3.     Did LUBA err by reversing Ordinance 2017-9 rather than
+
+remanding the Ordinance to Jackson County for further proceedings?
+
+F. SUMMARY OF ARGUMENT
+
+       This case is about land use, not energy policy. Oregon’s statewide land
+
+use system provides for orderly development, preserves productive farm and
+
+forest land and minimizes urban sprawl by limiting development on lands
+
+outside of urban growth boundaries. Energy facilities, including photovoltaic
+
+solar power generation facilities1, are allowed on rural land, but are subject to
+
+the limitations set forth in Oregon land use law, just as is any other use of
+
+private property. Petitioner wants this Court to give its proposed facility special
+
+treatment because of the specialized nature of energy infrastructure and the
+
+energy economy. Although renewable energy development is undoubtedly a
+
+worthwhile and necessary endeavor, the land use system is not subject to
+
+special interest pressures. This Court should uphold LUBA’s well-reasoned
+
+decision because Petitioner’s use, as proposed, does not meet the criteria for an
+
+exception to Statewide Planning Goal 3.
+
+       Petitioner requested approval to construct an 80-acre solar array on high-
+
+value farmland outside of Medford in Jackson County, in an area that was
+
+specifically set aside for agricultural preservation due to its high quality soils
+
+1
+  “Photovoltaic solar power generation facility” is defined at OAR 660-033-
+0130(38)(e). These facilities are often referred to as “solar arrays” or “solar
+facilities.” In this brief the facility at issue is referred to as a “solar array.”
+                                                                                   3
+
+and productivity. In order to build the proposed solar array, which is larger than
+
+the size allowed on high-value farmland, Petitioner sought an exception to
+
+Statewide Planning Goal 3 so it could rezone the property and build the array.
+
+Petitioner cited two “reasons” to justify the exception: 1) that Statewide
+
+Planning Goal 13 (Energy Conservation) establishes a mandate for counties to
+
+develop renewable energy; and 2) because the location of the property gives the
+
+proposed facility a “significant comparative advantage” due to its proximity to a
+
+substation, which is located inside the Medford UGB. Jackson County
+
+(“County”) approved the exception, but LUBA reversed the County’s decision,
+
+finding that Statewide Planning Goal 13 does not contain a requirement to
+
+develop renewable energy facilities. LUBA also found that an exception for a
+
+rural industrial use cannot be justified based on proximity to a “locational
+
+attractor” (in this case the substation) that is located on urban land. In other
+
+words, rural farmland outside a UGB cannot be converted to a nonfarm use
+
+based on its proximity to an energy facility located inside a UGB.
+
+      LUBA’s decision underscores the significance of the urban growth
+
+boundary in Oregon’s land use system and the system’s purpose and function to
+
+prevent sprawling development, not encourage it. LUBA’s decision is based on
+
+a sound textual interpretation of Goal 13 and the administrative rules governing
+
+exceptions, as well as a contextual analysis of the related rules and overall
+                                                                                     4
+
+statutory and regulatory framework of the land use system. LUBA’s decision
+
+should be upheld by this Court.
+
+      This is the first case in Oregon relating to the development of solar
+
+energy in the context of the land use system, but it is not the first time
+
+renewable energy has been developed on rural lands in Oregon. Driving out
+
+through the Columbia River Gorge, one sees the numerous wind farms dotting
+
+the landscape. Solar arrays are being constructed on rural land along Highway
+
+97 between Redmond and Bend. These facilities have been developed because
+
+the land use system provides flexibility to accommodate large-scale renewable
+
+energy development. But it mandates equally important limitations to preserve
+
+Oregon’s most productive lands for food and fiber production. LUBA’s
+
+decision reinforces those parameters and should be affirmed by this Court as to
+
+Petitioner’s assigned errors.
+
+G. STATEMENT OF MATERIAL FACTS
+
+      Development of ground-mounted solar arrays in Oregon has increased
+
+substantially in the last several years, particularly on rural lands. In 2011, the
+
+Department of Land Conservation and Development (“DLCD”) adopted rules
+
+governing the development of solar arrays on farmland. See OAR 660-033-
+
+0130(38). The rules allow solar arrays on farmland but place limits on the
+
+number of acres that can be developed depending on the quality of the land for
+
+farming. The rules limited the development of solar arrays on high-value
+                                                                                      5
+
+farmland to 12 acres, but allow up to 320 acres on nonarable lands. OAR 660-
+
+033-0130(38)(f).
+
+          In this case, Petitioner applied for land use approval to site an 80-acre
+
+solar array on a farm property just outside of the Medford urban growth
+
+boundary (“UGB”). The array would connect to a substation inside the UGB,
+
+but would be constructed on the subject property than on industrial land inside
+
+the UGB. The subject property is high-value irrigated farmland with a majority
+
+of Class 1 soils. Rec. 295.2 It has been planted with crops, most recently corn.
+
+Rec. 272. It is also very close to the Medford UGB.3 ER-38-41. The area where
+
+the property is located is considered locally significant farmland. During
+
+Jackson County’s Regional Problem Solving process, the region deliberately
+
+chose to avoid this area when considering placement of its urban reserves
+
+because of its value as farmland. The Medford Regional Planning Element
+
+states:
+
+          “Not only does the area between Medford and Jacksonville contain
+          some of the flattest, deepest, and best drained agricultural soils in
+          the valley, but it was also an area of focus for the [public Citizens
+          Involvement Committee] which recommended the entire area be
+          left as a community buffer between Jacksonville and Medford.
+
+2
+  Hereinafter, the Record at the County is referred to as “Rec.” and the LUBA
+record is referred to as “LUBA Rec.”
+3
+  In its application to the County, Petitioner included several maps showing the
+location of the subject property, the Medford UGB, the location of the
+substation and the land use pattern surrounding the project site. These maps are
+found at ER-38, 39, and 40 in black and white and in color at Rec. 392, 453 and
+462.
+                                                                                   6
+
+      All of [the area immediately west of Medford] beyond one-quarter
+      mile from the City was determined to be unsuitable for growth by
+      the City for reasons of potential agricultural impacts and the social
+      consequences of westward expansions of the city of Medford
+      towards Jacksonville.”
+
+Rec. 558.4
+
+      Petitioner applied to the County for an exception to Statewide Planning
+
+Goal 3 in order to rezone the property from Exclusive Farm Use to Limited Use
+
+so it could site the array, which exceeds the acreage allowed on high-value
+
+farmland and connect it to the Sage Substation inside the UGB.
+
+      Goal exceptions are governed by ORS 197.732 and its implementing
+
+regulations, which are found at OAR 660 Part 4. “Reasons” exceptions, the type
+
+of exception sought by Petitioner, have specific requirements set forth in OAR
+
+660-004-0022. Petitioner attempted to justify taking an exception to Goal 3
+
+based on two provisions of OAR 660-004-0022: the “catch-all” provisions
+
+(Subsection (1)) and the “rural industrial” provision (Subsection (3)). Under the
+
+“catch-all” provision, Petitioner argued that Statewide Planning Goal 13
+
+requires the County to promote energy development, and which created the
+
+“demonstrated need” required for a reasons exception. Rec. 76, 439. Petitioner
+
+alternatively argued that the proposed array is a “rural industrial use” that is
+
+
+
+
+4
+ This excerpt of the Planning Element was included as part of a letter to the
+County from DLCD. The entire planning element is available online at
+https://www.ci.medford.or.us/SIB/files/RPE_final.pdf.
+                                                                                   7
+
+locationally dependent on the Sage substation, which qualifies it for a reasons
+
+exception. Id.
+
+      DLCD reviewed the proposal and provided comments to the County,
+
+noting that it disagreed with the applicant’s interpretation of Goal 13. Rec. 557.
+
+DLCD also questioned whether the use qualified as “rural industrial.” Rec. 560;
+
+562. Finally, DLCD questioned whether a substation inside a UGB was a
+
+unique resource or provided a significant comparative advantage as required by
+
+the exceptions rules, particularly where there are numerous substations on the
+
+landscape and this particular substation is located inside the UGB. Rec 563.
+
+      Respondent 1000 Friends of Oregon also submitted comments to the
+
+County on the proposal, raising many of the same issues as DLCD, and
+
+questioned whether the County should be allowing solar on high-value
+
+farmland without an examination of what other lands were available for the use.
+
+Rec. 68-73. In particular, Respondent pointed to several undeveloped,
+
+industrially-zoned properties within close proximity to the substation. Rec. 71-
+
+72.
+
+      The Jackson County Planning Commission reviewed the proposal at a
+
+public hearing. Rec. 594. After deliberations, the Planning Commission voted
+
+whether to recommend approval of the proposal to the Board of
+
+Commissioners. The vote resulted in a tie 2-2, which in turn resulted in a
+
+recommendation of denial to the Board of Commissioners. Rec. 595. The Board
+                                                                                   8
+
+of Commissioners also held a public hearing on the proposal. LUBA Rec. 316.
+
+The Board of Commissioners voted to approve the proposal and adopted
+
+Ordinance 2017-9 (“Ordinance”). Id. The Ordinance approves the reasons
+
+exception based on the two justifications advanced by Respondent in its
+
+application: 1) the catch-all category of OAR 660-004-0022 based on a
+
+demonstrated need arising from certain requirements in Goal 13; and 2) the use
+
+is a rural industrial use for the purposes of OAR 660-004-0022(3). Id.
+
+      Respondent timely appealed the County’s decision approving Ordinance
+
+2017-9. LUBA Rec. 351. Petitioner intervened in the LUBA appeal. LUBA
+
+Rec. 342. DLCD submitted an agency brief in the LUBA appeal supporting
+
+Respondent (Petitioner, below)’s position and arguing that the County
+
+misinterpreted Statewide Planning Goal 13. LUBA Rec. 254. Oregon Solar
+
+Energy Industries Association (“OSEIA”) submitted an amicus brief supporting
+
+the County and Petitioner (Intervenor, below). LUBA Rec. 235.
+
+      LUBA issued its final decision on October 27, 2017, which reversed the
+
+County’s decision, finding the Ordinance to be prohibited by law. ER-1. LUBA
+
+found, inter alia, that 1) Statewide Planning Goal 13 does not establish a
+
+requirement to develop renewable energy; and 2) while the use qualifies as a
+
+“rural industrial” use, a locational attractor that is inside a UGB, such as the
+
+substation relied on by Petitioner, cannot serve as the basis for a reasons
+
+exception under OAR 660-004-022(3)(c). Id. This appeal followed.
+                                                                                9
+
+RESPONSES TO ASSIGNMENTS OF ERROR
+
+          II. RESPONSE TO FIRST ASSIGNMENT OF ERROR
+
+      LUBA correctly found that a “locational attractor” that justifies a
+reasons exception for a “rural industrial use” cannot be located on urban
+land.
+
+A. STANDARD OF REVIEW
+
+      This Court may reverse or remand the LUBA Order if it is unlawful in
+
+substance. ORS 197.850(9)(a).
+
+B. ISSUE PRESERVATION
+
+      Respondent accepts Petitioner’s statement of preservation of error.
+
+C. LUBA’S HOLDING
+
+      LUBA found:
+
+      “[A] Goal 3 exception under the reasons set forth in OAR 660-
+      004-0022(3)(c) to site a solar facility on resource land would be
+      permissible only if the predicate energy facility (a substation,
+      transmission line or similar facility that could allow the
+      connection) is also located on rural land.”
+
+ER-31.
+
+D. ARGUMENT
+
+      LUBA’s interpretation of OAR 660-004-0022(3)(c) is correct and this
+
+Court should uphold it. The interpretation is consistent with the text and context
+
+of the rule, consistent with the regulatory framework of the exceptions process,
+
+and it upholds the goals and intent of the overall statewide land use system,
+                                                                               10
+
+which includes preserving productive agricultural land and maintaining an
+
+orderly transition between urban and rural development.
+
+      1.     Textual analysis of OAR 660-004-0022(3)(c) supports LUBA’s
+             interpretation.
+
+      In construing an administrative rule, courts apply the same analytical
+
+framework that applies to the construction of statutes. State v. Hogevoll, 348 Or
+
+104, 109-110, 228 P3d 569 (2010), referring to the framework in PGE v.
+
+Bureau of Labor and Industries, 317 Or 606, 610, 859 P2d 1143 (1993), as
+
+modified by State v. Gaines, 346 Or 160, 206 P3d 1042 (2009). That framework
+
+requires examining the text and context of the rule with the object of
+
+determining the intent of the promulgating agency. Ty v. McFetridge, 342 Or
+
+61, 69, 149 P3d 1111 (2006). Here, the promulgating agency is the Land
+
+Conservation and Development Commission (“LCDC”).
+
+OAR 660-004-0022(3) provides:
+
+      “(3) Rural Industrial Development: For the siting of industrial
+      development on resource land outside an urban growth boundary,
+      appropriate reasons and facts may include, but are not limited to,
+      the following:
+
+      (a) The use is significantly dependent upon a unique resource
+      located on agricultural or forest land. Examples of such resources
+      and resource sites include geothermal wells, mineral or aggregate
+      deposits, water reservoirs, natural features, or river or ocean ports;
+
+      (b) The use cannot be located inside an urban growth boundary due
+      to impacts that are hazardous or incompatible in densely populated
+      areas; or
+                                                                                    11
+
+      (c) The use would have a significant comparative advantage due to
+      its location (e.g., near existing industrial activity, an energy
+      facility, or products available from other rural activities), which
+      would benefit the county economy and cause only minimal loss of
+      productive resource lands. Reasons for such a decision should
+      include a discussion of the lost resource productivity and values in
+      relation to the county's gain from the industrial use, and the
+      specific transportation and resource advantages that support the
+      decision.”
+
+      LUBA engaged in a text and context analysis of OAR 660-004-
+
+0022(3)(c). It first looked to the text of the rule, noting that the first sentence of
+
+the rule contains a non-exclusive list of examples of sufficient locational
+
+attractors that would justify an exception under Subsection 3(c) of the rule. ER-
+
+28. LUBA noted that the third of these examples is “products available from
+
+other rural activities.” LUBA found that, in order to give effect to the word
+
+“other,” the other examples on the list must also be rural activities, and thus the
+
+location attractor must be located on rural land. ER-29. LUBA supported this
+
+textual analysis with analysis of the context of the rest of the rule. ER-29, 30.
+
+LUBA’s analysis is well-reasoned and should be upheld.
+
+      LUBA’s conclusion is supported by several textual and context-based
+
+reasons. First, with respect to the text of the rule, LUBA correctly looked to the
+
+list of examples for guidance as to the meaning of the provision itself. This
+
+principle of construction is generally known as ejusdem generis. “When the
+
+legislature [or promulgating agency] chooses to state both a general standard
+
+and a list of specifics, the specifics do more than place their particular subjects
+                                                                                     12
+
+beyond the dispute; they also refer the scope of the general standard to matters
+
+of the same kind.” Bellikka v. Green, 306 Or 630, 636, 762 P2d 997 (1988)
+
+(describing ejusdem generis). Pursuant to this rule of construction, a court will
+
+ordinarily assume that a nonspecific term in a series, in this case the term
+
+“products available from other rural activities” shares the same qualities as the
+
+specific terms that precede it. ZRZ Realty v. Beneficial Fire and Casualty Ins.,
+
+349 Or 117, 140-41, 241 P3d 710 (2010). Here, LUBA correctly found that the
+
+term “other” indicated that the other terms in the list, energy facilities or
+
+industrial activities, were also rural in nature, i.e. they were rural activities.
+
+       Notably, the principle of ejusdem generis does not apply when its
+
+application would lead to redundancy or to a construction otherwise at odds
+
+with legislative intent. See e.g. Sanders v. Oregon Pacific States Ins. Co, 110 Or
+
+App 179, 183, 821 P2d 1119 (1991), aff’d, 314 Or 521, 840 P2d 97 (1992).
+
+Here, it does just the opposite. By reading the preceding terms as rural, LUBA
+
+gave effect to the word “other,” which would otherwise be superfluous. And, as
+
+discussed below, this text-based construction is consistent with legislative
+
+intent, as demonstrated by the statutory and regulatory context. Petitioner’s
+
+proposed construction fails to give effect to the word “other” and is at odds with
+
+the intent of maintaining orderly and balanced development outside of the urban
+
+growth boundary.
+                                                                                  13
+
+      The maxim of noscitur a sociis also supports LUBA’s interpretation.
+
+Under that rule of construction, the meaning of words in a list can be
+
+determined in light of the common characteristics of other terms in the same
+
+list. Pendergrass v. Fagan, 218 Or App 533, 539, 180 P3d 110, rev den, 344 Or
+
+670 (2008). Here, the words “other rural activities” indicate that the terms
+
+“industrial activity” and “energy facility” within the list, as well as the overall
+
+provision, refer to locational attractors on rural lands.
+
+      2.     Contextual analysis of the provision and related regulatory
+             framework support LUBA’s interpretation.
+
+      LUBA’s interpretation is also supported by the context of the provision,
+
+both in the rule and in the overall regulatory framework. As LUBA noted, the
+
+two other subsections of OAR 660-004-0022(3) both “demonstrate a subsidiary
+
+concern that ‘rural industrial development’ … does not undermine the integrity
+
+and function of UGBs.” ER-29. These two other pathways for justifying a rural
+
+industrial exception relate specifically to why the location must be on rural
+
+land. Both are based on a “force” that pushes the facility onto rural land, either
+
+because of reliance on a unique resource that is on rural land, or because the
+
+proposed use is incompatible with urban uses. These provide context for
+
+interpreting subsection (c) to also require a “driver” that forces the use onto
+
+rural land. The driver, or “locational attractor” as LUBA refers to it, must also
+
+be on rural land to accomplish the intent of limiting the industrial uses allowed
+                                                                                14
+
+on rural lands. Here, the “driver” is the substation, an energy facility. A
+
+substation inside a UGB does not drive energy development onto rural land; it
+
+drives development to the cheapest land near the substation, which in this case
+
+is high-value farmland just outside the UGB. But, OAR 660-004-0022(3) was
+
+not intended to enable this scenario because, as LUBA stated, it violates the
+
+integrity of the UGB by enabling conversion of farmland in order to piggyback
+
+new industrial uses on existing ones inside the UGB, based on lower cost of
+
+land.
+
+        The overall regulatory framework underlying the rule provides additional
+
+contextual background for interpreting a rule. State v. Ofodrinwa, 353 Or 507,
+
+512, 300 P3d 154 (2013) (“The context for interpreting a [rule’s] text
+
+includes…the statutory framework within which the [rule] was enacted.”).
+
+Here, both the overall framework of the land use system as well as the specific
+
+framework of the exceptions process provide important context for why
+
+LUBA’s interpretation is correct.
+
+        In their seminal law review article on farmland protection in Oregon,
+
+Edward Sullivan and Ronald Eber summarize the policy behind SB 100 and
+
+Oregon’s land use system:
+
+        “In 1973 Oregon adopted a policy of containing urban and rural
+        residential development and placing its productive farm and forest
+        lands outside Urban Growth Boundaries (“UGBs”) into resource
+        land designations. Together these categories encourage resource
+        use of those lands, permit enumerated non-farm uses in EFU zones
+                                                                                  15
+
+      in certain circumstances, and discourage urban, residential and
+      most other uses not related to resource activities.”5
+
+      As LUBA acknowledged, the integrity of the urban growth boundary is a
+
+fundamental part of Oregon’s land use system, as well as the preservation of
+
+resource lands outside of the urban growth boundaries. ER-30-31. See also ORS
+
+215.243 (enumerating policy of farmland preservation). The system prevents
+
+urban sprawl by encouraging compact development and allows only certain
+
+non-resource uses on resource land. See, e.g., Statewide Planning Goal 14
+
+(OAR 660-005-0000(14)). The exceptions process provides the pathway to
+
+these non-resource uses in limited circumstances, as provided in ORS 197.732
+
+and the implementing rules. The process is intended to be rigorous because it is
+
+the gateway to allowing non-resource uses on farm and forest lands where they
+
+are otherwise not permitted, and courts have consistently upheld the rigorous
+
+nature of the exceptions process. See, e.g., 1000 Friends of Oregon v. Land
+
+Conservation and Dev. Comm., 305 Or 384, 410-414, 752 P2d 271 (1988). In
+
+particular, this court has noted that market demand is not sufficient to show a
+
+need justifying an exception. See Still v. Marion County, 42 Or App 115, 122,
+
+600 P2d 433 (1979) (“Goal 3 was enacted to preserve agricultural land from
+
+
+
+
+5
+ Edward Sullivan and Ronald Eber, The Long and Winding Road: Farmland
+Protection in Oregon 1961-2009, San Joaquin Agricultural Law Review, 2009,
+pp. 2-3.
+                                                                               16
+
+encroachment by urban and suburban sprawl by subordinating the free play of
+
+the marketplace to broader policy objectives.”).
+
+      LCDC promulgated the rules regarding exceptions with this regulatory
+
+framework and context in mind. LUBA’s interpretation of OAR 660-004-
+
+0022(3)(c) squares exactly with LCDC’s intent:
+
+      “Reasons sufficient to justify an exception to a statewide planning
+      goal must be ‘exceptional.’ 1000 Friends of Oregon v. LCDC, 69
+      Or App 717, 731, 688 P2d 103 (1984). An interpretation of OAR
+      660-004-0022(3)(c) that would allow a reasons exception for
+      relatively commonplace circumstances cannot be a correct
+      interpretation of the rule. It is common, for example, for existing
+      industrial activities within UGBs to be clustered in industrially
+      zoned areas near the periphery of the urban area. Absent some
+      limitation, a proposed industrial use could relatively easily
+      demonstrate a ‘significant comparative advantage’ simply by being
+      located near such existing clusters of urban industrial activities, on
+      less expensive and less constrained resource land just outside the
+      UGB. However, that approach would undermine not only the
+      protection of resource lands, but also the integrity and function of
+      urban growth boundaries. If OAR 660-004-0022(3)(c) is
+      interpreted to allow reasons exceptions for new industrial uses
+      located on resource land adjacent to an UGB, based on the
+      comparative advantage gained from proximity to existing
+      industrial or other uses on nearby urban or urbanizable lands, then
+      such reasons exceptions could become commonplace, given the
+      strong economic incentives to locate urban-dependent development
+      in proximity to urban resources on comparatively inexpensive
+      resource land.
+
+      It is highly unlikely that LCDC, in drafting OAR 660-003-
+      0022(3)(c)[sic], intended the rule to allow rural industrial
+      development in a manner that could easily subvert one of the
+      principal structures of the statewide land use program: the urban
+      growth boundary.”
+
+ER-31-32 (emphasis added) (footnotes omitted).
+                                                                                    17
+
+      LUBA’s reasoning is consistent with the text of the provision,
+
+considering rules of statutory construction, and the context, including the
+
+statutory and regulatory context, and should be upheld by this Court. LUBA
+
+recognized the potential danger of recognizing a reasons exception justified by
+
+a locational attractor inside a UGB: non-resource uses will piggyback on uses
+
+inside the UGB to justify sprawling outside of the UGB where land is cheaper.
+
+This potential outcome at odds with the specifics of Goals 3 and 4 as well as the
+
+overarching policies and objectives of the land use system. Thus, LUBA’s
+
+reading of the statute is correct, maintains the intent and integrity of the land
+
+use system, including the exceptions process, and should be affirmed.
+
+       III.   RESPONSE TO SECOND ASSIGNMENT OF ERROR
+
+       LUBA is correct in its holding that Statewide Planning Goal 13 does
+not establish a requirement for counties to develop renewable energy
+facilities.
+
+A. STANDARD OF REVIEW
+
+      This Court may reverse or remand the LUBA Order if it is unlawful in
+
+substance. ORS 197.850(9)(a).
+
+B. ISSUE PRESERVATION
+
+      Respondent accepts Petitioner’s statement of issue preservation.
+                                                                                 18
+
+C. LUBA’S HOLDING
+
+        LUBA held that the County erred in concluding that Statewide Planning
+
+Goal 13 includes a requirement to promote the development or renewable
+
+energy such as the proposed solar facility. ER-17.
+
+D. ARGUMENT
+
+        LUBA correctly concluded that Goal 13 includes no mandatory
+
+requirement that counties develop renewable energy. LUBA’s holding is
+
+supported by the text and context of Goal 13 and the statutory and regulatory
+
+framework underlying Goal 13 and other goals, and is consistent with LUBA’s
+
+prior constructions of Goal 13.6
+
+        Petitioner attempted to justify taking an exception to Goal 3 to construct
+
+its solar array on high-value farmland in Jackson County using OAR 660-004-
+
+0022(1)(a), which states: “[t]here is a demonstrated need for the proposed use
+
+or activity, based on one or more of the requirements or Goals 3 to 19.” The
+
+County found the exception to be justified based in part because:
+
+        “Goal 13, State and Federal energy policy establish a demonstrated
+        need for the project… Goal 13, in the context of the policies set
+        forth in the State’s energy policy, as well as federal and state
+        statutes, establish a general requirement to utilize renewable
+        resources, including the in-State[sic] siting of renewable energy
+        production facilities such as the proposed project, and therefore
+        establishes a demonstrated need as required under OAR 660-004-
+        0022(1)(a).”
+
+
+
+6
+    As far as Respondent is aware, this court has never construed Goal 13.
+                                                                                 19
+
+LUBA Rec. 317. At LUBA and here, Petitioner relies on the following
+
+language in Goal 13 as creating the “requirement” that establishes the
+
+“demonstrated need”:
+
+      “Land and uses developed on the land shall be managed and
+      controlled as to maximize the conservation of all forms of energy,
+      based upon sound economic principles.”
+
+OAR 660-015-0000(13). Notably, there is a mandate in this Goal, but it is to
+
+conserve energy, not to develop new energy facilities. This distinction is
+
+significant and yet Petitioner continues to push for these terms to be construed
+
+synonymously. The terms are plainly not synonymous, as is demonstrated by
+
+their distinct definitions in LCDC’s Definitions for the Statewide Planning
+
+Goals and Guidelines. APP-2, 3.7 Even acknowledging the LCDC definition of
+
+“conserve,” Petitioner argues that Goal 13 can be construed as requiring the
+
+development of renewable energy. Petitioner’s Opening Brief (“Pet. Brief”) at
+
+26-27. In light of the definitions and the plain meaning of the text, Petitioner’s
+
+proposed interpretation is unsupported and unreasonable.
+
+      Petitioner also argues “LCDC intended the scope of Goal 13’s energy
+
+conservation mandate to include the development of renewable energy.” Pet.
+
+
+7
+  “Conserve” is defined: “to manage in a manner which avoids wasteful or
+destructive uses and provides for future availability.”
+“Develop” is defined: “To bring about growth or availability; to construct or
+alter a structure, to conduct a mining operation, to make a physical change in
+the use or appearance of land, to divide land into parcels, or to create or
+terminate rights to access.”
+                                                                                  20
+
+Brief at 26. This interpretation strays from the actual text of Goal 13, which
+
+does not contain a general “conservation mandate” as Petitioner purports.
+
+Rather, it contains a more specific mandate that land and uses developed on the
+
+land be managed and controlled so as to maximize conservation of energy.
+
+OAR 660-015-0000(13).8 The mandate to “manage and control” land uses to
+
+conserve energy is not a requirement to develop new energy facilities, even if
+
+those facilities generate renewable energy. In general, and for the purposes of
+
+OAR 660-004-0022(1)(a), nothing in Goal 13 gives rise to a “demonstrated
+
+need” that would be met by development of a solar energy facility. LUBA’s
+
+decision should be affirmed.
+
+         Petitioner also relies on various contextual references to justify its
+
+proposed interpretation of Goal 13. None of these support Petitioner’s
+
+argument. Further, Petitioner fails to resolve the resulting conflict between Goal
+
+13 and Goal 3 that arises under its interpretation of Goal 13. Petitioner’s
+
+proposed interpretation creates a situation where energy development would
+
+take precedence over the preservation of high-value farmland, which is contrary
+
+to the intent of the Statewide Planning Goals.
+
+
+8
+  LUBA has consistently held that Goal 13 does not contain affirmative
+requirements. See Barnard Perkins Corp. v. City of Rivergrove, 34 Or LUBA
+660, 684-85 (1998) (finding that Goal 13 is directed at development of local
+energy policies and does not state requirements with respect to other land use
+provisions); Setniker v. ODOT, 66 Or LUBA 54, 71 (2012) (rejecting the
+suggestion that Goal 13 requires some kind of net decrease in energy use).
+                                                                                  21
+
+         To the extent Petitioner and Amicus worry that anything but their
+
+proposed interpretation of Goal 13 will block renewable energy development
+
+completely, their concern is misplaced. Besides the fact that energy
+
+development can occur on the many acres of non-high-value farmland existing
+
+in Oregon, in many cases without a goal exception,9 the “demonstrated need”
+
+basis for a reasons exception is only one of the several paths to a successful
+
+goal exception. OAR 660-004-0022. Further, Amicus appears to want it both
+
+ways, arguing that Goal 13 establishes a mandate that supersedes agricultural
+
+preservation for the purposes of the land use system, but also arguing that the
+
+land use system should not even apply to energy development. Amicus Brief at
+
+9. What Petitioner and Amicus fail to realize is that the exceptions process is
+
+flexible, and does accommodate uses that are adequately justified; this
+
+particular use is simply not one of those cases.
+
+        IV.    RESPONSE TO THIRD ASSIGNMENT OF ERROR
+
+     LUBA did not err in reversing the decision because it is unlawful and
+a remand could not cure the deficiencies in the decision.
+
+A. STANDARD OF REVIEW
+
+      This Court may reverse or remand the LUBA Order if it is unlawful in
+
+substance. ORS 197.850(9)(a).
+
+
+
+9
+ As Amicus notes, energy distribution lines are ubiquitous in both rural and
+urban areas across the state, and OAR 660-033-0130(38) allows development of
+up to 320 acres on non-arable farmland.
+                                                                                22
+
+B. ISSUE PRESERVATION
+
+      Respondent accepts Petitioner’s statement of issue preservation.
+
+C. LUBA’S HOLDING
+
+      LUBA reversed the County’s decision, finding:
+
+      “[T]he county misconstrued the applicable law with respect to the
+      only two alternative reasons advanced to justify the proposed
+      exception to Goal 3. Absent identification of a valid and sufficient
+      reason under OAR 660-004-0022, the proposed reasons exception
+      for a solar facility on the subject property is ‘prohibited as a matter
+      of law.’”
+
+ER-36, 37.
+
+D. ARGUMENT
+
+      LUBA correctly reversed the County’s decision. Petitioner’s land use
+
+application was based on two alternative provisions of OAR 660-004-0022,
+
+either of which, if met, would justify a reasons exception. Because LUBA
+
+found neither provision to be met, the application cannot be approved as
+
+proposed and reversal was appropriate.
+
+OAR 660-010-0071 provides:
+
+      “(1) The Board shall reverse a land use decision when:
+
+             (a) The governing body exceeded its jurisdiction;
+
+             (b) The decision is unconstitutional; or
+
+             (c) The decision violates a provision of applicable law and is
+             prohibited as a matter of law.
+
+      (2) The Board shall remand a land use decision for further
+      proceedings when:
+                                                                                  23
+
+           (a) The findings are insufficient to support the decision,
+           except as provided in ORS 197.835(11)(b);
+
+           (b) The decision is not supported by substantial evidence in
+           the whole record;
+
+           (c) The decision is flawed by procedural errors that prejudice
+           the substantial rights of the petitioner(s);
+
+           (d) The decision improperly construes the applicable law, but
+           is not prohibited as a matter of law; or
+
+           (e) All parties stipulate in writing to remand.”
+
+With respect to the determination of whether the decision is prohibited as a
+
+matter of law and thus must be reversed, LUBA has noted: “The distinction that
+
+must be drawn is whether it is the decision or the proposal that must be
+
+corrected. Remand is appropriate in the first circumstance; reversal is
+
+appropriate in the latter circumstance.” Angius v. Washington County, 35 Or
+
+LUBA 462, 465 (1999). Although not specifically affirming that interpretation,
+
+this Court has alluded to it with approval. See Willamette Oaks v. City of
+
+Eugene, 248 Or App 212, 227, 273 P3d 219 (2012); Rockbridge Capital v. City
+
+of Eugene, 288 Or App 320, 326 n3, 405 P3d 185, 189 (2017).
+
+      Petitioner attempted to justify a reasons exception based on two
+
+provisions of OAR 660-004-0022, both of which are at issue in this appeal, and
+
+no others. Specifically in its application, in addressing the criteria for a reasons
+
+exception under ORS 197.732, applicant stated:
+
+      “Our application is seeking a ‘Reasons’-based exception. In
+      general terms, our reasoning for the exception is fairly straight
+                                                                                 24
+
+      forward [sic] and logical. The project advances statewide policy
+      goals to enhance renewable energy capacity and due to the features
+      is locationally dependent on the availability of solar exposure and
+      proximity to feasible interconnection locations to the existing
+      electrical transmission and distribution system.
+
+      In particular, OAR 660-004-0022 identifies specific reasons that
+      are acceptable for taking an exception. It is likely that OAR 660-
+      004-0022(1)(a)(B) is most applicable; however the reasons can be
+      justified under that subsection or OAR 660-004-0022(3)(c).”
+
+Rec. 439. Petitioner advanced its proposal under two specific subcategories of
+
+reasons exceptions: the “special features” subcategory of the “demonstrated
+
+need” category (OAR 660-004-0022(1)(a)(B)) and the “significant comparative
+
+advantage” subcategory of the rural industrial category (OAR 660-004-
+
+0022(3)(c)). Id. See also Rec. 76.10 Petitioner provides no alternative reason
+
+advanced in its application that could justify a reasons exception were LUBA to
+
+remand the decision back to the County.
+
+      Petitioner argues that OAR 660-004-0022(1) and (3) are open-ended with
+
+respect to the types of reasons that can justify an exception under each of those
+
+categories. Pet. Brief at 36. But Petitioner’s application cited only the two
+
+10
+  The County’s decision also appears to justify the exception pursuant to a
+different subcategory of reasons exceptions: the resource dependent
+subcategory (OAR 660-004-0022(1)(A)). Rec 319 (County decision page 4).
+LUBA’s decision also addresses the possibility that the County justified the
+exception under the “significantly dependent on a unique resource” subcategory
+(OAR 660-004-0022(3)(a)). LUBA found neither of these to be met. Thus, the
+LUBA decision addresses four possible pathways to a reasons exception,
+including two advanced by Petitioner in its application, and two others that
+were raised sua sponte by the County. Two are at issue in this appeal; the other
+two were not appealed by Petitioner.
+                                                                                 25
+
+specific reasons set forth in the rule, thus the County only adopted findings on
+
+each of those subcategories. A remand to the County would be futile because
+
+the County would have no other reasons upon which to base its decision. The
+
+application cannot be approved as proposed; therefore, a decision approving it
+
+is prohibited as a matter of law. LUBA’s decision was correct; the decision
+
+must be reversed.
+
+E.    THE CONSISTENCY OF LUBA’S DECISION WITH FEDERAL
+      LAW
+
+      Petitioner and Amicus OSEIA raise concerns relating to the interplay
+
+between LUBA’s decision and federal and state energy law. The court need not
+
+address these issues if it does not agree with Petitioner’s arguments on the
+
+merits.
+
+      Specifically Petitioner and Amicus raise concern that LUBA’s opinion
+
+somehow prevents solar developers from developing Qualifying Facilities
+
+(“QFs”). Respondent and Amicus misconstrue LUBA’s opinion and ignore the
+
+fact that the information relating to interconnectivity is an issue controlled
+
+privately by the energy utilities, which have the ability to make the information
+
+either free to the public or more cheaply available to developers.
+
+      LUBA’s opinion responded directly to an argument raised by Petitioner
+
+(Intervenor, below) and Amicus below, OSEIA. ER-34; LUBA Rec. 249.
+
+Petitioner and Amicus below argued that any alternatives analysis should be
+                                                                                  26
+
+limited to alternatives within a small radius of the substation where the
+
+developer already has a power purchase agreement, despite the
+
+acknowledgement that there are other substations within the County. Rec. 209-
+
+210. Amicus argues that because developers traditionally seek power purchase
+
+agreements early in the development process, and because in Oregon it is
+
+expensive and difficult to determine the capacity of substation to handle
+
+additional power from a new facility,11 LUBA’s decision will somehow make it
+
+impossible to develop QFs. This concern is unwarranted. First, LUBA limited
+
+its view of the alternatives analysis to “substations with capacity or to other
+
+suitable points in the electrical grid.” Nothing about this requirement prevents a
+
+developer from undertaking an analysis and concluding that either 1) there are
+
+no substations with capacity or 2) the information about capacity is
+
+unobtainable. Presumably, LUBA understood that information that is not
+
+known cannot be evaluated.
+
+      Second, the availability of information about capacity is an issue between
+
+energy utilities and developers. Petitioner and Amicus’ frustration with the lack
+
+of open information about transmission capacity is being misdirected at LUBA.
+
+While it may be more economically difficult to undergo a more robust
+
+
+11
+   Amicus cites to 18 CFR § 388.133. No such section exists. Respondent
+assumes Amicus meant 18 CFR § 388.113, which appears to exempt
+transmission capacity information from the Freedom of Information Act and
+places other limitations on how capacity information can be obtained.
+                                                                                27
+
+alternatives analysis as suggested by LUBA, it is not an illegal block to
+
+developing a QF, rather it is a required process of which developers have notice
+
+before undertaking a project. See ORS 197.732(c)(B). Amicus has raised no
+
+specific conflict with federal law. LUBA’s decision should be affirmed. In the
+
+alternative, to the extent the Court agrees with Amicus, Respondent requests
+
+that the Court strike only the portion of LUBA’s opinion relating to the
+
+alternatives analysis.
+
+                              V. CONCLUSION
+
+      For the reasons set forth herein, Respondent respectfully requests this
+
+Court affirm LUBA’s decision with respect to the Petition.
+                                                                              28
+
+
+    OPENING BRIEF OF CROSS-PETITIONER 1000 FRIENDS OF
+                        OREGON
+
+                      I. STATEMENT OF THE CASE
+
+A. NATURE OF THE CASE AND RELIEF SOUGHT
+
+       This cross-appeal concerns the same LUBA decision addressed by the
+
+response brief, above. As to the cross-petition, LUBA’s opinion contains an
+
+error of law that should be corrected.
+
+B. NATURE OF THE DECISION TO BE REVIEWED
+
+      Cross-Petitioner 1000 Friends of Oregon seeks review of LUBA’s Final
+
+Opinion and Order dated October 27, 2017, in case no. LUBA 2017-066. A
+
+copy of the decision is found at ER-1.
+
+C. STATUTORY BASIS OF APPELLATE JURISDICTION AND
+   STANDING
+
+      The Court of Appeals has appellate jurisdiction based upon ORS
+
+197.850. Cross-Petitioner has standing to seek judicial review of LUBA’s
+
+decision because Cross-Petitioner was a party to the proceedings that gave rise
+
+to the decision. ORS 197.850(9)(a).
+
+D. EFFECTIVE DATE FOR THE PURPOSES OF APPEAL
+
+      LUBA issued its decision on October 27, 2017. Petitioner-Cross-
+
+Respondent OR Solar 7 LLC filed the Petition for Review on November 15,
+
+2017. Cross-Petitioner filed the Cross-Petition for Review on November 22,
+                                                                               29
+
+2017, which was within the time allowed by ORAP 4.68. This cross appeal is
+
+timely.
+
+E. QUESTIONS PRESENTED ON APPEAL
+
+      1. Is an 80-acre solar array proposed for development on land zoned for
+
+          exclusive farm use and slated for connection with a substation inside
+
+          an urban growth boundary a rural industrial use?
+
+      2. Does a proposed use have to provide employment activities in order to
+
+          qualify for an exception under OAR 660-004-0022(3)?
+
+F. SUMMARY OF ARGUMENT
+
+      LUBA erred when it found the proposed solar array qualifies as a “rural
+
+industrial use” under OAR 660-004-0022(3). The proposed array provides one
+
+permanent job, and therefore cannot qualify as an “employment activity,” the
+
+primary feature of industrial uses. LUBA’s decision should be reversed as to its
+
+determination that the proposed array qualifies as “rural industrial.”
+
+G. STATEMENT OF MATERIAL FACTS
+
+      Cross-Petitioner refers the Court to the Summary of Material Facts in the
+
+Response Brief.
+
+                               II. ARGUMENT
+
+A. FIRST ASSIGNMENT OF ERROR
+
+      LUBA erred in determining that the proposed solar array is a rural
+industrial use for the purposes of OAR 660-004-0022(3)(c).
+                                                                                 30
+
+B. PRESERVATION OF ERROR
+
+      Cross-Petitioner assigns error to LUBA’s determination that the proposed
+
+solar array qualifies as a “rural industrial use” for the purpose of OAR 660-004-
+
+0022(3).
+
+      Cross-Petitioner raised this issue in its Petition for Review at LUBA.
+
+LUBA Rec. 299. Cross-Respondent disputed whether Cross-Petitioner had
+
+adequately preserved this issue at the local level sufficient to raise it at LUBA.
+
+Petitioner argued, and LUBA agreed, that DLCD had raised the issue in its
+
+correspondence and submissions to the County during the local proceeding with
+
+sufficient specificity to satisfy ORS 197.763(1); 197.835. ER-21.
+
+      To the extent Cross-Respondent again disputes that this issue was
+
+sufficiently raised at the local level for it to be preserved at LUBA and again on
+
+appeal to this Court, Cross-Petitioner points the Court to DLCD’s submission to
+
+the County. Rec 557. In the letter, DLCD twice notes that it questions whether
+
+the proposed use qualifies as rural industrial. Rec. 560; 562. The issue was
+
+sufficiently preserved for appeal.
+
+C. STANDARD OF REVIEW
+
+      This Court reviews LUBA’s decision to determine whether it is unlawful
+
+in substance. ORS 197.850(9)(a).
+                                                                               31
+
+D. LUBA HOLDING
+
+      On the issue of whether the proposed solar array is a rural industrial use,
+
+LUBA stated:
+
+      “On the merits, as the findings note and intervenor argues, OAR
+      660-009-0005(3) defines ‘industrial use,’ for purposes of Statewide
+      Planning Goal 9 (Economic Development), as ‘employment
+      activities generating income from the production, handling or
+      distribution of goods.’ See also ORS 197.722(1) (defining
+      ‘industrial use’ for purposes of designating regionally significant
+      industrial areas to mean ‘employment activities * * * that generate
+      income from the production, handling or distribution of goods or
+      services’). Petitioner asserts that a solar facility does not produce
+      goods or services, but does not explain why the production of
+      electricity for sale to the public cannot be viewed as the production
+      of goods or services. Petitioner also argues that, aside from 100
+      initial construction jobs, the proposed solar facility will generate
+      only 1-3 permanent maintenance jobs, not enough permanent jobs
+      in petitioner's view to qualify as an employment activity. However,
+      while the number of permanent jobs created may be a factor to be
+      considered and balanced under the standards at OAR 660-004-
+      0022(3)(c), we do not see that a use that otherwise appears to be an
+      industrial use must be regarded as something else, simply because
+      it will generate only a relatively small number of permanent jobs.
+      A highly automated factory is undoubtedly an industrial use,
+      notwithstanding that it may require few workers. Petitioner has not
+      demonstrated that the county erred in concluding that the proposed
+      solar facility is an ‘industrial’ use for purposes of OAR 660-004-
+      0022(3).”
+
+ER-25, 26.
+
+E. ARGUMENT
+
+      Cross-Respondent applied for a reasons exception to allow an 80-acre
+
+solar array on high-value farmland in Jackson County. Rec. 75. Cross-
+
+Respondent based its proposal on the premise that the proposed solar array
+                                                                                  32
+
+qualifies as “rural industrial” development and thus can be justified using the
+
+“rural industrial” category of the reasons exception process, which is set forth in
+
+OAR 660-004-0022. Rec. 84.
+
+      The solar array as proposed does not qualify as a rural industrial use for
+
+the purposes of the rules governing reasons exceptions and LUBA erred in
+
+determining that it did. Cross-Petitioner does not dispute applicability of the
+
+“rural” part of the term,12 but disputes that the proposed use qualifies as
+
+“industrial.” The term “rural industrial” is not defined in the administrative rule
+
+provisions governing goal exceptions (OAR Chapter 660 Part 4). As such,
+
+LUBA looked to two definitions of “industrial” outside of the rule in order to
+
+come to its conclusion. The first, OAR 660-009-0005(3), defines industrial use
+
+as:
+
+      “[E]mployment activities generating income from the production,
+      handling or distribution of goods. Industrial uses include, but are
+      not limited to: manufacturing; assembly; fabrication; processing;
+      storage; logistics; warehousing; importation; distribution and
+      transshipment; and research and development. Industrial uses may
+      have unique land, infrastructure, energy, and transportation
+      requirements. Industrial uses may have external impacts on
+      surrounding uses and may cluster in traditional or new industrial
+      areas where they are segregated from other non-industrial
+      activities.”
+
+This rule is part of the implementing rules for Statewide Planning Goal 9. The
+
+“Definitions” section for OAR Chapter 660 Part 4 states: “[f]or the purpose of
+
+12
+  Whether a use is urban or rural is significant for the purpose of an exception.
+See VinCEP v. Yamhill County, 215 Or App 414, 421-422, 171 P3d 368 (2007).
+                                                                                  33
+
+this division, the definitions in ORS 197.015 and the Statewide Planning Goals
+
+shall apply.” Thus, LUBA’s reliance on a definition in a rule implementing
+
+Goal 9 is reasonable.
+
+          LUBA also cites to the definition of industrial in ORS 197.722(1), which
+
+states:
+
+          “‘Industrial use’ means employment activities, including, but not limited
+          to, manufacturing, assembly, fabrication, processing, storage, logistics,
+          warehousing, importation, distribution and transshipment and research
+          and development, that generate income from the production, handling or
+          distribution of goods or services, including goods or services in the
+          traded sector, as defined in ORS 285A.010.”
+
+This provision is a more recent legislative definition of the term, as the statute
+
+was enacted in 2011, whereas the rural industrial rule provisions have been in
+
+existence since 1983.
+
+          Notably, both definitions include direct reference to “employment
+
+activities” as the defining characteristic of industrial use. They are consistent in
+
+indicating that “employment” is required in order for a use to be industrial.
+
+          Solar arrays are fairly low maintenance and thus very little work is
+
+required once they are installed and connected. Here, the proposed array will
+
+create “at least one full time equivalent job.” Rec. 86. LUBA failed to assess
+
+whether one job is equivalent to “employment activities.” Instead, LUBA
+
+reasoned:
+
+          “while the number of jobs created may be a factor to be considered
+          and balanced under the standards at OAR 660-004-0022(3)(c), we
+                                                                                    34
+
+      do not see that a use that otherwise appears to be industrial must be
+      regarded as something else simply because it will generate only a
+      relatively small number of permanent jobs.”
+
+ER-25. There are two problems with this determination. First, LUBA’s
+
+conclusion is an incorrect interpretation of the definition of “industrial” uses.
+
+To the extent LUBA relied on the definitions it cited, both contain
+
+“employment activities” as a requirement. A use that creates “the equivalent of
+
+one permanent job” cannot be reasonably considered to be an employment
+
+activity. If that were the case, the current use of the property, production of
+
+agricultural crops, would likely qualify as industrial.
+
+      Second, even if job creation is not the single factor as to whether a use is
+
+industrial, it is a significant one and it should not be overlooked in reviewing
+
+whether a use qualifies, particularly where the facts indicate that the use does
+
+not create more than one job and provides minimal economic benefit to the
+
+county. Rec. 313.
+
+      LUBA refers to a need to consider other factors and balance the number
+
+of jobs created with other factors. ER-25. It refers to an automated factory as an
+
+example of an industrial use that creates few jobs. Id. But LUBA failed to
+
+engage in any consideration or balance. Instead of looking at the definition of
+
+industrial and applying it, LUBA engaged in a sort of circular reasoning,
+
+defining the proposed use as industrial simply because Cross-Petitioner did not
+
+offer an alternative to what else it might be. Such reasoning is not sound.
+                                                                                 35
+
+LUBA erred by not applying the definition of industrial as found in OAR 660-
+
+009-0005(3) to the proposed use. Had it done so, it would have found that
+
+employment opportunities are a prerequisite for industrial use and without
+
+them, a solar array does not property qualify as “rural industrial” for the
+
+purposes of OAR 660-004-0022. LUBA’s decision on this issue should be
+
+reversed.
+
+      Finally, Cross-Petitioner acknowledges that some energy facilities may
+
+properly be considered “rural industrial uses,” and thus the general term
+
+“energy facility” may be included in a county code under allowed industrial
+
+uses. However, for the purposes of OAR 660-004-0022(3), each specific use
+
+must be considered based on the individual characteristics of the use. In this
+
+case, the proposed use does not meet the applicable definition of industrial and
+
+therefore cannot qualify for an exception under OAR 660-004-0022(3)(c).
+
+                             III.   CONCLUSION
+
+      For the reasons set forth herein, LUBA’s decision should be reversed as
+
+to the error above.
+
+      DATED this 23rd day of December, 2017.
+
+                                               By: s/ Meriel L. Darzen
+                                               Meriel L. Darzen, OSB #113645
+                                               Attorney for Respondent/Cross-
+                                               Petitioner 1000 Friends of Oregon
+      CERTIFICATE OF COMPLIANCE WITH BRIEF LENGTH
+               AND TYPE SIZE REQUIREMENTS
+
+      Brief Length
+
+      I certify that (1) this combined response/cross-petition brief complies
+
+with the word-count limitation in ORAP 5.05(2)(b); and (2) the word count of
+
+this brief (as described in ORAP 5.05(2)(a)) is 7371 words. Less than 10,000
+
+words are in the answering part of the combined brief.
+
+      Type Size
+
+      I certify that the size of the type in this brief is not smaller than 14 point
+
+for both the text of the brief and footnotes as required by ORAP 5.05(4)(f).
+
+      Dated: December 23, 2017
+
+
+                                                By: s/ Meriel L. Darzen
+                                                Meriel L. Darzen, OSB #113645
+                                                Attorney for Respondent/Cross-
+                                                Petitioner 1000 Friends of Oregon
+

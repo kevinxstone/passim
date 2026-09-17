@@ -1,0 +1,1875 @@
+                                                    FILED September 15, 2017 03:17 PM
+                                                    Appella te Court Records
+
+
+
+IN THE COURT OF APPEALS OF THE STATE OF OREGON
+
+In the Matter of the Compensation                  | WCB No. 15-02112
+of Robert J. Marsh, Claimant                       |
+                                                   |
+ROBERT J. MARSH,                                   | CA A164403
+    Petitioner,                                    |
+                                                   |
+v.                                                 |
+                                                   |
+SAIF CORPORATION,                                  |
+     Respondent.                                   |
+
+                          PETITIONER’S BRIEF
+
+                   Judicial Review of the Order on Review
+                    of the Workers’ Compensation Board
+                             dated March 7, 2017
+
+                      Sally Anne Curey, Board Member
+                       Steve Lanning, Board Member
+
+                ______________________________________
+
+Julene M. Quinn, OSB 893408
+JULENE M QUINN LLC
+P.O. Box 820087
+Portland, OR 97282-1087
+971.259.8141
+julene.m.quinn@gmail.com
+of Attorneys for Petitioner/Claimant
+
+________________________________________________SEPTEMBER 2017
+David L. Runner, OSB 843352
+Attorney for Employer/Insurer
+SAIF Corporation Legal Division
+400 High Street SE
+Salem, OR 97312
+503.373.8604
+davrun@saif.com
+                                                                                                                        i
+
+
+                                         PETITIONER’S BRIEF
+
+                                         TABLE OF CONTENTS
+
+
+
+
+STATEMENT OF THE CASE ........................................................................... 1
+
+   Nature of the Proceeding and Relief Sought ................................................... 1
+
+   Nature of the Order to be Reviewed ................................................................ 1
+
+   Basis for Appellate Jurisdiction ....................................................................... 1
+
+   Effective Date for Judicial Review .................................................................. 2
+
+   Jurisdictional Basis for Agency Action ........................................................... 2
+
+   Questions Presented on Judicial Review ......................................................... 2
+
+   Summary of Argument .................................................................................... 3
+
+   Summary of Facts ............................................................................................ 4
+
+FIRST ASSIGNMENT OF ERROR ................................................................... 6
+
+         The board erred in refusing to address the issue of entitlement to
+
+         temporary disability: .................................................................................... 6
+
+   I.       Preservation of Error ................................................................................ 8
+
+   II.       Standard of Review .............................................................................. 12
+
+ARGUMENT..................................................................................................... 13
+                                                                                                                        ii
+
+   I. Waiver requires an intentional relinquishment. ....................................... 13
+
+   II. Once an issue is raised in the Request for Hearing, it must be decided. 15
+
+   ?? The case of Clifford D. Cornett, 51 Van Natta 1430 (1999), has different
+
+   circumstances................................................................................................. 16
+
+SECOND ASSIGNMENT OF ERROR ............................................................ 18
+
+         The board erred in its application of the administrative rules and applicable
+
+         statutes to determine the rate of temporary disability: .............................. 18
+
+   I. Preservation of Error ................................................................................ 19
+
+   II.      Standard of Review .............................................................................. 20
+
+ARGUMENT..................................................................................................... 20
+
+   I. Summary. ................................................................................................. 20
+
+   II. Interpretation of the applicable statutes and administrative rule. ........... 22
+
+   1. “Week” is not defined by the director as requiring a full seven days. .... 23
+
+   2. The board’s interpretation ignores the word “actual.” ............................ 25
+
+   3. “Wages” is defined by the agreement to recompense under ORS
+
+   656.005(29).................................................................................................... 27
+
+   4. ??Caselaw does not support the board’s interpretation ........................... 28
+
+THIRD ASSIGNMENT OF ERROR ................................................................ 29
+                                                                                                                      iii
+
+      The board applied an incorrect legal standard to determine the
+
+      compensability of the L4-5 annular injury: ............................................... 29
+
+   I. Preservation. ............................................................................................ 30
+
+   II. Standard of Review. ............................................................................... 30
+
+ARGUMENT..................................................................................................... 31
+
+   I. The Legal Standard For Compensability. ................................................ 31
+
+   II. The board applied the incorrect standard. .............................................. 33
+
+CONCLUSION ................................................................................................. 35
+
+
+
+EXCERPT OF RECORD
+
+Request for Hearing and Specification of Issues                                                            ER 1
+
+Response to Issues                                                                                         ER 2
+
+Ex. 29 – Average Weekly Wage Calculation                                                                   ER 3
+
+Ex. 34 – IME, William A. Carr, M.D.                                                                        ER 4
+
+Ex. 50 - Addendum, Dr. Carr                                                                               ER 13
+
+Ex. 69 – Closing Examination, Darrell C. Brett, M.D.,
+ Attending Physician                                                                                      ER 20
+
+Ex. 70 – Medically Stationary report, Dr. Brett                                                           ER 21
+
+Ex. 71 – Medical Opinion, Dr. Brett                                                                       ER 22
+
+Transcript of Hearing, Partial copy, November 20, 2015                                                    ER 24
+
+Transcript of Closing Arguments, Partial copy, March 23, 2016                                             ER 27
+                                                                              iv
+
+
+Opinion and Order, ALJ Elizabeth Fulsher, April 22, 2016            ER 36
+
+Order on Review, Board Members Sally Anne Curey and Steve
+   Lanning, March 7, 2017                                           ER 46
+
+
+                        TABLE OF AUTHORITIES
+
+Cases
+
+Albany General Hospital v. Gasperino, 113 Or App 411, 833 P2d           34
+   1292 (1992)
+
+Betty J. King, 58 Van Natta 997 (2006)                                  29
+
+Clifford D. Cornett, 51 Van Natta 1430 (1999).                    7, 16, 17
+
+De Los-Santos v. Si Pac Enterprises, Inc., 278 Or App 254, 373          32
+   P3d 1274, rev. den. 360 Or 422, 383 P3d 857 (2016)
+
+Drews v. EBI Companies, 310 Or 134, 795 P2d 531 (1990)                  13
+
+Easton v. SAIF, 264 Or App 147, 331 P3d 1035 (2014).                    30
+
+Elford v. State Ind. Acc. Comm., 141 Or 284, 17 P2d 568 (1932)          31
+
+Farmers Ins. Group v. Huff, 149 Or App 298, 942 P2d 853 (1997).         12
+
+Fister v. South Hills Health Care, 149 Or App 214, 942 P2d 833       7, 16
+    (1997)
+
+Garcia v. SAIF, 194 Or App 504, 95 P3d 1166, 1167 (2004)                28
+
+Hendrickson Trucking, Inc. v. ODOT, 270 Or App 633, 349 P3d             12
+584 (2015
+
+Horizon Air Industries, Inc. v. Davis-Warren, 266 Or App 388,           34
+   337 P3d 959 (2014)
+
+Jocelyn v. Wampler Werth Farms, 132 Or App 165, 888 P2d 55              32
+   (1994).
+                                                                               v
+
+
+K-Mart v. Evenson, 167 Or App 46, 1 P3d 477 (2000).                      34
+
+Liberty Northwest Ins. Corp. v. Alonzo, 105 Or App 458, 804 P2d     3, 6, 15
+   523 (1991)
+
+Maureen Y. Graves, 57 Van Natta 2380 (2005)                              29
+
+Olson v. Safeway Stores, Inc., 132 Or App 424, 888 P2d 1084              32
+   (1995)
+
+Olson v. State Indus. Acc. Comm., 222 Or 407, 352 P2d 1096               31
+   (1960)
+
+PGE v. Bureau of Labor and Indus., 317 Or 606, 859 P2d 1143              24
+  (1993)
+
+Richard G. Boyce, 63 Van Natta 2024 (20 11)                               7
+
+Saber Rom, 58 Van Natta 1195 (2006)                                  19, 20
+
+Safeway Stores Inc. v. Martinez, 239 Or App 224, 243 P3d 1203            24
+    (2010)
+
+Schleiss v. SAIF, 354 Or 637, 317 P3d 244, 248 (2013)                    31
+
+Tye v. McFetridge, 342 Or 61, 149 P3d 1111 (2006).            20, 22, 28, 29
+
+Wright Schuchart Harbor v. Johnson, 133 Or App 680, 893 P2d        3, 12, 13
+   560 (1995).
+
+
+
+Statutes
+
+ORS Chapter 656                                                           4
+
+ORS 183.482(8)(a)                                                 12, 20, 30
+
+ORS 656.005(7)(a)                                             29, 31, 32, 34
+
+ORS 656.005(29)                                                          29
+                                     vi
+
+ORS 656.012(2)         4, 25 26-27
+
+ORS 656.012(2)(a)           26-27
+
+ORS 656.012(2)(c)              27
+
+ORS 656.210(1)                 27
+
+ORS 656.210(2)(b).             23
+
+ORS 656.210(2)(d)(A)           27
+
+ORS 656.210(2)(e)            3, 22
+
+ORS 656.245(1)(c)              34
+
+ORS 656.262                    32
+
+ORS 656.262(6)(d)              31
+
+ORS 656.266(1)                 29
+
+ORS 656.267                    31
+
+ORS 656.273                    32
+
+ORS 656.278(1)(b)              32
+
+ORS 656.283                  2, 32
+
+ORS 656.283(1)                 15
+
+ORS 656.283(2)                 15
+
+ORS 656.283(3)                 15
+
+ORS 656.289                     2
+
+ORS 656.289(1)                 16
+
+ORS 656.295                     2
+
+ORS 656.295(8)                  2
+                                                                               vii
+
+ORS 656.298                                                                1
+
+ORS 656.319                                                               15
+
+ORS 656.704                                                               15
+
+
+Administrative Rules
+
+OAR 436, Division 60                                                      23
+
+OAR 436-060-0005                                                    4, 23
+
+OAR 436-060-0025(5)                                           4, 5, 18, 23
+
+OAR 436-060-0025(5)(a)(A)                                     1, 9, 22, 25
+
+OAR 438-006-0031                                                          15
+
+OAR 438-006-0036                                                          15
+
+
+Other Authorities
+
+Webster’s Third New Int’l Dictionary (unabridged ed 1993).   23, 24, 26
+                                                                                    1
+
+                            PETITIONER’S BRIEF
+
+                        STATEMENT OF THE CASE
+
+      Nature of the Proceeding and Relief Sought
+
+      This case involves the appeal of an order of the Workers’ Compensation
+
+Board (board) wherein the board declined to address the issue of non-payment
+
+of temporary disability, incorrectly calculated claimant’s rate of temporary
+
+disability, and failed to properly analyze the compensability of claimant’s low
+
+back conditions. (ER 46).
+
+      Claimant respectfully requests that the court determine that the board is
+
+required to address the issue of non-payment of claimant’s temporary disability;
+
+hold that temporary disability rate is determined based upon the actual weeks
+
+claimant worked instead of including time claimant did not work; and hold that
+
+the board applied an incorrect legal standard in determining that claimant failed
+
+to meet his burden of proof of compensability.
+
+      Nature of the Order to be Reviewed
+
+      The order to be reviewed is an Order on Review issued by the board.
+
+(ER 46).
+
+      Basis for Appellate Jurisdiction
+
+      This court has jurisdiction under ORS 656.298.
+                                                                                    2
+
+      Effective Date for Judicial Review
+
+      The board issued its Order on Review on March 7, 2017. (ER 58).
+
+Petitioner filed and served the Petition for Judicial Review on March 15, 2017,
+
+within 30 days of the board’s order as required by ORS 656.295(8).
+
+      Jurisdictional Basis for Agency Action
+
+      The board issued its order pursuant to ORS 656.295. The Administrative
+
+Law Judge (“ALJ”) issued the Opinion and Order pursuant to ORS 656.283 and
+
+656.289.
+
+      Questions Presented on Judicial Review
+
+      1. Whether the board erred in holding that claimant waived the issue of
+
+temporary disability entitlement/underpayment when the issue was raised in the
+
+specification of issues to request a hearing, evidence admitted on the issue, the
+
+issue argued and not objected to by the insurer, but the issue not identified at
+
+the beginning of the hearing.
+
+      2. Whether the board erred in including in claimant’s average weekly
+
+wage at injury a period of time before he was hired and before he began
+
+working and earning a wage.
+
+      3. Whether the standard of compensability is material contributing cause
+
+and does not include proving the existence of a specific condition, but proving
+
+the injury was a material contributing cause of the need for treatment or
+
+resultant disability/death.
+                                                                                   3
+
+
+
+Summary of Argument
+
+      Claimant’s first assignment of error contends that the board erred in
+
+refusing to determine the temporary disability entitlement issue
+
+(underpayment). Claimant raised the issue in the request for hearing, did not
+
+waive it at the beginning of the hearing, argument it in closing argument, and
+
+the insurer did not object to the issue at any point.
+
+      Claimant’s action of failing to identify it separately at the beginning of
+
+the hearing does not rise to the level of waiver. Wright Schuchart Harbor v.
+
+Johnson, 133 Or App 680, 686, 893 P2d 560 (1995). Once an issue has been
+
+raised, the ALJ and board are bound to decide it. Liberty Northwest Ins. Corp.
+
+v. Alonzo, 105 Or App 458, 804 P2d 523 (1991); ORS 656.283(1), (2), (3);
+
+ORS 656.289(1).
+
+      The second assignment of error involves an incorrect interpretation of the
+
+average weekly wage calculation for temporary disability. SAIF and the board
+
+take the position that when averaging the actual weeks of employment is not
+
+severable to a partial week, even if the worker was not hired or did not work
+
+and earn a wage in the earlier days of the week. This interpretation is not
+
+supported by the law. The director has authority to promulgate a rule to
+
+determine the weekly wage, ORS 656.210(2)(e), and the director’s rule does not
+
+define a week as only a full week, nor is a week defined as beginning on
+                                                                                    4
+
+Sunday. OAR 436-060-0025(5), and -0005. The dictionary definitions do not
+
+support such strict reading; prior caselaw interpretation of the rule does not
+
+support such strict reading; the policy statute underlying ORS Chapter 656 does
+
+not support the reading, ORS 656.012(2).
+
+      In the third assignment of error, claimant challenges the board’s addition
+
+to the burden of proof that claimant prove the compensability of new/omitted
+
+medical conditions with proof that the exact condition exists, instead of the
+
+long-standing standard that requires claimant to prove only that the
+
+compensable work injury was a material contributing cause of the need for
+
+treatment.
+
+Summary of Facts
+
+      Claimant had worked for this employer before, but left, and then was
+
+rehired on November 20, 2014. (Exs. 73, 74). His first day of work was the
+
+Friday before Thanksgiving (November 21, 2014). (ER 36). Claimant was
+
+injured on March 23, 2015 when he caught a heavy part weighing around
+
+2000 lbs. that was falling and pushed it back onto the table. (ER 37; Exs. A, 2).
+
+The injury was captured on videotape. (ER 37; Ex. A).
+
+      Claimant sought treatment for acute lower back pain with left leg pain,
+
+numbness and tingling in his left foot. (ER 37; Ex. 2). He was authorized
+
+claimant to be off work. (ER 37; Ex. 3). Claimant filed a claim. (ER 37;
+
+Ex 1). SAIF accepted the claim for lumbar strain. (ER 37; Ex. 17).
+                                                                                    5
+
+      SAIF determined claimant’s average weekly wage, but then recalculated
+
+it at a later date, reducing it to $863.46. (ER 37; Exs. 29, 30). SAIF calculated
+
+claimant’s average earnings by adding up all of the earnings from November
+
+21, 2014, through the date of injury of March 23, 2015, but then dividing those
+
+wages by the period of November 16, 2014, through March 23, 2015, a longer
+
+period of time. (ER 40; Ex. 29). SAIF’s theory was that earnings must be
+
+averaged by full weeks and a week runs from Sunday to Saturday, regardless of
+
+when the worker begins working during the first week. (ER 40).
+
+      Claimant argued that the law did not allow consideration of a period in
+
+which claimant did not work and that partial weeks could be used. (ER 40).
+
+The ALJ agreed with SAIF. (ER 40-41). The board affirmed, interpreting the
+
+phrase in OAR 436-060-0025(5), “weeks prior to the date of injury,” as
+
+requiring complete weeks to be used. (ER 53).
+
+      Claimant also raised the issue of entitlement to temporary disability,
+
+contending that an incorrectly low amount was paid both because the average
+
+weekly wage was miscalculated and because the evidence did not show
+
+claimant had been paid enough for the period even under SAIF’s calculation.
+
+(ER 27; Tr. II 1). The ALJ failed to address the issue at all. Claimant
+
+immediately requested reconsideration from the ALJ (Rec 26), but requested
+
+board review when the ALJ did not respond to the request for reconsideration
+                                                                                    6
+
+(Rec 83). The board ruled that claimant waived the issue by not raising it at the
+
+beginning of the hearing. (ER 50-51).
+
+      Lastly, claimant made a claim for new conditions/diagnoses for L4-5
+
+pathology: annular injury, dis protrusion, and bilateral nerve root impingement.
+
+(ER 38). Essentially, the treating physician Dr. Brett indicated that claimant
+
+suffered much more than a lumbar strain and offered his diagnoses. (Exs. 69,
+
+71). SAIF scheduled an examination, and the IME doctor, Dr. Carr, opined that
+
+claimant did not have these diagnoses, but just had degenerative disc disease at
+
+the L4-5 disc level. (ER 4, 13; Exs. 34, 50). The board applied a legal standard
+
+that included claimant being required to prove that the conditions exist. (ER
+
+50-51). As part of their analysis in determining whether claimant met his
+
+burden of proof of compensability, the question as to whether claimant proved
+
+“existence” of these conditions was the basis of the analysis. The board
+
+determined that the IME doctor, Dr. Carr, was more persuasive on the issue
+
+using that analysis.
+
+      Claimant objects to this increased legal standard as contrary to the
+
+statutes and their interpretation for determining a compensable injury.
+
+                       FIRST ASSIGNMENT OF ERROR
+
+     The board erred in refusing to address the issue of entitlement to
+temporary disability:
+
+            Issues raised in a hearing request are generally ripe for
+      resolution, even where they are not raised or argued at hearing. See
+      Liberty Northwest Ins. Corp. v. Alonzo, 105 Or App 458,460
+                                                                              7
+
+     (1991). However, an issue raised by a hearing request may be
+     waived, if it is not included in a subsequent statement of the issues
+     agreed to by the parties. See Clifford D. Cornett, 51 Van Natta
+     1430, 1432 (1999).
+
+            Here, claimant's May 12, 2015 hearing request identified as
+     an issue, "procedural temporary disability" benefits from March
+     23, 2015 to May 12, 2015. (Hearing File). At the start of the
+     hearing, however, claimant agreed with the ALJ' s description of
+     the issues, which included only the "time loss rate" issue, not a
+     "procedural temporary disability" issue. (Tr. 1-1, 2). Based on this
+     record, we conclude that claimant relinquished the "procedural
+     temporary disability" issue (identified in his hearing request for the
+     period from March 23, 2015 to May 12, 2015).4 Cornett, 51 Van
+     Natta at 1432 (where the claimant raised penalties as an issue in his
+     hearing request, but did not raise penalties as an issue when asked
+     by the ALJ at hearing, the penalty issue was waived).
+
+            Subsequently, in closing argument, claimant asserted that he
+     had been underpaid temporary disability benefits from March 30,
+     2015 through September 21, 2015. (Tr. II-3). On review, he
+     contends that he was underpaid temporary disability benefits from
+     March 24,2015 through September 21, 2015. Notwithstanding
+     these contentions, claimant had not previously raised the issue of a
+     temporary disability benefit underpayment for these periods.
+
+             We have consistently held that we do not consider an issue
+     raised for the first time during closing argument or on review. See
+     Fister v. South Hills Health Care, 149 Or App 214 (1997) (absent
+     adequate reason, Board should not deviate from its well-
+     established practice of considering only those issues raised by the
+     parties at hearing); Richard G. Boyce, 63 Van Natta 2024, 2027
+     (20 11) (Board generally does not consider issues raised for the
+     first time in closing argument). Consequently, we do not address
+     claimant's contentions concerning the "procedural temporary
+     disability" issue. [Footnote omitted.]
+
+(ER 50-51).
+
+     _______________
+     4
+       Even if claimant did not waive the issue raised in his hearing
+     request, he did not assert at the hearing level, or on review, that he
+                                                                                     8
+
+      is entitled to additional temporary disability benefits for the period
+      identified in his hearing request (i.e., from March 23,2015 to May
+      12, 2015).
+
+      I.     Preservation of Error
+
+      Claimant’s initial request for hearing and specification of issues raised
+
+the issue of Temporary Disability. (ER 1). As sub-issues, claimant indicated
+
+both Temporary Disability Rate and Procedural Temporary Disability
+
+identifying the period of March 23, 2015, to May 12, 2015. (ER 1).
+
+      In its Response to Issues, SAIF denied that claimant was entitled to
+
+additional temporary disability and denied that claimant was paid temporary
+
+disability at an incorrect rate. (ER 2).
+
+      SAIF submitted the initial Exhibit List, as required by the board rules,
+
+Exhibits 1-68, by cover letter November 10, 2015. (Rec-Exhibits). OAR 438-
+
+007-0018. These exhibits contained documents relating to the temporary
+
+disability paid, i.e. the issue of entitlement or underpaid temporary disability.
+
+(Exs. 26, 28, 33, 42, 44, 47, 51, 55, 58, 64, 67). These exhibits cover the time
+
+period beginning March 28, 2015, and ending September 21, 2015. (Id.)
+
+      At hearing, the ALJ identified the issues of new/omitted medical
+
+conditions, specifically identifying the two denials by date, and then adding,
+
+“and there’s also an issue of the rate of time loss and penalties and fees related
+                                                                                   9
+
+to that issue.” (ER 24; Tr. I 1:19-25).1 The ALJ did not mention the other sub-
+
+issue of temporary disability, entitlement to temporary disability. Claimant’s
+
+attorney agreed. (ER 25; Tr. I 2:1).
+
+      In discussing the exhibits, there were objections to exhibits on wages and
+
+admitting the “true” records instead of a “created” document by the employer.
+
+(ER 26; Tr. I 3:21-6). None of the exhibits involving entitlement or
+
+underpayment of temporary disability were objected to or stricken from the
+
+record.
+
+      Because the record was held open for additional evidence at SAIF’s
+
+request, telephonic closing arguments were conducted at a later date. (Tr. II).2
+
+      At the beginning of the closing arguments, claimant’s attorney identified
+
+the issues to address, including the “underpayment of time loss [temporary
+
+disability],” in addition to the issue of the temporary disability rate. (Tr. II
+
+1:14-15). There was no objection by SAIF to the issues as identified or as
+
+argued by claimant.
+
+      Claimant’s attorney argued that there were two underpayment issues:
+
+one, because the insurer calculated the rate incorrectly, and two, because there
+
+was an underpayment regardless of the rate. (ER 29; Tr. II 3:16 – 4:2).
+
+1
+ “Tr. I 1:19-25” refers to the transcript of hearing dated November 20, 2015,
+page 1, lines 19 through 25. Partial copy of pages 1 and 2 attached as Excerpt
+24-26.
+2
+ “Tr. II” is the transcript of closing arguments conducted on March 23, 2016.
+Partial copy attached beginning at Excerpt 27.
+                                                                                    10
+
+Claimant argued separate from the rate issue that claimant “has just simply been
+
+underpaid.” (ER 29; Tr. II 3:16-18). Claimant argued that when one added up
+
+the exhibits submitted by SAIF, the total value of temporary disability paid was
+
+less than the amount that should have been paid. (ER 29; Tr. II 3:18). Claimant
+
+noted that he was only paid $6941 and should have been paid $15,320. (ER 29;
+
+Tr. II 3:24 – 4:2). Claimant also argued for a penalty for the underpayment.
+
+(ER 30; Tr. II 4:6-8 and 4:17).
+
+      In response, SAIF did not object to the issue of the entitlement/
+
+underpayment issue or make any argument against it. (ER 31; Tr. II 8:14 –
+
+15:7). Instead, SAIF argued the temporary disability rate had been calculated
+
+correctly. (ER 31; Tr. II 8:14-9:23). SAIF argued against a penalty, as the
+
+calculation was a normal calculation and SAIF acted reasonably. (ER 32; Tr. II
+
+9:17-23). SAIF spent most of its closing argument addressing the
+
+compensability issues. (ER 32; Tr. II 9:24-15:7). SAIF never objected to
+
+claimant addressing the entitlement/underpayment issue.
+
+      The ALJ concluded without any comment on the scope of the issues, but
+
+indicated that an order would issue in 30 days. (ER 35; Tr. II 18).
+
+      The Opinion and Order issued on April 22, 2016, did not address the
+
+temporary disability entitlement/underpayment issue, not even to indicate that it
+
+would not be considered. (ER 36 et seq.) On April 26, 2016, claimant
+                                                                                    11
+
+requested reconsideration and asked that the ALJ issue a ruling on the
+
+entitlement issue. (Rec 105-106).
+
+      In response, SAIF did not object to the consideration of the issue, but
+
+argued that claimant was incorrect in his calculations and also that claimant had
+
+worked during some of the time, which reduced the temporary disability due.
+
+(Rec 86-88).
+
+      Since the Opinion and Order was not abated or reconsidered, see ORS
+
+656.298(3), claimant requested board review on May 20, 2016, without the
+
+benefit of any decision from the ALJ. (Rec 83).
+
+      On board review, claimant argued the entitlement/underpayment issue.
+
+(Rec 65-66). SAIF changed positions on board review and objected to the issue
+
+of entitlement/underpayment, alleging that claimant failed to raise the issue
+
+until closing arguments. (Rec 29-30). SAIF argued that the failure to raise the
+
+issue prevented the record from being fully developed. (Rec 31). Claimant
+
+countered that the issue was raised with the initial request for hearing, the
+
+employer was award of the issue when it filed its Response to Issues, and that
+
+the employer did not argue any surprise at the issue in closing arguments. (Rec
+
+20-21). (The parties also argued about remand for the development of further
+
+exhibits, claimant arguing that the employer had notice of the issue, had them in
+
+their possession and could have produced them for hearing. (Rec 21).)
+                                                                                       12
+
+        The board addressed the issue determining that claimant waived the issue
+
+by not including it during the statement of issues. (ER 50-51). No party had
+
+argued the theory of waiver, and SAIF did not raise it as a defense. (Rec 29-
+
+32). Nevertheless, it is the legal theory that the board rested its decision on, and
+
+so is preserved for challenge on judicial review. Hendrickson Trucking, Inc. v.
+
+ODOT, 270 Or App 633, 641-42, 349 P3d 584 (2015); see Farmers Ins. Group
+
+v. Huff, 149 Or App 298, 307, 942 P2d 853 (1997).
+
+        The issue has been preserved for judicial review.
+
+II.     Standard of Review
+
+        Waiver is a legal issue reviewed by the court resolved by examining the
+
+particular circumstances of each case. Wright Schuchart Harbor v. Johnson,
+
+133 Or App 680, 686, 893 P2d 560 (1995). The court reviews questions of law
+
+for errors of law under ORS 183.482(8)(a).3
+
+
+
+
+3
+    ORS 183.482(8)(a) provides:
+        The court may affirm, reverse or remand the order. If the court
+        finds that the agency has erroneously interpreted a provision of law
+        and that a correct interpretation compels a particular action, the
+        court shall:
+
+            (A) Set aside or modify the order; or
+
+            (B) Remand the case to the agency for further action under a
+        correct interpretation of the provision of law.
+                                                                                   13
+
+                                  ARGUMENT
+
+I.    Waiver requires an intentional relinquishment.
+
+      “Waiver is ‘the intentional relinquishment of a known right.’ Drews v.
+
+EBI Companies, 310 Or 134, 150, 795 P2d 531 (1990)[.]” Wright Schuchart
+
+Harbor v. Johnson, 133 Or App at 685. It must be plainly and unequivocally
+
+manifested as to clearly indicate an intent to renounce a right. Id. at 685-86.
+
+      The case of Wright Schuchart Harbor (Wright), supra, provides a nice
+
+contrast to the facts of this case. In Wright, claimant had raised the issue of
+
+medical services in the request for hearing form, but at the hearing, the ALJ
+
+asked claimant’s attorney whether the “sole” issue in the proceeding was the
+
+aggravation issue and the attorneys for both parties agreed. Id. at 682-83.
+
+Thereafter, neither party made mention of the additional issue of
+
+compensability of medical services. Id. at 683. The evidentiary and legal
+
+submissions focused solely on the aggravation issue. It was on reconsideration
+
+on board review that the board addressed a medical services issue. Id. at 684.
+
+      Here, claimant raised the issue of temporary disability entitlement on the
+
+request for hearing/specification of issues form. (ER 1). Thereafter, the facts
+
+are very different. At hearing, when the ALJ identified the various issues, the
+
+ALJ did not ask whether these issues were the “sole” issues or whether all other
+
+issues in the various requests for hearing were waived. (ER 23-24; Tr. I 1-2).
+
+Instead, the ALJ identified temporary disability as an issue, though specified
+                                                                                   14
+
+“rate” and did not identify the entitlement issue. Because the issue was one
+
+among many, it is understandable that claimant’s attorney hearing “temporary
+
+disability” issue believed that the temporary disability entitlement issue was
+
+identified as well.
+
+      This is so because all of the circumstances show that claimant believed
+
+he had raised temporary disability entitlement and had not waived that issue.
+
+After the issues were identified, the exhibits were admitted. (Tr. I 4). There
+
+were various exhibits that indicated how much temporary disability had been
+
+paid to claimant (which claimant later argued showed that he was entitled to
+
+more, because too little had been paid). (ER 29-30; Tr. II 3-4). These exhibits
+
+were not withdrawn and were admitted into evidence. (Tr. I 4).
+
+      When closing arguments were made, claimant identified the temporary
+
+disability issue as a single issue, specifying that it included both rate and
+
+underpayment. (ER 27; Tr. II 1:16-17). Claimant made specific arguments
+
+about that issue. (ER 29-38; Tr. II 3-4). And, SAIF did not object to that issue
+
+being argued in closing, indicating that it, too, understood that entitlement to
+
+temporary disability was also at issue. (ER 31-33; Tr. II 8-15).
+
+      As well, when the ALJ failed to address the issue in the Opinion and
+
+Order, even to indicate that she would not address it, within days claimant
+
+requested reconsideration. (Rec 105).
+                                                                                      15
+
+         The entire circumstances do not indicate that claimant intentionally
+
+relinquished his right to contest entitlement to temporary disability.
+
+II.      Once an issue is raised in the Request for Hearing, it must be
+         decided.
+
+         In the case of Liberty Northwest Ins. Corp. v. Alonzo, 105 Or App 458,
+
+804 P2d 523 (1991), this court held that when a party raises an issue in the
+
+pleadings,4 the board is required to decide the issue. Here, claimant’s initial
+
+request for hearing was for temporary disability entitlement. (ER 1). And, as
+
+discussed above, the entire circumstances show that claimant believed he had
+
+raised, and not waived, the issue.
+
+         This case is consistent with the applicable statutes. ORS 656.283(1), (2),
+
+and (3),5 allow a worker to request a hearing on any matter concerning a claim
+
+
+4
+  The issue in Alonzo was the employer’s issue raised in a response to issues.
+Generally, claimant raises issues in the Request for Hearing/Specification of
+Issues form, and the employer/insurer raises issues or defenses in the Response
+to Issues form. OAR 438-006-0031, -0036.
+5
+    ORS 656.283(1), (2), and (3), provide, in part:
+         (1) Subject to ORS 656.319, any party or the Director of the
+         Department of Consumer and Business Services may at any time
+         request a hearing on any matter concerning a claim, except matters
+         for which a procedure for resolving the dispute is provided in
+         another statute, including ORS 656.704.
+
+             (2) A request for hearing may be made by any writing, signed
+         by or on behalf of the party and including the address of the party,
+         requesting the hearing, stating that a hearing is desired, and mailed
+         to the Workers’ Compensation Board.
+
+           (3)(a) The board shall refer the request for hearing to an
+         Administrative Law Judge for determination as expeditiously as
+                                                                                   16
+
+and require the board to refer the request for hearing to an ALJ. ORS
+
+656.289(1)6 requires, not allows, but requires the ALJ to decide the issues
+
+(“determine the matter”) after the conclusion of a hearing. The hearing
+
+concluded, in this case, after the closing arguments occurred. (ER 35).
+
+       Without an express waiver of the issue of temporary disability
+
+entitlement or a specific agreement by the parties, the ALJ had no choice but to
+
+determine the issue. It was error for the board not to decide that issue.
+
+III.   The case of Clifford D. Cornett, 51 Van Natta 1430 (1999), has
+       different circumstances.
+
+       The court has reversed at least one case where the board failed to apply
+
+its own policy of refusing to review an issue not raised at hearing. Fister v.
+
+South Hills Health Care, 149 Or App 214, 942 P2d 833 (1997). And, the board
+
+has held on more than one occasion that an issue may be affirmatively waived
+
+and that issues not raised until closing argument will not be addressed. See
+
+Clifford D. Cornett, 51 Van Natta at 1432 n. 5 (attached at App-7). The board
+
+relied on the Cornett case for the proposition that claimant waived the issue by
+
+       possible. The hearing shall be scheduled for a date not more than
+       90 days after receipt by the board of the request for hearing. The
+       hearing may not be postponed [except as provided.]
+6
+    ORS 656.289(1) provides:
+       Upon the conclusion of any hearing, or prior thereto with
+       concurrence of the parties, the Administrative Law Judge shall
+       promptly and not later than 30 days after the hearing determine the
+       matter and make an order in accordance with the Administrative
+       Law Judge’s determination.
+                                                                                      17
+
+not raising it affirmatively at the beginning of the hearing. (ER 50-51).
+
+However, Cornett has different circumstances.
+
+      The case of Cornett relied on express action and statement, where
+
+claimant had raised a penalty issue in the pleadings, but when specifically asked
+
+by the ALJ at hearing whether there were other issues, claimant’s attorney
+
+denied other issues. Cornett at 1432. In contrast, claimant raised the issue of
+
+temporary disability, rate and entitlement, in the pleadings. (ER 1). At hearing
+
+when issues were discussed, the issue of temporary disability was raised,
+
+though identified only as a rate issue. (Tr. I 1-2). However, different from
+
+Cornett, the ALJ did not put a specific question to claimant as to whether there
+
+were no other issues, or whether other issues raised in the pleadings were
+
+waived. (ER 24-25). There was no affirmative statement that the temporary
+
+disability entitlement issues was dropped. Because claimant raised the issue in
+
+the request for hearing, the ALJ mentioned temporary disability as an issue, and
+
+there was no statement from claimant that the entitlement issue was waived or
+
+dropped, there is no basis for waiver of the issue. The reasoning of Cornett
+
+does not apply.
+
+      This is further supported by conduct at closing argument. Claimant was
+
+specific about listing all of the issues, identifying the single issue of temporary
+
+disability for rate and entitlement. (ER 27; Tr. II 1:16-24). Claimant was clear
+
+to indicate that the penalty issue related to the denial had been waived at
+                                                                                     18
+
+hearing. (Tr. II 23-24). There was evidence in the record on the specific issue.
+
+(Exhibits). All of this shows a clear intent not to waive the T entitlement issue,
+
+temporary disability entitlement, but to pursue it.
+
+                    SECOND ASSIGNMENT OF ERROR
+
+      The board erred in its application of the administrative rules and
+applicable statutes to determine the rate of temporary disability:
+
+            SAIF argues that it calculated claimant's time loss rate
+      correctly. It argues that a week runs from Sunday through Saturday
+      and there is no rule requiring it to start the week on the first day
+      claimant worked.
+
+             I agree with SAIF's argument based on the following
+      reasoning. The rule requires the insurer to average the weeks
+      worked for the actual weeks worked prior to the injury. Because
+      claimant worked less than 52 weeks prior to his March 23, 2015
+      date of injury, SAIF was required by OAR 436-060-0025(5) to use
+      the actual weeks of employment (excluding any extended gaps)
+      with the employer at injury. Thus, the rule looks backward from
+      the date of injury to the actual weeks worked. Although claimant
+      began working for the employer on a Friday, that work week (in
+      which claimant only worked one day) was correctly included in the
+      calculation under the rule and was averaged. The rule looks back
+      from the date of the injury to previous weeks of employment. The
+      rule does not count the weeks forward from the first day a worker
+      worked for an employer prior to the injury; rather, it counts back
+      from the date of injury. Here, SAIF's interpretation of a week was
+      that the beginning of the work week was Monday, which is
+      consistent with claimant's work week being Monday through
+      Friday. Based on the language of the rule, I am not persuaded that
+      claimant's argument is correct.
+
+(ER 40-41).
+                                                                                    19
+
+             The rule's[ 7] reference to "weeks prior to the date of injury"
+      does not support claimant's contention that his average weekly
+      wage calculation must begin with his first day of employment and
+      end with the day of his injury. His reliance on Rom [Saber Rom, 58
+      Van Natta 1195 (2006)] is misplaced. In Rom, we rejected the
+      carrier's position that the claimant's employment continued without
+      extended gaps after he left to pursue other opportunities. Rather,
+      we determined that a new employment relationship began when
+      the claimant returned to work for the employer. Rom, 588 Van
+      Natta at 1198. Here, there is no disagreement that there was a new
+      employment relationship when claimant returned to work for the
+      employer. (Ex. 74). Rom did not address the issue that is presented
+      in this case.
+
+             In sum, based on the aforementioned reasoning, as well as
+      that explained in the ALJ's order, we are persuaded that SAIF's
+      calculation of claimant's temporary disability benefits was correct.
+      Accordingly, we affirm that portion of the ALJ' s order that denied
+      claimant's request for additional temporary disability benefits and
+      related penalties and attorney fees.
+
+(ER 53)
+
+      I.     Preservation of Error
+
+      At hearing, claimant raised the issue of the correct rate for temporary
+
+disability benefits. (ER 36). The ALJ determined that the insurer was correct
+
+in its calculation. (ER 40-41).
+
+      Claimant appealed the case to the board. (Rec 83). On board review,
+
+claimant argued that the temporary disability rate was not calculated correctly
+
+and that the ALJ and SAIF had misconstrued the applicable administrative rule
+
+and failed to apply the statute correctly. (Rec 63-64). Claimant argued the case
+
+7
+  The board applied OAR 436-060-0025(5)(a)(A) WCD Admin. Order 11-52,
+eff. April 1, 2011, as the version of the rule in effect at the time claimant was
+injured. (ER 52 n. 6).
+                                                                                     20
+
+of Saber Rom, 58 Van Natta 1195 (2006), for the proposition that claimant was
+
+not “actually employed” during the beginning period used to calculate
+
+claimant’s rate. (Rec 63). Claimant also argued that the law does not allow
+
+consideration of time not recompensed by the employer to be included in the
+
+average weekly wage calculation used. (Rec 64). The board held against
+
+claimant on the issue. (ER 40-41). The issue is preserved.
+
+         II.   Standard of Review
+
+         Whether the board has applied the legal standard correctly presents a
+
+question of law to be reviewed for errors of law under ORS 183.482(8)(a).8
+
+Part of the decision in this case rests on an interpretation of an administrative
+
+rule in context of the controlling statute. The court review the interpretation of
+
+administrative rules under the same legal analysis that it does for the
+
+interpretation of statutes. Tye v. McFetridge, 342 Or 61, 69, 149 P3d 1111
+
+(2006).
+
+                                   ARGUMENT
+
+         I.    Summary.
+
+         The board found the following (either as adopted from the ALJ’s findings
+
+or contained in the board’s order):
+
+     § Claimant was rehired by the employer on November 20, 2014. (ER 46;
+       Ex. 74).
+
+
+
+8
+    See note 3, supra.
+                                                                                    21
+
+     § Claimant’s first day of work was Friday November 21, 2014. (ER 46;
+       Tr. I 5-6).
+
+     § Claimant was injured on March 23, 2015. (ER 46; Exs. A, 1).
+
+     § Claimant was hired at the hourly rate of $24.19. (ER 46; Ex. 74). On
+       January 1, 2015, claimant’s hourly rate was increased to $24.67. (ER 46;
+       Ex. 27-3).
+
+     Claimant’s first day of work was a Friday. When SAIF calculated
+
+claimant’s average weekly wage, it counted the first Friday as one full week,
+
+including the Monday through Thursday of that week before claimant was hired
+
+and before claimant actually worked. (ER 3; Ex. 29).9 On the end of the
+
+calculation, SAIF did not use the complete week, but included only the day of
+
+injury. (Id.) The total wages for claimant from the first day he worked until the
+
+injury was $15,715. (ER 40; Ex. 29). SAIF divided that number by 18.2
+
+weeks. This is an incorrect number, because the period from November 21,
+
+2014, the first day of work, through and including the date of injury, March 23,
+
+2015, equals 123 days. This divided by 7 (days in the week) equals 17.57
+
+weeks. Claimant’s average weekly wage, then, is $15,715 ÷ 17.57 = $894.43,
+
+under the general average weekly wage calculation.10
+
+
+
+9
+ Exhibit 29 indicates an erroneous re-hire date of Sunday, November 16, 2014.
+The board found claimant’s rehire date was November 20, 2014. (ER 46).
+10
+  Below, claimant took the position that the number of days was 121, and if
+that turns out to be the correct count, then claimant maintains that position.
+However, appellate counsel has twice counted and believes that the correct
+number of days is 123. Regardless, it works out to a larger average weekly
+wage than SAIF calculated, and claimant contends that his concept is correct:
+                                                                                     22
+
+      II.   Interpretation of the applicable statutes and administrative
+      rule.
+
+      ORS 656.210(2)(e) prescribes that the director will determine by rule the
+
+method to determine the workers’ weekly wage for purposes of temporary
+
+disability when a worker’s remuneration is not based solely upon daily or
+
+weekly wages. A worker who is paid on an hourly basis is one whose weekly
+
+wage is established by rule. Tye v. McFetridge, 342 Or 61, 149 P3d at 1111.
+
+The director has established a method to average the weekly earnings, provided
+
+in OAR 436-060-0025(5)(a)(A) (Admin Order 11-052),11 which provides, in
+
+relevant part:
+
+            (a) For workers employed seasonally, on call, paid hourly,
+      paid by piece work or with varying hours, shifts or wages:
+
+             (A) Insurer must use the worker’s average weekly earnings
+      with the employer at injury for the 52 weeks prior to the date of
+      injury. * * * For workers employed less than 52 weeks or where
+      extended gaps exist, insurers must use the actual weeks of
+      employment (excluding any extended gaps) with the employer at
+      injury or all earnings[.] * * * (Emphasis supplied.)
+
+SAIF and the board have defined “actual weeks of employment” to include the
+
+Sunday before claimant was hired and began work through Saturday of that
+
+same week. (ER 40, 52-53). Claimant was hired on the 20th and began work on
+
+the 21st, the Friday of that week. (ER 46). The board has eschewed the
+
+the insurer cannot include days prior to his employment or days prior to his first
+day of work.
+11
+   Claimant was injured on March 23, 2015, and this is the version of the rule
+applicable on that date. See Tye v. McFetridge, 342 Or App at 67 n.5. (ER 52
+n. 6).
+                                                                                23
+
+argument that “actual weeks of employment” can be a partial week, as in 18.2
+
+weeks or 17.57 weeks. (ER 52-53). Instead, the board agreed with SAIF and
+
+interpreted the language to mean that only a full and complete week may be
+
+used to calculate the average weekly wage. (Id.). There are a few problems
+
+with this interpretation.
+
+      1. “Week” is not defined by the director as requiring a full seven
+         days.
+
+      OAR 436-060 addresses claim processing requirements, and OAR 436-
+
+060-0025(5) governs the calculation of a worker’s average weekly wage for
+
+workers with irregular earnings under ORS 656.210(2)(b). (OAR 436-060-
+
+0005 and -0025(5) are attached in the Appendix to the brief.) OAR 436-060-
+
+0005 contains the definition for OAR 436, Division 60. Neither of these rules
+
+contains a specific definition of “weeks.”
+
+      “Week” is not defined so strictly that it always includes seven days or
+
+that it always begins with Sunday. Webster’s provides:
+                                                                               24
+
+: week \ ' wek\ n -s [ \-fE ,,..-eke, wike, }1:olk, fr. OE wice, wicu,
+1
+      1·: ucu; akin to OH G .vehha, wohha \'Veek, wehsal change, t urn,
+     ON vika week 1 Goth }riko o rder, tu rn , L vicis change, t u r n ,
+     0~ vikja to move, turn , OE H:'ir wire- more at WIRE ] 1 a : one
+     o f 2. series of Se\·en -d~y cycles used in va rious c alend a rs b u t
+     esp. in the Jewish and Gregorian calendars and in the old
+     Julian calend a r from th e time of Constantine b ( 1) : a week
+     beginning ,vith a specified d ay o r containing a specified h o li-
+     day ( the ~ of the 18th ) ( E a ster ,..__.) ( Christmas ~) (2) : a
+,    \ 1:eek appointed for public recognition of some cause ( Better
+
+     Speech rveek) ( F ire Pre\·ention iveek) 2 a : any seven con-
+     secu t i\·e days b : a se r ies of regul a r work ing, business, o r
+     school days ciu rin g e 2ch se\·en -day period c : one of the fo ur
+     periods i nto \vhich in accounting a month is often d ivided in
+     reporting gross earnings with the first three c on ta i n ing seven
+,    days each and the fourth includ ing the rest of t h e month d: a
+     regularly recu r r ing calendrical cycle of d ays unrel ated to
+     astro nomic al phenomena usu . smaller than a m o n t h (spends a
+     n a ti\·e ,..__, of fou r days - M.J .Herskovits) 3 a : a week ago
+     from a spec ified day ( it was Sunday ,..__, when he came) (she
+     wa~ here this day ,..__,) ( las t Sunday ,..__,) b : a week from a
+    s_pecified day ( the game will be played on pat u rd ay t'.J) ( n ext
+     Sunday,..__,) ( sch ool begins a  t'.J today)
+
+Webster’s Third New Int’l Dictionary, 2592 (unabridged ed 1993). There can
+
+be a business week, a payroll week, an accounting week. Id. When it comes to
+
+determining a period of weeks, in the plural, there is nothing about the
+
+definition of “weeks” that prevents an understanding of partial weeks.
+
+       The interpretation that “weeks” must be whole weeks beginning with
+
+Sunday of the week in which claimant first worked is not supported by the
+
+common definition of “week.” PGE v. Bureau of Labor and Indus., 317 Or
+
+606, 611, 859 P2d 1143 (1993) (“words of common usage typically should be
+
+given their plain, natural, and ordinary meaning”); Safeway Stores Inc. v.
+
+Martinez, 239 Or App 224, 238, 243 P3d 1203 (2010)(the court uses the same
+
+framework for interpreting administrative rules). When someone asks a person
+                                                                                     25
+
+how many weeks that person was gone on vacation, and the person was gone
+
+for 10 days, a common response would be “about a week and a half.”
+
+Reference to a partial week when referring to “weeks” is common. In fact, if
+
+someone were gone 9 days on vacation and a person said “two weeks,” one
+
+might think that person was exaggerating.
+
+      The same analysis supports that the director has not defined “weeks” to
+
+be a full seven days and not a partial week. In fact, SAIF acknowledges this by
+
+calculating 18.2 weeks as the period of employment. There is no basis under
+
+SAIF’s interpretation of the rule to use a partial week for the last week any
+
+more than there is to use a partial week for the first week, because the rule does
+
+not define “week.” That SAIF acknowledges partial weeks may be used on the
+
+end of the period undercuts its interpretation that a partial week cannot be used
+
+for the initial week of work.
+
+      2. The board’s interpretation ignores the word “actual.”
+
+      The board focused on “weeks prior to the date of injury” (ER 52), but
+
+ignore the word “actual” in the administrative rule. It also ignored the
+
+underlying policy of workers’ compensation contained in ORS 656.012(2).
+
+      The administrative rule states that for workers employed less than
+
+52 weeks or where extended gaps exist, insurers must use the “actual weeks of
+
+employment (excluding any extended gaps)[.]” OAR 436-060-
+
+0025(5)(a)(A)(App-4). The word “actual” carries significance. “Actual”
+                                                                                     26
+
+carries the meaning of “existing in reality.” Webster’s at 22. The two
+
+definitions, set forth below, do not allow for inclusion of time where claimant
+
+did not work and did not receive a wage. It also does not allow for inclusion of
+
+time when claimant was not yet employed with the employer.
+
+
+
+  lac.t u.al\ akc h~ (w~) l, -ksh-\ adj [>1E, active , existin g, fr. iv1F
+                 1
+
+
+   acruel , fr . LL act11a!is active , pracri cal . fr . L actus ~ct + -a /is
+   -al - more at ACT] 1 ohs : in,·olv in~ or reb ting to nets or
+   deed s : A C TI\' E (her \Yalki ng and other ,..._, pcrfor m:inc cs -
+   Shak. )      2 a : existin g in ace ( ou r ,..._, intent ions) : EXISTE:--.:T
+  - contra sted with potent ial and poss ible b : existin g in fact
+   or realit y: rcnlly acted or acting or carrie d out - contr: istcd
+   with ideal and hypoth etical ( in ,..._, life ) ( the ,..._, condi tions >:
+   distin guishe d from appar ent and nomin al ( the,..._, cost of goods )
+   3 : not spurio us : REAL, GENU1 :---JE (a n ,..._, b lizza rd) (,..._, fa lse -
+  hood ) ( hard - press~d b ut not in ,..._, po,·en y ) 4 : in cxisre ncc
+  or taking pbcc at the time : PRESE:--.:T, CURRE:--.:T ( caugh t in the
+  ,..._, comm ission of the c ri me ) 5 physic s : KT>iET IC; also : :,..,10-
+  Tivr-. SE:--.:SmLE - u sed of energy syn see REAL
+ 2actu al \ "\ n -s 1 : somet hing tha t is actual or exists in fact
+   : REALI TY       2 : s o methi ng actual ly recci,· cd or at hand (as a
+  cash receip t or a marke t comm odity) as distin ct from estim2 ..ted
+  or- exp  - ected. ( tradin g in both ,,..._,san d future s in
+                                                ,    .       . grain )
+
+      The use of the word “actual” to denote only the period where the worker
+
+worked (beginning to injury) is supported by ORS 656.012(2), the statute that
+
+supplies the underlying policy of the workers’ compensation statutes. ORS
+
+656.012(2) guides the director to create rules consistent with the policy and
+
+guides the court in interpreting the statutes. ORS 656.012(2) provides, in
+
+relevant part:
+
+      (2) In consequence of these findings, the objectives of the
+      Workers’ Compensation Law are declared to be as follows:
+                                                                                      27
+
+          (a) To provide, regardless of fault, * * * fair, adequate and
+      reasonable income benefits to injured workers and their
+      dependents;
+
+                                     *****
+
+          (c) To restore the injured worker * * * economically to a self-
+      sufficient status in an expeditious manner and to the greatest extent
+      practicable[.] (Emphasis supplied).
+
+
+
+ORS 656.012(2)(c) provides a policy to allow the highest income benefit for
+
+temporary disability that the statutes allow: “to the greatest extent practicable.”
+
+That policy does not allow including days that the worker did not work before
+
+the first day of employment or the first day worked.
+
+      3. “Wages” is defined by the agreement to recompense under
+         ORS 656.005(29).
+
+      ORS 656.210(1) provides, “When the total disability is only temporary,
+
+the worker shall receive 66-2/3 percent of wages[.]” (Emphasis supplied.)
+
+“Wages” is defined in the statutes as the money rate at which the service
+
+rendered is recompensed under the contract of hiring in force at the time of the
+
+accident[.]” ORS 656.005(29). ORS 656.210(2)(d)(A) provides, “The benefits
+
+of a worker who incurs an injury shall be based on the wage of the worker at the
+
+time of injury.”
+
+      Since wages contemplates both a service to be provided for an agreed
+
+sum, it does not include time before a worker is employed or time before the
+
+worker begins to provide the service that is then recompensed. These statutory
+                                                                                  28
+
+definitions and provisions to not bend far enough to allow the average wage to
+
+be calculated using time before the worker was hired or time before the worker
+
+began to work for the employer.
+
+      4. Caselaw does not support the board’s interpretation
+
+      In Garcia v. SAIF, 194 Or App 504, 95 P3d 1166, 1167 (2004), the court
+
+reviewed the administrative rule for determining a worker’s average weekly
+
+wage, OAR 436-060-0025(5). It noted during its analysis that the
+
+determination of “actual weeks of employment” is relevant when one of the
+
+exceptions to the 52-week rule applies, including the exception where a worker
+
+is employed for fewer than 52 weeks.
+
+      The Supreme Court addressed the interpretation of the administrative rule
+
+at issue, OAR 436-060-0025(5), in Tye v. McFetridge, 342 Or 61, 149 P3d
+
+1111 (2006). The case addresses seasonal employment and whether the period
+
+between the employment periods was continuous employment or the worker
+
+began a new period of employment each time he was hired to begin the new
+
+season. The court identified the issue in the case as whether average weekly
+
+earnings under the administrative rule were calculated based upon the period
+
+that he actually worked before injury, rather than over the previous 52 weeks
+
+(which included a period when the worker was not employed). Id. at 149 P3d
+
+1112. The court held that the seasonal lay off was a period of unemployment.
+
+Id. at 1117. The court held that the period for determining the average weekly
+                                                                                    29
+
+wage was from the date claimant began his employment for that season to the
+
+date of injury. The court concluded that benefits were to be calculated using the
+
+earnings during the particular weeks that claimant “actually worked for the
+
+employer” defining that as the first day of work to the date of injury. Id.
+
+      While the case involved a seasonal worker, the court applied the same
+
+rule based upon actual dates of employment. This indicates that the rule is
+
+properly read to apply to the period of actual work and not to any part of the
+
+week before claimant was hired or before he began his work for the employer.
+
+                     THIRD ASSIGNMENT OF ERROR
+
+     The board applied an incorrect legal standard to determine the
+compensability of the L4-5 annular injury:
+
+             To prevail on his new/omitted medical condition claim,
+      claimant must prove that the claimed conditions exist and that the
+      March 2015 work injury was a material contributing cause of his
+      disability or need for treatment for those conditions. [Footnote
+      summary: disputed conditions are “L4-5 annular injury” and “L4-
+      5 disc protrusion.”] ORS 656.005(7)(a); ORS 656.266(1); Betty J.
+      King, 58 Van Natta 997 (2006); Maureen Y. Graves, 57 Van Natta
+      2380, 2381 (2005).
+
+                                     *****
+
+            Here, Dr. Brett’s opinion supported the existence of an L4-5
+      annular injury, whereas Dr. Carr’s did not. (Exs. 50-3, -5, 71-1).
+
+                                     *****
+
+             Dr. Carr opined that there was no objective evidence to
+      support the diagnosis of “annular injury,” which he stated was
+      “pure conjecture and is not based on any objective findings.”
+      (Ex. 50-4). He diagnosed a lumbar strain resulting from the work
+      injury and preexisting degenerative disc disease, mild at L1-2
+      through L4-5 and moderate to advanced at L5-S1. (Ex. 34-7). He
+                                                                                    30
+
+      reasoned that the MRI findings were not acute or suggestive of an
+      injury; rather, they were compatible with mild early degenerative
+      disc disease. [Footnote: Dr. Carr’s opinion is supported by Dr.
+      Smith’s note that the March 27 MRI “was what appears to be
+      interpreted is largely degenerative findings.” (Ex. 16-1)] (Ex. 34-
+      9). * * *
+
+             Dr. Brett disagreed. (Ex. 71-2). He stated that the March 27
+      MRI “clearly revealed” an L4-5 annular injury. (Id.) * * * He did
+      not explain how these developments, occurring several months
+      after the injury and after claimant had returned to modified work,
+      proved the existence of an L4-5 annular injury in relation to the
+      March 27, 2015 work incident.
+
+(ER 53-55).
+
+I.    Preservation.
+
+      Claimant raised the issues of compensability of an L4-5 annular injury
+
+and L4-5 disc protrusion at hearing, and claimant did not prevail. (Rec 112,
+
+115). Claimant requested board review, and argued that the burden of proof
+
+was whether the work injury was a material cause of the denied conditions.
+
+(Rec 67). In response, the insurer argued that claimant failed to prove the
+
+existence of the conditions. (Rec 36, inter alia). On reply, claimant argued that
+
+his only burden was to prove “material cause.” (Rec. 21). The issue is
+
+sufficiently preserved.
+
+II.   Standard of Review.
+
+      The question is whether the board applied the correct legal standard to
+
+determine compensability. That presents a question of law, which the court
+
+reviews for errors of law under ORS 183.482(8)(a). Easton v. SAIF, 264 Or
+
+App 147, 148, 331 P3d 1035 (2014).
+                                                                                   31
+
+                                   ARGUMENT
+
+I.       The Legal Standard For Compensability.
+
+         The long-standing legal standard to determine compensability of a work
+
+injury is whether the work accident is a material contributing cause of the need
+
+for treatment, or of the resulting disability/death. ORS 656.005(7)(a); Olson v.
+
+State Indus. Acc. Comm., 222 Or 407, 414-15, 352 P2d 1096 (1960)(“It * * * is
+
+sufficient if the labor being performed in the employment is a material,
+
+contributing cause which leads to the unfortunate result. Elford v. State Ind.
+
+Acc. Comm., 141 Or. 284, 17 P.2d 568 [1932].”); Schleiss v. SAIF, 354 Or 637,
+
+317 P3d 244, 248 (2013).
+
+         New or omitted medical condition claims are allowed under ORS
+
+656.267.12 There is nothing in that statute that indicates a worker must prove
+
+
+12
+     ORS 656.267 provides in its entirety:
+         (1) To initiate omitted medical condition claims under ORS
+         656.262 (6)(d) or new medical condition claims under this section,
+         the worker must clearly request formal written acceptance of a new
+         medical condition or an omitted medical condition from the insurer
+         or self-insured employer. A claim for a new medical condition or
+         an omitted condition is not made by the receipt of medical billings,
+         nor by requests for authorization to provide medical services for
+         the new or omitted condition, nor by actually providing such
+         medical services. The insurer or self-insured employer is not
+         required to accept each and every diagnosis or medical condition
+         with particularity, as long as the acceptance tendered reasonably
+         apprises the claimant and the medical providers of the nature of the
+         compensable conditions. Notwithstanding any other provision of
+         this chapter, the worker may initiate a new medical or omitted
+         condition claim at any time.
+                                                                                   32
+
+the “existence” of a condition or particular diagnosis. Cf. De Los-Santos v. Si
+
+Pac Enterprises, Inc., 278 Or App 254, 257, 373 P3d 1274, rev. den. 360 Or
+
+422, 383 P3d 857 (2016). In fact, the statute is devoid of any requirement for
+
+proof. When a statute for an additional claim related to the work accident fails
+
+to provide a legal standard for compensability, the courts have assigned the
+
+long-standing material contributing cause standard. See Olson v. Safeway
+
+Stores, Inc., 132 Or App 424, 888 P2d 1084, 1087 (1995); Jocelyn v. Wampler
+
+Werth Farms, 132 Or App 165, 888 P.2d 55 (1994).
+
+      In Jocelyn, this court noted that an aggravation claim is a request for
+
+additional compensation for an injury already accepted. Jocelyn, 132 Or App at
+
+169. The definition of a “compensable injury” is contained in ORS 656.005(7),
+
+which provides only that the work accident be a material contributing cause of
+
+the need for treatment or resultant disability/death. Olson, supra.
+
+
+          (2)(a) Claims properly initiated for new medical conditions and
+      omitted medical conditions related to an initially accepted claim
+      shall be processed pursuant to ORS 656.262.
+
+         (b) If an insurer or self-insured employer denies a claim for a
+      new medical or omitted medical condition, the claimant may
+      request a hearing on the denial pursuant to ORS 656.283.
+
+          (3) Notwithstanding subsection (2) of this section, claims for
+      new medical or omitted medical conditions related to an initially
+      accepted claim that have been determined to be compensable and
+      that were initiated after the rights under ORS 656.273 expired shall
+      be processed as requests for relief under the Workers’
+      Compensation Board’s own motion jurisdiction pursuant to ORS
+      656.278 (1)(b).
+                                                                                    33
+
+II.   The board applied an incorrect standard.
+
+      The board explicitly stated that it was applying the legal standard that
+
+“claimant must prove that the claimed conditions exist,” citing its own caselaw.
+
+(ER 53-54). This standard was in addition to the long-standing standard that
+
+claimant prove the “March 2015 work injury was a material contributing cause
+
+of his disability or need for treatment of those conditions.” (ER 53-54). The
+
+board has erroneously added to claimant’s burden.
+
+      Claimant will note that in the board’s discussion, it weaved both
+
+“existence” analysis and “material contributing cause” analysis together.
+
+Relative to the discussion of the L4-5 annular injury, the board batted Dr.
+
+Brett’s opinion against Dr. Carr’s opinion, noting that the former supported the
+
+existence and the elater did not. (ER 54, 55-56). The discussion after that
+
+focused on the disagreement as to whether there were findings on the MRI to
+
+support the existence of an annular injury. (ER 54-56). Though, the board
+
+concluded that the evidence did not persuasively establish the “compensability”
+
+of the conditions. (ER 55, 56).
+
+      The discussion is so heavily focused on the disagreement between the
+
+two experts as to the correct diagnosis to support the “existence” of the annular
+
+injury that it is fairly clear that the board’s decision is influenced by the
+
+incorrect inquiry, i.e. whether claimant proved the existence of the condition.
+                                                                                    34
+
+      Notably, both doctors, Carr and Brett, discussed positive findings on the
+
+MRIs, one calling it degenerative disc disease (Ex. 34-7, -8), and the other
+
+calling it an annular injury (Ex. 71-1). The quibble is heavily influenced by the
+
+name the doctors used and whether the MRI indicates that it is an acute
+
+condition. (ER 54-56). The importance of the issue is that claimant was
+
+declared medically stationary on the accepted strain condition (Ex. 70), but
+
+continues to suffer low back problems that did not abate (Ex. 71). It does not
+
+matter the name so much as the conclusion that acceptance of the lumbar strain
+
+fails to identify the need for continued treatment. Claimant’s attending
+
+physician noted that claimant suffered much more than a lumbar strain with
+
+continued symptoms involving numbness and weakness of the left foot. (ER
+
+21, 22; Exs. 69, 70). Yet, claimant was declared medically stationary relative to
+
+the strain, which then limits his ability to obtain continued medical treatment.
+
+ORS 656.245(1)(c). (ER 21, 22). As the doctors debate the correct diagnosis
+
+(see ER 16 #7), claimant continues to suffer from his work injury (ER 69, 71).
+
+      Workers are now bound to claim each and every diagnosis in order to
+
+have it put on a notice of acceptance so that they can obtain continuing medical
+
+treatment or other benefits. An absurd system, but one that raises the
+
+importance of determining whether the material contributing cause standard
+
+continues to apply in order for the worker to obtain acceptance and benefits for
+
+all conditions directly caused by the work accident. See Albany General
+                                                                                    35
+
+Hospital v. Gasperino, 113 Or App 411, 833 P2d 1292 (1992) (addition of the
+
+combined condition statutes did not change the material cause standard under
+
+ORS 656.005(7)(a)).
+
+      The law for compensability has been and still remains that a worker is
+
+not bound to prove a particular diagnosis in order to prove compensability. It is
+
+enough that the worker requires medical treatment due to a work injury.
+
+Horizon Air Industries, Inc. v. Davis-Warren, 266 Or App 388, 392, 337 P3d
+
+959 (2014); K-Mart v. Evenson, 167 Or App 46, 1 P3d 477 (2000). There is
+
+nothing in either ORS 656.005(7)(a) or ORS 656.267 that changes this legal
+
+standard. By adding to the legal standard, the board has applied an incorrect
+
+legal standard for a worker to obtain benefits materially caused by a work
+
+injury.
+
+                                CONCLUSION
+
+      Claimant respectfully requests that the court determine that the board was
+
+incorrect in refusing to decide the temporary disability entitlement issue and
+
+remand the case for further determination on that issue; determine that the
+
+board misconstrued the applicable statutes and administrative rules on how to
+
+calculate the worker’s average weekly wage and remand for further
+
+determination on that issue; and determine that the board has applied an
+
+incorrect legal standard and remand to the board for further determination under
+                                                                                 36
+
+the standard of whether the compensable work injury is a material contributing
+
+cause of the claimed conditions.
+
+
+                                   Respectfully submitted,
+
+
+                                   /s/ Julene M. Quinn
+                                   Julene M. Quinn, OBS 893408
+                                   of Attorneys for Petitioner
+CERTIFICATE OF COMPLIANCE
+                  WITH ORAP 5.05(2)(a)
+
+Brief Length
+
+       I certify that this brief complies with the word-count limitation in in
+ORAP 5.05(2)(b) and the word count of this brief is approximately 9,412, but
+less than the maximum allowed.
+
+Type Size
+
+       I certify that the size of the type in this brief is not smaller than 14 point
+for both the text of the brief and footnotes as required by ORAP 5.05(4)(f).
+
+
+                                  /s/ Julene M. Quinn
+                                  Julene M. Quinn, OBS 893408
+                                  of Attorneys for Petitioner
+
+                         CERTIFICATE OF SERVICE
+
+       I certify that on September 15, 2017, pursuant to ORAP 16.25, I
+electronically filed with the Appellate Court Administrator the foregoing Brief,
+and served a true copy on the parties listed below, either electronically pursuant
+to ORAP 16.45 or by mailing first class mail through the United States Postal
+Service, as indicated for each party:
+
+By electronic service                       By electronic service
+Appellate Court Administrator               David L. Runner
+                                            Attorney for Employer/Insurer
+
+
+
+                                         /s/ Julene M. Quinn
+                                         Julene M. Quinn, OSB 893408
+

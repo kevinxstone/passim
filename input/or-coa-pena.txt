@@ -1,0 +1,744 @@
+                                                    FILED     April 20,2018 11:29AM
+                                                    Appellate Court Records
+
+
+
+     IN THE COURT OF APPEALS OF THE STATE OF OREGON
+
+In the Matter of the Compensation                WCB No.           16-01027
+of Jesus Pena, Claimant.
+
+JESUS PENA,                                      CA No.            Al 64924
+
+     Petitioner,
+
+V.
+
+
+TRAVELERS INS. CO. and PROGRESSIVE
+LOGISTICS SERVICES,
+
+
+     Respondents.
+
+
+
+                          CORRECTED
+                    PETITIONER'S REPLY BRIEF
+
+
+
+              On appeal from an April 18, 2017 Order on Review
+         of the Workers' Compensation Board of the State of Oregon
+
+                      Steve Lanning, Board Member
+                     Sally Anne Curey, Board Member
+
+
+Julene M. Quinn, OSB 893408          Jonathan A. Rose, OSB 075033
+Julene M. Quinn, LLC                 Maccoll Busch Sato, PC
+P.O. Box 820087                      10260 SW Greenburg Rd, Suite 600
+Portland, OR 97282-1087              Portland, OR 97223
+(971) 259-8141                       (503) 597-6200
+julene.m.quinn@gmail.com             jrose@mcbuslaw.com
+Of Attorneys for Petitioner          Of Attorneys for Respondents
+
+
+                                                                        March/2018
+                                                                                                                      i
+
+
+
+                                      TABLE OF CONTENTS
+
+STATEMENT OF THE CASE ........................................................................... 1
+
+SUMMARY OF REPLY ARGUMENT ............................................................. 2
+
+ARGUMENT ON REPLY .................................................................................. 3
+
+   I.     Reply on First Assignment of Error. ....................................................... 3
+
+   A violation of OAR 436-030-0155(4)(a) requires the arbiter’s report to be
+
+   excluded from consideration in evaluating the worker’s disability. ................ 3
+
+   II.       Reply on Second Assignment of Error. ............................................... 7
+
+   A.     The insurer’s interpretation of the administrative rule is inconsistent
+
+   with the entire text and inconsistent with the enabling statutes. ..................... 7
+
+   B.     The invalidity criteria argued by the employer is inconsistent with the
+
+   administrative rule. ........................................................................................ 11
+
+   III. Reply on Third Assignment of Error .................................................... 13
+
+IV. CONCLUSION .......................................................................................... 14
+                                                                                 ii
+
+                        TABLE OF AUTHORITIES
+
+                                  Cases
+
+
+Eastman v. Georgia Pacific Corp., 79 Or App 610, 719 P2d 1310 (1986)…       5
+
+Fairlawn Care Center v. Douglas, 108 Or App 698, 816 P2d 1204 (1991)...     5
+
+O’Connor v. Liberty Northwest Ins. Corp., 232 Or App 419, 222 P3d 1097
+(2009)……………………………………………………………………….. 11
+
+Perlenfein and Perlenfein, 316 Or 16, 848 P2d 604 (1993)…………………             9
+
+SAIF v. Owens, 248 Or App 746, 273 P3d 376 (2012)…………………. 1, 4, 7
+
+SAIF v. Ramos, 252 Or App 371, 287 P3d 1220 (2012)……………………. 11
+
+
+
+                                 Statutes
+
+ORS 174.010………………………………………………………………...                                      9
+
+ORS 656.005 (12)(b)(A)…………………………………………………….                                 1
+
+ORS 656.005 (12) (B)(i)……………………………………………………                                 1
+
+ORS 656.245(2)(b)(C)……………………………………………………….                                  1
+
+ORS 656.268(5)(e)…………………………………………………………..                                   6
+
+ORS 656.268(6)……………………………………………………………...                                    4
+
+ORS 656.726(4)(f)…………………………………………………………                                   4, 9
+
+ORS 656.726(4)(f)(B)………………………………………………..                           4, 5, 6, 9
+                                                       iii
+
+                 Administrative Rules
+
+
+OAR 436 Division 035……………………………………………………          9
+
+OAR 436-030-0007…………………………………………………………            2
+
+OAR 436-030-0155…………………………………………………………            3
+
+OAR 436-030-0155(4)(a)…………………………………………………..     2-6
+
+OAR 436-030-0175(1)……………………………………………………...        4
+
+OAR 436-035-0007(10)……………………………………………...   9, 10, 12
+
+OAR 436-035-0007(11)……………………………………………………...       7
+                                                                                       1
+
+
+                         PETITIONER’S REPLY BRIEF
+
+                           STATEMENT OF THE CASE
+
+Summary of Facts
+
+        Claimant notes that the determination of the impairment portion of
+
+permanent disability may be determined only by the attending physician or the
+
+medical arbiter. ORS 656.245(2)(b)(C);1 SAIF v. Owens, 248 Or App 746, 273
+
+P3d 376 (2012) (regardless of what is in the record, only evidence from the
+
+attending physician, and other medical evidence with which the attending concurs,
+
+and the medical arbiter may be considered for purposes of determining the
+
+preponderance of medical evidence for the determination of impairment). The
+
+issue here concerns the reduction to zero of the impairment award. Therefore,
+
+evidence in the record from the insurer-arranged medical examinations with which
+
+the attending physician has not concurred is irrelevant to the determination of this
+
+worker’s impairment.
+
+        The employer’s summary of facts includes numerous references to evidence
+
+that may not be considered in this case for the determination of the impairment
+
+
+1
+    ORS 656.245(2)(b)(C) provides:
+               Except as otherwise provided in this chapter, only a physician
+        qualified to serve as an attending physician under ORS 656.005
+        (12)(b)(A) or (B)(i) who is serving as the attending physician at the
+        time of claim closure may make findings regarding the worker’s
+        impairment for the purpose of evaluating the worker’s disability.
+                                                                                         2
+
+
+issue. Particularly, the various opinions of the insurer-arranged medical
+
+examinations cannot be considered.
+
+                      SUMMARY OF REPLY ARGUMENT
+
+       Insurer argues that there is no prior authority justifying exclusion of the
+
+medical arbiter report for violating OAR 436-030-0155(4)(a). Although claimant
+
+agrees this is an issue of first impression, the language of the rule, the rule’s
+
+context and history provide ample authority to show that exclusion is the required
+
+consequence for violating the rule.
+
+       Insurer also argues that the term “invalid” as used in OAR 436-030-0007 is
+
+merely a medical conclusion that a physician may reach for any reason. The rule
+
+does not support that positon. Rather, the rule carefully defines the term and
+
+describes the criteria required to render objective findings valid to rate impairment.
+
+The rule is supported by statutes that direct standards and objective criteria for
+
+evaluation of disability.
+
+       Finally, insurer argues that the arbiter’s findings, which the arbiter and the
+
+board concluded were invalid, were somehow more accurate than Dr. Heitsch’s
+
+consistent physical findings. Dr. Heitsch’s opinion on apportionment of those
+
+findings does not affect the accuracy of those findings. As such, his findings
+
+should have been used over the less accurate, invalid findings of the medical
+
+arbiter.
+                                                                                     3
+
+
+                             ARGUMENT ON REPLY
+
+I.    Reply on First Assignment of Error.
+
+      A violation of OAR 436-030-0155(4)(a) requires the arbiter’s report to be
+      excluded from consideration in evaluating the worker’s disability.
+
+      It is undisputed that OAR 436-030-0155(4)(a) was violated.           Insurer
+
+procured and submitted to the department surveillance video that had not been
+
+submitted to the claimant’s treating physician. The WCD submitted that video to
+
+the medical arbiter panel, who reviewed and based their opinion on that video.
+
+Yet, insurer insists that such violation does not require exclusion of the arbiter
+
+report because there is “no such authority” imposing such consequences. It points
+
+to other remedies, such as civil penalties or extension of the reconsideration
+
+proceeding. Insurer’s alternatives are not persuasive.
+
+      Claimant agrees that this is a case of first impression and that the courts,
+
+board, and WCD have not previously considered whether violation of OAR 436-
+
+030-0155(4)(a) requires exclusion. However, claimant disagrees that there is no
+
+authority to exclude the arbiter report from the reconsideration record.
+
+      Insurer does not appear to dispute that OAR 436-030-0155 governs the
+
+record on reconsideration. That is, the rule and its provisions govern all the
+
+information that comprises the reconsideration record. For example, subsection (1)
+
+provides that, “The record for the reconsideration proceeding includes all
+
+documents and other material relied upon in issuing the Order on Reconsideration
+                                                                                        4
+
+
+as well as any additional material submitted by the parties, but not considered in
+
+the reconsideration proceeding.”
+
+         Occasionally, information is offered that violates this rule. The remedy for
+
+attempting to include such information is not a civil penalty or extension of the
+
+proceedings. The remedy is exclusion from consideration in the determination of
+
+the issue when evidence does not qualify under the statutes or rules. SAIF v.
+
+Owens, 248 Or App 746.
+
+         Further, the remedies insurer proposes are simply not available under the
+
+law. For instance, insurer cites OAR 436-030-0175(1), arguing that “[t]he rules
+
+allow for the reconsideration proceeding to be extended in circumstances such as
+
+this.”    (Resp Br 12).     That is incorrect.   The rule allows extension of the
+
+reconsideration proceeding “under ORS 656.268(6).” ORS 656.268(6) provides
+
+strict limits on the length of a reconsideration proceeding. (See Pet Br 10-11).
+
+         Insurer also argues that, because the board found that the arbiters had
+
+alternative bases for their opinion, viewing the video was harmless. But the rule
+
+does not make such exceptions. Rather, it strictly prohibits the arbiter from being
+
+provided surveillance video that had not been viewed by the treating physician.
+
+OAR 436-030-0155(4)(a). It is not clear the video did not influence the opinion.
+
+         The insurer’s argument fails to consider the law. Under ORS 656.726(4)(f),
+
+the director must provide standards for the evaluation of disabilities. And, ORS
+                                                                                         5
+
+
+656.726(4)(f)(B) requires that “Impairment is established by a preponderance of
+
+medical evidence based upon objective findings.” As part of the statutory
+
+directive, the director has promulgated rules to evaluate disabilities based upon
+
+objective medical findings. The director has promulgated a rule for limited use of
+
+surveillance video in determining a worker’s disability.
+
+      In other situations, the courts have held that substantial compliance with an
+
+administrative rule is not sufficient. Fairlawn Care Center v. Douglas, 108 Or
+
+App 698, 816 P2d 1204 (1991) (modified job offer of employer not valid, because
+
+only substantial compliance with the administrate rule, when strict compliance
+
+required); Eastman v. Georgia Pacific Corp., 79 Or App 610, 613, 719 P2d 1310
+
+(1986) (termination of benefits based upon substantial compliance by employer not
+
+allowed; a clear and unambiguous rules with specific requirements before
+
+termination of benefits must be satisfied in its entirety). This case is no different.
+
+The insurer seeks to reduce the permanent disability benefits based upon evidence
+
+that does not comply with the requirements of the administrative rules. Strict
+
+compliance with the rules is required.
+
+      Finally, the insurer’s argument, and the board’s reasoning, treats OAR 436-
+
+030-0155(4)(a) as superfluous. That is, if an arbiter can review surveillance video
+
+that was not reviewed by a treating physician without consequence, then the rule is
+
+meaningless, despite being couched in mandatory language.
+                                                                                         6
+
+
+      Let’s take a step back for a moment and consider the entire process. The
+
+insurer closed this claim with 20% impairment and 20% work disability. (Ex. 142-
+
+3). Thus, the insurer understood that objective medical evidence to support that
+
+award amount. ORS 656.726(4)(f)(B). The insurer then appealed its own closure
+
+and requested an arbiter panel, in an attempt to reduce the permanent disability
+
+award, which it may do. ORS 656.268(5)(e). (Ex. 143). Claimant responded by
+
+requesting reconsideration, as well, noting that he had special language needs
+
+(Spanish), asking for an arbiter, but indicating he did not require a panel exam,
+
+thereby indicating his desire to be involved in the process. (Ex. 144). The insurer
+
+requested the panel exam. (Ex. 143).
+
+      Claimant was not in control of this reconsideration process. Instead, the
+
+insurer was in control of the surveillance film, obtaining (or not) review of the film
+
+by the attending, submitting it to WCD. WCD is the entity in control over the
+
+record sent to the arbiter panel examination. ORS 656.268(5)(e)(reconsideration
+
+by the director); OAR 436-030-0155(4)(a) (providing that surveillance video
+
+provided for arbiter review must have been reviewed before closure by claimant’s
+
+physician).     That process was erroneously done, creating an arbiter panel
+
+examination that did not comply with the rules.
+
+      That erroneous process resulted in claimant’s 40% award being reduced to
+
+zero. And, the insurer seeks to capitalize on the reduction of claimant’s benefits
+                                                                                        7
+
+
+based upon an erroneous process. It is contrary to both the law and to the notion of
+
+justice to make claimant suffer a total reduction in his benefits over the legal
+
+violations of others.
+
+      Because the arbiter already viewed the prohibited material, and relied on that
+
+video to form its opinion, the arbiter examination is in violation of the applicable
+
+statutes and administrative rule. The court has had no trouble indicating that
+
+medical evidence that is not contemplated as part of the evaluation if disability
+
+process cannot be considered. See SAIF v. Owens, 248 Or App 746. The arbiter
+
+examination has occurred in violation of the statutes directing standards and
+
+objectivity for the evaluation of disability and the specific administrative rule on
+
+the subject. That evidence may not be considered. It was error for the board to
+
+consider evidence that did not meet the legal standard for consideration as part of
+
+this worker’s disability evaluation. The legal remedy applied is exclusion of the
+
+evidence from consideration of the worker’s disability evaluation.
+
+II.   Reply on Second Assignment of Error.
+
+      A. The insurer’s interpretation of the administrative rule is inconsistent with
+         the entire text and inconsistent with the enabling statutes.
+
+
+      Insurer accuses claimant of failing to recite relevant portions of OAR 436-
+
+035-0007(11). To be clear, the rule provides, in toto:
+
+      Validity is established for findings of impairment under the criteria
+      noted in these rules and further outlined in Bulletin 239, unless the
+                                                                                          8
+
+
+      validity criteria for a particular finding is not addressed, or is
+      determined by physician opinion to be medically inappropriate for a
+      particular worker. Upon examination, findings of impairment that are
+      determined to be ratable under these rules are rated unless the
+      physician determines the findings are invalid. When findings are
+      determined invalid, the findings receive a value of zero. If the validity
+      criteria are not met but the physician determines the findings are
+      valid, the physician must provide a written rationale, based on sound
+      medical principles, explaining why the findings are valid. For
+      purposes of this rule, the straight leg raising validity test (SLR) is not
+      the sole criterion used to invalidate lumbar range of motion findings.
+      (Emphasis supplied.)
+
+
+      The first italicized clause describes how validity is established. It refers only
+
+to the “these” rules and to Bulletin 239. Thus, only the methods described in these
+
+rules (OAR 436 Division 035) and Bulletin 239 may be used to establish validity.
+
+The arbiter, instead, used subjective, personal observation of other movements of
+
+claimant to determine validity.     (ER 14 ¶4).     However, the arbiter’s physical
+
+examination met the validity criteria described in the rule and Bulletin 239. (ER
+
+16-18).
+
+      The second italicized clause provides the only exception to the validity
+
+criteria, and that is only when the validity criteria are not met. The clarity of the
+
+rule in determining validity does not support the employer’s argument for a free-
+
+for-all standard for each arbiter to determine validity by his or her own criteria.
+
+      The employer points to the clause highlighted in bold that, it argues, allows
+
+the physician to determine validity without any limit. First, the entire context of
+                                                                                       9
+
+
+the rule must be considered, and taking one sentence out of that context fails to
+
+give effect to the entire rule. See ORS 174.010; Perlenfein and Perlenfein, 316 Or
+
+16, 20, 848 P2d 604 (1993) (interpretation of administrative rules is undertaken the
+
+same as statutes).
+
+       Second, as argued in the section above, the statutes governing the evaluation
+
+of disability require the director to adopt standards and require impairment to be
+
+established by medial evidence based upon objective findings. ORS 656.726(4)(f)
+
+and (4)(f)(B).   The director has promulgated those standards and methods to
+
+determine objective findings.
+
+       Those administrative rules require two things pertinent here. First, range of
+
+motion is determined strictly upon specific measurement with a specific tool.
+
+Second, as discussed, validity is established based upon the specific criteria of
+
+multiple ranges of motion tests and comparison to each other to determine the
+
+validity.
+
+       The director’s rule is specific that spinal range of motion must be done with
+
+an inclinometer. OAR 436-035-0007(10).2 The rule is very specific about the
+
+
+2
+ The administrative rules that govern this closure are found in WCD Admin. Order
+15-053. OAR 436-035-0007(10) provides, relative to inclinometer:
+       (10) Range of motion is measured using the goniometer, except when
+       measuring spinal range of motion; then an inclinometer must be used.
+       Reproducibility of abnormal motion is used to validate optimum
+       effort.
+                                                                                      10
+
+
+types of inclinometers that may be used. The rule is also specific about the
+
+requirement for repeated measurements and their comparison to determine validity
+
+and the final number for the impairment finding.
+
+      Notably absent from the rule is the method where by a physician “eyeballs”
+
+claimant’s movements to determine either validity or the final number for
+
+determination of the range of motion. The director’s rules include determination of
+
+range of motions and of the validity of those ranges of motion through the
+
+objective measurement by inclinometer and specific repetitive testing and
+
+comparison of the results for reproducibility. OAR 436-035-0007(10) and (11).
+
+The personal observation of the arbiter does not meet the statutory criteria of
+
+objective findings, and it does not meet the specific method prescribed by the
+
+director to uphold the statutory directive.
+
+
+
+
+                                       *****
+
+      (b) There are three acceptable methods for measuring spinal range of
+      motion: the simultaneous application of two inclinometers, the single
+      fluid-filled inclinometer, and an electronic device capable of
+      calculating compound joint motion. The examiner must take at least
+      three consecutive measurements of mobility, which must fall within
+      10% or 5 degrees (whichever is greater) of each other to be considered
+      consistent. The measurements must be repeated up to six times to
+      obtain consecutive measurements that meet these criteria. Inconsistent
+      measurements may be considered invalid and that portion of the
+      examination disqualified. If acute spasm is noted, the worker should
+      be reexamined after the spasm resolves.
+                                                                                        11
+
+
+      Citing O’Connor v. Liberty Northwest Ins. Corp., 232 Or App 419, 425–
+
+427, 222 P3d 1097 (2009), insurer argues that “it is up to the examining physician
+
+to determine whether the findings are in fact valid for rating purposes.” (Resp Br
+
+15). But O’Connor did not address the meaning of the term “valid.” It held that
+
+the arbiter’s opinion was insufficient to even raise the issue because “[the arbiter]
+
+did not and could not determine whether the findings were valid, not that [arbiter]
+
+had in fact made a determination that the findings were invalid.” Id. at 427. No
+
+party argued that, under the rule, the arbiter’s findings did or did not meet the
+
+validity criteria, which was then described under the AMA Guides to the
+
+Evaluation of Permanent Impairment. And the court did not address whether the
+
+findings met those criteria.
+
+      As well, the employer cited the case of SAIF v. Ramos, 252 Or App 371,
+
+374, 287 P3d 1220 (2012), but in this case, there was not question of validity of
+
+arbiter findings.
+
+      B.   The invalidity criteria argued by the employer is inconsistent with the
+      administrative rule.
+
+
+      The employer argues that the ranges of motion were invalid because (1) the
+
+arbiter subjectively believed they were “self-limited,” and (2) the arbiter
+
+subjectively believed that claimant showed spontaneous range of motion with other
+
+movements (getting off the table and tying his shoes) than the testing with the
+                                                                                        12
+
+
+inclinometer. (Resp Br 15). Neither of these reasons are criteria found in the
+
+administrative rule.
+
+      When the range of motion is consistent with multiple tries and within a
+
+limited range, the findings are considered valid. OAR 436-035-0007(10) and (11).
+
+There is no standard about subjective observation of self-limitation by the arbiter.
+
+Instead, the multiply tries with objective measurement by inclinometer help assure
+
+that the findings are consistent with a person’s actual limitation. When the multiple
+
+tries are close in number, they provide assurance that the range of motion testing
+
+accurately reflects the injured worker’s limitation.
+
+      The second issue of the arbiter’s subjective opinion about his observation of
+
+the worker’s movements in another activity is not part of the rule, either. The rule
+
+requires a specific and controlled setting for the measurements of the spine, which
+
+helps assure accuracy and objectivity of the measurement. When one does other
+
+activities where other body parts are also moving, that would be comparing apples
+
+to oranges.    A person standing tall and bending over to the floor (flexion
+
+measurement of the spine) may have a different range of motion than a person who
+
+may be squatting with the knees bent to tie a shoe. It would be hard for a person,
+
+even a trained medical expert to account for different positions of the entire body
+
+when comparing range of motion for a specific body part. The requirement for
+                                                                                          13
+
+
+objective measurements with a specific measuring tool does not give room for the
+
+arbiter’s subjective observation during a different activity.
+
+III.     Reply on Third Assignment of Error
+
+         Insurer argues that Dr. Heitsch’s findings should not be used, because his
+
+medical records show “deficient reporting * * * and a lack of understanding of
+
+claimant’s injury,” he “deferred medical determinations to claimant and his
+
+attorney,” and “related claimant’s impairment to non-compensable conditions.”
+
+(Resp Br 17). While those are strong opinions, they are the not the opinions of the
+
+board.
+
+         As noted in claimant’s brief, the board did not reject Dr. Heitsch’s objective
+
+findings or question their accuracy. Instead, the board discounted his opinion due
+
+to his opinion regarding apportionment. (See Pet Br 17).
+
+         Insurer skips this important distinction, describing Dr. Heitsch’s opinion
+
+regarding apportionment and then concluding, “Clearly, the preponderance of
+
+medical evidence fails to establish that Dr. Heitsch’s everchanging findings were
+
+more accurate.”      (Resp Br 18) (emphasis added).        Again, Dr. Heitsch never
+
+changed his findings. He offer two opinions on apportionment of those same,
+
+objective findings. That is not a reason to discount his examination findings as
+
+inaccurate. This is doubly true when the arbiter concluded that its actual physical
+
+examination findings were not an accurate reflection of impairment.
+                                                                                    14
+
+
+                               IV. CONCLUSION
+
+      For the reasons outlined above, the board’s April 18, 2017, Order on Review
+
+should be reversed, and the permanent partial disability award from the November
+
+19, 2015, Notice of Closure should be reinstated.
+
+
+
+                                Respectfully submitted,
+
+                                /s/ Julene M. Quinn
+                                ____________________________________
+                                Julene M. Quinn, OSB 893408
+                                of Attorneys for Petitioner
+CERTIFICATE OF COMPLIANCE
+WITH ORAP 5.05(2)(a)
+
+Brief Length
+
+       I certify that this brief complies with the word-count limitation in in
+ORAP 5.05(2)(b) and the word count of this brief is approximately 2,995, but
+less than the maximum allowed.
+
+Type Size
+
+       I certify that the size of the type in this brief is not smaller than 14 point
+for both the text of the brief and footnotes as required by ORAP 5.05(4)(f).
+
+
+                                 /s/ Julene M. Quinn
+                                 Julene M. Quinn, OSB 893408
+                                 of Attorneys for Petitioner
+
+                        CERTIFICATE OF SERVICE
+
+       I certify that on April 19, 2018, pursuant to ORAP 16.25, I electronically
+filed with the Appellate Court Administrator the foregoing Brief, and served a
+true copy on the parties listed below, either electronically pursuant to ORAP
+16.45 or by mailing first class mail through the United States Postal Service, as
+indicated for each party:
+
+By electronic service                      By US Mail:
+Appellate Court Administrator              Jesus Pena
+                                           2711 W. Powell Blvd, #L292
+                                           Gresham, OR 97030
+
+By electronic service                      CC by US Mail to:
+Jonathan Rose                              Ehren J. Rhea, Attorney at Law
+Attorney for Employer/Insurer              Dunn & Roy
+                                           1515 State St
+                                           Salem, OR 97301
+
+                                        /s/ Julene M. Quinn
+                                        Julene M. Quinn, OSB 893408
+
