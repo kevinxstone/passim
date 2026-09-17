@@ -13,3 +13,6 @@ verify_marked.py
 make_clean_copy.py
 LEARNINGS.md
 FEASIBILITY.md
+
+# browser scratch from local checks; never part of the server
+.playwright-mcp/
