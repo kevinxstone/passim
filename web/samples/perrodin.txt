@@ -1,0 +1,825 @@
+                                                           January 8, 2020 01:57 PM
+
+
+
+
+       IN THE COURT OF APPEALS OF THE STATE OF OREGON
+                        _______________
+
+STATE OF OREGON,                        Lane County Circuit
+                                        Court No. 18CR42230
+      Plaintiff-Respondent,
+
+            v.
+
+BRYAN LEE PERRODIN,                     CA A169186
+
+      Defendant-Appellant.
+                              _______________
+
+                   RESPONDENT’S ANSWERING BRIEF
+                          _______________
+
+                 Appeal from the Judgment of the Circuit Court
+                               for Lane County
+                  Honorable MAURICE K. MERTEN, Judge
+
+
+
+
+ERNEST G. LANNET #013248                ELLEN F. ROSENBLUM #753239
+Chief Defender                          Attorney General
+Office of Public Defense Services       BENJAMIN GUTMAN #160599
+KYLE KROHN #104301                      Solicitor General
+Deputy Public Defender                  DAVID B. THOMPSON #951246
+ 1175 Court St. NE                      Senior Assistant Attorney General
+ Salem, Oregon 97301                     1162 Court St. NE
+ Telephone: (503) 378-3349               Salem, Oregon 97301-4096
+ Email: kyle.krohn@opds.state.or.us      Telephone: (503) 378-4402
+                                         Email:
+                                         david.b.thompson@doj.state.or.us
+
+Attorneys for Defendant-Appellant       Attorneys for Plaintiff-Respondent
+
+                                                                                 1/20
+                                       TABLE OF CONTENTS
+
+STATEMENT OF THE CASE ........................................................................... 1
+         Summary of Argument ...............................................................................1
+ANSWER TO FIRST ASSIGNMENT OF ERROR........................................... 2
+               The trial court correctly denied defendant’s motion to
+         suppress. .....................................................................................................2
+ARGUMENT....................................................................................................... 2
+         A.       Background ......................................................................................2
+         B.       Standard of Review ..........................................................................5
+         C.       Defendant was lawfully arrested based on a warrant the
+                  arresting officer found in a law-enforcement database....................5
+ANSWER TO SECOND ASSIGNMENT OF ERROR.................................... 11
+               The trial court erred in refusing to merge the guilty verdicts
+         on the two counts of felon in possession of a firearm..............................11
+ARGUMENT..................................................................................................... 11
+ANSWER TO THIRD ASSIGNMENT OF ERROR ....................................... 12
+               Defendant failed to preserve his challenge to the consecutive
+         sentences imposed for Counts 3 and 4; regardless, this court need
+         not address defendant’s claim of error because his second
+         assignment of error presumably will result in a remand for
+         resentencing. .............................................................................................12
+ARGUMENT..................................................................................................... 13
+ANSWER TO FOURTH ASSIGNMENT OF ERROR.................................... 14
+               Defendant failed to preserve his shift-to-I challenge to the
+         sentences imposed for Counts 3 and 4; regardless, this court need
+         not address that claim of error because defendant’s second
+         assignment of error presumably will result in a remand for
+         resentencing. .............................................................................................14
+ARGUMENT..................................................................................................... 14
+ANSWER TO FIFTH ASSIGNMENT OF ERROR......................................... 14
+               The trial court erred in denying defendant eligibility for
+         sentence reduction programs under ORS 137.750. ..................................14
+ARGUMENT..................................................................................................... 14
+
+                                                           i
+CONCLUSION.................................................................................................. 16
+
+
+
+
+                                   TABLE OF AUTHORITIES
+
+                                                Cases Cited
+State v. Bucholz,
+       317 Or 309, 855 P2d 1100 (1993)............................................................13
+State v. Davis,
+       265 Or App 425, 335 P3d 322 (2014),
+       rev den, 356 Or 837 (2015) ............................................................... 11, 12
+State v. Dodge,
+       223 Or App 130, 195 P3d 442 (2008),
+       rev den, 346 Or 66 (2009) ................................................. 1, 6, 8, 9, 10, 11
+State v. Fair,
+       353 Or 588, 302 P3d 417 (2013)................................................................9
+State v. Grover,
+       295 Or App 80, 433 P3d 496 (2018),
+       rev den, 364 Or 749, 365 Or 556 (2019)..................................................15
+State v. Hollingquest,
+       241 Or App 1, 250 P3d 366 (2011) ..........................................................14
+State v. Jackson,
+       293 Or App 104, 422 P3d 428 (2018) ......................................................12
+State v. Middleton,
+       294 Or App 596, 432 P3d 337 (2018) ........................................................5
+State v. O’Dell,
+       264 Or App 303, 330 P3d 1261 (2014) ............................................. 11, 12
+State v. Webber,
+       281 Or App 342, 383 P3d 951 (2016) ........................................................9
+
+
+
+                           Constitutional and Statutory Provisions
+Or Const, Art I, § 9 ...................................................................................... 5, 6, 9
+ORS 137.123.......................................................................................................13
+
+                                                         ii
+ORS 137.750.......................................................................................................14
+ORS 137.750(1) ..................................................................................................15
+ORS 138.222(5) ..................................................................................................14
+ORS 138.257(4) ..................................................................................................14
+ORS 144.331(1) ..................................................................................................10
+ORS 166.270.........................................................................................................4
+ORS 475.884.........................................................................................................4
+ORS 475.890.........................................................................................................4
+
+
+
+                                          Administrative Rules
+OAR 213-012-0020(2)(a)(B)..............................................................................14
+
+
+
+
+                                                         iii
+                    RESPONDENT’S ANSWERING BRIEF
+                           _______________
+
+                         STATEMENT OF THE CASE
+
+      The state accepts defendant’s statement of the case as adequate for
+
+appellate review.
+
+Summary of Argument
+
+      Defendant attacks his convictions for unlawful delivery of
+
+methamphetamine, unlawful possession of cocaine, and felon in possession of a
+
+firearm by arguing that the trial court erroneously denied his motion to suppress
+
+evidence that allegedly had derived from a preceding unlawful arrest. The
+
+court, however, correctly denied the motion based on its conclusion that,
+
+contrary to defendant’s contention, he was lawfully arrested based on a warrant
+
+the arresting officer discovered in a law-enforcement database.
+
+      The trial court’s ruling is supported by State v. Dodge, 223 Or App 130,
+
+195 P3d 442 (2008), rev den, 346 Or 66 (2009), holding that police officers
+
+who saw the defendant’s name on an “unentered warrant” list lawfully arrested
+
+him based on that observation, whether or not the warrant was in fact valid.
+
+Dodge defeats defendant’s argument that the state’s failure to prove that the
+
+underlying warrant was supported by “oath or affirmation” (i.e., was valid)
+
+required suppression of the challenged evidence on the theory that the state had
+
+not carried its burden to prove a lawful arrest.
+                                        2
+
+      Additionally, defendant raises four claims of sentencing error. At least
+
+two of the claims—those regarding the court’s refusal to merge guilty verdicts
+
+on the two felon-in-possession convictions and the court’s denial of eligibility
+
+for sentence reduction programs—have merit. Remand for resentencing is
+
+required for the trial-court errors alleged in those claims. As for the remaining
+
+claims of sentencing error, the remand for resentencing obviates the need for
+
+this court to address them.
+
+             ANSWER TO FIRST ASSIGNMENT OF ERROR
+
+      The trial court correctly denied defendant’s motion to suppress.
+
+                                 ARGUMENT
+
+A.    Background1
+
+      After receiving information that defendant was dealing drugs, Springfield
+
+Police Department Detective Seanor searched for defendant’s name in “a law
+
+enforcement database.” (Tr 72). Seanor discovered a warrant for defendant’s
+
+arrest based on a parole violation.2 (Tr 72-73, 86). Thereafter, Seanor saw
+
+defendant leave an apartment with a duffel bag and get into a van. (Tr 73-74).
+
+Seanor contacted defendant and arrested him on the outstanding warrant.
+
+
+
+      1
+       Unless otherwise indicated, the facts summarized in this section were
+developed at the pretrial hearing on defendant’s motion to suppress.
+      2
+        Seanor’s check of the database merely informed him of the warrant’s
+existence; he did not actually see the warrant. (Tr 85).
+                                        3
+
+(Tr 74-75). After defendant admitted that he had drugs on his person, Seanor
+
+searched him and found cocaine, methamphetamine, and over $1,000 in cash.
+
+(Tr 75-76). Suspecting that additional contraband was in defendant’s van,
+
+Seanor searched it and found approximately half a pound of methamphetamine
+
+and over $4,000 in the duffel bag defendant had carried from the apartment.
+
+(Tr 73-74, 76). Seanor also discovered two firearms. (Tr 77-78).
+
+      After finding the foregoing evidence, Seanor obtained a warrant to search
+
+the apartment defendant had come out of. Execution of that warrant, which
+
+occurred on the same day as defendant’s arrest, produced another firearm. (Tr
+
+118-19, Seanor’s trial testimony).
+
+      Defendant moved to suppress the evidence obtained after his arrest.
+
+(TCF 20, First Motion to Suppress). His principal argument was that Detective
+
+Seanor had unlawfully arrested him because the underlying warrant “was not
+
+supported by oath or affirmation and list[ed] no probable cause on its face.”
+
+(TCF 23, Memorandum in Support of Motion to Suppress). More particularly,
+
+defendant argued that the state’s failure to present evidence “about the validity
+
+of the warrant” (specifically, evidence proving the existence of a warrant
+
+affidavit) compelled the conclusion that the underlying warrant was invalid,
+
+which made the arrest unlawful. (Tr 89-90). He emphasized that “[i]n order to
+
+be lawful an arrest warrant must be based on probable cause and supported by
+
+oath or affirmation.” (Tr 87). Without evidence establishing those
+                                         4
+
+requirements, defendant contended, the state had failed to prove the arrest was
+
+lawful and, therefore, all derivative evidence (that found on defendant’s person,
+
+in his van, and in the apartment) must be suppressed. (Tr 90).
+
+      The state responded that “warrants are presumptively valid.” (Tr 91).
+
+The trial court agreed, “find[ing] that the defendant was appropriately and
+
+lawfully arrested on an outstanding warrant, as[] that existed in the database.”
+
+(Tr 92). Upon rejecting defendant’s unlawful-arrest argument and his other
+
+arguments for suppression, the court denied defendant’s motion. (Tr 92; TCF
+
+26, Order on Defendant’s First Motion to Suppress). A bench trial followed
+
+and the court found defendant guilty of the charged offenses: one count of
+
+unlawful delivery of methamphetamine (ORS 475.890), one count of unlawful
+
+possession of cocaine (ORS 475.884), and two counts of felon in possession of
+
+a firearm (ORS 166.270). (Tr 140; ER 1-2, 5-9).
+
+      On appeal, defendant assigns error to the court’s adverse ruling on his
+
+First Motion to Suppress, arguing that the challenged evidence should have
+
+been suppressed based on the state’s failure to prove that an “oath or
+
+affirmation” supported the warrant for his arrest. That failure, he asserts,
+
+compels the conclusion that his arrest violated Article I, section 9, of the
+                                            5
+
+Oregon Constitution, and that all derivative evidence should have been
+
+suppressed.3
+
+B.    Standard of Review
+
+      This court “review[s] a trial court’s denial of a motion to suppress for
+
+legal error.” State v. Middleton, 294 Or App 596, 597, 432 P3d 337 (2018).
+
+This court is bound by the trial court’s underlying findings of fact if they “are
+
+supported by evidence in the record[.]” Id. And “[i]f the trial court did not
+
+make express findings of fact, [this court] presume[s] that the facts were
+
+decided in a manner consistent with the trial court’s ultimate findings.” Id.
+
+(internal quotation marks omitted).
+
+C.    Defendant was lawfully arrested based on a warrant the arresting
+      officer found in a law-enforcement database.
+
+      Defendant’s attack on the legality of his arrest—the sole basis for his
+
+claim that the trial court erroneously denied his motion to suppress—is
+
+straightforward. He contends that his trial-court challenge to the arrest
+
+warrant’s validity required the state to present evidence establishing that the
+
+
+
+      3
+          Article I, section 9, provides:
+
+             No law shall violate the right of the people to be secure in
+      their persons, houses, papers, and effects, against unreasonable
+      search, or seizure; and no warrant shall issue but upon probable
+      cause, supported by oath, or affirmation, and particularly
+      describing the place to be searched, and the person or thing to be
+      seized.
+                                        6
+
+warrant was supported by “oath or affirmation.” The state’s failure to do that,
+
+he asserts, compelled a finding that his arrest was unlawful, thus requiring
+
+suppression of all the evidence the police found thereafter. See Or Const Art I,
+
+§ 9 (providing in part that “no warrant shall issue but upon probable cause,
+
+supported by oath, or affirmation”). But, as explained below, Detective Seanor
+
+lawfully arrested defendant based on Seanor’s discovery of the warrant in the
+
+law-enforcement database.
+
+      As noted, the trial court concluded that defendant “was appropriately and
+
+lawfully arrested on an outstanding warrant, as[] that existed in the database.”
+
+(Tr 91). That bare conclusion, which finds the arrest lawful based on the
+
+warrant’s existence in the database (without expressly determining whether the
+
+warrant was supported by “oath or affirmation” or was otherwise valid),
+
+comports with this court’s holding in State v. Dodge, 223 Or App 130, 195 P3d
+
+442 (2008), rev den, 346 Or 66 (2009), that police officers who saw the
+
+defendant’s name on an “unentered warrant” list lawfully arrested the
+
+defendant. Based on Dodge, this court should affirm the trial court’s denial of
+
+defendant’s motion to suppress.
+
+      In Dodge, “[b]efore going out on patrol in downtown Portland, [two
+
+officers] noticed [the] defendant’s name on the ‘unentered warrant’ list, a
+
+document compiled by the community court listing warrants that have been
+
+issued but have not yet been entered into the system.” 223 Or App at 132.
+                                         7
+
+While on patrol, the officers saw the defendant, informed him of the
+
+outstanding arrest warrant, ordered him to stop, and after a brief chase
+
+handcuffed and searched him. Id. The search revealed a glass pipe containing
+
+traces of cocaine. Id. The defendant moved to suppress the pipe and cocaine,
+
+but the trial court denied his motion. At the motion hearing, the state offered
+
+into evidence neither the “unentered warrant” list nor the warrant itself. Id. On
+
+appeal, the defendant argued that “the glass pipe should have been suppressed
+
+because it derived from an arrest that the state failed to prove was justified by
+
+probable cause”—he emphasized that the state “never produced the arrest
+
+warrant or the unentered warrant list.” Id. at 132-33. This court rejected that
+
+argument, concluding that the record evidence established probable cause to
+
+arrest. Id. at 133.
+
+      Beginning with the subjective component of probable cause, this court
+
+concluded that the state had proven that with evidence that the arresting officers
+
+had seen the defendant’s name on an unentered warrant list. Id. Turning to the
+
+objective component, this court concluded that “[i]t is objectively reasonable
+
+for an officer who sees a person’s name on such a document to believe that the
+
+court has issued a warrant for that person’s arrest.” Id. In sum, the arresting
+
+officers “subjectively believed that they were authorized [to make the arrest] by
+
+virtue of a warrant, and that belief was objectively reasonable.” Id. at 134.
+
+Therefore, the arrest was lawful. Id. And that was so “[e]ven if the officers
+                                          8
+
+were mistaken, and no valid warrant for [the] defendant’s arrest existed,
+
+[because] the officers had a right to rely on the unentered warrant list.” Id. at
+
+133.
+
+       Like the situation in Dodge, the state’s evidence here established that the
+
+arresting officer, Detective Seanor, had seen the warrant for defendant’s arrest
+
+listed in a law-enforcement database, which no one disputes was a reliable
+
+source for determining the existence of such a warrant. Seanor therefore acted
+
+on his subjective belief that he had lawful authority—by virtue of the warrant
+
+listed in the database—to arrest defendant. That belief was objectively
+
+reasonable for the same reason the arresting officers’ similar belief in Dodge
+
+was: it is objectively reasonable for an officer who sees an arrest warrant listed
+
+in a reliable source to believe that a court has issued the warrant. Thus, like the
+
+arrest in Dodge, the arrest here was lawful. Relatedly, the absence of evidence
+
+in this case establishing that the arrest warrant was supported by “oath or
+
+affirmation” (i.e., was valid) is of no import, for the same reason that the state’s
+
+failure in Dodge to offer the warrant into evidence was inconsequential. As this
+
+court made clear in Dodge, even if an arresting officer were reasonably
+
+mistaken in believing he has authority to arrest (because, in fact, no valid
+
+warrant exists, although one is listed in a reliable source), the officer has a right
+
+to rely on the reliable source indicating that there is an outstanding arrest
+                                         9
+
+warrant (in Dodge the unentered warrant list, here the law-enforcement
+
+database).
+
+      In sum, this court’s decision in Dodge, which defendant neither cites nor
+
+attempts to distinguish, disposes of his unlawful-arrest argument. He cannot
+
+escape the reasoning of Dodge by focusing solely on the possible invalidity of
+
+the arrest warrant. The critical question is whether Detective Seanor’s arrest
+
+(seizure) of defendant was constitutionally reasonable under the
+
+circumstances—circumstances that admittedly included the possibility that, as
+
+defendant alleged below, the warrant was not supported by “oath or
+
+affirmation.” See State v. Fair, 353 Or 588, 602, 302 P3d 417 (2013) (the
+
+“touchstone” of the state and federal constitutional limitations on government
+
+searches and seizures is “reasonableness”). The trial court correctly decided
+
+that question in the state’s favor, concluding that “defendant was appropriately
+
+and lawfully arrested on an outstanding warrant, as[] that existed in the
+
+database.” (Tr 92). The court plainly (albeit implicitly) held, as this court did
+
+under similar circumstances in Dodge, that because the arresting officer had
+
+reasonably relied on a presumptively valid arrest warrant listed in a reliable
+
+source for determining the existence of outstanding warrants, the challenged
+
+arrest was lawful under Article I, section 9. See State v. Webber, 281 Or App
+342, 347, 383 P3d 951 (2016) (“Search warrants are presumptively valid[.]”).4
+
+In light of Dodge, the trial court’s holding is unassailable. Defendant does not
+
+dispute the bedrock principle that warrants (including arrest warrants) are
+
+presumed valid, nor does he appear to argue that the trial court erred by relying
+
+on that principle in concluding that Detective Seanor had lawfully arrested him
+
+on an outstanding warrant, which the officer necessarily and reasonably
+
+believed was valid.5
+
+      Finally, this court need not decide the “burden” question that defendant
+
+asserts is presented by this assignment of error: “whether the state has the
+
+burden of proving that a warrant is supported by oath or affirmation in order to
+
+
+      4
+        At one point during the state’s closing argument at the motion-to-
+suppress hearing, the court said to the prosecutor, “I assume you rely on the
+regularity of, that a warrant, unless proven otherwise, is a warrant.” (Tr 88).
+The prosecutor replied, “That’s correct[.]” (Id.). Later in her argument, the
+prosecutor “reiterate[ed] that warrants are presumptively valid.” (Tr 91).
+      5
+       The same conclusion obtains if the “warrant” in this case actually was
+an “order” of the State Board of Parole and Post-Prison Supervision to arrest
+defendant, issued under ORS 144.331(1). That section provides:
+
+              The State Board of Parole and Post-Prison Supervision may
+      suspend the parole or post-prison supervision of any person under
+      its jurisdiction upon being informed and having reasonable
+      grounds to believe that the person has violated the conditions of
+      parole or post-prison supervision and may order the arrest and
+      detention of such person. The written order of the board is
+      sufficient warrant for any law enforcement officer to take into
+      custody such person. A sheriff, municipal police officer,
+      constable, parole and probation officer, prison official or other
+      peace officer shall execute the order.
+                                         11
+
+justify an arrest based on the warrant.” App Br 9. As Dodge makes clear, the
+
+key question regarding the legality of a warrant-based arrest like the one here is
+
+not whether the warrant was in fact valid, but rather whether the arrest was
+
+constitutionally reasonable under the circumstances (recognizing that an arrest
+
+may be constitutional even though the underlying warrant is invalid). Even if
+
+the state had the burden on that question in this case, it met its burden. It
+
+proved what Dodge requires: reasonable reliance by the arresting officer on a
+
+warrant whose existence is indicated by a reliable source. Indeed, nothing in
+
+defendant’s argument suggests the state failed to prove that.
+
+            ANSWER TO SECOND ASSIGNMENT OF ERROR
+
+      The trial court erred in refusing to merge the guilty verdicts on the two
+
+counts of felon in possession of a firearm.
+
+                                  ARGUMENT
+
+      Defendant argues that the trial court erred by denying his request that it
+
+merge the guilty verdicts on the two counts of felon in possession of a firearm
+
+(Counts 3 and 4 of the Indictment). He contends that merger was required
+
+because the state presented no evidence from which the factfinder could infer
+
+that he gained possession of the firearms—the two found in the van (Count 3)
+
+and the one found in the apartment (Count 4)6—at different times. See State v.
+
+
+      6
+       The prosecutor’s closing argument at trial clarified the separate felon in
+possession counts in this way. (Tr 136-37).
+                                       12
+
+O’Dell, 264 Or App 303, 310, 330 P3d 1261 (2014) (noting relevant distinction
+
+between case where guilty verdicts for felon in possession merged and case
+
+where such verdicts did not: merger required where “there was not a plausible
+
+inference that [the] defendant acquired possession of the different weapons at
+
+different times”); State v. Davis, 265 Or App 425, 438-41, 335 P3d 322 (2014),
+
+rev den, 356 Or 837 (2015) (holding that trial court correctly denied request for
+
+merger where the record “include[d] evidence sufficient to support a plausible
+
+inference that defendant gained possession of the two firearms at different times
+
+that were separated by a pause sufficient to give defendant an opportunity to
+
+renounce his criminal intent”).
+
+      Based on what O’Dell and Davis teach us about merger in this context,
+
+defendant’s merger argument is correct. The state’s evidence didn’t give rise to
+
+an inference that he gained possession of the guns for Count 3 and the gun for
+
+Count 4 at different times. Accordingly, this court should reverse the separate
+
+convictions on Counts 3 and 4, and remand for merger of the guilty verdicts on
+
+those counts and resentencing. See State v. Jackson, 293 Or App 104, 422 P3d
+
+428 (2018) (per curiam) (ordering the same where trial court similarly failed to
+
+merge guilty verdicts on separate counts of felon in possession of a firearm).
+
+             ANSWER TO THIRD ASSIGNMENT OF ERROR
+
+      Defendant failed to preserve his challenge to the consecutive sentences
+
+imposed for Counts 3 and 4; regardless, this court need not address defendant’s
+                                        13
+
+claim of error because his second assignment of error presumably will result in
+
+a remand for resentencing.
+
+                                 ARGUMENT
+
+      The trial court imposed a 30-month sentence on each of the convictions
+
+for Counts 3 and 4. (ER 7-8). It ordered that the two sentences run
+
+concurrently with each other but that they run consecutively to the sentence
+
+imposed on the conviction for delivery of methamphetamine (Count 1). (ER 5-
+
+9). Defendant argues that the court erred because it failed “to make findings
+
+under ORS 137.123 to justify consecutive sentences.” App Br 23.
+
+      First, defendant’s argument is unpreserved and unreviewable, as
+
+defendant neither objected to the lack of findings nor requested findings. See
+
+State v. Bucholz, 317 Or 309, 320-21, 855 P2d 1100 (1993) (where consecutive
+
+sentences were being imposed and “no objection to lack of findings or request
+
+for findings was entered,” the claim of error was not preserved and would not
+
+be considered on appeal). But, because this court presumably will be
+
+remanding the entire case for resentencing based on defendant’s second
+
+assignment of error, it need not address this consecutive-sentencing claim. This
+
+court has “held on numerous occasions that [it] need not address each and every
+
+assignment of error pertaining to sentencing if [it] conclude[s] that one of the
+                                        14
+
+errors is an error that requires plenary resentencing under ORS [138.257(4)].”
+
+State v. Hollingquest, 241 Or App 1, 5, 250 P3d 366 (2011).7
+
+             ANSWER TO FOURTH ASSIGNMENT OF ERROR
+
+      Defendant failed to preserve his shift-to-I challenge to the sentences
+
+imposed for Counts 3 and 4; regardless, this court need not address that claim of
+
+error because defendant’s second assignment of error presumably will result in
+
+a remand for resentencing.
+
+                                  ARGUMENT
+
+      In an unpreserved argument, defendant contends that the 30-month
+
+sentences on the Count 3 and Count 4 convictions violate the “shift-to-I” rule in
+
+OAR 213-012-0020(2)(a)(B). He requests plain error review. But, again,
+
+because this court presumably will be remanding the entire case for
+
+resentencing based on defendant’s second assignment of error, it need not
+
+address this additional claim of sentencing error.
+
+              ANSWER TO FIFTH ASSIGNMENT OF ERROR
+
+      The trial court erred in denying defendant eligibility for sentence
+
+reduction programs under ORS 137.750.
+
+                                  ARGUMENT
+
+      In his final assignment of error, defendant argues that the trial court’s
+
+written judgment erroneously orders that he not be eligible for sentence
+
+
+      7
+          Hollingquest cited ORS 138.222(5), the predecessor to 138.257(4).
+                                       15
+
+reduction programs under ORS 137.750 for the sentences imposed on Counts 1,
+
+3, and 4.8 Defendant contends that the court erred because it did not “find[] on
+
+the record in open court substantial and compelling reasons to order that [he]
+
+not be considered” for those programs. ORS 137.750(1). The state agrees, as
+
+this record lacks the requisite on-the-record findings for denying a defendant
+
+eligibility for sentence reduction programs. See State v. Grover, 295 Or App
+
+80, 81-82, 433 P3d 496 (2018), rev den, 364 Or 749, 365 Or 556 (2019) (where
+
+state conceded same error). The trial court and the parties can address this
+
+matter upon remand for resentencing, which must occur based on the conceded
+
+merger error identified in defendant’s second assignment of error.
+
+
+
+
+      8
+          ORS 137.750(1) provides:
+
+             When a court sentences a defendant to a term of
+      incarceration upon conviction of a crime, the court shall order on
+      the record in open court as part of the sentence imposed that the
+      defendant may be considered by the executing or releasing
+      authority for any form of temporary leave from custody, reduction
+      in sentence, work release program or program of conditional or
+      supervised release authorized by law for which the defendant is
+      otherwise eligible at the time of sentencing, unless the court finds
+      on the record in open court substantial and compelling reasons to
+      order that the defendant not be considered for such leave, release
+      or program.
+                                      16
+
+                               CONCLUSION
+
+      This court should reverse defendant’s separate convictions for felon in
+
+possession, remand for merger and resentencing, and otherwise affirm.
+
+                                      Respectfully submitted,
+
+                                      ELLEN F. ROSENBLUM
+                                      Attorney General
+                                      BENJAMIN GUTMAN
+                                      Solicitor General
+
+
+                                      /s/ David B. Thompson
+                                      _________________________________
+                                      DAVID B. THOMPSON #951246
+                                      Senior Assistant Attorney General
+                                      david.b.thompson@doj.state.or.us
+
+                                      Attorneys for Plaintiff-Respondent
+                                      State of Oregon
+               NOTICE OF FILING AND PROOF OF SERVICE
+
+       I certify that on January 8, 2020, I directed the original Respondent’s
+
+Answering Brief to be electronically filed with the Appellate Court
+
+Administrator, Appellate Records Section, and electronically served upon
+
+Ernest G. Lannet and Kyle Krohn, attorneys for appellant, by using the court's
+
+electronic filing system.
+
+        CERTIFICATE OF COMPLIANCE WITH ORAP 5.05(1)(d)
+
+       I certify that (1) this brief complies with the word-count limitation in
+
+ORAP 5.05(1)(b) and (2) the word-count of this brief (as described in ORAP
+
+5.05(1)(a)) is 3,441 words. I further certify that the size of the type in this brief
+
+is not smaller than 14 point for both the text of the brief and footnotes as
+
+required by ORAP 5.05(3)(b).
+
+                                        /s/ David B. Thompson
+                                        _________________________________
+                                        DAVID B. THOMPSON #951246
+                                        Senior Assistant Attorney General
+                                        david.b.thompson@doj.state.or.us
+
+                                         Attorney for Plaintiff-Respondent
+                                         State of Oregon
+
+
+
+
+DBT:kw5/10039260
+

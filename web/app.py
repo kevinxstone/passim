@@ -17,7 +17,12 @@ Two things outlive a request, both on purpose:
 The document itself is never in either store.
 
 Env:
-    APP_PASSWORD       required. One shared password; there are no accounts.
+    APP_PASSWORD       required. The shared access code; there are no accounts.
+    TESTER_CODES       optional. "code=Name,code=Name": one code per tester,
+                       so a run or a piece of feedback says who it came from
+                       and one person's code can be withdrawn on its own.
+    ALERT_WEBHOOK_URL  optional. Failures, feedback and state requests are
+                       POSTed here (Slack or Discord incoming-webhook shape).
     SECRET_KEY         required in production; signs the session cookie.
     RESULT_TTL         seconds a finished document stays downloadable (1800).
     SHARED_RESULT_TTL  seconds a shared read-only result lives (86400).
@@ -43,7 +48,9 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from docx import Document
 
+import events
 from mark_toa import run_pipeline
+from toa.build_demo_docx import build_docx_from_text
 from toa.extract import extract_runs, find_toa_region
 from toa.model import build_authorities
 from toa.fetch import FetchError, fetch as fetch_url
@@ -71,6 +78,36 @@ app.config.update(
     PERMANENT_SESSION_LIFETIME=60 * 60 * 8,
 )
 PASSWORD = os.environ.get("APP_PASSWORD", "")
+
+
+def _roster() -> dict:
+    """Access code -> tester name. The shared password is the code named
+    "shared", so nothing changes for a deployment that has only that."""
+    r = {}
+    for item in os.environ.get("TESTER_CODES", "").split(","):
+        code, _, name = item.partition("=")
+        if code.strip() and name.strip():
+            r[code.strip()] = name.strip()
+    if PASSWORD:
+        r[PASSWORD] = "shared"
+    return r
+
+
+ROSTER = _roster()
+
+
+def _who_for(code: str):
+    """The tester a code belongs to, or None. Every code is compared so the
+    time taken does not say which one matched."""
+    found = None
+    for c, name in ROSTER.items():
+        if secrets.compare_digest(code, c):
+            found = name
+    return found
+
+
+def _who() -> str:
+    return g.get("who") or session.get("who") or "?"
 
 # Railway terminates TLS at its edge and forwards plain HTTP, so without this
 # the app believes it is serving over http:// and every absolute URL it builds
@@ -181,7 +218,14 @@ def _headers(resp):
 
 
 def _authed() -> bool:
-    return session.get("ok") is True
+    # a code withdrawn from the roster signs its holder out on the next request
+    return session.get("ok") is True and session.get("who") in ROSTER.values()
+
+
+@app.context_processor
+def _run_context():
+    ev = g.get("ev") or {}
+    return {"run_id": ev.get("run")}
 
 
 @app.get("/health")
@@ -191,7 +235,7 @@ def health():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    if not PASSWORD:
+    if not ROSTER:
         return render_template("error.html",
                                msg="This server has no APP_PASSWORD set, so it "
                                    "refuses to accept documents. Set it in the "
@@ -201,17 +245,19 @@ def login():
             return render_template("login.html",
                                    error="Too many attempts. Wait five minutes."), 429
         _LOGIN_HITS.append(time.time())
-        if secrets.compare_digest(request.form.get("password", ""), PASSWORD):
+        who = _who_for(request.form.get("password", ""))
+        if who:
             nxt = session.get("next")
             session.clear()
             session["ok"] = True
+            session["who"] = who
             session.permanent = True
             _LOGIN_HITS.clear()
             # a share link that needed a password lands where it was going
             if nxt and nxt.startswith("/") and not nxt.startswith("//"):
                 return redirect(nxt)
             return redirect(url_for("index"))
-        return render_template("login.html", error="Incorrect password."), 401
+        return render_template("login.html", error="That code is not recognised."), 401
     return render_template("login.html")
 
 
@@ -233,8 +279,35 @@ def _normalise_mode(value, default="generate"):
 
 
 def _process(data: bytes, name: str, mode: str):
-    """Run one document through one mode. The single path for an uploaded file
-    and for one fetched from a URL, so the two cannot drift apart."""
+    """Run one document through one mode, and record that it ran.
+
+    The event is the operator's only view of the beta: who, which mode, what
+    shape of input, what came out, how long it took, and -- when it failed --
+    the exception's type and path under a run id the error page shows. No
+    document text, and no exception message, because a message can quote the
+    document (see events.py).
+    """
+    g.ev = {"run": events.new_id(), "who": _who(), "mode": mode,
+            "input": g.get("input_kind") or ("url" if g.get("source_url") else "upload"),
+            "format": ("pdf" if data[:5] == b"%PDF-" else
+                       "docx" if data[:2] == b"PK" else "other"),
+            "bytes": len(data)}
+    started = time.monotonic()
+    resp = _process_inner(data, name, mode)
+    status = resp[1] if isinstance(resp, tuple) else 200
+    if status == 200:
+        g.ev.setdefault("outcome", "ok")
+    elif "outcome" not in g.ev:
+        g.ev["outcome"] = "rejected"
+    events.record("failure" if g.ev["outcome"] == "failure" else "run",
+                  status=status, ms=int((time.monotonic() - started) * 1000),
+                  **g.ev)
+    return resp
+
+
+def _process_inner(data: bytes, name: str, mode: str):
+    """The single path for an uploaded file, one fetched from a URL, and the
+    sample, so they cannot drift apart."""
     name = Path(name).name or "document"
     if not name.lower().endswith((".docx", ".pdf")):
         # a URL often ends in something else entirely; trust the bytes
@@ -258,10 +331,12 @@ def _process(data: bytes, name: str, mode: str):
 
         pf = inspect(src, check_lock=False)
         if not pf.ok:
+            g.ev["outcome"] = "unreadable"
             # PDF errors are already whole sentences aimed at a reader
             msg = pf.error if pf.is_pdf else f"{name} is {pf.error}"
             return render_template("error.html", msg=msg), 400
         if mode == "generate" and not pf.can_mark:
+            g.ev["outcome"] = "cannot_build"
             return render_template("cannot_build.html", name=name), 200
         verb = "reviewed" if mode == "review" else "marked"
         try:
@@ -273,10 +348,13 @@ def _process(data: bytes, name: str, mode: str):
                                    strip_existing=pf.strip_existing)
         except Exception as exc:                    # noqa: BLE001
             # never surface a traceback: it can quote the document's text
+            g.ev.update(outcome="failure", **events.describe_failure(exc))
             return render_template(
                 "error.html",
                 msg=f"{name} could not be {verb} ({type(exc).__name__}). If it "
-                    f"opens normally in Word, send it to Kevin to look at."), 500
+                    f"opens normally in Word, tell Kevin and quote the "
+                    f"reference below.",
+                ref=g.ev["run"]), 500
 
         payload = {
             "data": out_docx.read_bytes(),
@@ -293,6 +371,11 @@ def _process(data: bytes, name: str, mode: str):
     # Read from the ORIGINAL upload: the marked copy's printed table is gone.
     by_category = describe_authorities(pre_text, result.authorities, pre_region)
     token = RESULTS.put(payload)
+    g.ev.update(authorities=len(result.authorities),
+                marks=ma["marked"] + ma.get("marked_crossrun", 0),
+                skipped=ma.get("skipped_unmappable", 0),
+                heading_found=ma.get("toa_heading_found",
+                                     summary.toa_region is not None))
     ctx = dict(
         name=document_title(pre_text, name),
         filename=name,
@@ -363,8 +446,12 @@ def check():
     key = request.args.get("key") or ""
     signed = _share_ok(doc_url, mode, request.args.get("exp", ""),
                        request.args.get("sig", ""))
-    if not (_authed() or signed
-            or (PASSWORD and key and secrets.compare_digest(key, PASSWORD))):
+    key_owner = _who_for(key) if key else None
+    if key_owner:
+        g.who = key_owner
+    elif signed:
+        g.who = "link"
+    if not (_authed() or signed or key_owner):
         if request.args.get("exp") or request.args.get("sig"):
             return render_template(
                 "error.html",
@@ -395,6 +482,8 @@ def _review(src, name, pf):
     rv = review_document(full_text, authorities, region)
     title = document_title(full_text, name)
     if not rv.has_table:
+        g.ev.update(outcome="no_table", authorities=len(authorities),
+                    heading_found=region is not None)
         return render_template(
             "no_table.html", name=title, filename=name,
             source=g.get("source_url"),
@@ -405,6 +494,10 @@ def _review(src, name, pf):
     for bucket in (rv.missing, rv.page_diffs):
         bucket.sort(key=lambda f: (f.locations[0].page or 0,
                                    f.locations[0].offset) if f.locations else (0, 0))
+    g.ev.update(authorities=len(authorities), entries=len(rv.entries),
+                matched=rv.matched, missing=len(rv.missing),
+                uncited=len(rv.uncited), page_diffs=len(rv.page_diffs),
+                unchecked=len(rv.unmatched_entries))
     ctx = dict(name=title, filename=name, rv=rv, entries=len(rv.entries),
                warnings=pf.review_warnings, is_pdf=pf.is_pdf,
                source=g.get("source_url"))
@@ -461,8 +554,77 @@ def discard(token):
     return redirect(url_for("index"))
 
 
+SAMPLE_TXT = Path(__file__).resolve().parent / "samples" / "perrodin.txt"
+_SAMPLE: dict = {}
+
+
+def _sample_docx() -> bytes:
+    """The sample brief as a Word document, built once from its text."""
+    if "docx" not in _SAMPLE:
+        with tempfile.TemporaryDirectory(prefix="toa-sample-") as tmp:
+            out = build_docx_from_text(SAMPLE_TXT, Path(tmp) / "sample.docx")
+            _SAMPLE["docx"] = Path(out).read_bytes()
+    return _SAMPLE["docx"]
+
+
+@app.get("/sample")
+def sample():
+    """Try either mode on a public brief before uploading one of your own."""
+    if not _authed():
+        return redirect(url_for("login"))
+    g.input_kind = "sample"
+    return _process(_sample_docx(), "State-v-Perrodin-sample.docx",
+                    _normalise_mode(request.args.get("mode"), "review"))
+
+
+@app.get("/about")
+def about():
+    """What this is, what happens to a document, and how to test. Open
+    without a code on purpose: it is what a lawyer reads before deciding
+    whether to sign in."""
+    return render_template("about.html", max_mb=MAX_UPLOAD_MB,
+                           ttl_min=RESULT_TTL // 60,
+                           snapshot_hours=SHARED_RESULT_TTL // 3600,
+                           signed_in=_authed())
+
+
+FEEDBACK_KINDS = ("finding", "page", "state")
+
+
+@app.post("/feedback")
+def feedback():
+    """A tester's verdict on one finding, a note on a page, or a state they
+    need covered. Kept as an event, never with the document."""
+    if not _authed():
+        abort(401)
+    kind = request.form.get("kind", "")
+    if kind not in FEEDBACK_KINDS:
+        abort(400)
+    ev = {"who": _who(), "form": kind,
+          "run": (request.form.get("run") or "")[:16]}
+    note = (request.form.get("note") or "").strip()[:2000]
+    if note:
+        ev["note"] = note
+    if kind == "finding":
+        ev["cite"] = (request.form.get("cite") or "").strip()[:300]
+        ev["section"] = (request.form.get("section") or "")[:40]
+        verdict = request.form.get("verdict", "")
+        if verdict not in ("right", "wrong"):
+            abort(400)
+        ev["verdict"] = verdict
+    elif kind == "state":
+        ev["state"] = (request.form.get("state") or "").strip()[:80]
+        if not ev["state"]:
+            abort(400)
+    events.record("state_request" if kind == "state" else "feedback", **ev)
+    if request.headers.get("X-Requested-With") == "fetch":
+        return {"ok": True}, 200
+    return render_template("thanks.html", kind=kind), 200
+
+
 @app.errorhandler(413)
 def _too_big(_):
+    events.record("run", who=_who(), outcome="too_big", status=413)
     return render_template(
         "error.html",
         msg=f"That file is larger than {MAX_UPLOAD_MB} MB. Briefs are normally "

@@ -1,0 +1,52 @@
+{# Feedback controls. Every form posts to /feedback; base.html submits them
+   with fetch and swaps in a thank-you, and without JavaScript they land on
+   thanks.html. None of these render in a shared read-only copy: a stranger
+   with a link has no code, and the copy is meant to reach nothing. #}
+
+{% macro verdict(cite, section) %}
+{% if not shared_view %}
+<form class="fb" method="post" action="{{ url_for('feedback') }}">
+  <input type="hidden" name="kind" value="finding">
+  <input type="hidden" name="run" value="{{ run_id or '' }}">
+  <input type="hidden" name="cite" value="{{ cite }}">
+  <input type="hidden" name="section" value="{{ section }}">
+  <span>Is this right?</span>
+  <button type="submit" name="verdict" value="right">Yes</button>
+  <button type="submit" name="verdict" value="wrong">No</button>
+</form>
+{% endif %}
+{% endmacro %}
+
+{% macro pagebox() %}
+{% if not shared_view %}
+<form class="fbpage" method="post" action="{{ url_for('feedback') }}" id="feedback">
+  <input type="hidden" name="kind" value="page">
+  <input type="hidden" name="run" value="{{ run_id or '' }}">
+  <b>Tell Kevin what you saw</b>
+  <p>Anything wrong, missing, confusing, or slower than doing it by hand.
+  What you write here is sent as text; the document is not.</p>
+  <textarea name="note" rows="3" maxlength="2000" required
+            placeholder="e.g. It listed the compliance certificate’s rule cites, which I would never table."></textarea>
+  <button type="submit">Send</button>
+</form>
+{% endif %}
+{% endmacro %}
+
+{% macro statebox(compact=False) %}
+<form class="fbstate" method="post" action="{{ url_for('feedback') }}" id="state">
+  <input type="hidden" name="kind" value="state">
+  <b>Practice somewhere else?</b>
+  <p>Federal, Oregon and California authorities are read today. Another
+  state’s statutes and rules would show up as “not checked” or “missing” until
+  a reader for them is added, and that is done state by state on request.</p>
+  <label for="st">State or court to add</label>
+  <input id="st" name="state" type="text" maxlength="80" required
+         placeholder="Washington, or Tex. R. App. P.">
+  {% if not compact %}
+  <label for="stn">Anything that would help</label>
+  <textarea id="stn" name="note" rows="2" maxlength="2000"
+            placeholder="How your briefs cite it, e.g. RCW 9A.36.021 or Wash. Rev. Code"></textarea>
+  {% endif %}
+  <button type="submit">Ask Kevin to add it</button>
+</form>
+{% endmacro %}

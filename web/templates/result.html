@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_feedback.html" import verdict, pagebox with context %}
 {% block body %}
 {% include "_docheader.html" %}
 <p class="verdict">{{ total }} authorities found and {{ marks }} citations marked.
@@ -21,8 +22,12 @@ Your table is ready for Word to build.</p>
   <b>The table is not built yet. Word has to do that.</b>
   <ol>
     <li>Open the downloaded file in Word.</li>
-    <li>Press <b>Cmd&nbsp;+&nbsp;A</b> to select all, then <b>fn&nbsp;+&nbsp;F9</b> to update fields.</li>
+    <li>Select all and update fields. On Windows that is <b>Ctrl&nbsp;+&nbsp;A</b>,
+        then <b>F9</b>. On a Mac it is <b>Cmd&nbsp;+&nbsp;A</b>, then
+        <b>fn&nbsp;+&nbsp;F9</b>.</li>
     <li>If Word asks about the Table of Contents, choose <b>Update page numbers only</b>.</li>
+    <li>If nothing appears, click into the placeholder line and update fields
+        again. Word for Mac sometimes skips the table on the first pass.</li>
     <li>The Table of Authorities appears under its heading.</li>
   </ol>
 </div>
@@ -90,6 +95,7 @@ already had{% endif %} and are for finding the passage, not for citing.</p>
         {% if not e.first %}<span class="pill">only in the existing table</span>{% endif %}
       </div>
       {% if e.first %}<p class="quote">{{ e.first | highlight }}</p>{% endif %}
+      {{ verdict(e.cite, 'entry') }}
     </div>
   {% endfor %}
   <p style="margin-top:.75rem"><a class="backtop" href="#entries">↑ back to the list</a></p>
@@ -104,6 +110,8 @@ listed in the audit below and will be absent from the table’s page numbers.</d
 {% endif %}
 
 <details><summary>Full audit report</summary><pre>{{ audit }}</pre></details>
+
+{{ pagebox() }}
 
 {% if token %}
 <footer>Held for {{ ttl_min }} minutes so you can download it, then deleted.

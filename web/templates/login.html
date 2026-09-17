@@ -1,10 +1,12 @@
 {% extends "base.html" %}{% block width %}narrow{% endblock %}
 {% block body %}
 <h1>Table of Authorities</h1>
-<p class="sub">Enter the shared password to continue.</p>
+<p class="sub">Checks a brief’s table of authorities against what the brief
+cites, or marks the citations so Word can build the table.
+<a href="{{ url_for('about') }}">What it does and what happens to your document.</a></p>
 {% if error %}<div class="err">{{ error }}</div>{% endif %}
 <form method="post" class="card">
-  <label for="p">Password</label>
+  <label for="p">Access code</label>
   <input id="p" name="password" type="password" autocomplete="current-password" autofocus required>
   <button type="submit">Sign in</button>
 </form>

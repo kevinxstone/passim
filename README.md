@@ -301,16 +301,49 @@ for anyone but the uploader, so the share box says so plainly before the link
 is created, and the shared copy carries no download, no form and no link back
 into the app. The document itself is never stored either way.
 Nothing is written to disk, no document text reaches the logs, and a traceback
-is never shown to the user because it can quote the brief. One shared password
-guards every route except the health check, and the server refuses to accept
-documents at all if `APP_PASSWORD` is unset.
+is never shown to the user because it can quote the brief. An access code
+guards every route except the health check and the About page, and the server
+refuses to accept documents at all if no code is set.
 
 | Variable | |
 |---|---|
-| `APP_PASSWORD` | required; the shared password |
+| `APP_PASSWORD` | required; the shared access code |
+| `TESTER_CODES` | optional; `code=Name,code=Name`, one code per tester |
+| `ALERT_WEBHOOK_URL` | optional; failures, feedback and state requests are POSTed here |
 | `SECRET_KEY` | required in production; signs the session cookie |
 | `RESULT_TTL` | seconds a result stays downloadable (default 1800) |
 | `MAX_UPLOAD_MB` | default 25 |
+
+### What the beta records
+
+The operator never sees a document, so the app records the shape of what
+happened instead. `web/events.py` writes one JSON line per event to stderr,
+which Railway keeps as the process log:
+
+- **`run`** -- who (the tester's name from `TESTER_CODES`, or `shared`),
+  mode, input (`upload`, `url` or `sample`), format, bytes, the counts the run
+  produced (authorities, marks, findings), the outcome (`ok`, `no_table`,
+  `cannot_build`, `unreadable`, `rejected`, `too_big`) and the time taken.
+- **`failure`** -- the same, plus the exception's *type* and the frames it
+  passed through. Never its message: a message can quote the document. The
+  error page shows the run id as a reference and asks the tester to quote
+  it, which is how a report gets tied to its log line.
+- **`feedback`** -- a tester's Yes/No on one finding (the citation string and
+  which section it was in), or a free-text note from the box at the bottom
+  of any result page. The text they typed and the citation, nothing else.
+- **`state_request`** -- a state or court a tester needs read. The
+  detectors cover federal, Oregon and California authorities today, and
+  another state's statutes show as "not checked" until a reader is added,
+  so the upload page asks rather than leaving them to guess.
+
+The last three are also POSTed to `ALERT_WEBHOOK_URL` when it is set, in a
+body that Slack and Discord incoming webhooks both accept.
+
+`/about` is open without a code. It says what the tool does, what happens
+to a document, how to test, and what it reads; a lawyer can read it before
+deciding to sign in. `/sample?mode=review|generate` runs either mode on a
+public Oregon appellate brief (`web/samples/`) so a tester need not upload a
+client document to see what the output looks like.
 
 Deployment is `railway.toml` plus `.railwayignore`, which keeps `input/` and
 `out/` out of the build archive -- the corpus contains a real client brief.

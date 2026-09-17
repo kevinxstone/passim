@@ -830,3 +830,34 @@ record-cite rows; and the next candidates are already visible in its report —
 **FRE / FRCP** written without periods, and **PCC** (Portland City Code). None
 is detected today.
 
+
+## L29. What the beta can tell the operator, and what it must not (2026-09-16)
+
+Ten to twenty lawyers were about to use a service that logged nothing and
+swallowed every exception into "send it to Kevin". Three decisions in wiring
+that up:
+
+- **Log the exception's type and frames, never its message.** A traceback's
+  source lines are the tool's code and safe; the message is the one part
+  that can quote the document (`KeyError` names its key, a `ValueError` from
+  a parser repeats its input). So `events.describe_failure` keeps the type
+  and the last eight `file:line function` frames, and the error page shows
+  the run id as a reference. The test raises `ValueError("SECRET LINE ...")`
+  from inside the pipeline and asserts the string reaches neither the page
+  nor any log record.
+- **A Jinja macro imported with `{% from %}` sees no context.** The feedback
+  forms are macros guarded by `{% if not shared_view %}`, and the first
+  version rendered them into the shared read-only snapshot anyway, because
+  `shared_view` was simply undefined inside the imported macro. The existing
+  guard test (`test_a_shared_result_cannot_reach_the_document_or_run_anything`,
+  "shared copy carries a form") caught it. `import ... with context` is the
+  fix, and the lesson is that the guard test earned its keep in under a day.
+- **The sample brief had a false finding on first run**, and it is a real
+  reviewer weakness rather than a sample problem. `pdftotext` drops a page
+  number between the two halves of a citation that straddles a page break
+  (`281 Or App` / `10` / `342`), the detector reads `281 Or App 10`, and the
+  reviewer reports *Webber* missing from a table that lists it. The sample
+  text has that one line removed (`web/samples/README.md`), because a Word
+  document never contains it; a PDF review of a real filing can. The
+  second-pass confirmation in L26 does not catch it because `281 Or App 10`
+  is genuinely absent from the table's text.

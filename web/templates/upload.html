@@ -1,7 +1,12 @@
 {% extends "base.html" %}{% block width %}narrow{% endblock %}
 {% block body %}
 <h1>Table of Authorities</h1>
-<p class="sub">Upload a Word document and choose what to do with it.</p>
+<p class="sub">Upload a Word document and choose what to do with it.
+<a href="{{ url_for('about') }}">How to test, and what happens to your document.</a></p>
+<p class="try">No document to hand? Try it on a public Oregon appellate brief:
+  <a href="{{ url_for('sample', mode='review') }}">check its table</a>
+  <a href="{{ url_for('sample', mode='generate') }}">build its table</a>
+</p>
 
 <form method="post" action="{{ url_for('mark') }}" enctype="multipart/form-data" class="card">
   <label for="f">Word document or PDF (up to {{ max_mb }} MB)</label>
@@ -44,5 +49,7 @@
         heading and table still in place.</li>
   </ol>
 </div>
+{% from "_feedback.html" import statebox with context %}
+{{ statebox() }}
 <p style="margin-top:1.5rem"><a href="{{ url_for('logout') }}">Sign out</a></p>
 {% endblock %}

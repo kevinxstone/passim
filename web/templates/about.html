@@ -1,0 +1,97 @@
+{% extends "base.html" %}{% block width %}narrow{% endblock %}
+{% block title %}About the Table of Authorities checker{% endblock %}
+{% block body %}
+<h1>What this is</h1>
+<p class="sub">A checker for the Table of Authorities in a brief, and a marker
+that lets Word build one. It is in beta with a small group of lawyers, and it
+is software only: no person reads your document, here or anywhere.</p>
+
+<h2>What it does</h2>
+<div class="next">
+  <b>Check my table</b>
+  <p>Reads the table already in the document and compares it with every
+  authority the brief cites. It reports what is cited but missing from the
+  table, what is tabled but never cited, and page references that disagree
+  with the text. Each finding quotes the passage and estimates the page. It
+  changes nothing and produces nothing to file. This is the mode to start
+  with.</p>
+  <b>Build a table</b>
+  <p>Marks every citation in a Word document with Word’s own hidden
+  Mark&nbsp;Citation fields, the same ones Alt+Shift+I creates, and places the
+  table fields where the printed table was. You download the marked document
+  and Word builds the table with page numbers. What you file is your work: read
+  every entry against the brief.</p>
+</div>
+
+<h2>What happens to your document</h2>
+<ol>
+  <li>It is read in memory for the length of one request and never written to
+      disk. There is no database and no file store.</li>
+  <li>A built document is held in memory for {{ ttl_min }} minutes so you can
+      download it, then deleted. You can delete it sooner with Discard.</li>
+  <li>Nothing from a document goes into the logs. What is recorded is that a
+      run happened: who ran it, which mode, the file type and size, how many
+      authorities and findings, and how long it took. If a run fails, the
+      kind of error and the code path are recorded, never the text.</li>
+  <li>If you use <b>Share these results</b>, a read-only copy of that page,
+      including the passages it quotes, is kept in memory for
+      {{ snapshot_hours }} hours so a colleague can open it. That is the only
+      case in which anything from a document outlives your visit, and the page
+      says so before you create the link. The document itself is not part of
+      it.</li>
+  <li>Feedback you send is text you typed, plus the citation it is about. It
+      goes to Kevin.</li>
+  <li>The service restarts from time to time, and everything held in memory
+      goes with it.</li>
+</ol>
+
+<h2>How to test it</h2>
+<ol>
+  <li><b>Start with the sample.</b> On the upload page there is a public
+      Oregon appellate brief you can check or build without uploading
+      anything.</li>
+  <li><b>Then check a brief of your own.</b> A filed brief with its table
+      still in it is ideal. Word files work best; a text PDF works, a scanned
+      one does not. Accept tracked changes and clear comments first.</li>
+  <li><b>Judge the findings.</b> Under each one there is a “Is this right?”
+      Yes / No. Use it. A wrong finding is more useful to hear about than a
+      right one.</li>
+  <li><b>Try a build</b> on a Word document, open the result and update the
+      fields (Ctrl+A then F9 on Windows; Cmd+A then fn+F9 on a Mac). Compare
+      the table Word builds with the one you would have made.</li>
+  <li><b>Say what you think</b> in the box at the bottom of any result page,
+      or ask for your state below.</li>
+</ol>
+
+<h2>What it reads today</h2>
+<p>Federal reporters, statutes, regulations, rules and constitutional
+provisions in Bluebook form. Oregon statutes, rules, evidence code,
+administrative rules, session laws and both constitutions in Oregon Style
+Manual form. California codes and regulations. Sentencing guidelines. A brief
+from another state will still have its cases checked, but that state’s
+statutes and rules will show as “not checked” or “missing” until a reader for
+them is added, which is done on request.</p>
+{% if signed_in %}
+{% from "_feedback.html" import statebox with context %}
+{{ statebox() }}
+{% else %}
+<p>Sign in and use the request box on the upload page to ask for a state.</p>
+{% endif %}
+
+<h2>Limits worth knowing</h2>
+<ul>
+  <li>Books, treatises, dictionaries, settlement agreements and legislative
+      history have no citation shape, so no automated reader finds them. Add
+      them by hand in Word with Alt+Shift+I after a build.</li>
+  <li>An <i>Id.</i> after a string cite can attach to the wrong case.</li>
+  <li>Page numbers in a check are estimated from the table’s own numbering
+      and are for finding a passage, not for citing.</li>
+  <li>The table is built by Word, not here. Nothing on this server can lay out
+      pages.</li>
+</ul>
+
+<p style="margin-top:1.5rem">
+{% if signed_in %}<a href="{{ url_for('index') }}">Back to upload</a>
+{% else %}<a href="{{ url_for('login') }}">Sign in</a>{% endif %}</p>
+{% endblock %}
+{% block foot %}Questions go to Kevin.{% endblock %}

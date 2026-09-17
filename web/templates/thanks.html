@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block width %}narrow{% endblock %}
+{% block body %}
+<h1>Sent</h1>
+<p class="verdict">
+{% if kind == 'state' %}Kevin has your request. A reader for a new state is
+added on request, and you will hear when it is in.
+{% else %}Thanks. That went to Kevin as text, without the document.{% endif %}
+</p>
+<p><a href="javascript:history.back()">Back to the results</a> ·
+   <a href="{{ url_for('index') }}">Do another</a></p>
+{% endblock %}

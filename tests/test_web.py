@@ -583,3 +583,249 @@ def test_a_download_token_is_not_a_share_link(authed, client):
     assert client.get(f"/shared/{dl}").status_code == 404
     snap = _snapshot_link(page).rsplit("/", 1)[-1]
     assert authed.get(f"/download/{snap}").status_code == 404
+
+
+# ---------------------------------------------------------------------------
+# The beta plumbing: who ran it, what happened, and what they thought of it.
+# None of it may carry the document.
+
+import json
+import logging
+
+
+def _events(caplog, kind=None):
+    out = []
+    for rec in caplog.records:
+        if rec.name != "toa.events":
+            continue
+        ev = json.loads(rec.getMessage())
+        if kind is None or ev["event"] == kind:
+            out.append(ev)
+    return out
+
+
+@pytest.fixture
+def testers(monkeypatch):
+    monkeypatch.setenv("APP_PASSWORD", PASSWORD)
+    monkeypatch.setenv("SECRET_KEY", "test-secret")
+    monkeypatch.setenv("TESTER_CODES", "alice-code-1=Alice, bob-code-2=Bob")
+    for mod in [m for m in list(sys.modules) if m in ("app", "events")]:
+        del sys.modules[mod]
+    import app as webapp
+    webapp.app.config["TESTING"] = True
+    return webapp
+
+
+@pytest.fixture
+def alerts(monkeypatch):
+    """Capture what would have gone to the webhook, synchronously."""
+    import events
+    sent = []
+    monkeypatch.setattr(events, "WEBHOOK", "https://hooks.example.invalid/x")
+    monkeypatch.setattr(events, "dispatch", lambda url, ev: sent.append(ev))
+    return sent
+
+
+def test_each_tester_has_a_code_and_the_run_says_who(testers, caplog):
+    caplog.set_level(logging.INFO, logger="toa.events")
+    c = testers.app.test_client()
+    assert c.post("/login", data={"password": "nope"}).status_code == 401
+    assert b"not recognised" in c.post("/login", data={"password": "nope"}).data
+    c.post("/login", data={"password": "alice-code-1"})
+    c.post("/mark", content_type="multipart/form-data",
+           data={"docx": (io.BytesIO(BRIEF.read_bytes()), "b.docx"), "mode": "review"})
+    (ev,) = _events(caplog, "run")
+    assert ev["who"] == "Alice"
+
+    # the plain APP_PASSWORD still works, and is labelled as the shared code
+    c2 = testers.app.test_client()
+    c2.post("/login", data={"password": PASSWORD})
+    caplog.clear()
+    c2.get("/sample?mode=review")
+    assert _events(caplog, "run")[0]["who"] == "shared"
+
+
+def test_withdrawing_a_code_signs_its_holder_out(testers):
+    c = testers.app.test_client()
+    c.post("/login", data={"password": "bob-code-2"})
+    assert c.get("/").status_code == 200
+    testers.ROSTER.pop("bob-code-2")           # what redeploying without it does
+    r = c.get("/")
+    assert r.status_code == 302 and "/login" in r.headers["Location"]
+
+
+def test_every_run_is_recorded_by_shape_and_never_by_text(authed, caplog):
+    caplog.set_level(logging.INFO, logger="toa.events")
+    _upload(authed, BRIEF, "b.docx")           # build
+    authed.post("/mark", content_type="multipart/form-data",
+                data={"docx": (io.BytesIO(BRIEF.read_bytes()), "b.docx"),
+                      "mode": "review"})
+    build, review = _events(caplog, "run")
+    assert build["mode"] == "generate" and build["outcome"] == "ok"
+    assert build["format"] == "docx" and build["input"] == "upload"
+    assert build["authorities"] > 50 and build["marks"] > 100
+    assert build["ms"] >= 0 and build["status"] == 200 and build["run"]
+    assert review["mode"] == "review" and review["missing"] >= 1
+    assert review["entries"] > 50 and "matched" in review
+    # a brief this heavily cited would leak at once if anything quoted it
+    everything = "\n".join(r.getMessage() for r in caplog.records)
+    for name in ("Gerstein", "Riverside", "Cheng Fan Kwok", "Wamsley"):
+        assert name not in everything
+
+
+def test_a_failure_is_logged_by_type_and_path_under_a_reference_the_user_sees(
+        authed, caplog, monkeypatch, alerts):
+    caplog.set_level(logging.INFO, logger="toa.events")
+    import app as webapp
+
+    def boom(*a, **k):
+        raise ValueError("SECRET LINE QUOTED FROM THE BRIEF")
+    monkeypatch.setattr(webapp, "run_pipeline", boom)
+    r = _upload(authed, BRIEF, "b.docx")
+    page = r.get_data(as_text=True)
+    assert r.status_code == 500
+    assert "SECRET LINE" not in page and "Traceback" not in page
+    (ev,) = _events(caplog, "failure")
+    assert ev["error"] == "ValueError" and ev["outcome"] == "failure"
+    assert any("app.py" in f for f in ev["frames"])
+    # the reference on the page is the run id in the log
+    m = re.search(r"Reference <code>([0-9a-f]{6})</code>", page)
+    assert m and m.group(1) == ev["run"]
+    # the message is the one part of an exception that can quote the document
+    assert "SECRET LINE" not in "\n".join(r.getMessage() for r in caplog.records)
+    # and it is worth a person's attention
+    assert alerts and alerts[0]["event"] == "failure"
+    import events
+    text = events.summarise(alerts[0])
+    assert "ValueError" in text and ev["run"] in text and "SECRET" not in text
+
+
+def test_a_plain_run_does_not_page_anyone(authed, alerts):
+    _upload(authed, BRIEF, "b.docx")
+    assert alerts == []
+
+
+def test_a_verdict_on_a_finding_names_the_citation_and_the_tester(authed, caplog, alerts):
+    caplog.set_level(logging.INFO, logger="toa.events")
+    r = authed.post("/feedback", data={"kind": "finding", "run": "abc123",
+                                       "cite": "Gerstein v. Pugh, 420 U.S. 103",
+                                       "section": "missing", "verdict": "wrong",
+                                       "note": "It is in the table under G."},
+                    headers={"X-Requested-With": "fetch"})
+    assert r.status_code == 200 and r.get_json() == {"ok": True}
+    (ev,) = _events(caplog, "feedback")
+    assert ev["who"] == "shared" and ev["verdict"] == "wrong"
+    assert ev["cite"].startswith("Gerstein") and ev["run"] == "abc123"
+    assert ev["note"] == "It is in the table under G."
+    import events
+    text = events.summarise(alerts[0])
+    assert "WRONG" in text and "Gerstein" in text and "under G." in text
+
+    # without JavaScript the same post lands on a plain page
+    r = authed.post("/feedback", data={"kind": "page", "note": "slow"})
+    assert r.status_code == 200 and b"Thanks" in r.data
+
+
+def test_feedback_needs_a_code_and_a_known_kind(authed):
+    import app as webapp
+    stranger = webapp.app.test_client()
+    assert stranger.post("/feedback", data={"kind": "page", "note": "x"}).status_code == 401
+    assert authed.post("/feedback", data={"kind": "other"}).status_code == 400
+    assert authed.post("/feedback", data={"kind": "finding", "verdict": "maybe"}).status_code == 400
+    assert authed.post("/feedback", data={"kind": "state", "state": "  "}).status_code == 400
+
+
+def test_a_state_request_says_which_state(authed, caplog, alerts):
+    caplog.set_level(logging.INFO, logger="toa.events")
+    r = authed.post("/feedback", data={"kind": "state", "state": "Washington",
+                                       "note": "RCW 9A.36.021"})
+    assert r.status_code == 200 and b"Kevin has your request" in r.data
+    (ev,) = _events(caplog, "state_request")
+    assert ev["state"] == "Washington" and ev["note"] == "RCW 9A.36.021"
+    import events
+    assert "Washington" in events.summarise(alerts[0])
+    # the ask lives on the upload page, and nowhere a stranger can reach
+    assert b'name="kind" value="state"' in authed.get("/").data
+
+
+@pytest.mark.parametrize("mode", ["review", "generate"])
+def test_every_finding_asks_whether_it_is_right_and_every_page_takes_a_note(authed, mode):
+    r = authed.post("/mark", content_type="multipart/form-data",
+                    data={"docx": (io.BytesIO(BRIEF.read_bytes()), "b.docx"),
+                          "mode": mode})
+    page = r.get_data(as_text=True)
+    forms = re.findall(r'<form class="fb"', page)
+    assert len(forms) >= 5
+    assert 'name="cite" value="Gerstein v. Pugh' in page
+    assert 'class="fbpage"' in page and 'name="kind" value="page"' in page
+    # and the run id on the page is a real one
+    m = re.search(r'name="run" value="([0-9a-f]{6})"', page)
+    assert m
+
+
+def test_both_keyboards_are_given_for_the_word_step(authed, tmp_path):
+    page = _upload(authed, BRIEF, "b.docx").get_data(as_text=True)
+    assert "Ctrl" in page and "F9" in page and "Cmd" in page
+    from docx import Document
+    d = Document()
+    d.add_paragraph("TABLE OF AUTHORITIES")
+    d.add_paragraph("ARGUMENT")
+    d.add_paragraph("See Gerstein v. Pugh, 420 U.S. 103 (1975).")
+    d.save(tmp_path / "t.docx")
+    r = authed.post("/mark", content_type="multipart/form-data",
+                    data={"docx": (io.BytesIO((tmp_path / "t.docx").read_bytes()), "t.docx"),
+                          "mode": "review"})
+    page = r.get_data(as_text=True)
+    assert "no Table of Authorities" in page or "There is no Table" in page
+    assert "Ctrl" in page and "Cmd" in page
+
+
+def test_the_about_page_is_open_and_says_what_happens_to_a_document(client):
+    r = client.get("/about")
+    assert r.status_code == 200
+    page = r.get_data(as_text=True)
+    assert "There is no database" in page
+    assert "How to test" in page and "Windows" in page
+    assert "Oregon Style" in page and "California codes" in page
+    # reachable from the front door and from the banner on every page
+    assert "/about" in client.get("/login").get_data(as_text=True)
+
+
+def test_the_sample_brief_runs_in_both_modes_without_an_upload(authed, caplog):
+    caplog.set_level(logging.INFO, logger="toa.events")
+    import app as webapp
+    r = webapp.app.test_client().get("/sample?mode=review")
+    assert r.status_code == 302 and "/login" in r.headers["Location"]
+    r = authed.get("/sample?mode=review")
+    page = r.get_data(as_text=True)
+    assert r.status_code == 200 and "Perrodin" in page
+    assert "missing from the table" in page
+    assert "State v. Webber" not in page, "the page-break artifact is back"
+    r = authed.get("/sample?mode=generate")
+    page = r.get_data(as_text=True)
+    assert r.status_code == 200 and "Download" in page and "Perrodin" in page
+    kinds = [e["input"] for e in _events(caplog, "run")]
+    assert kinds == ["sample", "sample"]
+    # offered on the upload page
+    assert "/sample?mode=review" in authed.get("/").get_data(as_text=True)
+
+
+def test_the_webhook_speaks_both_slack_and_discord(monkeypatch):
+    import events
+    seen = {}
+
+    class _Resp:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b""
+
+    def fake_open(req, timeout):
+        seen["body"] = json.loads(req.data)
+        seen["ct"] = req.get_header("Content-type")
+        return _Resp()
+    monkeypatch.setattr(events.urllib.request, "urlopen", fake_open)
+    ok = events.post("https://hooks.example.invalid/x",
+                     {"event": "state_request", "who": "Alice", "state": "Texas"})
+    assert ok and seen["ct"] == "application/json"
+    assert seen["body"]["text"] == seen["body"]["content"]
+    assert "Texas" in seen["body"]["text"]

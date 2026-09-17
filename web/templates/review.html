@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_feedback.html" import verdict, pagebox with context %}
 
 {% macro scan_table(rows, prefix, cols) %}
 <div class="scanwrap">
@@ -28,7 +29,7 @@
 </div>
 {% endmacro %}
 
-{% macro detail(f, anchor) %}
+{% macro detail(f, anchor, section) %}
   <div class="finding" id="{{ anchor }}">
     <p class="cite">{{ f.cite }}</p>
     <div class="where">
@@ -48,6 +49,7 @@
       <p class="more">and {{ f.locations | length - 2 }} more
         {{ 'place' if f.locations | length == 3 else 'places' }} in the document</p>
     {% endif %}
+    {{ verdict(f.cite, section) }}
   </div>
 {% endmacro %}
 
@@ -100,7 +102,7 @@
 authority for the passage it was found in. Pages are estimated from your
 table’s own numbering, so use them to find the passage, not to cite by.</p>
 {{ scan_table(rv.missing, 'm', ['page', 'section', 'cited']) }}
-{% for f in rv.missing %}{{ detail(f, 'm' ~ loop.index) }}{% endfor %}
+{% for f in rv.missing %}{{ detail(f, 'm' ~ loop.index, 'missing') }}{% endfor %}
 <p style="margin-top:.75rem"><a class="backtop" href="#">↑ back to top</a></p>
 </section>
 {% endif %}
@@ -112,12 +114,14 @@ table’s own numbering, so use them to find the passage, not to cite by.</p>
 and left behind in the table. Worth confirming before you remove the row.</p>
 <div class="scanwrap">
 <table class="scan">
-  <thead><tr><th>Authority</th><th>Table says</th><th>Category</th></tr></thead>
+  <thead><tr><th>Authority</th><th>Table says</th><th>Category</th>
+             {% if not shared_view %}<th></th>{% endif %}</tr></thead>
   <tbody>
   {% for f in rv.uncited %}
     <tr><td><b>{{ f.cite }}</b></td>
         <td class="pg">p. {{ f.table_pages }}</td>
-        <td class="sect">{{ f.category or '—' }}</td></tr>
+        <td class="sect">{{ f.category or '—' }}</td>
+        {% if not shared_view %}<td>{{ verdict(f.cite, 'uncited') }}</td>{% endif %}</tr>
   {% endfor %}
   </tbody>
 </table>
@@ -133,7 +137,7 @@ and left behind in the table. Worth confirming before you remove the row.</p>
 found near another. Estimates are approximate, so treat a difference of one
 page as noise.</p>
 {{ scan_table(rv.page_diffs, 'p', ['table', 'found', 'section']) }}
-{% for f in rv.page_diffs %}{{ detail(f, 'p' ~ loop.index) }}{% endfor %}
+{% for f in rv.page_diffs %}{{ detail(f, 'p' ~ loop.index, 'pages') }}{% endfor %}
 <p style="margin-top:.75rem"><a class="backtop" href="#">↑ back to top</a></p>
 </section>
 {% endif %}
@@ -141,9 +145,10 @@ page as noise.</p>
 {% if rv.unmatched_entries %}
 <section id="unchecked">
 <h2>Rows that could not be checked</h2>
-<p class="section-note">These have no reporter citation to match on, so they
-were left alone rather than reported as problems. Books, legislative history
-and the like.</p>
+<p class="section-note">These have no citation this check knows how to match,
+so they were left alone rather than reported as problems. Books, legislative
+history and the like — or the statutes of a state it does not read yet, which
+you can <a href="{{ url_for('index') }}#state">ask for</a>.</p>
 <div class="scanwrap">
 <table class="scan">
   <thead><tr><th>Row</th><th>Table says</th></tr></thead>
@@ -188,6 +193,8 @@ and the like.</p>
         reported under its reporter.</li>
   </ol>
 </div>
+
+{{ pagebox() }}
 
 {% if not shared_view %}
 <p style="margin-top:1.5rem"><a href="{{ url_for('index') }}">Check another document</a></p>
