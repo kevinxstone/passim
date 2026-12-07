@@ -61,7 +61,7 @@ def _ta_instrs(doc) -> list[str]:
 
     Notes are included because marks stamped into a footnote are indexed by
     the body's TOA (LEARNINGS L4) and so must survive the round trip too --
-    the client brief carries 7 of its 148 marks there.
+    the M-J-M-A- brief carries 7 of its 148 marks there.
     """
     from toa.extract import note_parts
     roots = [doc.element.body] + [tree for _kind, _part, tree in note_parts(doc)]
@@ -1922,7 +1922,7 @@ def test_law_key_never_matches_a_range():
 def test_heading_split_across_runs_survives_the_trim():
     """Word splits headings into several runs ("TABLE OF " + "AUTHORITIES")
     at spelling and formatting boundaries. The trim used to keep only the run
-    holding the heading's START and strip every later run, so the real client
+    holding the heading's START and strip every later run, so the M-J-M-A-
     brief's heading shipped as "TABLE OF" (L19). The cut is by offset now."""
     doc = Document()
     p = doc.add_paragraph()
@@ -1966,7 +1966,7 @@ def test_heading_split_across_runs_with_trailing_table_text():
 # --------------------------------------------------------------------------
 def test_long_cite_is_trimmed_to_the_citation_proper():
     """A table entry stops after the court/year parenthetical and carries no
-    pincite: what the client's hand-built original shows, against our
+    pincite: what the hand-built original M-J-M-A- table shows, against our
     three-line "A. A. R. P. v. Trump, 605 U.S. 91, 96-98 (2025) (applying
     the voluntary cessation doctrine ...)"."""
     text = ("The Court held otherwise. See A. A. R. P. v. Trump, 605 U.S. 91, 96-98 "

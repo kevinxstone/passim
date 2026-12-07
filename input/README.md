@@ -8,8 +8,8 @@ publicly published samples, fetched from the sources below. PDFs and their `pdft
 (`kent-sample.docx`, `mjma-response.docx`, `mjma-response-notoa.docx`), which are
 source documents with no text to rebuild from.
 
-`mjma-response*.docx` is a real client brief, tracked here with the client's
-agreement. The tool is fully local — nothing in this pipeline uploads a document.
+`mjma-response*.docx` is a publicly filed brief in its original Word form, with the
+citations marked by hand. The tool is fully local — nothing in this pipeline uploads a document.
 
 Regenerate a text extraction with:
 
@@ -95,7 +95,7 @@ behaviour**. Each documents real gaps against its own printed TOA.
 
 ### Oregon
 
-The client files in Oregon, so the corpus carries Oregon weight deliberately — fifteen
+The first target users file in Oregon, so the corpus carries Oregon weight deliberately — fifteen
 documents beyond the two D. Or. reference briefs, covering both the federal district
 court and the state appellate courts, plus the ten opinions under `or-opinions/`.
 

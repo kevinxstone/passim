@@ -3,7 +3,7 @@
 Originally copied verbatim from spikes/minimal_field.py, whose conclusion --
 "TA marks index ONLY as w:fldSimple" -- turned out to be wrong and has been
 reversed (LEARNINGS L14, L15). What is verified now, on Word for Mac 16.112,
-by F9 on the real client brief and on the demo rebuilds:
+by F9 on the M-J-M-A- Word brief and on the demo rebuilds:
 
   TA marks   complex fields (begin / instrText / end) as BARE runs -- exactly
              what Word writes for Mark Citation. No rPr on the code runs: a

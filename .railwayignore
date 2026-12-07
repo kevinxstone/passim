@@ -1,6 +1,6 @@
 # The server needs the code and nothing else. Everything below is corpus,
-# evidence or tooling -- and input/ holds a real client brief, which must
-# never leave this machine as part of a deploy archive.
+# evidence or tooling, none of which the server needs at runtime, so it stays
+# out of the deploy archive.
 input/
 out/
 spikes/

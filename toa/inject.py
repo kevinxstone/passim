@@ -306,7 +306,7 @@ def _trim_heading_paragraph(p, toa_region, audit, locator, full_text) -> None:
     first version cut by run position -- keep the run holding the heading's
     start, strip every later run -- which assumed a heading is one run. Word
     splits headings into several ("TABLE OF " + "AUTHORITIES") at spelling and
-    formatting boundaries, so on the real client brief the heading shipped as
+    formatting boundaries, so on the M-J-M-A- Word brief the heading shipped as
     "TABLE OF" through three Word-verified runs (L19). A run carrying a
     commentReference or bookmark keeps that anchor even when its text goes.
     """

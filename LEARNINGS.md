@@ -65,7 +65,7 @@ TOA field result so it can be found and clicked.
 
 > **Re-confirmed 2026-09-08, independently by the operator,** after the encoding
 > reversal (L15) and ~1,500 lines of change: 80 tests, `verify_marked` clean on
-> all four outputs, and `verify_in_word` on the real client brief building all
+> all four outputs, and `verify_in_word` on the M-J-M-A- Word brief building all
 > five tables — 84 entries. The numbers below are the July baseline on the
 > python-docx rebuild; the authoritative current check is L15.
 
@@ -179,7 +179,7 @@ case, which is how the California year-first regression was caught.
 
 ## L9. Complex-field TA marks DO build a table — L1 is Mac-specific (2026-09-06)
 
-A filed client brief (`input/mjma-response.docx`) arrived hand-marked with
+A filed brief (`input/mjma-response.docx`) arrived hand-marked with
 Alt+Shift+I: **132 complex-field TA marks, zero fldSimple**. Its TOA fields still
 carry a fully-built cached result — 75 entries across Cases / Statutes / Rules /
 Treatises / Regulations, with dot leaders and page numbers.
@@ -201,7 +201,7 @@ paralegal started the job by hand, which is exactly the customer we are selling 
 `extract_runs`, since removing elements moves every offset `run_index` is built from.
 Only TA fields go; TOC, PAGEREF and HYPERLINK are left alone, and a nesting counter
 stops a PAGEREF inside a TOC being mistaken for the end of an enclosing field.
-Verified on the client brief: 129 removed, 148 of ours stamped, TOC/PAGEREF/HYPERLINK
+Verified on the M-J-M-A- brief: 129 removed, 148 of ours stamped, TOC/PAGEREF/HYPERLINK
 counts unchanged.
 
 ## L10. Marks in footnotes were never round-trip tested
@@ -209,7 +209,7 @@ counts unchanged.
 `_ta_instrs` in the test suite walked only `doc.element.body`, so the "every mark
 survives save/reopen" assertion silently skipped footnotes. Nothing caught it because
 every earlier corpus document is a `pdftotext` rebuild, which flattens footnotes into
-body text. The client brief is the first authored input with real footnote citations —
+body text. The M-J-M-A- brief is the first authored input with real footnote citations —
 7 of its 148 marks live there — and it made the helper under-count. Fixed to walk the
 notes parts as well, which strengthens the assertion for every document.
 
@@ -312,7 +312,7 @@ Two things this cost, worth remembering:
 
 A single `w:fldSimple` TA mark — byte-identical to one that works in a
 python-docx-built document — hangs Word for Mac 16.112 on open when the document
-was authored in Word (both `kent-sample` and the real client brief). Not a repair
+was authored in Word (both `kent-sample` and the M-J-M-A- Word brief). Not a repair
 prompt: a hang, with the file a valid zip, well-formed XML, balanced fields.
 
 Established by bisection (14 control files opened by hand): strip-only,
@@ -332,7 +332,7 @@ you own is still not a cause — force the variable before building on it.
 
 ## L15. Word does not index a TA field whose code runs are hidden — that was L1 all along (2026-09-07)
 
-The decisive test: Word rebuilt the client's original brief's table from its own
+The decisive test: Word rebuilt the original M-J-M-A- brief's table from its own
 132 hand-made complex TA marks — 74 entries — on this Mac. So complex marks DO
 index here. Ours did not. Byte comparison, one structural difference:
 
@@ -425,7 +425,7 @@ tables say exactly what to match.
 
 Design points worth keeping:
 
-- **A brief can carry both forms of one section.** The real client brief writes a
+- **A brief can carry both forms of one section.** The M-J-M-A- Word brief writes a
   few U.S.C. sections without `§`; those occurrences now *fold into* the eyecite
   row for the same title + section (`Authority.absorb`) instead of tabling twice —
   it gained 4 marks and no new authorities. The fold key must never match a range:
@@ -447,7 +447,7 @@ Design points worth keeping:
 
 ## L19. A heading is not one run, and a check that never looks at the heading cannot see it (2026-09-08)
 
-The operator opened the marked client brief and the heading above the built
+The operator opened the marked M-J-M-A- brief and the heading above the built
 table read **"TABLE OF"**. The source heading is two runs — `'TABLE OF '` +
 `'AUTHORITIES'` — because Word splits headings at spelling and formatting
 boundaries, and `_trim_heading_paragraph` (L-heading-trim, `252da78`) cut by run
@@ -517,7 +517,7 @@ the last one is the reason the first three had not been noticed:
 Also learned: Word writes `\l` only on an authority's first mark and `\s` alone
 on the rest, so "every mark has a `\l`" is not an invariant; "every mark has a
 `\s`, and every `\s` is defined by some `\l`" is, and it flags real defects in
-hand-marked briefs (two short cites in the client's original were never given a
+hand-marked briefs (two short cites in the original M-J-M-A- brief were never given a
 long form).
 
 Verified: the built table from the clean copy matches the original row for row

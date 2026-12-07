@@ -17,7 +17,7 @@ spikes/*.docx
 # is no .txt to regenerate it from. It is the only input that exercises the
 # cross-run marking path. See input/README.md.
 !input/kent-sample.docx
-# and the real client brief: an authored Word file with a hand-built TOA,
+# and the publicly filed M-J-M-A- brief: an authored Word file with a hand-built TOA,
 # our only ground-truth regression against Word's own output (both variants).
 !input/mjma-response.docx
 !input/mjma-response-notoa.docx

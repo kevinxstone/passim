@@ -1,4 +1,8 @@
-# Table of Authorities Auto-Marker
+# Passim - Table of Authorities Auto-Marker
+
+**Live:** https://toa-web-production.up.railway.app (beta, sign-in required; ask for
+access) · **Results:** 74 of 74 authorities matched against the table Word itself
+built from a lawyer's hand-marked brief ([`input/README.md`](input/README.md)).
 
 Automatically marks the citations in a Microsoft Word legal brief so Word can
 generate a **Table of Authorities (TOA)** — replacing the manual paralegal task of
@@ -346,7 +350,7 @@ public Oregon appellate brief (`web/samples/`) so a tester need not upload a
 client document to see what the output looks like.
 
 Deployment is `railway.toml` plus `.railwayignore`, which keeps `input/` and
-`out/` out of the build archive -- the corpus contains a real client brief.
+`out/` out of the build archive -- the server needs none of the corpus.
 Run one worker: finished documents live in that process's memory.
 
 **The table is still built by Word.** The download is a marked document, not a
